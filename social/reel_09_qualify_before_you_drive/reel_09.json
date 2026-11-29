@@ -1,0 +1,29 @@
+{
+ "name": "reel_09",
+ "format": "9:16",
+ "theme": "studio",
+ "character": "none",
+ "colors": {"accent": "#1f8f5a"},
+ "voice": {"name": "am_michael", "speed": 1.05},
+ "music": {"style": "soft"},
+ "max_hold": 2.6,
+ "beats": [
+  {"lines": ["Before you drive out to give an estimate, ask four _questions_."],
+   "shots": [
+    {"type": "card", "icon": "fluent-emoji-flat:pickup-truck", "title": "Estimate visit", "w": 620},
+    {"type": "sticker", "lines": ["4 QUESTIONS"], "red": true, "at": "word:questions"}]},
+  {"lines": ["One. Where's the _property_? Is it in your service area?"],
+   "hero": {"type": "card", "icon": "lucide:map-pin", "label": "01", "title": "In your area?", "w": 620}},
+  {"lines": ["Two. Do they _own_ the home?"],
+   "hero": {"type": "card", "icon": "lucide:key-round", "label": "02", "title": "Homeowner?", "w": 620}},
+  {"lines": ["Three. When do they want the work _done_?"],
+   "hero": {"type": "card", "icon": "lucide:calendar", "label": "03", "title": "Timeline?", "w": 620}},
+  {"lines": ["Four. Have they got a _budget_ range in mind?"],
+   "hero": {"type": "card", "icon": "lucide:wallet", "label": "04", "title": "Budget range?", "w": 620}},
+  {"lines": ["The questions are simple. The hard part is asking them _every_ time, quickly."],
+   "shots": [
+    {"type": "list", "title": "Before the drive", "items": ["Area", "Owner", "Timeline", "Budget"], "w": 640}]},
+  {"lines": ["What's the one question you wish every lead _answered_ up front?"],
+   "hero": {"type": "sticker", "lines": ["TELL US BELOW"], "red": true}}
+ ]
+}
