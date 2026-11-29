@@ -1,0 +1,28 @@
+{
+ "name": "reel_10",
+ "format": "9:16",
+ "theme": "night",
+ "character": "none",
+ "colors": {"accent": "#2bd47e"},
+ "voice": {"name": "am_michael", "speed": 1.05},
+ "music": {"style": "soft"},
+ "max_hold": 2.6,
+ "beats": [
+  {"lines": ["Between someone seeing your ad and you standing in their _driveway_, there are four handoffs."],
+   "shots": [
+    {"type": "sticker", "lines": ["4 HANDOFFS"], "red": true}]},
+  {"lines": ["The _form_."],
+   "hero": {"type": "card", "icon": "lucide:clipboard-list", "label": "01", "title": "The form", "w": 600}},
+  {"lines": ["The first _reply_."],
+   "hero": {"type": "card", "icon": "lucide:message-circle", "label": "02", "title": "The first reply", "w": 600}},
+  {"lines": ["The qualifying _questions_."],
+   "hero": {"type": "card", "icon": "lucide:list-checks", "label": "03", "title": "The questions", "w": 600}},
+  {"lines": ["And the booked _visit_."],
+   "hero": {"type": "card", "icon": "lucide:calendar-check", "label": "04", "title": "The booked visit", "w": 600}},
+  {"lines": ["When leads don't turn into jobs, the leak is usually in one of those four.", "More ads won't fix a _slow_ reply."],
+   "shots": [
+    {"type": "compare", "left": {"title": "More ads", "text": "same leak"}, "right": {"title": "Fix the leak", "text": "more jobs from the same leads"}, "rightAt": "word:slow"}]},
+  {"lines": ["DM us _MAP_, and we'll walk through yours step by step."],
+   "hero": {"type": "sticker", "lines": ["DM: MAP"], "red": true}}
+ ]
+}

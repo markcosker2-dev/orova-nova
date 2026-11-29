@@ -1,0 +1,31 @@
+{
+ "name": "reel_07",
+ "format": "9:16",
+ "theme": "paper",
+ "character": "none",
+ "colors": {"accent": "#1f8f5a"},
+ "voice": {"name": "am_michael", "speed": 1.05},
+ "music": {"style": "soft"},
+ "max_hold": 2.6,
+ "beats": [
+  {"lines": ["Thinking about using an AI to call your leads?", "Read this _first_."],
+   "shots": [
+    {"type": "card", "icon": "lucide:phone-call", "title": "AI calls to leads", "w": 640},
+    {"type": "sticker", "lines": ["READ FIRST"], "red": true, "at": "word:first"}]},
+  {"lines": ["In February twenty twenty-four, the FCC ruled that AI voices count as _artificial_ voices."],
+   "shots": [
+    {"type": "card", "icon": "lucide:landmark", "label": "FCC 24-17 · Feb 2024", "title": "AI voice = artificial voice", "text": "under the TCPA", "w": 700}]},
+  {"lines": ["So calls using them need the person's prior express _consent_."],
+   "hero": {"type": "stamp", "text": "CONSENT FIRST", "rot": -5}},
+  {"lines": ["A phone number on a lead form isn't automatically _consent_ for an AI call."],
+   "shots": [
+    {"type": "compare", "left": {"title": "Just a phone number", "text": "not enough on its own"}, "right": {"title": "A clear consent box", "text": "before any AI call"}, "rightAt": "word:consent"}]},
+  {"lines": ["If you use AI follow-up, ask on the form, honour opt-outs fast, and keep _records_."],
+   "shots": [
+    {"type": "list", "title": "The basics", "items": ["Ask for consent on the form", "Honour opt-outs fast", "Keep records"], "w": 700}]},
+  {"lines": ["This isn't legal advice, so check your setup with a lawyer.", "Questions? _DM_ us."],
+   "shots": [
+    {"type": "card", "icon": "lucide:scale", "title": "Not legal advice", "text": "Source: FCC Declaratory Ruling 24-17", "w": 680},
+    {"type": "sticker", "lines": ["DM US"], "red": true, "at": "word:DM"}]}
+ ]
+}
