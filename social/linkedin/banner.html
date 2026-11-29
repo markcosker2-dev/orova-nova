@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(sg-500.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(sg-700.woff2);font-weight:700}
+html,body{margin:0;padding:0}
+.b{width:1584px;height:396px;position:relative;overflow:hidden;background:#111111;font-family:SG,Inter,sans-serif;color:#FAFAF8}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 100%);}
+.glow{position:absolute;width:900px;height:900px;right:-220px;top:-420px;background:radial-gradient(circle,rgba(18,190,96,.22),transparent 60%)}
+.path{position:absolute;left:560px;top:300px;width:980px;height:2px;background:linear-gradient(90deg,transparent,rgba(18,190,96,.9) 30%,#12BE60)}
+.dot{position:absolute;top:294px;width:14px;height:14px;border-radius:50%;background:#111;border:2px solid #12BE60}
+.dot.on{background:#12BE60}
+.lbl{position:absolute;top:322px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,250,248,.55);font-weight:500;transform:translateX(-50%);white-space:nowrap}
+.mark{position:absolute;right:96px;top:70px;height:66px}
+.line{position:absolute;right:96px;top:166px;font-size:40px;font-weight:700;letter-spacing:-.01em;text-align:right}
+.line em{font-style:normal;color:#12BE60}
+.sub{position:absolute;right:96px;top:224px;font-size:22px;font-weight:500;color:rgba(250,250,248,.7);text-align:right}
+</style></head><body>
+<div class="b">
+  <div class="grid"></div><div class="glow"></div>
+  <img class="mark" src="wordmark_white.png">
+  <div class="line">Fast follow-up for <em>home-service contractors</em></div>
+  <div class="sub">HVAC · Roofing · Plumbing · Electrical · Remodeling</div>
+  <div class="path"></div>
+  <div class="dot" style="left:713px"></div><div class="lbl" style="left:720px">Lead in</div>
+  <div class="dot" style="left:973px"></div><div class="lbl" style="left:980px">Fast reply</div>
+  <div class="dot" style="left:1233px"></div><div class="lbl" style="left:1240px">Qualified</div>
+  <div class="dot on" style="left:1481px"></div><div class="lbl" style="left:1458px">Booked</div>
+</div></body></html>
