@@ -102,7 +102,7 @@ the newest ICP ADR in `vault/40-decisions/`.
 | `knowledge/` | canonical business facts + compiler (ADR-0005) |
 | `mission-control/` | dashboard UI served by the app |
 | `social/` | Instagram assets, caption style, drafts |
-| `.claude/skills/` | project skills (`orova-start`, `sales-intelligence`, …) |
+| `.claude/skills/` | project skills (`orova-start`, `orova-experiments`, `sales-intelligence`, vendored MIT marketing skills, …) |
 | `vault/10-brain/` | operating brief, active context, strategy |
 | `vault/20-ops/sessions/` | dated session notes |
 | `vault/40-decisions/` | ADRs |
