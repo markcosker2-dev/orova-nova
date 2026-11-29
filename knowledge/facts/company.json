@@ -11,33 +11,66 @@
     "service_fee_p1_usd": 4000,
     "service_fee_p2_usd": 5000,
     "service_fee_p3_usd": 3000,
-    "ad_spend_recommended_usd": "2000-2500"
+    "ad_spend_recommended_usd": "2000-2500",
+    "founding_client_offer": {
+      "_doc": "Owner-set 2026-11-29 (ADR-0025). The live offer for OROVA's first clients. Mark quotes it; Nova never does. Ad-spend floor raised to $2,000/mo by Mark 2026-11-29: below that Meta campaigns don't get enough data to optimise.",
+      "fee_monthly_usd": 1500,
+      "term_days": 90,
+      "slots": 3,
+      "ad_spend_usd": "2000 minimum (2000-2500 recommended)",
+      "ad_spend_paid_by": "client, directly to Meta",
+      "after_term": "month to month at the same fee",
+      "target": "residential HVAC replacement shops (Seattle first), then roofers already running Meta ads"
+    }
   },
   "packages": [
     {
       "id": "package_1",
       "name": "Package 1 — Meta Lead Gen + Ad Creatives",
       "price_monthly_usd": "{{ref:pricing.service_fee_p1_usd}}",
-      "tiers_usd": { "1_month": "{{ref:pricing.service_fee_p1_usd}}", "3_month": 10000, "6_month": 18000 }
+      "tiers_usd": {
+        "1_month": "{{ref:pricing.service_fee_p1_usd}}",
+        "3_month": 10000,
+        "6_month": 18000
+      }
     },
     {
       "id": "package_2",
       "name": "Package 2 — Lead Gen + AI Qualification + CRM + Appointments",
       "price_monthly_usd": "{{ref:pricing.service_fee_p2_usd}}",
-      "tiers_usd": { "1_month": "{{ref:pricing.service_fee_p2_usd}}", "3_month": 13000, "6_month": 24000 }
+      "tiers_usd": {
+        "1_month": "{{ref:pricing.service_fee_p2_usd}}",
+        "3_month": 13000,
+        "6_month": 24000
+      }
     },
     {
       "_doc": "Owner-set 2026-08-22. The AI lead qualification caller sold on its own, for owners who already have lead flow (referrals, Angi, their own site) and whose problem is chasing bad leads rather than an empty pipeline. This is the offering ADR-0017's demo call actually demonstrates, so it is the price a convinced prospect asks for first. Multi-month tiers are DERIVED, not invented: P1 and P2 both discount a 3-month by exactly $2,000 and a 6-month by exactly $6,000, so the same flat structure applies here. Confirm if that is wrong.",
       "id": "package_3",
       "name": "Package 3 — AI Lead Qualification Caller (standalone)",
       "price_monthly_usd": "{{ref:pricing.service_fee_p3_usd}}",
-      "tiers_usd": { "1_month": "{{ref:pricing.service_fee_p3_usd}}", "3_month": 7000, "6_month": 12000 }
+      "tiers_usd": {
+        "1_month": "{{ref:pricing.service_fee_p3_usd}}",
+        "3_month": 7000,
+        "6_month": 12000
+      }
     }
   ],
   "compliance": {
     "_doc": "Enforced by the linter against OUTBOUND COPY fields only (email templates, subject lines) — not against rule-documentation that legitimately quotes these terms.",
-    "spam_words": ["act now", "make money", "100% guaranteed", "risk-free", "limited time"],
-    "forbidden_phrases": ["our clients see", "previous agency", "my last agency", "my old agency"]
+    "spam_words": [
+      "act now",
+      "make money",
+      "100% guaranteed",
+      "risk-free",
+      "limited time"
+    ],
+    "forbidden_phrases": [
+      "our clients see",
+      "previous agency",
+      "my last agency",
+      "my old agency"
+    ]
   },
   "meeting": {
     "_doc": "The single stated length of the first call. Prospect-facing copy must not contradict it (lint_meeting_duration), and the cal.com event behind CAL_COM_EVENT_SLUG must be set to match — nothing here can check that, because it lives in Mark's cal.com account.",
