@@ -23,6 +23,8 @@ Nothing here places calls, sends texts or emails, or runs DMs. Live outreach nee
 | [[open-decisions]] | 6: Google Maps, Meta data source, outbound consent model, old DM agents |
 | [[05-linkedin-account-build]] | LinkedIn profile, warm-up and manual outreach (added 29 Nov) |
 | [[06-getting-clients-without-email]] | Researched, ranked non-email channels (added 29 Nov) |
+| [[07-dm-outreach-research]] | Messenger/IG DM rules, limits, realistic reply rates, protocol (added 29 Nov) |
+| [[08-social-growth-plan]] | 30-day IG + Facebook growth and LinkedIn launch plan (added 29 Nov) |
 
 ## What was verified, what is vendor marketing, what was not checked
 
