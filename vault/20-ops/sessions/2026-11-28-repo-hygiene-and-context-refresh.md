@@ -36,6 +36,14 @@ status: done
 
   Everything else is OFF, including every legacy cold-email, cold-call and nurturing scenario, which is consistent with outreach paused. Both Facebook/Instagram connections the publisher uses expired on 15 Oct 2026, which is why there have been no posts since. Once Meta is reconnected, the publisher will post only queue rows marked ready (none are ready). Nothing was changed: no live Make scenario is altered without a backup and a non-publishing test.
 
+- **Cloud scheduled tasks audit (29 Nov, read-only).** Two OROVA tasks exist and both are **disabled**: "Orova dm reply agent" and "Orova lead prospecting agent". Good: they must stay off. Their prompts predate and contradict current policy:
+  - the reply agent auto-sends IG replies with no human review;
+  - both put the Retell demo number in cold DMs ([[0018-the-prospect-initiates-the-demo-call]] keeps it out of all copy until the Retell gate passes);
+  - the prospecting agent targets roofing/HVAC/solar and other trades beyond the builder/remodeler ICP;
+  - they write to a separate "OROVA Outreach - IG DM Queue" sheet, a second lead sheet competing with "OROVA CRM".
+
+  **Do not re-enable either without rewriting its prompt to current policy.** No M/W/F "social manager" task exists in this account's cloud tasks. If it still runs, it is a local Cowork task (not visible from here), which explains why no drafts have appeared since 9 Oct.
+
 ## Why
 
 Nova reads the top of active-context as current truth. Stale facts there become confident, wrong Telegram reports, the failure mode [[0022-learning-observations-and-no-age-only-pruning]] exists to prevent.
