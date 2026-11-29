@@ -4,7 +4,7 @@
   "company": {
     "name": "OROVA",
     "type": "Marketing Agency",
-    "description": "OROVA offers Meta lead generation, qualification/follow-up for consent-checked enquiries, or both. Primary prospects are US West Coast custom home builders and high-end remodelers; luxury real-estate top producers are secondary. Diagnose lead volume versus follow-up before proposing scope. AI calling is a separate qualification service for authorized enquiries, subject to verified setup, consent and budget; it does not create demand or guarantee a booking. Acquisition starts with an individually researched manual DM. A prospect may voluntarily call the disclosed inbound simulation only after its live launch gate passes and usage is funded (ADR-0018).",
+    "description": "OROVA offers Meta lead generation, qualification/follow-up for consent-checked enquiries, or both. Primary prospects (ADR-0024) are US West Coast residential contractors in plumbing, electrical, roofing, HVAC and general contracting (incl. custom builders and high-end remodelers), tested one trade x metro at a time; first cells are Seattle and Portland, roofing and HVAC. Luxury real-estate top producers are secondary. Diagnose lead volume versus follow-up before proposing scope. AI calling is a separate qualification service for authorized enquiries, subject to verified setup, consent and budget; it does not create demand or guarantee a booking. Acquisition starts with an individually researched manual DM. A prospect may voluntarily call the disclosed inbound simulation only after its live launch gate passes and usage is funded (ADR-0018).",
     "ceo": "Mark",
     "ai_team_member": "Nova",
     "timezone": "America/Los_Angeles",
@@ -136,6 +136,7 @@
     "qualifying_test": "Does ONE extra closed deal per month more than cover the ~$6,500-7,500 all-in monthly cost? If no, disqualify — the price objection cannot be closed and the lead is a waste of outreach.",
     "primary_verticals": [
       "Custom home builders / high-end remodelers (LEAD vertical — a $100K+ job grosses $20-50K, so a single extra job pays 4-7 months of retainer; owner-operated, already buys marketing, proven Meta lead-gen)",
+      "Residential trades: roofing, HVAC, plumbing, electrical (ADR-0024). Qualify ONLY shops whose typical job passes the qualifying_test (replacement and installation work, not small service calls). First cells: roofing + HVAC in Seattle and Portland. Diagnose speed-to-lead and qualification before pitching ads.",
       "Luxury real estate agents (individual top producers ONLY — score for production volume first; $4K/mo is a large bite of a solo agent's P&L)"
     ],
     "secondary_verticals": [

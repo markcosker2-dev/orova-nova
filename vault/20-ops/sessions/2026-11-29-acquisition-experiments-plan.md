@@ -13,6 +13,14 @@ status: active
 > - **Defaults used where Mark gave no answer:** budget stays $0; no deposits; Apollo free tier; hourly value is a placeholder.
 > - **Still needs Mark:** metros and trades, the offer wording, lead release, hand-counting in the Ad Library.
 
+> **Experiment B, first pull (29 Nov, Seattle, last 90 days).** Source: City of Seattle "Trade Permits" open data (`c87v-5hwh`, Socrata API, `data.seattle.gov` now allowed in the env). Aggregates only; names stay out of git.
+> - **HVAC is a strong signal.** 189 contractors pulled 3,050 residential furnace/refrigeration/mechanical permits.
+>   - Volume bands: 88 pulled 1–4, 62 pulled 5–19, 23 pulled 20–49, 16 pulled 50+. The top 10 hold 41%.
+>   - The **85 mid-size (5–49)** are the first prospect pool: big enough to afford, likely without in-house marketing (inferred).
+>   - A CSV of them was handed to Mark outside the repo, for import as Research Hold after enrichment.
+> - **Roofing is weak in permits.** Only 102 roof-related building permits from 35 contractors, consistent with many reroofs not needing a Seattle permit (inferred). Roofing prospects come from the Ad Library (A), not permits.
+> - **Portland has no permit API.** Its only route is a manual export from Portland Maps Reports (trade permits since Oct 2021).
+
 **Status: proposal only.** No instruction file was changed, nothing was sent, and no money was spent. The reference repos were cloned read-only into a scratch folder (not into Nova): `coreyhaines31/marketingskills` (MIT) and `Panniantong/Agent-Reach` (MIT). The "Whale" pack was not used because its source is unconfirmed.
 
 ## 0. Two conflicts to settle first

@@ -1,0 +1,1 @@
+Vendored from coreyhaines31/marketingskills @ 2bf95ed (MIT) on 2026-11-29. OROVA rules in CLAUDE.md and .claude/skills/orova-experiments override anything here: public sources only, no platform-terms violations, no spend (e.g. Funnel Hack purchases) without Mark's approval, never invent urgency or results.

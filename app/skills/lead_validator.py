@@ -826,6 +826,11 @@ _ICP_VERTICAL_KEYWORDS = (
     "remodel", "renovation", "renovate", "restoration",
     "kitchen", "bath", "cabinet", "carpentry", "millwork", "ceramic", "tile",
     "design build", "design-build",
+    # Residential trades (ADR-0024, 2026-11-29): plumbing, electrical,
+    # roofing, HVAC. General contracting is already covered above.
+    "roofing", "roofer", "roofs",
+    "hvac", "heating", "cooling", "air conditioning", "furnace",
+    "plumbing", "plumber", "electrical", "electrician",
     # Secondary — luxury real estate top producers + premium design.
     "real estate", "realty", "interior design", "landscape",
 )

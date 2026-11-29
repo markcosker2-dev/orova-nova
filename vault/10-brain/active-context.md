@@ -17,7 +17,7 @@ tags: [brain, active, session-start]
 - Google OAuth/Drive backup repaired; Google app moved to Production with no new scopes.
 - Telegram @orovaNOVA_bot: spam About/Description **replaced with neutral private-bot text on 26 Nov** (owner-reported via BotFather; name/botpic not yet checked). Token rotation: owner chose to keep the current token for now; if it is ever rotated, update Render's env at the same time.
 
-**ICP changed 29 Nov (owner): residential contractors in plumbing, electrical, roofing, HVAC and general contracting, tested one trade × metro cell at a time** ([[0024-icp-widens-to-residential-trades]]). Scorer/copy still builder-centric until a follow-up PR. Acquisition plan: [[2026-11-29-acquisition-experiments-plan]].
+**ICP changed 29 Nov (owner): residential contractors in plumbing, electrical, roofing, HVAC and general contracting, tested one trade × metro cell at a time** ([[0024-icp-widens-to-residential-trades]]). **First cells (Mark, 29 Nov): Seattle + Portland × roofing + HVAC.** Scorer keywords + business context updated in a follow-up PR. Acquisition plan: [[2026-11-29-acquisition-experiments-plan]].
 **Next priority: honesty of the public footprint, then prospect research.** Production reliability is done for now. Next: archive the live Instagram posts with unsupported claims (Mark, in Instagram), then the held-lead research briefs. The 62 Sheet-only rows (IG handles only; 15 core ICP) stay held; the 15 are the research queue.
 
 Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/playbook/README|playbook]]. History before this rewrite: [[active-context-history-2026-07-to-10]].

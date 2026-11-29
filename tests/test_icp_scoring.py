@@ -114,6 +114,15 @@ def test_licence_registry_names_match_on_their_own():
         assert r["breakdown"]["vertical_match"] == 10, f"{name} scored 0 on ICP fit"
 
 
+def test_residential_trades_match_on_their_own_name():
+    """ADR-0024 widened the ICP to plumbing, electrical, roofing and HVAC."""
+    for name in ("Summit Roofing LLC", "Cascade Heating & Cooling",
+                 "Rose City Plumbing", "Northwest Electrical Services",
+                 "Evergreen HVAC Inc"):
+        r = score_lead_icp(_lead(business=name))
+        assert r["breakdown"]["vertical_match"] == 10, f"{name} scored 0 on ICP fit"
+
+
 def test_off_icp_verticals_no_longer_score():
     """ADR-0012 demoted automotive; ADR-0015 removed med spas."""
     for name in ("Elite Auto Detailing", "Precision Window Tint",
