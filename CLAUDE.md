@@ -101,7 +101,7 @@ the newest ICP ADR in `vault/40-decisions/`.
 | `scripts/` | gates (`check_secrets.py`, `compile_knowledge.py`), `vault_pull.py`, `nova.py` |
 | `knowledge/` | canonical business facts + compiler (ADR-0005) |
 | `mission-control/` | dashboard UI served by the app |
-| `social/` | Instagram assets, caption style, drafts |
+| `social/` | Instagram assets, caption style, drafts (Reel variants via `.claude/skills/trial-reels`) |
 | `.claude/skills/` | project skills (`orova-start`, `orova-experiments`, `sales-intelligence`, vendored MIT marketing skills, …) |
 | `vault/10-brain/` | operating brief, active context, strategy |
 | `vault/20-ops/sessions/` | dated session notes |
