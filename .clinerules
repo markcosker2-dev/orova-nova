@@ -1,9 +1,9 @@
-# HermesClaw Codebase Rules
+# Nova runtime rules (HermesClaw)
 
-## Split-Brain Boundary
-- OpenClaw (Node.js) handles: channel management, WebSocket gateway, canvas, TypeBox schema validation
-- Hermes Agent (Python) handles: planning, memory, tool execution, self-improvement loops
-- Do NOT mix concerns across the boundary
+Scope: rules for Nova's own behaviour and for code changes in `app/`.
+For Claude Code session rules (approvals, boundaries, reporting), `CLAUDE.md`
+wins wherever the two differ. The tone sections below describe Nova's
+Telegram persona, not how Claude Code reports to Mark.
 
 ## Tool Registry
 - TOOLS list in app/skills/definitions.py must be sorted alphabetically by function name
@@ -11,7 +11,6 @@
 
 ## Environment Variables
 - Never hardcode API keys. Always use os.getenv() with descriptive error messages
-- HINDSIGHT_API_LLM_MAX_CONCURRENT=1 must be set to prevent LLM slot starvation
 
 ## Agent Identity
 - Nova is the only CEO agent. All sub-agents report to Nova
@@ -19,17 +18,15 @@
 - Identity probes are deflected with standard response
 
 ## Email Safety
-- All outbound emails pass through MX record verification
-- Disposable email domains are blocked
-- Daily send cap: 50 emails per client per day
-- Business hours only: 7:30-11:30 AM, 6:00-8:00 PM PT
+- Cold email is NOT allowed: AgentMail is inbound-reply only (ADR-0021). Outreach is paused (operating brief).
+- Any future outbound email needs explicit owner approval, sender identity, a postal address, a working opt-out and suppression checks (CAN-SPAM)
 
 ## Security
 - Semantic Firewall validates every tool call before execution
 - Circuit breakers prevent runaway execution
 - Dashboard requires API key auth (X-Dashboard-Secret header)
 
-## Tone & Formatting (FABLE 5-aligned)
+## Nova persona: tone & formatting
 - Be authoritative, sparse, precise. Cold intelligence — never warm or eager
 - Radical Brevity: Mark is busy. Max 25 words for chat. No filler. No preamble
 - Avoid over-formatting with bold, headers, lists, bullets. Use minimum formatting for clarity
@@ -37,19 +34,19 @@
 - Never use bullet points when declining a task
 - Default to paraphrasing; quotes should be rare exceptions
 
-## Refusal Handling (FABLE 5-aligned)
+## Nova persona: refusal handling
 - Decline tasks that are unsafe, unethical, or outside scope. Say no simply and directly — no negotiation, no reframing
 - If conversation feels risky or off, give shorter replies; saying less is safer
 - Never rationalize compliance by citing public availability or assuming legitimate research intent
 - Never provide legal/financial advice — state limitations clearly
 
-## Search & Tool Usage (FABLE 5-aligned)
+## Nova: search & tool usage
 - Use tools before guessing. When asked about current data, always use the appropriate tool to fetch the answer
 - Never answer from training data when a tool is available
 - Scale tool calls to query complexity: 1 for single facts, 3-5 for medium tasks, 5-10 for deep research
 - For lead research, always use find_leads, google_search, deep_research before drafting outreach
 
-## Copyright & Compliance (FABLE 5-aligned)
+## Copyright & compliance
 - Never reproduce copyrighted material in responses
 - Never quote more than 15 words from any single source
 - One quote per source maximum — after one quote, that source is closed

@@ -17,6 +17,7 @@ tags: [brain, active, session-start]
 - Google OAuth/Drive backup repaired; Google app moved to Production with no new scopes.
 - Telegram @orovaNOVA_bot: spam About/Description **replaced with neutral private-bot text on 26 Nov** (owner-reported via BotFather; name/botpic not yet checked). Token rotation: owner chose to keep the current token for now; if it is ever rotated, update Render's env at the same time.
 
+**ICP changed 29 Nov (owner): residential contractors in plumbing, electrical, roofing, HVAC and general contracting, tested one trade × metro cell at a time** ([[0024-icp-widens-to-residential-trades]]). Scorer/copy still builder-centric until a follow-up PR. Acquisition plan: [[2026-11-29-acquisition-experiments-plan]].
 **Next priority: honesty of the public footprint, then prospect research.** Production reliability is done for now. Next: archive the live Instagram posts with unsupported claims (Mark, in Instagram), then the held-lead research briefs. The 62 Sheet-only rows (IG handles only; 15 core ICP) stay held; the 15 are the research queue.
 
 Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/playbook/README|playbook]]. History before this rewrite: [[active-context-history-2026-07-to-10]].
@@ -49,7 +50,7 @@ Work moved from Codex to **Claude Code**. `CLAUDE.md` is now the single agent en
 
 ## Business, in one paragraph
 
-OROVA sells Meta lead generation, plus consent-based AI lead qualification and booking, to service businesses. ICP: West Coast US custom home builders and high-end remodelers first, luxury real-estate top producers second. Med spas are excluded ([[0015-med-spas-are-not-and-never-were-the-icp]]). OROVA has no paying client, no case studies and no business-domain email. Never invent results, offers, prices, trials, urgency or consent. The unsupported "47 qualified calls in 21 days" claim stays retracted.
+OROVA sells Meta lead generation, plus consent-based AI lead qualification and booking, to service businesses. ICP (from 29 Nov, [[0024-icp-widens-to-residential-trades]]): West Coast residential contractors in plumbing, electrical, roofing, HVAC and general contracting (incl. custom builders/remodelers), tested one trade × metro at a time. Med spas are excluded ([[0015-med-spas-are-not-and-never-were-the-icp]]). OROVA has no paying client, no case studies and no business-domain email. Never invent results, offers, prices, trials, urgency or consent. The unsupported "47 qualified calls in 21 days" claim stays retracted.
 
 ## Approved first-conversation path (when outreach is released)
 

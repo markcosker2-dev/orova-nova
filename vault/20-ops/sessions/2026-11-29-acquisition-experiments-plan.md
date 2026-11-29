@@ -8,6 +8,11 @@ status: active
 
 # Acquisition experiments plan + instruction-file review (29 Nov 2026)
 
+> **Update, 29 Nov (later):** Mark approved ("do all of it, I approve").
+> - **Done:** the CLAUDE.md and `.clinerules` edits; the ICP decision ([[0024-icp-widens-to-residential-trades]]); F + D drafts in [[presale-offer-2026-11-29]]; the A CSV template at `scripts/templates/meta_ad_library_leads.csv`.
+> - **Defaults used where Mark gave no answer:** budget stays $0; no deposits; Apollo free tier; hourly value is a placeholder.
+> - **Still needs Mark:** metros and trades, the offer wording, lead release, hand-counting in the Ad Library.
+
 **Status: proposal only.** No instruction file was changed, nothing was sent, and no money was spent. The reference repos were cloned read-only into a scratch folder (not into Nova): `coreyhaines31/marketingskills` (MIT) and `Panniantong/Agent-Reach` (MIT). The "Whale" pack was not used because its source is unconfirmed.
 
 ## 0. Two conflicts to settle first
