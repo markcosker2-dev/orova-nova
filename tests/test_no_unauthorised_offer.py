@@ -129,12 +129,21 @@ def test_never_say_leads_with_the_offer_ban():
     assert "NOT MAKE AN OFFER" in CTX["retell_pitch"]["never_say"][0].upper()
 
 
-def test_commercial_terms_marks_the_offer_unresolved():
-    """`first_client_pilot` is internal thinking, not an approved offer — the
-    file must say so, because it previously read as an instruction to offer."""
+def test_commercial_terms_record_an_owner_set_offer_that_only_mark_quotes():
+    """The offer was UNRESOLVED until Mark set it on 2026-11-29 (ADR-0025).
+
+    The guard this test protects is unchanged: an offer may exist only when it
+    is traceable to an owner decision, only Mark may quote it, Nova never
+    states a price, and nothing is ever framed as free or a trial.
+    """
     terms = CTX["commercial_terms"]
-    assert "UNRESOLVED" in terms.get("_offer_status", "").upper()
-    assert "NOT AN APPROVED OFFER" in terms.get("first_client_pilot", "").upper()
+    status = terms.get("_offer_status", "").upper()
+    assert "ADR-0025" in status, "an offer must cite the owner decision that set it"
+    assert "ONLY MARK QUOTES" in status
+    assert "NEVER STATE A PRICE" in status
+    pilot = terms.get("first_client_pilot", "")
+    assert "ADR-0025" in pilot
+    assert "never called 'free'" in pilot.lower() and "never a trial" in pilot.lower()
 
 
 def test_voicemail_makes_no_offer():

@@ -293,6 +293,17 @@ def emit_facts_md(facts: dict) -> str:
         "(paid by the client directly to Meta).",
         "",
     ]
+    fco = facts["pricing"].get("founding_client_offer")
+    if fco:
+        lines += [
+            "### Founding-client offer (live, first clients only)",
+            "",
+            f"**${fco['fee_monthly_usd']:,}/mo** for {fco['term_days']} days, "
+            f"{fco['slots']} slots; ad spend ${fco['ad_spend_usd']}/mo paid by "
+            f"{fco['ad_spend_paid_by']}; then {fco['after_term']}. "
+            f"Target: {fco['target']}. Mark quotes it; Nova never does.",
+            "",
+        ]
     return "\n".join(lines) + "\n"
 
 
