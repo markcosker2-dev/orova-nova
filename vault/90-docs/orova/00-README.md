@@ -21,6 +21,8 @@ Nothing here places calls, sends texts or emails, or runs DMs. Live outreach nee
 | [[03-consent-suppression-spec]] | 4: consent capture, opt-out propagation, DNC scrubbing |
 | [[04-speed-to-lead-flow]] | 5: inbound speed-to-lead flow |
 | [[open-decisions]] | 6: Google Maps, Meta data source, outbound consent model, old DM agents |
+| [[05-linkedin-account-build]] | LinkedIn profile, warm-up and manual outreach (added 29 Nov) |
+| [[06-getting-clients-without-email]] | Researched, ranked non-email channels (added 29 Nov) |
 
 ## What was verified, what is vendor marketing, what was not checked
 
