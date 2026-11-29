@@ -1,0 +1,70 @@
+{
+ "name": "world",
+ "style": "world",
+ "character": "echo",
+ "sfx": false,
+ "music": {
+  "style": "soft"
+ },
+ "swap": {
+  "ReelMimic": "Mimic"
+ },
+ "beats": [
+  {
+   "pose": "explain",
+   "lines": [
+    "Love the style of an animated video?",
+    "Wish you could make something similar with AI?"
+   ],
+   "hero": {
+    "type": "studio-world-lite",
+    "icons": {
+     "github": "simple-icons:github",
+     "youtube": "simple-icons:youtube"
+    },
+    "loveAt": "word:Love",
+    "wishAt": "word:Wish",
+    "simAt": "word:similar",
+    "aiAt": "word:AI",
+    "meetAt": "next:word:Meet",
+    "nameAt": "next:word:Mimic",
+    "osAt": "next:word:open-source",
+    "powerAt": "next:word:powerful",
+    "upAt": "next:next:word:Upload",
+    "refAt": "next:next:word:reference",
+    "ytAt": "next:next:word:YouTube",
+    "tellAt": "next:next:word:tell",
+    "createAt": "next:next:word:make",
+    "prompt": "a fox chef cooking ramen",
+    "anAt": "next:next:next:word:studies",
+    "editAt": "next:next:next:word:edits",
+    "its": [
+     "next:next:next:word:edits",
+     "next:next:next:word:transitions",
+     "next:next:next:word:timing",
+     "next:next:next:word:colors",
+     "next:next:next:word:camera"
+    ],
+    "keep": 3
+   }
+  },
+  {
+   "pose": "point_up",
+   "lines": [
+    "Meet Mimic. It's open-source and powerful."
+   ]
+  },
+  {
+   "pose": "both",
+   "lines": [
+    "Upload a reference from YouTube, and tell it what to make."
+   ]
+  },
+  {
+   "pose": "count3",
+   "lines": [
+    "It studies the edits, transitions, timing, colors and camera."
+   ]
+  }
+ ]
+}

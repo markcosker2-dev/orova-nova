@@ -1,0 +1,129 @@
+{
+ "name": "devkit",
+ "style": "devkit",
+ "character": "maya",
+ "sfx": false,
+ "music": {
+  "style": "soft"
+ },
+ "beats": [
+  {
+   "pose": "explain",
+   "lines": [
+    "Want your coding agent to do more?"
+   ],
+   "hero": {
+    "type": "boost-gauge",
+    "front": "lucide:bot#ffffff",
+    "back": "lucide:bot#5a5a62",
+    "title": "your agent",
+    "titleAt": "word:coding",
+    "chargeAt": "word:agent",
+    "fullAt": "word:more"
+   }
+  },
+  {
+   "pose": "point_up",
+   "lines": [
+    "Kitbag is free, with thirty thousand stars."
+   ],
+   "hero": {
+    "type": "repo-badges",
+    "stamp": "free · open source",
+    "stampAt": "word:free",
+    "badges": [
+     {
+      "k": "npm",
+      "v": "v2.4.0",
+      "at": "word:Kitbag"
+     },
+     {
+      "k": "downloads",
+      "v": "120k",
+      "n": 120,
+      "suf": "k",
+      "at": "word:free"
+     },
+     {
+      "k": "stars",
+      "v": "30k",
+      "n": 30,
+      "suf": "k",
+      "at": "word:thirty"
+     },
+     {
+      "k": "license",
+      "v": "MIT",
+      "at": "word:stars"
+     }
+    ],
+    "y": 780
+   }
+  },
+  {
+   "pose": "both",
+   "lines": [
+    "Type a slash, and pick a command or a skill."
+   ],
+   "hero": {
+    "type": "slash-menu",
+    "logo": "lucide:terminal",
+    "title": "agent",
+    "typed": "/",
+    "typeAt": "word:slash",
+    "tabs": [
+     {
+      "n": "Commands",
+      "count": 120,
+      "rows": [
+       [
+        "/write-tests",
+        "tests for a file"
+       ],
+       [
+        "/review",
+        "review the diff"
+       ],
+       [
+        "/explain",
+        "walk through code"
+       ],
+       [
+        "/commit",
+        "clean commit message"
+       ]
+      ]
+     },
+     {
+      "n": "Skills",
+      "count": 340,
+      "at": "word:skill",
+      "rows": [
+       [
+        "ui-polish",
+        "tidy a page"
+       ],
+       [
+        "api-docs",
+        "document endpoints"
+       ],
+       [
+        "db-migrate",
+        "safe migrations"
+       ],
+       [
+        "skill-maker",
+        "make your own"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "voice": {
+  "say": {
+   "Kitbag": "kit bag"
+  }
+ }
+}

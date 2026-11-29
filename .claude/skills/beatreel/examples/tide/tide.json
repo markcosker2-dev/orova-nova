@@ -1,0 +1,25 @@
+{
+ "name": "tide", "style": "flow", "character": "echo",
+ "swap": {"xtool": "tide", "running on iPhone": "site ready"},
+ "beats": [
+  {"pose": "explain", "lines": ["Ever tried to turn a folder of photos into a website?"],
+   "hero": {"type": "search-results", "srch": "lucide:search", "q": "photo folder to website", "typeD": 0.8, "tagAt": "word:website",
+            "res": [{"t": "Website builder, 14-day trial", "u": "builder.example", "tag": "paid", "svg": "lucide:globe"},
+                    {"t": "How do I make a gallery site?", "u": "forum", "tag": "needs code", "svg": "lucide:message-circle"},
+                    {"t": "Static sites from scratch", "u": "blog", "tag": "needs code", "svg": "lucide:book-open"}]}},
+  {"pose": "point_up", "lines": ["Tide does it for you, and it has fifteen thousand stars."],
+   "hero": {"type": "repo-stars", "repo": "tide-org/tide", "stars": 15200, "gh": "simple-icons:github", "countAt": "word:fifteen", "countD": 1.6}},
+  {"pose": "thumbs_up", "lines": ["It's free and open-source."],
+   "hero": {"type": "name-build", "name": "tide", "gh": "simple-icons:github", "nameAt": "word:free", "osAt": "word:open-source"}},
+  {"pose": "both", "lines": ["It runs on Linux, Windows, and Mac."],
+   "hero": {"type": "host-tabs", "hosts": [{"n": "Linux", "p": "you@linux:~$", "svg": "simple-icons:linux", "at": "word:Linux"},
+                                           {"n": "Windows", "p": "PS C:\\>", "svg": "simple-icons:windows", "at": "word:Windows"},
+                                           {"n": "Mac", "p": "mac:~$", "svg": "simple-icons:apple", "at": "word:Mac"}]}},
+  {"pose": "count3", "lines": ["You get themes, galleries, and instant previews."],
+   "hero": {"type": "flip-cards", "title": "what you get", "feats": [{"t": "Themes", "svg": "lucide:palette", "at": "word:themes"},
+                                            {"t": "Galleries", "svg": "lucide:images", "at": "word:galleries"},
+                                            {"t": "Instant previews", "svg": "lucide:zap", "at": "word:instant"}]}},
+  {"pose": "wave", "lines": ["Star it on GitHub and try it tonight."],
+   "hero": {"type": "repo-stars", "repo": "tide-org/tide", "stars": 15200, "gh": "simple-icons:github", "countAt": 0.2, "countD": 0.9}}
+ ]
+}
