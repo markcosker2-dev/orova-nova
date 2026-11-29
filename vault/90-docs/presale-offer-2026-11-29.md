@@ -48,7 +48,7 @@ You're paying for Facebook and Instagram leads. Most of them come in while you'r
 
 **Where we are, honestly:** OROVA is new. We have no client results to show yet, which is exactly why we're asking a few contractors to help shape it before we build it out.
 
-**What we're asking:** if this would genuinely help, sign the one-minute interest form. It's not a contract and there's no payment. It tells us you'd want to be one of our first three founding clients when it's ready: $1,500 a month for the first 90 days, with your ad budget (we'd suggest about $1,000–1,500 a month) paid by you directly to Meta, so you see every dollar. Month to month after that. In return we'd ask, if it works, for permission to share your results.
+**What we're asking:** if this would genuinely help, sign the one-minute interest form. It's not a contract and there's no payment. It tells us you'd want to be one of our first three founding clients when it's ready: $1,500 a month for the first 90 days, with your ad budget (at least $2,000 a month, so the campaign has enough data to work) paid by you directly to Meta, so you see every dollar. Month to month after that. In return we'd ask, if it works, for permission to share your results.
 
 From Mark [SURNAME], OROVA · [BUSINESS EMAIL] · [POSTAL ADDRESS]
 Don't want to hear from us again? Reply "stop" or tell me, and I won't contact you again.
@@ -70,7 +70,7 @@ Uses only fictional test data. Label it on screen: **"Demo — sample data."**
 3. Are you running Facebook/Instagram ads right now? (yes / no / paused)
 4. Roughly how many leads a month do those ads bring? (0–10 / 11–30 / 31–100 / 100+)
 5. Who answers new leads today, and how fast? (free text)
-6. Would you want a founding-client spot ($1,500/mo for 90 days + your own ad spend) when it's ready? (yes / maybe / no)
+6. Would you want a founding-client spot ($1,500/mo for 90 days + at least $2,000/mo of your own ad spend) when it's ready? (yes / maybe / no)
 7. Best way to reach you, and preferred times
 8. ☐ I agree OROVA may contact me about this pilot. I can opt out at any time. (This is the consent record; store it with a timestamp.)
 

@@ -24,7 +24,7 @@ The August note `first_client_pilot` already held that client #1 buys proof, not
 ## Decision
 
 - **Founding-client offer:** **$1,500/mo** management fee, **90 days**, **first 3 clients only**, then month to month at the same fee.
-- **Ad spend** of about $1,000–1,500/mo is paid by the client directly to Meta. **All-in: ~$2,500–3,000/mo**, which passes the one-extra-job test for replacement/install work.
+- **Ad spend: minimum $2,000/mo** ($2,000–2,500 recommended), paid by the client directly to Meta. Mark set the floor on 29 Nov: below about $2,000 a Meta campaign doesn't get enough data to optimise. **All-in: ~$3,500–4,000/mo.** That passes the one-extra-job test only for higher-ticket replacement/install work and full reroofs, so qualify on typical job size.
 - **Paid for with rights, written at signature:**
   - a testimonial and case-study permission, *only if results are real*;
   - the post-founding price for new clients, **$2,500–3,000/mo once 3 documented results exist**.

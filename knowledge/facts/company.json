@@ -13,11 +13,11 @@
     "service_fee_p3_usd": 3000,
     "ad_spend_recommended_usd": "2000-2500",
     "founding_client_offer": {
-      "_doc": "Owner-set 2026-11-29 (ADR-0025). The live offer for OROVA's first clients. Mark quotes it; Nova never does.",
+      "_doc": "Owner-set 2026-11-29 (ADR-0025). The live offer for OROVA's first clients. Mark quotes it; Nova never does. Ad-spend floor raised to $2,000/mo by Mark 2026-11-29: below that Meta campaigns don't get enough data to optimise.",
       "fee_monthly_usd": 1500,
       "term_days": 90,
       "slots": 3,
-      "ad_spend_usd": "1000-1500",
+      "ad_spend_usd": "2000 minimum (2000-2500 recommended)",
       "ad_spend_paid_by": "client, directly to Meta",
       "after_term": "month to month at the same fee",
       "target": "residential HVAC replacement shops (Seattle first), then roofers already running Meta ads"
