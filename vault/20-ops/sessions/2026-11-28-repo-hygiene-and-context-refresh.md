@@ -30,6 +30,12 @@ status: done
 
   All four were stale; they're corrected to the verified 28 Nov state.
 
+- **Make audit (29 Nov, read-only).** Only two scenarios are active:
+  - `9881852` IG Publisher (Sheets queue): daily 17:00 UTC, 30 runs, 0 errors.
+  - `9333477` Nova CRM webhook.
+
+  Everything else is OFF, including every legacy cold-email, cold-call and nurturing scenario, which is consistent with outreach paused. Both Facebook/Instagram connections the publisher uses expired on 15 Oct 2026, which is why there have been no posts since. Once Meta is reconnected, the publisher will post only queue rows marked ready (none are ready). Nothing was changed: no live Make scenario is altered without a backup and a non-publishing test.
+
 ## Why
 
 Nova reads the top of active-context as current truth. Stale facts there become confident, wrong Telegram reports, the failure mode [[0022-learning-observations-and-no-age-only-pruning]] exists to prevent.
