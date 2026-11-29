@@ -46,14 +46,68 @@ When its commands are available (`/claude-council:ask` in the skills list):
   gitignored, so it is absent in fresh cloud checkouts) has a second model
   review Claude's uncommitted diff at end of turn. Treat a `BLOCK:`
   verdict as a real finding: fix or explicitly rebut it, never ignore it.
-- If no council provider key is configured, note it once and proceed —
-  the council is an amplifier, not a dependency.
+- If no council provider key is configured, or the plugin is absent (it is
+  in cloud sessions), note it once and proceed — the council is an
+  amplifier, not a dependency.
+
+## Before any big task
+
+Big means multi-file changes, architecture, schema, a new external tool or
+skill pack, or anything that touches production, prospects or money. Write a
+short plan (goal, files, risks, how it will be verified), get Mark's approval,
+then build. Small, reversible fixes inside an approved task need no extra plan.
+
+## Needs Mark's explicit, current approval
+
+Approval for one item does not carry over to the next.
+
+- Any send, call, DM, email or post to a prospect or the public; releasing held
+  leads (lead by lead, or through an explicitly approved campaign gate).
+- Any spend, including paid API credits, paid plans, ad spend and deposits.
+- Deploys (merging to `main` auto-deploys), credential/permission changes,
+  environment or network changes.
+- Deleting leads or data; changing the ICP; re-enabling a scheduled task.
+- Adding an external tool, scraper or skill pack; publishing an artifact or
+  document outside the repo.
+
+## Never
+
+- Scrape or automate a platform against its terms: no automated Meta Ad Library
+  collection (browse manually), no LinkedIn or Google Maps scraping, no
+  logged-in browser automation of Meta, LinkedIn or X (e.g. Agent Reach's
+  login channels). If a method needs this, stop and flag it.
+- Use a skill pack or tool whose source can't be verified.
+- Re-enable the old "Orova dm reply agent" / "Orova lead prospecting agent"
+  scheduled tasks without rewriting them to current policy.
+- Put the Retell demo number in any copy (ADR-0018), or send any outbound
+  message without sender identity (OROVA + Mark) and a working opt-out.
 
 ## What this repo is
 
 **HermesClaw is an autonomous AI SDR** (ADR-0006). Its one job: find qualified
 prospects, research them, personalize outreach, start conversations, and book
 meetings for OROVA. The north-star metric is booked meetings.
+
+**Current goal, mode and ICP** live in `vault/10-brain/active-context.md` (the
+single owner of that state; don't restate it here). The ICP decision record is
+the newest ICP ADR in `vault/40-decisions/`.
+
+## File map
+
+| Path | What it is |
+| --- | --- |
+| `app/` | Nova (FastAPI): `core/` gates, DB, scorer; `skills/` tools incl. `outbound_dialer.py` |
+| `tests/` | pytest suite (needs `pytest-asyncio`) |
+| `scripts/` | gates (`check_secrets.py`, `compile_knowledge.py`), `vault_pull.py`, `nova.py` |
+| `knowledge/` | canonical business facts + compiler (ADR-0005) |
+| `mission-control/` | dashboard UI served by the app |
+| `social/` | Instagram assets, caption style, drafts |
+| `.claude/skills/` | project skills (`orova-start`, `sales-intelligence`, …) |
+| `vault/10-brain/` | operating brief, active context, strategy |
+| `vault/20-ops/sessions/` | dated session notes |
+| `vault/40-decisions/` | ADRs |
+| `vault/90-docs/` | reference docs and archive |
+| Config | Render env vars / local `.env` (never committed) |
 
 ## Extension-first rule (owner mandate, 2026-07-21)
 
@@ -172,8 +226,9 @@ Your auto-memory directory is for your own recall. Anything Mark should be able 
 ## Practical notes
 
 - Tests: `pip install -r requirements.txt pytest pytest-asyncio`, then
-  `python -m pytest tests -q` (**1,838 passing** on 2026-11-27; without
-  `pytest-asyncio` about 120 async tests fail spuriously). Full local
+  `python -m pytest tests -q` (all must pass; the last verified count is in
+  the newest session note. Without `pytest-asyncio` about 120 async tests
+  fail spuriously). Full local
   benchmark: `python scripts/nova.py benchmark` (can exceed 2 min; a timeout is
   not a pass).
 - Gates: `python scripts/compile_knowledge.py --check`, `python scripts/check_secrets.py`;
