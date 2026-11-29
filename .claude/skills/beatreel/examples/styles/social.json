@@ -1,0 +1,19 @@
+{
+ "name": "social", "style": "social", "character": "maya", "sfx": false, "music": {"style": "soft"},
+ "beats": [
+  {"pose": "explain", "lines": ["Find the hooks that already went viral in your niche."],
+   "hero": {"type": "swipe-file", "search": "lucide:search", "query": "coffee reels", "rowsAt": "word:hooks", "vAt": "word:viral",
+            "rows": [{"m": 53.3, "hook": "I spent $3,000 on my cafe logo and nobody noticed.", "acc": "@cafe.daily", "views": "96K"},
+                     {"m": 15.5, "hook": "Nobody tells you why sourdough goes flat.", "acc": "@bake.notes", "views": "310K", "f": "Nobody Tells You"},
+                     {"m": 11.7, "hook": "Stop buying oat milk before you watch this.", "acc": "@latte.lab", "views": "41K", "f": "Negative Command"},
+                     {"m": 2.9, "hook": "Morning routine vibes.", "acc": "@cup.diary", "views": "2.6K"}]}},
+  {"pose": "think", "lines": ["Score your own ideas before you shoot."],
+   "hero": {"type": "hook-ranking", "shootAt": "word:shoot",
+            "hooks": [{"s": 84.4, "v": "STRONG", "t": "Nobody tells you why your espresso tastes sour."}, {"s": 55.8, "v": "OK", "t": "Three drinks I'd never order again."},
+                      {"s": 41.2, "v": "WEAK", "t": "My morning coffee routine."}]}},
+  {"pose": "count3", "lines": ["Then plan the whole week in one go."],
+   "hero": {"type": "week-planner", "cal": "lucide:calendar", "startAt": "word:plan", "endAt": "word:go",
+            "plan": [[{"k": "r", "t": "Reel", "h": "hook test"}], [{"k": "c", "t": "Carousel", "h": "5 drinks"}], [{"k": "s", "t": "Story", "h": "poll"}],
+                     [{"k": "r", "t": "Reel", "h": "latte art"}, {"k": "l", "t": "Engage", "h": "10 accts"}], [{"k": "c", "t": "Carousel", "h": "beans 101"}], [{"k": "r", "t": "Reel", "h": "cafe tour"}]]}}
+ ]
+}

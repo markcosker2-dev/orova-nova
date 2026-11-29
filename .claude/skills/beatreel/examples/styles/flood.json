@@ -1,0 +1,72 @@
+{
+ "name": "flood",
+ "style": "flood",
+ "character": "maya",
+ "sfx": false,
+ "music": {
+  "style": "soft"
+ },
+ "swap": {
+  "xtool": "forge"
+ },
+ "beats": [
+  {
+   "pose": "explain",
+   "lines": [
+    "Ever wanted to build an iPhone app?"
+   ],
+   "hero": {
+    "type": "kinetic-hook",
+    "bg": "#1b3cff",
+    "appg": "lucide:sparkles",
+    "buildAt": "word:build",
+    "appAt": "word:app"
+   }
+  },
+  {
+   "pose": "point_up",
+   "lines": [
+    "Even from Linux, Windows, or WSL?"
+   ],
+   "hero": {
+    "type": "word-bars",
+    "bg": "#2a1458",
+    "os": [
+     {
+      "t": "LINUX",
+      "svg": "simple-icons:linux",
+      "at": "word:Linux"
+     },
+     {
+      "t": "WINDOWS",
+      "svg": "simple-icons:windows",
+      "at": "word:Windows"
+     },
+     {
+      "t": "WSL",
+      "svg": "lucide:terminal",
+      "at": "word:WSL"
+     }
+    ]
+   }
+  },
+  {
+   "pose": "excited",
+   "lines": [
+    "Forge makes it happen, and it's completely free."
+   ],
+   "hero": {
+    "type": "coin-rain",
+    "bg": "#0f7a4a",
+    "gh": "simple-icons:github",
+    "freeAt": "word:free",
+    "openAt": "word:free+0.4"
+   }
+  }
+ ],
+ "voice": {
+  "say": {
+   "WSL": "W S L"
+  }
+ }
+}

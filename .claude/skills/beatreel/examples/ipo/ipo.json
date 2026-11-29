@@ -1,0 +1,237 @@
+{
+ "name": "ipo",
+ "theme": "studio",
+ "max_hold": 2.8,
+ "voice": {
+  "say": {}
+ },
+ "beats": [
+  {
+   "pose": "point_up",
+   "lines": [
+    "Anthropic just went _public_ with the biggest IPO ever, raising $81.3 billion."
+   ],
+   "shots": [
+    {
+     "type": "flapboard",
+     "logoIcon": "simple-icons:anthropic",
+     "logoColor": "#141414",
+     "rows": [
+      {
+       "t": "ANTHROPIC",
+       "at": 0.2
+      },
+      {
+       "t": "NASDAQ  ANT",
+       "at": "word:went"
+      },
+      {
+       "t": "$83.00",
+       "at": "word:public",
+       "cls": "gr"
+      }
+     ],
+     "stamp": "now public",
+     "stampAt": "word:public+0.35"
+    },
+    {
+     "type": "leaderboard",
+     "at": "word:biggest",
+     "title": "biggest IPOs ever",
+     "dropAt": "word:biggest+0.3",
+     "crownAt": "word:ever",
+     "top": {
+      "n": "Anthropic",
+      "y": "Nov 2026",
+      "v": "$81.3B",
+      "icon": "simple-icons:anthropic",
+      "color": "#141414"
+     },
+     "rows": [
+      {
+       "n": "SpaceX",
+       "y": "Jun 2026",
+       "v": "$75B",
+       "icon": "simple-icons:spacex",
+       "color": "#000000"
+      },
+      {
+       "n": "Saudi Aramco",
+       "y": "2019",
+       "v": "$29.4B"
+      },
+      {
+       "n": "Alibaba",
+       "y": "2014",
+       "v": "$25B",
+       "icon": "simple-icons:alibabadotcom",
+       "color": "#FF6A00"
+      }
+     ]
+    },
+    {
+     "type": "cash",
+     "at": "word:raising+0.45",
+     "to": 81.3,
+     "countAt": "word:raising+0.45",
+     "sub": "raised",
+     "subAt": "word:billion"
+    }
+   ]
+  },
+  {
+   "pose": "count",
+   "lines": [
+    "It sold 980 million shares at $83 each, above its expected range."
+   ],
+   "shots": [
+    {
+     "type": "tilewall",
+     "n": 980000000,
+     "label": "shares sold",
+     "countAt": "word:980"
+    },
+    {
+     "type": "quote",
+     "at": "word:each",
+     "sym": "ANT",
+     "name": "Anthropic PBC",
+     "logoIcon": "simple-icons:anthropic",
+     "logoColor": "#141414",
+     "price": 83,
+     "min": 60,
+     "max": 90,
+     "lo": 70,
+     "hi": 78,
+     "priceAt": "word:each",
+     "tag": "above range",
+     "tagAt": "word:above"
+    }
+   ]
+  },
+  {
+   "pose": "explain",
+   "lines": [
+    "That values the company at about $1.5 _trillion_."
+   ],
+   "shots": [
+    {
+     "type": "slots",
+     "title": "the numbers",
+     "reels": [
+      {
+       "v": "980M",
+       "cap": "shares",
+       "at": "word:values"
+      },
+      {
+       "v": "$83",
+       "cap": "each",
+       "at": "word:company"
+      },
+      {
+       "v": "$1.5T",
+       "cap": "value",
+       "at": "word:trillion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pose": "shrug",
+   "lines": [
+    "Its seven co-founders each sold about $280 million in shares."
+   ],
+   "shots": [
+    {
+     "type": "team",
+     "label": "co-founders",
+     "peopleAt": "word:seven",
+     "people": [
+      {
+       "n": "Dario",
+       "av": "face:dario"
+      },
+      {
+       "n": "Daniela",
+       "av": "face:daniela:female"
+      },
+      {
+       "n": "Jared",
+       "av": "face:jared"
+      },
+      {
+       "n": "Sam",
+       "av": "face:sam"
+      },
+      {
+       "n": "Tom",
+       "av": "face:tom"
+      },
+      {
+       "n": "Chris",
+       "av": "face:chris"
+      },
+      {
+       "n": "Jack",
+       "av": "face:jack"
+      }
+     ]
+    },
+    {
+     "type": "receipt",
+     "at": "word:sold",
+     "title": "FOUNDER SALE",
+     "lines": [
+      {
+       "k": "shares",
+       "v": "3.38M",
+       "at": "word:sold+0.2"
+      },
+      {
+       "k": "price",
+       "v": "$83",
+       "at": "word:about"
+      },
+      {
+       "k": "each",
+       "v": "$280M",
+       "cls": "tot",
+       "at": "word:million"
+      }
+     ],
+     "stampAt": "word:shares"
+    }
+   ]
+  },
+  {
+   "pose": "point_up",
+   "lines": [
+    "Now anyone with a brokerage account can own a _tiny slice_ of the company behind Claude."
+   ],
+   "shots": [
+    {
+     "type": "broker",
+     "sym": "ANT",
+     "name": "Anthropic",
+     "price": "$83.00",
+     "chg": "IPO price",
+     "quoteAt": "word:brokerage",
+     "buyAt": "word:own"
+    },
+    {
+     "type": "pie",
+     "at": "word:tiny",
+     "logoIcon": "simple-icons:anthropic",
+     "logoColor": "#141414",
+     "slice": 14,
+     "you": "you",
+     "youAt": "word:slice",
+     "logoAt": "word:company",
+     "cap": "a tiny slice"
+    }
+   ]
+  }
+ ]
+}

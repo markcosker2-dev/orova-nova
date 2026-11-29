@@ -1,0 +1,11 @@
+{
+  "name": "beatreel",
+  "private": true,
+  "description": "Talking-avatar explainer reels from a JSON script: voice, word-synced captions, one animated idea per beat.",
+  "license": "MIT",
+  "dependencies": {
+    "@dicebear/collection": "^9.4.2",
+    "@dicebear/core": "^9.4.3",
+    "gsap": "^3.13.0"
+  }
+}

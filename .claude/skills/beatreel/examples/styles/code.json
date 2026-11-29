@@ -1,0 +1,18 @@
+{
+ "name": "code", "style": "code", "character": "echo", "sfx": false, "music": {"style": "soft"},
+ "beats": [
+  {"pose": "explain", "lines": ["What if your Python script ran in Rust?"],
+   "hero": {"type": "code-morph", "hw": [{"w": "YOUR SCRIPT", "at": "word:Python"}, {"w": "IN RUST", "red": true, "at": "word:Rust"}],
+            "fromFile": "resize.py", "toFile": "resize.rs", "fromIcon": "simple-icons:python", "fromColor": "#3776AB", "toIcon": "simple-icons:rust", "toColor": "#ffffff",
+            "morphAt": "word:ran",
+            "from": ["def resize(img, w):", "    h = img.h * w // img.w", "    out = Image(w, h)", "    for y in range(h):", "        copy_row(img, out, y)", "    return out"],
+            "to": ["fn resize(img: &Image, w: u32) -> Image {", "    let h = img.h * w / img.w;", "    let mut out = Image::new(w, h);", "    for y in 0..h {", "        copy_row(img, &mut out, y);", "    }", "    out", "}"]}},
+  {"pose": "point_up", "lines": ["An agent ports it for you, file by file."],
+   "hero": {"type": "agent-at-work", "logos": ["lucide:bot"], "title": "your AI agent", "prompt": "port resize.py to Rust", "promptAt": "word:agent",
+            "reply": "Writing src/resize.rs, same flags as before", "replyAt": "word:ports", "cps": 0.008,
+            "code": ["fn resize(img: &Image, w: u32) -> Image {", "    rows(img).map(|r| scale(r, w)).collect()", "}"], "codeAt": "word:you",
+            "done": "ported · same flags", "doneAt": "word:file#2"}},
+  {"pose": "excited", "lines": ["Same output, nine times faster."],
+   "hero": {"type": "spotlight", "lines": [{"t": "same output", "cls": "sm", "at": "word:Same"}, {"t": "NINE TIMES", "cls": "r", "at": "word:nine"}, {"t": "FASTER", "at": "word:faster"}]}}
+ ]
+}

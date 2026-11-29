@@ -1,0 +1,17 @@
+{
+ "name": "showcase", "style": "showcase", "character": "echo", "sfx": false, "music": {"style": "soft"},
+ "swap": {"xtool": "forge"},
+ "beats": [
+  {"pose": "explain", "lines": ["Want to build iPhone apps without a Mac?"],
+   "hero": {"type": "room-build", "apple": "simple-icons:apple", "win": "simple-icons:windows", "plugAt": "word:iPhone", "macAt": "word:Mac",
+            "apps": [{"n": "Messages", "c": "#34c759", "svg": "lucide:message-circle"}, {"n": "Photos", "c": "#ff9f0a", "svg": "lucide:image"}, {"n": "Camera", "c": "#3a3a3c", "svg": "lucide:camera"},
+                     {"n": "Maps", "c": "#30b0c7", "svg": "lucide:map"}, {"n": "Mail", "c": "#0a84ff", "svg": "lucide:mail"}, {"n": "Music", "c": "#ff375f", "svg": "lucide:music"},
+                     {"n": "Notes", "c": "#ffd60a", "svg": "lucide:notebook-pen"}, {"n": "Settings", "c": "#8e8e93", "svg": "lucide:settings"}],
+            "dock": [{"c": "#34c759", "svg": "lucide:phone"}, {"c": "#0a84ff", "svg": "lucide:compass"}, {"c": "#5e5ce6", "svg": "lucide:mail"}, {"c": "#ff375f", "svg": "lucide:music"}]}},
+  {"pose": "count3", "lines": ["The new beta adds three big features."],
+   "hero": {"type": "garage-crate", "ghp": "simple-icons:github", "repo": "forge-org/forge", "stars": 9800, "intAt": "word:new", "openAt": "word:adds", "ats": ["word:three", "word:big", "word:features"],
+            "feats": [{"t": "Project templates", "svg": "lucide:layout-template"}, {"t": "Mac app builds", "svg": "lucide:laptop"}, {"t": "Hot reload", "svg": "lucide:flame"}]}},
+  {"pose": "wave", "lines": ["And it's free and open-source."],
+   "hero": {"type": "mint-free", "ghp": "simple-icons:github", "gh": "simple-icons:github", "repo": "forge-org/forge", "stars": 9800, "freeAt": "word:free", "openAt": "word:open-source"}}
+ ]
+}

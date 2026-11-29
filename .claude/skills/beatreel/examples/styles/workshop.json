@@ -1,0 +1,92 @@
+{
+ "name": "workshop",
+ "style": "workshop",
+ "sfx": false,
+ "music": {
+  "style": "soft"
+ },
+ "beats": [
+  {
+   "pose": "explain",
+   "lines": [
+    "Hookbox hangs all your creator tools on one wall,"
+   ],
+   "hero": {
+    "type": "pegboard",
+    "claude": "lucide:pen-tool#e5372d",
+    "n": 6,
+    "nAt": "word:all",
+    "startAt": "word:Hookbox",
+    "endAt": "word:wall",
+    "skills": [
+     "hooks",
+     "captions",
+     "scripts",
+     "carousels",
+     "stories",
+     "audits"
+    ]
+   }
+  },
+  {
+   "pose": "point_up",
+   "lines": [
+    "types your hook from a proven formula,"
+   ],
+   "hero": {
+    "type": "typewriter",
+    "names": [
+     "Cost Confession",
+     "Negative Command",
+     "Nobody Tells You",
+     "The Replacement",
+     "Time Collapse",
+     "The Receipt"
+    ],
+    "hi": 2,
+    "fname": "HOOK FORMULA 3 · NOBODY TELLS YOU",
+    "nAt": "word:types",
+    "litAt": "word:proven",
+    "line": "Nobody tells you why your espresso tastes sour.",
+    "n": 6
+   }
+  },
+  {
+   "pose": "thumbs_up",
+   "lines": [
+    "and checks your caption before you post."
+   ],
+   "hero": {
+    "type": "receipt-printer",
+    "ig": "simple-icons:instagram",
+    "snipAt": "word:post",
+    "vis": "Stop guessing your grind size. Comment BEANS and I'll send the chart I use for every bag of coffee I bu",
+    "cut": "y: light, medium and dark roasts.",
+    "checks": [
+     {
+      "t": "first line lands whole"
+     },
+     {
+      "t": "hook is concrete"
+     },
+     {
+      "t": "one ask"
+     },
+     {
+      "t": "no hashtag wall",
+      "w": 1
+     }
+    ]
+   }
+  }
+ ],
+ "swap": {
+  "INSTAGRAM": "CREATOR",
+  "SKILLS": "TOOLS"
+ },
+ "voice": {
+  "say": {
+   "Hookbox": "hook box"
+  }
+ }
+}

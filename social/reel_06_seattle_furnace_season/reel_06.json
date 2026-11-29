@@ -1,0 +1,35 @@
+{
+ "name": "reel_06",
+ "format": "9:16",
+ "theme": "night",
+ "character": "none",
+ "colors": {"accent": "#2bd47e"},
+ "voice": {"name": "am_michael", "speed": 1.05},
+ "music": {"style": "soft"},
+ "max_hold": 2.6,
+ "beats": [
+  {"lines": ["Seattle issued over two thousand _furnace_ permits in ninety days."],
+   "shots": [
+    {"type": "num", "value": 2029, "label": "residential furnace permits", "count": 1.6},
+    {"type": "sticker", "lines": ["90 DAYS"], "at": "word:ninety"}]},
+  {"lines": ["Plus fourteen hundred more for refrigeration, which includes _heat_ pumps."],
+   "shots": [
+    {"type": "num", "value": 1450, "label": "refrigeration permits", "count": 1.4},
+    {"type": "card", "icon": "lucide:thermometer-snowflake", "title": "Heat pumps", "at": "word:heat"}]},
+  {"lines": ["That's a lot of homeowners asking for _quotes_."],
+   "hero": {"type": "card", "icon": "fluent-emoji-flat:house", "label": "this season", "title": "Quote requests", "w": 640}},
+  {"lines": ["And plenty of them land while your crew is _on a job_."],
+   "shots": [
+    {"type": "card", "icon": "fluent-emoji-flat:mobile-phone", "title": "New lead", "w": 600},
+    {"type": "stamp", "text": "UNANSWERED", "rot": -6, "at": "word:job"}]},
+  {"lines": ["The shop that wins often isn't the cheapest.", "It's the _first_ one to reply."],
+   "shots": [
+    {"type": "compare", "left": {"title": "Cheapest", "text": "replies tomorrow"}, "right": {"title": "First to reply", "text": "books the visit"}, "rightAt": "word:first"}]},
+  {"lines": ["So, how fast does a new lead hear back from _you_?"],
+   "hero": {"type": "card", "icon": "lucide:timer", "title": "Your reply time?", "w": 640}},
+  {"lines": ["DM me _winter_, and I'll tell you what I'd check first."],
+   "shots": [
+    {"type": "sticker", "lines": ["DM: WINTER"], "red": true},
+    {"type": "card", "icon": "lucide:database", "label": "source", "title": "City of Seattle open data", "text": "Trade permits, 31 Aug - 29 Nov 2026", "w": 700, "at": "word:check"}]}
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "fluid", "style": "fluid", "sfx": false, "music": {"style": "soft"},
+ "beats": [
+  {"pose": "explain", "lines": ["Still paying for a screen recorder?"],
+   "hero": {"type": "paywall", "app": "Screen Recorder Pro", "title": "Your 7-day trial has ended", "sub": "Buy a license to keep recording", "buy": "Buy license",
+            "hw": [{"w": "STILL", "at": "word:Still"}, {"w": "PAYING?", "red": true, "at": "word:paying"}], "drainAt": "word:paying", "cursorAt": "word:recorder"}},
+  {"pose": "point_up", "lines": ["Clipper records your whole screen in one click."],
+   "hero": {"type": "live-monitor", "url": "clipper.app", "badge": "recording", "badgeAt": "word:records",
+            "hw": [{"w": "ONE", "at": "word:one"}, {"w": "CLICK", "red": true, "at": "word:click"}],
+            "chips": [{"k": "frame rate", "v": "60 fps", "at": "word:whole"}, {"k": "quality", "v": "4K", "at": "word:screen"}, {"k": "watermark", "v": "none", "at": "word:click"}]}},
+  {"pose": "thumbs_up", "lines": ["And it's free, forever."],
+   "hero": {"type": "price-tag", "old": "$$$ / year", "price": "$0", "sub": "forever", "strikeAt": 0.15, "freeAt": "word:free",
+            "chips": [{"t": "no ads", "at": "word:free"}, {"t": "no trial", "at": "word:forever"}, {"t": "MIT", "at": "word:forever+0.2"}]}}
+ ]
+}
