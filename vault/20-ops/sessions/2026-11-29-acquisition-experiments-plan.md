@@ -21,6 +21,13 @@ status: active
 > - **Roofing is weak in permits.** Only 102 roof-related building permits from 35 contractors, consistent with many reroofs not needing a Seattle permit (inferred). Roofing prospects come from the Ad Library (A), not permits.
 > - **Portland has no permit API.** Its only route is a manual export from Portland Maps Reports (trade permits since Oct 2021).
 
+> **Enrichment, top 20 Seattle HVAC (29 Nov, Mark approved).**
+> - Apollo's free lookup matched only 2 of 10, so it was abandoned. **0 Apollo credits used.**
+> - Owner (primary principal) and business phone came instead from the WA L&I contractor licence register (`data.wa.gov` `m8qx-ubtq`, public, the source Nova's `owner_finder` already uses).
+> - Result: 16/20 have phone + owner; 10 high-confidence matches, 6 medium (check name/city), 4 none (look up by hand). 3 licences are not ACTIVE (confirm still trading).
+> - Two loose fuzzy matches were wrong businesses and were cleared.
+> - The list lives outside the repo (PII). Nothing has been called. **Before any call:** check Nova's suppression list, and remember the National DNC scrub is unconfigured (fail-open), so treat any number that may be a cell with care.
+
 **Status: proposal only.** No instruction file was changed, nothing was sent, and no money was spent. The reference repos were cloned read-only into a scratch folder (not into Nova): `coreyhaines31/marketingskills` (MIT) and `Panniantong/Agent-Reach` (MIT). The "Whale" pack was not used because its source is unconfirmed.
 
 ## 0. Two conflicts to settle first
