@@ -17,10 +17,16 @@ status: active
 - **Trial Reels are not available yet.** Metricool says an account needs about 1,000 followers (**vendor, unverified**). Until then, post normal Reels and cross-post to the FB Page. Revisit Trial Reels at 1,000.
 - **First Reel:** "Where your leads stall" (Reel 04 v1) is in Metricool as a **draft** for 2 Dec, 23:00 SGT (IG + FB Reel, AI-label on). Mark approves it.
 
+## Publishing tools (owner rule, 29 Nov 2026)
+
+- **Instagram + Facebook:** Metricool only (brand "orova.co"). Schedule Reels and posts there; nothing goes out through Composio, Make or the Graph API.
+- **LinkedIn:** Composio only (Mark's personal profile). The LinkedIn API can post, but it can't edit the headline, About or banner, so Mark pastes those himself.
+- **Every post still needs Mark's yes.** These tools change *how* posts go out, not who approves them.
+
 ## Before anything (Mark, ~20 min)
 
 1. **Archive the Instagram posts with unsupported claims** ([[2026-11-26-instagram-queue-audit]]), starting with the 27 Aug "47 qualified calls" carousel. A prospect who checks the profile must not see a fake result.
-2. **Reconnect Meta in Make** (Connections → "OROVA IG" → Reauthorize) so the queue can publish once posts are approved.
+2. **Make is no longer the IG publisher** (Metricool replaced it, see "Publishing tools"). Turn the old Make IG scenario off so two publishers never run.
 
 ## Profile setup
 
@@ -79,7 +85,7 @@ These are vendor norms scaled down to what one founder can sustain ([Hootsuite](
 
 | Week | Mark | Claude |
 |---|---|---|
-| 1 | Archive bad posts; reconnect Make; set up bios; create LinkedIn; send DM batch 1 | Draft week-1 posts (2 captions exist + 1 Reel script); batch-2 DMs; reply drafts |
+| 1 | Archive bad posts; turn off the old Make IG scenario; set up bios; create LinkedIn; send DM batch 1 | Draft week-1 posts (2 captions exist + 1 Reel script); batch-2 DMs; reply drafts |
 | 2 | Record 1 Reel; daily routine | Weekly posts; LinkedIn posts; Portland roofer DM drafts once Ad Library names exist |
 | 3 | Daily routine; first LinkedIn outreach (manual, ≤30 invites) | Report: DMs sent / reply rate / booked; adjust openers |
 | 4 | Daily routine | 30-day review: which channel booked calls; cut the weakest |
