@@ -72,18 +72,12 @@ So texting costs money and takes approval time. **Client #1 starts without autom
 - **Wed:** creative check. If frequency is over about 3 or cost per lead is rising, Claude drafts 2 new ad variations and Mark approves them.
 - **Day 30 / 60 / 90 review:** keep, change or stop. Day 90: month-to-month at the same fee, or end. Ask permission before using any result publicly.
 
-## 4. What would block delivery (decide before signing)
+## 4. Business setup (keep it simple)
 
-- **OROVA is not a registered company yet** (owner, 30 Nov). Mark works as a **freelancer (sole trader)**, so the agreement is between the client and Mark personally, "trading as OROVA".
-  - That's normal for a first client, but Mark is personally liable.
-  - Before client #1 pays, Mark should check two things with a local accountant or the tax office:
-    1. how to register as a freelancer / self-employed;
-    2. how to declare foreign client income.
-  - ⚖️ Claude can't advise on this; it's country-specific.
-- **No lawyer.** The agreement is a plain-English draft. Low-cost options: a fixed-fee contract review, or a reputable freelancer contract template adapted to our terms (**unverified**; pick one before signing client #1).
-- **No OROVA business email** (only a personal Gmail). Fine for client #1; get one before client #2. A domain + email costs money, so Mark's call.
-- **Time zone.** Mark is on **UTC+8**. Seattle/Portland business hours (8am–5pm Pacific) are **midnight–9am** for Mark.
-  - So the **client's owner covers the first reply during their day**. OROVA covers whatever overlaps with Mark's morning, plus all setup, ads and reporting. The agreement's "who replies when" section must say this.
-  - Scheduled Reels already post at 07:00 Seattle (23:00 UTC+8).
+- **Mark works as a freelancer trading as OROVA.** That's normal for a first client, and nothing more is needed to start.
+- **Payment:** Mark's **Wise Business US account**. Send the invoice from Wise; the client pays by US bank transfer (ACH) or card. No other payment tool is needed.
+- **Agreement:** the short draft in [[10-founding-client-agreement-draft]], signed by both sides (an e-signature or a "yes, agreed" email is fine to start).
+- **Tax:** once money starts coming in, declare it as freelance income locally. If a US client asks for a W-8BEN, it's a one-page form.
+- **Time zone:** Mark is on UTC+8, so Seattle/Portland hours (8am–5pm Pacific) are overnight for him. The client's owner sends the first reply during their day. OROVA does setup, ads, reporting and the overlap hours.
 
 Sources (vendor, check before relying): [Twilio 10DLC fees](https://support.twilio.com/hc/en-us/articles/1260803965530), [Twilio campaign vetting FAQ](https://support.twilio.com/hc/en-us/articles/11587910480155-A2P-10DLC-Campaign-Vetting-FAQ), [Jon Loomer: Meta lead ads features](https://www.jonloomer.com/11-new-meta-lead-ads-features/), [Klaviyo: consent from Meta lead forms](https://help.klaviyo.com/hc/en-us/articles/14318416590235), [Jon Loomer: clients add you as partner](https://www.jonloomer.com/qvt/have-advertising-clients-add-you-as-a-partner/), [Leadsie: request access to a Meta portfolio](https://www.leadsie.com/blog/request-access-meta-business-portfolio).

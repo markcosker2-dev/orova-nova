@@ -1,6 +1,6 @@
 ---
 name: orova-founding-client-agreement-draft
-description: Plain-English DRAFT agreement for OROVA's founding clients (ADR-0025 terms), plus a $0-upfront invoicing option. Not legal advice; have a lawyer check before use
+description: Short plain-English agreement for OROVA's founding clients (ADR-0025 terms), invoiced through Wise Business
 type: doc
 created: 2026-11-30
 status: active
@@ -8,9 +8,7 @@ status: active
 
 # Founding-client agreement: DRAFT
 
-> **OROVA is not a registered company (30 Nov 2026).** Mark signs as a freelancer trading as OROVA, which means he is personally responsible. Register as self-employed and sort out tax on foreign income before the first invoice (see [[09-first-client-delivery]] §4).
->
-> ⚖️ **Draft, not legal advice.** Written in plain English from the terms Mark set ([[0025-founding-client-offer]]). Have a lawyer (or at least a contractor-friendly template service) check it before anyone signs. `[BRACKETS]` are filled per client. Only Mark sends it.
+> A short, plain-English agreement from the terms Mark set ([[0025-founding-client-offer]]). Mark signs as a freelancer trading as OROVA. `[BRACKETS]` are filled per client, and only Mark sends it. It is not legal advice; if a client wants changes, keep it simple and fair.
 
 ---
 
@@ -62,24 +60,14 @@ Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS
 - OROVA will only share your results publicly, including as a case study, with your written permission.
 
 **10. Liability**
-- OROVA's total liability is limited to the fees you paid in the [3] months before a claim. (⚖️ check with a lawyer.)
+- OROVA's total liability is limited to the fees you paid in the [3] months before a claim.
 
 Signed: ____________ (OROVA)   ____________ (Client)   Date: ______
 
 ---
 
-## Invoicing at $0 upfront
+## Invoicing
 
-- **Free to set up; fees only when the client pays:**
-  - Stripe Invoicing,
-  - PayPal invoices,
-  - Wise (bank transfer).
-  - Pick one with Mark. Card-payment fees are roughly 3% (**vendor pricing, unverified; check before choosing**). Bank transfer is cheapest.
-- **Invoice details:**
-  - OROVA name and contact;
-  - client name;
-  - "Founding-client service, month 1 of 3";
-  - $1,500;
-  - due date;
-  - payment link.
-- **Currency and tax:** a US client is billed in USD. As a freelancer, Mark invoices in his own name "trading as OROVA". Registering as self-employed and declaring foreign income are **for Mark and a local accountant** (⚖️). Ask what the client needs from you for their records (US clients often ask a foreign contractor for a W-8BEN form; **unverified**, so check).
+- **Wise Business (US account):** create the invoice in Wise. The client pays by US bank transfer (ACH), which is the cheapest option, or by card.
+- **Invoice line:** "OROVA founding-client service, month [1] of 3 — $1,500". Add the due date and Wise's payment details.
+- **Billing:** monthly, in advance. Work starts once month 1 is paid.
