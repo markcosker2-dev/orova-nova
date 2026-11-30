@@ -38,7 +38,7 @@ Mark decides; this verdict is a recommendation.
 
 You're paying for Facebook and Instagram leads. Most of them come in while you're on a roof, under a sink or driving between jobs. By the time someone calls back, the homeowner has often already booked whoever answered first.
 
-**What OROVA is building with a small group of [TRADE] contractors in [METRO]:**
+**What OROVA is building with a small group of home-service contractors (HVAC, roofing, plumbing, electrical, remodeling) in Seattle and Portland:**
 - A fast first reply to every new Meta lead form: a short, polite text confirming you got it.
 - A few qualifying questions in your words (job type, location, timing, budget range) so you only call the serious ones.
 - Qualified leads land where you already work (text, email or your calendar), tagged hot / warm / not a fit.
@@ -63,7 +63,9 @@ Don't want to hear from us again? Reply "stop" or tell me, and I won't contact y
 
 Uses only fictional test data. Label it on screen: **"Demo — sample data."**
 
-## 3. Interest form (Tally, free; draft fields)
+## 3. Interest form (Tally, free)
+
+**Built 30 Nov** in Tally as **"OROVA founding contractor interest"**. It is an **unpublished draft**: Mark reviews it and clicks Publish, then puts the link on this page. It has the fields below, worded for all five trades, plus a short privacy line. Open items for Mark are listed in [[09-first-client-delivery]] §0.
 
 1. Business name · trade · metro
 2. Your name and role (owner / office manager / other)
