@@ -1,31 +1,175 @@
 {
- "name": "reel_07",
  "format": "9:16",
- "theme": "paper",
  "character": "none",
- "colors": {"accent": "#1f8f5a"},
- "voice": {"name": "am_michael", "speed": 1.05},
- "music": {"style": "soft"},
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
  "max_hold": 2.6,
+ "caption_y": 260,
+ "theme": "paper",
+ "colors": {
+  "accent": "#1f8f5a"
+ },
+ "name": "reel_07",
  "beats": [
-  {"lines": ["Thinking about using an AI to call your leads?", "Read this _first_."],
+  {
+   "lines": [
+    "Stop. Before an AI calls your leads, check this FCC _rule_."
+   ],
    "shots": [
-    {"type": "card", "icon": "lucide:phone-call", "title": "AI calls to leads", "w": 640},
-    {"type": "sticker", "lines": ["READ FIRST"], "red": true, "at": "word:first"}]},
-  {"lines": ["In February twenty twenty-four, the FCC ruled that AI voices count as _artificial_ voices."],
+    {
+     "type": "stamp",
+     "text": "STOP",
+     "rot": -6
+    },
+    {
+     "type": "card",
+     "icon": "lucide:landmark",
+     "title": "An FCC rule",
+     "w": 560,
+     "at": "word:check"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Because it changes what you're allowed to _do_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:scale",
+    "title": "What's allowed",
+    "w": 580
+   }
+  },
+  {
+   "lines": [
+    "In February 2024, the FCC ruled that AI voices count as _artificial_ voices."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:landmark",
+    "title": "AI voice = artificial voice",
+    "w": 700,
+    "label": "FCC 24-17 · Feb 2024",
+    "text": "under the TCPA"
+   }
+  },
+  {
+   "lines": [
+    "In plain English: an AI call to a lead falls under the TCPA robocall rules. _Consent_ first."
+   ],
+   "hero": {
+    "type": "stamp",
+    "text": "CONSENT FIRST",
+    "rot": -5
+   }
+  },
+  {
+   "lines": [
+    "Here's where shops get _caught_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "WHERE SHOPS",
+     "GET CAUGHT"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "A phone number on a lead form isn't automatically a yes to an AI _call_."
+   ],
    "shots": [
-    {"type": "card", "icon": "lucide:landmark", "label": "FCC 24-17 · Feb 2024", "title": "AI voice = artificial voice", "text": "under the TCPA", "w": 700}]},
-  {"lines": ["So calls using them need the person's prior express _consent_."],
-   "hero": {"type": "stamp", "text": "CONSENT FIRST", "rot": -5}},
-  {"lines": ["A phone number on a lead form isn't automatically _consent_ for an AI call."],
+    {
+     "type": "compare",
+     "left": {
+      "title": "Just a phone number",
+      "text": "not a yes"
+     },
+     "right": {
+      "title": "A clear consent box",
+      "text": "asked before any AI call"
+     },
+     "rightAt": "word:call"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "The checkbox on your form matters more than the AI behind _it_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "THE CHECKBOX",
+     "MATTERS MOST"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "So open your Facebook lead form _tonight_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:clipboard-list",
+    "title": "Your Facebook lead form",
+    "w": 580
+   }
+  },
+  {
+   "lines": [
+    "Does it ask, in plain words, before anyone gets _called_? Yes or no."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:square-check",
+    "title": "Asks before calling?",
+    "w": 620
+   }
+  },
+  {
+   "lines": [
+    "This isn't legal advice. Just the rule I check _first_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:scale",
+    "title": "Not legal advice",
+    "w": 620,
+    "text": "Source: FCC Declaratory Ruling 24-17"
+   }
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_, and check the rule first."
+   ],
    "shots": [
-    {"type": "compare", "left": {"title": "Just a phone number", "text": "not enough on its own"}, "right": {"title": "A clear consent box", "text": "before any AI call"}, "rightAt": "word:consent"}]},
-  {"lines": ["If you use AI follow-up, ask on the form, honour opt-outs fast, and keep _records_."],
-   "shots": [
-    {"type": "list", "title": "The basics", "items": ["Ask for consent on the form", "Honour opt-outs fast", "Keep records"], "w": 700}]},
-  {"lines": ["This isn't legal advice, so check your setup with a lawyer.", "Questions? _DM_ us."],
-   "shots": [
-    {"type": "card", "icon": "lucide:scale", "title": "Not legal advice", "text": "Source: FCC Declaratory Ruling 24-17", "w": 680},
-    {"type": "sticker", "lines": ["DM US"], "red": true, "at": "word:DM"}]}
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "CHECKLIST"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "title": "The 2-line reply checklist",
+     "w": 680,
+     "label": "one-page checklist",
+     "at": "word:and"
+    }
+   ]
+  }
  ]
 }
