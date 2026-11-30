@@ -18,6 +18,14 @@ tags: [brain, active, session-start]
 - Telegram @orovaNOVA_bot: spam About/Description **replaced with neutral private-bot text on 26 Nov** (owner-reported via BotFather; name/botpic not yet checked). Token rotation: owner chose to keep the current token for now; if it is ever rotated, update Render's env at the same time.
 
 **ICP changed 29 Nov (owner): residential contractors in plumbing, electrical, roofing, HVAC and general contracting, tested one trade × metro cell at a time** ([[0024-icp-widens-to-residential-trades]]). **First cells (Mark, 29 Nov): Seattle + Portland × roofing + HVAC.** **Offer (29 Nov, [[0025-founding-client-offer]]): founding clients $1,500/mo × 90 days, 3 slots, client pays Meta ad spend directly (min $2,000/mo); only Mark quotes it.** **Outreach channel (29 Nov, Mark): written DMs only — Facebook Messenger + Instagram to contractors' business pages, plus LinkedIn; Claude drafts, Mark sends by hand; no calls, no email, $0.** The user-level `orova-dm-outreach-voice` skill still puts the demo number in cold DMs and logs to a second sheet — both overridden (ADR-0018, single CRM). Scorer keywords + business context updated in a follow-up PR. Acquisition plan: [[2026-11-29-acquisition-experiments-plan]].
+**Social (29–30 Nov, Mark approved each):**
+- 6 Reels scheduled on IG + FB via Metricool for 2–14 Dec.
+- LinkedIn banner, profile copy and 2 posts are live via Composio.
+- Publishing rule: IG/FB through Metricool, LinkedIn through Composio, and Mark approves every post.
+- The old Make IG publisher is off.
+- Seattle HVAC DM batch 1: warm-up first, then Mark sends by hand from 2 Dec.
+- See [[2026-11-30-social-launch]].
+
 **Next priority: honesty of the public footprint, then prospect research.** Production reliability is done for now. Next: archive the live Instagram posts with unsupported claims (Mark, in Instagram), then the held-lead research briefs. The 62 Sheet-only rows (IG handles only; 15 core ICP) stay held; the 15 are the research queue.
 
 Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/playbook/README|playbook]]. History before this rewrite: [[active-context-history-2026-07-to-10]].
@@ -31,6 +39,7 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 | Render deploy | `9a805746ffb0` Operational; web stack fastapi 0.165 / starlette 1.10, 0 known vulns | **28 Nov 2026** |
 | Lead Sheet | "OROVA CRM"/Leads complete: 446 rows ⊇ all 384 DB leads | **26 Nov 2026** |
 | Outreach | Paused — no sends, no calls, no AgentMail cold email | owner order |
+| Social | 6 Reels scheduled (IG + FB, Metricool) 2–14 Dec; LinkedIn: 2 posts live, profile fix in progress (English version showed an old-job headline) | **30 Nov 2026** |
 | Nova Telegram | Truthfulness/`/status`/`/focus` fixes merged in #201/#202 | code only |
 | Telegram bot identity | Bio spam replaced (owner-reported); name/botpic and token rotation pending | 26 Nov 2026 |
 | Drive backup | 3h cadence + after each lead save + **on shutdown (proven live 28 Nov 06:17:54 UTC)** | **28 Nov 2026** |
