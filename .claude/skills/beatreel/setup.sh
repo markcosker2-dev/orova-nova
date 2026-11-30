@@ -24,16 +24,24 @@ echo "  using $PY ($("$PY" --version))"
 [ -x "$HERE/.venv/bin/python" ] || "$PY" -m venv "$HERE/.venv"
 "$HERE/.venv/bin/python" -m pip install -q --upgrade pip
 echo "python packages ..."
-"$HERE/.venv/bin/python" -m pip install -q -r "$HERE/requirements.txt"
+# OROVA: install the pinned set (requirements.lock, tested 29 Nov 2026); requirements.txt is the loose upstream list.
+REQ="$HERE/requirements.lock"; [ -f "$REQ" ] || REQ="$HERE/requirements.txt"
+"$HERE/.venv/bin/python" -m pip install -q -r "$REQ"
 
 echo "voice model ..."
 TTS="${BEATREEL_TTS:-$CACHE/tts}"; mkdir -p "$TTS"
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
   [ -s "$TTS/$f" ] || curl -fL --retry 3 -o "$TTS/$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"
 done
+# OROVA: refuse model files that don't match the hashes recorded 29 Nov 2026.
+( cd "$TTS" && sha256sum -c --quiet <<'SUMS'
+7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
+bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+SUMS
+) || { echo "ERROR: voice model checksum mismatch in $TTS; delete the files and re-run setup" >&2; exit 1; }
 
 echo "gsap ..."
-( cd "$HERE" && npm install --no-audit --no-fund -s )
+( cd "$HERE" && npm ci --no-audit --no-fund -s )  # OROVA: exact versions from the committed package-lock.json
 
 echo "icons ..."
 ICONS="${BEATREEL_ICONS:-$CACHE/icons}"; mkdir -p "$ICONS"

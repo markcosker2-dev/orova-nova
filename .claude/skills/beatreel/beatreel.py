@@ -368,6 +368,7 @@ def page(sc, tm, work):
     if src: shutil.copy(src, os.path.join(pg, "assets", os.path.basename(src)))
     dur = tm["duration"]; FW, FH = size(sc); wide_cls = ' class="wide"' if FW > FH else ""
     mono_css = '<style>@font-face{font-family:MONO;src:url(fonts/ObelMono-VF.woff2) format("woff2");font-weight:100 900}</style>' if sc.get("mono") == "obel" else ""
+    reel_js = json.dumps(reel).replace("</", "<\\/")   # OROVA: a "</script>" in text must not close the tag
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>{sc["_name"]}</title>
 <link rel="stylesheet" href="style.css"/>{mono_css}<script src="gsap.min.js"></script></head><body>
 <div id="root" data-composition-id="reel" data-start="0" data-duration="{dur}" data-width="{FW}" data-height="{FH}" data-fps="30"{wide_cls}>
@@ -375,15 +376,18 @@ def page(sc, tm, work):
   <div id="meta"></div><div id="cap"></div><div id="heroes"></div>{pres}<div id="wipe"></div></div>
  <div id="vids" style="display:none">{vids}</div>
 </div>
-<script>window.REEL = {json.dumps(reel)};</script><script src="worldmap.js"></script><script src="market.js"></script><script src="beats.js"></script><script src="avatar.js"></script></body></html>'''
+<script>window.REEL = {reel_js};</script><script src="worldmap.js"></script><script src="market.js"></script><script src="beats.js"></script><script src="avatar.js"></script></body></html>'''
     open(os.path.join(pg, "index.html"), "w").write(html)
     return bounds, cues
+
+
+HYPERFRAMES = "hyperframes@0.9.106"   # OROVA: pinned (tested 29 Nov 2026); never let npx pull "latest"
 
 
 def render(work, out):
     pg = os.path.join(work, "page"); env = dict(os.environ); b = browser()
     if b: env["HYPERFRAMES_BROWSER_PATH"] = b
-    r = subprocess.run(["npx", "hyperframes", "render", ".", "-o", out], cwd=pg, env=env, capture_output=True, text=True)  # noqa: S603 (fixed argv, no shell; OROVA vendoring review)
+    r = subprocess.run(["npx", "-y", HYPERFRAMES, "render", ".", "-o", out], cwd=pg, env=env, capture_output=True, text=True)  # noqa: S603 (fixed argv, no shell; OROVA vendoring review)
     if r.returncode or not os.path.exists(out): print(r.stdout[-1500:], r.stderr[-1500:]); raise SystemExit("render failed")
 
 
@@ -393,7 +397,7 @@ def board(work, bounds, out, wide=False):
     vid = os.path.join(work, "silent.mp4"); tiles = []; tw, th = (480, 270) if wide else (270, 480)
     for t0, t1 in bounds:
         p = os.path.join(work, "b.png")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{(t0 + t1) / 2:.2f}", "-i", vid, "-frames:v", "1", "-vf", f"scale={tw}:{th}", p])  # noqa: S603 (fixed argv, no shell; OROVA vendoring review)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{(t0 + t1) / 2:.2f}", "-i", vid, "-frames:v", "1", "-vf", f"scale={tw}:{th}", p], check=True)  # noqa: S603 (fixed argv, no shell; OROVA vendoring review)
         tiles.append(Image.open(p).convert("RGB"))
     cols = min(5 if wide else 8, len(tiles)); rows = (len(tiles) + cols - 1) // cols
     S = Image.new("RGB", (cols * tw, rows * th), "white")
