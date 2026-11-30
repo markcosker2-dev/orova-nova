@@ -40,12 +40,14 @@
    "lines": [
     "Or you're paying for people you never _answer_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:phone-missed",
-    "title": "Paid for. Never answered.",
-    "w": 660
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:phone-missed",
+     "title": "Paid for. Never answered.",
+     "w": 660
+    }
+   ]
   },
   {
    "lines": [
@@ -81,24 +83,28 @@
    "lines": [
     "The first real reply often wins the _visit_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "FIRST REAL REPLY",
-     "WINS THE VISIT"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "FIRST REAL REPLY",
+      "WINS THE VISIT"
+     ],
+     "red": true
+    }
+   ]
   },
   {
    "lines": [
     "Here's what most shops get _wrong_."
    ],
-   "hero": {
-    "type": "stamp",
-    "text": "MOST SHOPS",
-    "rot": -4
-   }
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "MOST SHOPS",
+     "rot": -4
+    }
+   ]
   },
   {
    "lines": [
@@ -117,6 +123,14 @@
      "title": "From the top of a ladder?",
      "w": 640,
      "at": "word:nobody"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FROM A LADDER?"
+     ],
+     "red": false,
+     "at": "word:the"
     }
    ]
   },
@@ -124,25 +138,37 @@
    "lines": [
     "A fast reply gets decided before the lead _lands_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "DECIDED",
-     "BEFORE THE LEAD LANDS"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "DECIDED",
+      "BEFORE THE LEAD LANDS"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "BEFORE IT LANDS"
+     ],
+     "red": false,
+     "at": "word:before"
+    }
+   ]
   },
   {
    "lines": [
     "So decide it _tonight_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:moon",
-    "title": "Tonight",
-    "w": 560
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:moon",
+     "title": "Tonight",
+     "w": 560
+    }
+   ]
   },
   {
    "lines": [
@@ -158,6 +184,14 @@
       "The first two lines"
      ],
      "w": 660
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "5PM"
+     ],
+     "red": false,
+     "at": "word:5pm."
     }
    ]
   },
@@ -188,11 +222,13 @@
    "lines": [
     "Do that before you buy another Facebook _lead_."
    ],
-   "hero": {
-    "type": "stamp",
-    "text": "THEN BUY LEADS",
-    "rot": -5
-   }
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "THEN BUY LEADS",
+     "rot": -5
+    }
+   ]
   },
   {
    "lines": [
@@ -214,9 +250,16 @@
      "title": "The 2-line reply checklist",
      "w": 680,
      "at": "word:fix"
+    },
+    {
+     "type": "stamp",
+     "text": "STOP BUYING LEADS",
+     "rot": -6,
+     "at": "word:first."
     }
    ]
   }
  ],
- "caption_y": 260
+ "caption_y": 260,
+ "caption_words": 4
 }

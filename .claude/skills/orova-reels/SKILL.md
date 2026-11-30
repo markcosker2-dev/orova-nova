@@ -7,6 +7,9 @@ description: OROVA's Reel pipeline: research, 10 hooks scored down to 1-3, a 9-p
 
 Run every Reel through these steps in order. Nothing is scheduled until Mark says yes.
 
+## 0. Strategy
+- Plan topics and the posting mix with `/content-strategy-sms` and `/content-calendar-sms`. Once posts have data, use `/performance-analyzer-sms` and `/content-pattern-analyzer-sms` (feed them Metricool numbers).
+
 ## 1. Research (what's working)
 - Read the swipe file if one exists (`/ig-viral`). Reading only: no scraping, no logged-in automation of Meta (CLAUDE.md "Never").
 - What contractor-marketing sources agree on (vendor sources, directional):
@@ -39,7 +42,7 @@ Run every Reel through these steps in order. Nothing is scheduled until Mark say
 **Double Aha:** the viewer should have two light-bulb moments, one at the end of block 1 and one at the end of block 2. If either aha is missing, rewrite before rendering.
 
 ## 4. Humanize
-- Run the script and the caption through `/humanizer` (rewrite) and score with `python3 .claude/skills/ig-human/detect.py script.txt`.
+- Run the script and the caption through `/humanizer` (rewrite), then `/slopbeth` (second pass: keeps facts, cuts filler) and score with `python3 .claude/skills/ig-human/detect.py script.txt`.
 - **No "isn't X, it's Y" contrasts.** They're the strongest AI tell.
 - Add concrete true details: times, numbers, places, names.
 - Vary sentence length.
@@ -57,6 +60,13 @@ Run every Reel through these steps in order. Nothing is scheduled until Mark say
   - facts match the source;
   - no price, results, demo number or invented stats.
 - Fix, re-board, re-check. Only then run `beatreel make`, and spot-check two frames of the final mp4.
+
+## 5b. Retention upgrades (from `short-form-video` + `caption-animation`, 30 Nov)
+- **A visual change every 2-4s, with uneven gaps.** No beat holds one static card longer than about 3s. Split long lines into 2 shots (`shots` with `at: "word:..."`). Beatreel prints `! held Xs` warnings; fix every one over 3s.
+- **Captions in short pages:** `"caption_words": 4` (2-4 words per page). Keep the 64px bold size, high contrast, inside the safe zone.
+- **Loop the ending:** the last frame should echo the first (same sticker or stamp as the hook), and the last line should repeat a hook word.
+- **Open loop in the first 3s and close it last.** Don't answer the hook early.
+- **Biggest upgrade still open:** Mark on camera (face + voice) instead of the AI voice over cards. The `video-agent-skills` repo (Melvynx, MIT) can edit his phone takes locally, if Mark films.
 
 ## 6. Publish
 - Mark approves, then schedule via **Metricool** (IG + FB Reel, `isAiGenerated: true`), 23:00 UTC+8 = 07:00 Seattle.

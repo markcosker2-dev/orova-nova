@@ -30,6 +30,14 @@
     {
      "type": "sticker",
      "lines": [
+      "FURNACE PERMITS"
+     ],
+     "red": false,
+     "at": "word:permits"
+    },
+    {
+     "type": "sticker",
+     "lines": [
       "90 DAYS"
      ],
      "red": true,
@@ -41,12 +49,14 @@
    "lines": [
     "Every one started with a homeowner asking for a _quote_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "fluent-emoji-flat:house",
-    "title": "A quote request",
-    "w": 620
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:house",
+     "title": "A quote request",
+     "w": 620
+    }
+   ]
   },
   {
    "lines": [
@@ -58,6 +68,14 @@
      "value": 1450,
      "label": "refrigeration permits",
      "count": 1.2
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "REFRIGERATION"
+     ],
+     "red": false,
+     "at": "word:permits,"
     },
     {
      "type": "card",
@@ -72,59 +90,93 @@
    "lines": [
     "Busy season means more quotes to _answer_. Fast."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "MORE QUOTES",
-     "TO ANSWER. FAST."
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "MORE QUOTES",
+      "TO ANSWER. FAST."
+     ],
+     "red": true
+    }
+   ]
   },
   {
    "lines": [
     "And here's the _catch_."
    ],
-   "hero": {
-    "type": "stamp",
-    "text": "THE CATCH",
-    "rot": -4
-   }
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "THE CATCH",
+     "rot": -4
+    }
+   ]
   },
   {
    "lines": [
     "Those requests land while your crew is in someone's _basement_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "fluent-emoji-flat:hammer-and-wrench",
-    "title": "Crew on a job",
-    "w": 600
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:hammer-and-wrench",
+     "title": "Crew on a job",
+     "w": 600
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "CREW"
+     ],
+     "red": false,
+     "at": "word:crew"
+    }
+   ]
   },
   {
    "lines": [
     "In a busy month, the visit often goes to whoever replies first, even at 7pm on a _Tuesday_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "FIRST REPLY",
-     "GETS THE VISIT"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "FIRST REPLY",
+      "GETS THE VISIT"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FIRST REPLY"
+     ],
+     "red": false,
+     "at": "word:whoever"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "TUESDAY"
+     ],
+     "red": false,
+     "at": "word:Tuesday."
+    }
+   ]
   },
   {
    "lines": [
     "So before the rush _peaks_,"
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:calendar",
-    "title": "Before the rush",
-    "w": 560
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:calendar",
+     "title": "Before the rush",
+     "w": 560
+    }
+   ]
   },
   {
    "lines": [
@@ -139,6 +191,14 @@
       "Your first two lines"
      ],
      "w": 660
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "5PM"
+     ],
+     "red": false,
+     "at": "word:5pm,"
     }
    ]
   },
@@ -146,14 +206,16 @@
    "lines": [
     "That's how you get your share of the _2,029_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:database",
-    "title": "City of Seattle open data",
-    "w": 680,
-    "label": "source",
-    "text": "Trade permits, 31 Aug - 29 Nov 2026"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:database",
+     "title": "City of Seattle open data",
+     "w": 680,
+     "label": "source",
+     "text": "Trade permits, 31 Aug - 29 Nov 2026"
+    }
+   ]
   },
   {
    "lines": [
@@ -175,8 +237,17 @@
      "w": 680,
      "label": "one-page checklist",
      "at": "word:and"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "2,029 PERMITS"
+     ],
+     "red": true,
+     "at": "word:this."
     }
    ]
   }
- ]
+ ],
+ "caption_words": 4
 }

@@ -39,48 +39,88 @@
    "lines": [
     "Because it changes what you're allowed to _do_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:scale",
-    "title": "What's allowed",
-    "w": 580
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:scale",
+     "title": "What's allowed",
+     "w": 580
+    }
+   ]
   },
   {
    "lines": [
     "In February 2024, the FCC ruled that AI voices count as _artificial_ voices."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:landmark",
-    "title": "AI voice = artificial voice",
-    "w": 700,
-    "label": "FCC 24-17 · Feb 2024",
-    "text": "under the TCPA"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:landmark",
+     "title": "AI voice = artificial voice",
+     "w": 700,
+     "label": "FCC 24-17 · Feb 2024",
+     "text": "under the TCPA"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FCC 24-17"
+     ],
+     "red": false,
+     "at": "word:ruled"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "ARTIFICIAL"
+     ],
+     "red": false,
+     "at": "word:artificial"
+    }
+   ]
   },
   {
    "lines": [
     "In plain English: an AI call to a lead falls under the TCPA robocall rules. _Consent_ first."
    ],
-   "hero": {
-    "type": "stamp",
-    "text": "CONSENT FIRST",
-    "rot": -5
-   }
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "CONSENT FIRST",
+     "rot": -5
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "TCPA RULES"
+     ],
+     "red": false,
+     "at": "word:falls"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "CONSENT"
+     ],
+     "red": false,
+     "at": "word:Consent"
+    }
+   ]
   },
   {
    "lines": [
     "Here's where shops get _caught_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "WHERE SHOPS",
-     "GET CAUGHT"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "WHERE SHOPS",
+      "GET CAUGHT"
+     ],
+     "red": true
+    }
+   ]
   },
   {
    "lines": [
@@ -98,6 +138,14 @@
       "text": "asked before any AI call"
      },
      "rightAt": "word:call"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "NOT A YES"
+     ],
+     "red": false,
+     "at": "word:automatically"
     }
    ]
   },
@@ -105,48 +153,80 @@
    "lines": [
     "The checkbox on your form matters more than the AI behind _it_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "THE CHECKBOX",
-     "MATTERS MOST"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "THE CHECKBOX",
+      "MATTERS MOST"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "THE CHECKBOX"
+     ],
+     "red": false,
+     "at": "word:more"
+    }
+   ]
   },
   {
    "lines": [
     "So open your Facebook lead form _tonight_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:clipboard-list",
-    "title": "Your Facebook lead form",
-    "w": 580
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:clipboard-list",
+     "title": "Your Facebook lead form",
+     "w": 580
+    }
+   ]
   },
   {
    "lines": [
     "Does it ask, in plain words, before anyone gets _called_? Yes or no."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:square-check",
-    "title": "Asks before calling?",
-    "w": 620
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:square-check",
+     "title": "Asks before calling?",
+     "w": 620
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "CALLED"
+     ],
+     "red": false,
+     "at": "word:called?"
+    }
+   ]
   },
   {
    "lines": [
     "This isn't legal advice. Just the rule I check _first_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:scale",
-    "title": "Not legal advice",
-    "w": 620,
-    "text": "Source: FCC Declaratory Ruling 24-17"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:scale",
+     "title": "Not legal advice",
+     "w": 620,
+     "text": "Source: FCC Declaratory Ruling 24-17"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "CHECK IT FIRST"
+     ],
+     "red": false,
+     "at": "word:the"
+    }
+   ]
   },
   {
    "lines": [
@@ -168,8 +248,15 @@
      "w": 680,
      "label": "one-page checklist",
      "at": "word:and"
+    },
+    {
+     "type": "stamp",
+     "text": "STOP",
+     "rot": -6,
+     "at": "word:first."
     }
    ]
   }
- ]
+ ],
+ "caption_words": 4
 }
