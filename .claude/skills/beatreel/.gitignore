@@ -2,3 +2,6 @@
 node_modules/
 build/
 *.mp4
+
+# OROVA: commit this folder's lockfile (the repo root ignores lockfiles)
+!package-lock.json
