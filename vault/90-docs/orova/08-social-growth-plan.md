@@ -15,7 +15,8 @@ status: active
 - **@orova.co: 170 Instagram followers. Facebook Page: 1–2 followers.**
 - **Metricool:** free plan connected 29 Nov (brand "orova.co", IG + FB). Its analytics start from that date.
 - **Trial Reels are not available yet.** Metricool says an account needs about 1,000 followers (**vendor, unverified**). Until then, post normal Reels and cross-post to the FB Page. Revisit Trial Reels at 1,000.
-- **First Reel:** "Where your leads stall" (Reel 04 v1) is in Metricool as a **draft** for 2 Dec, 23:00 SGT (IG + FB Reel, AI-label on). Mark approves it.
+- **Scheduled (Mark approved 29 Nov):** 6 Reels, IG + FB, 23:00 SGT, AI label on, on 2, 4, 7, 9, 11 and 14 Dec. The list is in [[2026-11-30-social-launch]]. Nothing is scheduled after 14 Dec.
+- **LinkedIn:** banner, profile copy and 2 posts published 29 Nov (see the session note).
 
 ## Publishing tools (owner rule, 29 Nov 2026)
 
@@ -26,7 +27,7 @@ status: active
 ## Before anything (Mark, ~20 min)
 
 1. **Archive the Instagram posts with unsupported claims** ([[2026-11-26-instagram-queue-audit]]), starting with the 27 Aug "47 qualified calls" carousel. A prospect who checks the profile must not see a fake result.
-2. **Make is no longer the IG publisher** (Metricool replaced it, see "Publishing tools"). Turn the old Make IG scenario off so two publishers never run.
+2. ~~Turn the old Make IG scenario off~~ **Done 29 Nov.** Metricool is the only IG/FB publisher now.
 
 ## Profile setup
 

@@ -27,15 +27,24 @@ status: active
 
 Every line must be true: no invented clients, results or "we've helped X".
 
-- **Photo:** a clear, friendly headshot. **Banner:** plain OROVA wordmark plus one line: "Fast follow-up for roofing & HVAC leads, Seattle · Portland".
-- **Headline (draft):** `Founder, OROVA · Helping roofing & HVAC contractors answer and qualify their Facebook leads fast · Seattle & Portland`
-- **About (draft):**
-  > I started OROVA to fix a problem I kept seeing with local contractors: the ads work, but the leads come in while you're on a roof or under a house, and by the time anyone calls back the homeowner has hired someone else.
+**Final copy, 29–30 Nov.** Name all five trades, not only the test cells. Mark's correction: OROVA serves every residential trade (ADR-0024).
+
+- **Photo:** a clear, friendly headshot (still missing on 30 Nov).
+- **Banner:** `social/linkedin/orova_linkedin_banner_1584x396.png`, which reads "Fast follow-up for home-service contractors" with HVAC · Roofing · Plumbing · Electrical · Remodeling underneath.
+- **Headline:** `Founder, OROVA · Fast follow-up for home-service contractors (HVAC, roofing, plumbing, electrical, remodeling)`
+- **About:**
+  > I started OROVA to fix a problem I kept seeing with home-service contractors: the ads work, but the leads come in while you're on a roof, under a house or in someone's basement, and by the time anyone calls back the homeowner has hired someone else.
   >
-  > OROVA sets up Meta lead generation and fast, consent-based follow-up so the serious homeowners get a quick reply and a few qualifying questions, and the owner only calls the ones worth calling.
+  > OROVA sets up Meta lead generation and fast, consent-based follow-up for HVAC, roofing, plumbing, electrical and remodeling contractors. Serious homeowners get a quick reply and a few qualifying questions, and the owner only calls the ones worth calling.
   >
-  > We're new and working with a small first group of [TRADE] contractors in [METRO]. If that's you, message me. No pressure either way.
-- **Experience:** OROVA, Founder, [start month/year]. Plain description, no metrics.
+  > We're new and working with a small first group of contractors, starting in Seattle and Portland. If that's you, message me. No pressure either way.
+- **Experience:** OROVA, Founder, Self-employed, Remote, currently working.
+  - **Highlights:**
+    - what OROVA does (Meta lead ads, fast consent-based reply, qualifying questions, booked estimate visit);
+    - "we're new, Seattle + Portland first";
+    - no metrics.
+  - **Skills:** Lead Generation, Facebook Advertising, Sales, Customer Service, Small Business Development.
+- **Language versions:** keep only the **English** profile. On 30 Nov a second (English) version became primary with an auto-filled headline from an old job, while the OROVA copy sat on the Tagalog version. Fix by editing the English version, then delete the extra language.
 - **Featured:** the one-page offer (once Mark has approved it) or a short explainer post. Not the demo number (ADR-0018).
 - **Company page:** create an OROVA page with the same wording. LinkedIn may require a business-domain email to verify the page; OROVA has none yet (**unverified**, check when setting up).
 - Settings: open profile viewing; custom URL `linkedin.com/in/[mark-name]`.
