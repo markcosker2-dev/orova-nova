@@ -44,7 +44,7 @@ Every line must be true: no invented clients, results or "we've helped X".
     - "we're new, Seattle + Portland first";
     - no metrics.
   - **Skills:** Lead Generation, Facebook Advertising, Sales, Customer Service, Small Business Development.
-- **Language versions:** keep only the **English** profile. On 30 Nov a second (English) version became primary with an auto-filled headline from an old job, while the OROVA copy sat on the Tagalog version. Fix by editing the English version, then delete the extra language.
+- **Language versions:** keep only one (English) profile. On 30 Nov a second-language version became primary with a headline auto-filled from an old job title, while the OROVA copy sat on the other version. Fix by editing the primary version, then delete the extra language.
 - **Featured:** the one-page offer (once Mark has approved it) or a short explainer post. Not the demo number (ADR-0018).
 - **Company page:** create an OROVA page with the same wording. LinkedIn may require a business-domain email to verify the page; OROVA has none yet (**unverified**, check when setting up).
 - Settings: open profile viewing; custom URL `linkedin.com/in/[mark-name]`.
