@@ -27,7 +27,7 @@ status: done
 | Date | Reel | Fact used |
 |---|---|---|
 | 2 Dec | 04 "Where your leads stall" (existing video; caption changed to "contractors" on 29 Nov) | none |
-| 4 Dec | 06 Seattle furnace season | City of Seattle trade permits: 2,029 furnace + 1,450 refrigeration, 31 Aug – 29 Nov 2026 (**verified**) |
+| 4 Dec | 06 Seattle furnace season | City of Seattle trade permits: 2,029 furnace + 1,450 refrigeration, 31 Aug – 29 Nov 2026 (**verified**). "Refrigeration (incl. heat pumps)" in the caption is an **inference**, not a verified figure |
 | 7 Dec | 08 The 8:40pm enquiry | none |
 | 9 Dec | 07 AI calls and the FCC | FCC 24-17 (**verified**, primary source) |
 | 11 Dec | 09 Four questions before you drive out to quote | none |
@@ -41,7 +41,7 @@ Reel 04's video still says "For builders" on screen; the other Reels speak to HV
 - **Posts published via Composio (29 Nov, Mark approved each):**
   1. the intro post ("new, no case studies yet");
   2. the FCC consent post, rewritten in a "still learning" tone at Mark's request. He felt "Not legal advice, check with a lawyer" sounded like a know-it-all.
-- **Problem found 30 Nov:** LinkedIn made a second, English profile version that is now primary, with the headline auto-filled as "Sales at Kushhhh". The OROVA headline sits on the Tagalog version. Mark is fixing the English version and may delete the Tagalog one.
+- **Problem found 30 Nov:** LinkedIn made a second-language profile version that is now primary, with the headline auto-filled from an old job title. The OROVA headline sits on the other language version. Mark is fixing the primary version and may delete the extra one.
 
 **Publishing-tool rule (Mark, 29 Nov).** Recorded in [[08-social-growth-plan]], PR #236.
 - Instagram and Facebook go through Metricool only.
@@ -49,6 +49,17 @@ Reel 04's video still says "For builders" on screen; the other Reels speak to HV
 - Every post still needs Mark's yes.
 
 **Make.** The old "OROVA | IG Publisher — Sheets queue" scenario was deactivated on 29 Nov (Mark approved), so only one publisher runs. "OROVA|Nova CRM" stays on; it writes CRM rows and doesn't post.
+
+## Status of each item (as of 30 Nov)
+
+| Item | Status |
+|---|---|
+| Beatreel skill + Reels 06–10 | committed → merged (PRs #233, #234) → deployed (docs/assets only, no app change); not live-verified on Render |
+| 6 Reels in Metricool | scheduled (status "Pending", re-read via Metricool API 29 Nov); not yet published |
+| LinkedIn banner + publishing-rule docs | committed → merged (PRs #235, #236) |
+| LinkedIn posts 1 and 2 | published (API success 29 Nov); **not live-verified** (reading posts back returns 403). Mark to check on his profile |
+| LinkedIn profile copy | pasted by Mark; primary-language headline still wrong on 30 Nov (read via API) |
+| Make IG publisher off | deactivated 29 Nov (Make API confirmed) |
 
 ## Why
 
