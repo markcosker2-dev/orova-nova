@@ -41,84 +41,130 @@
    "lines": [
     "Because a 40-minute drive to a no costs you half a Saturday _morning_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:clock",
-    "title": "Half a morning",
-    "w": 580
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:clock",
+     "title": "Half a morning",
+     "w": 580
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "HALF A MORNING"
+     ],
+     "red": false,
+     "at": "word:costs"
+    }
+   ]
   },
   {
    "lines": [
     "Number 1. Do they _own_ the home?"
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:key-round",
-    "title": "Homeowner?",
-    "w": 600,
-    "label": "01"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:key-round",
+     "title": "Homeowner?",
+     "w": 600,
+     "label": "01"
+    }
+   ]
   },
   {
    "lines": [
     "Number 2. When do they want it _done_? This month, or next spring?"
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:calendar",
-    "title": "Timeline?",
-    "w": 600,
-    "label": "02"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:calendar",
+     "title": "Timeline?",
+     "w": 600,
+     "label": "02"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "DONE"
+     ],
+     "red": false,
+     "at": "word:done?"
+    }
+   ]
   },
   {
    "lines": [
     "On a Facebook form, a renter and a next-spring maybe look exactly like a real _job_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "LOOKS LIKE",
-     "A REAL JOB"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "LOOKS LIKE",
+      "A REAL JOB"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "MAYBE"
+     ],
+     "red": false,
+     "at": "word:maybe"
+    }
+   ]
   },
   {
    "lines": [
     "The third one is the one people _skip_."
    ],
-   "hero": {
-    "type": "stamp",
-    "text": "PEOPLE SKIP THIS",
-    "rot": -4
-   }
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "PEOPLE SKIP THIS",
+     "rot": -4
+    }
+   ]
   },
   {
    "lines": [
     "Number 3. Do they have a rough _budget_ in mind?"
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:wallet",
-    "title": "Budget range?",
-    "w": 600,
-    "label": "03"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:wallet",
+     "title": "Budget range?",
+     "w": 600,
+     "label": "03"
+    }
+   ]
   },
   {
    "lines": [
     "Ask it early, in the first text, and you stop quoting jobs that were never going to _happen_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "ASK IT IN",
-     "THE FIRST TEXT"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "ASK IT IN",
+      "THE FIRST TEXT"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "QUOTING"
+     ],
+     "red": false,
+     "at": "word:quoting"
+    }
+   ]
   },
   {
    "lines": [
@@ -157,8 +203,16 @@
      "w": 680,
      "label": "one-page checklist",
      "at": "word:and"
+    },
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:pickup-truck",
+     "title": "Wasted drive",
+     "w": 600,
+     "at": "word:drive."
     }
    ]
   }
- ]
+ ],
+ "caption_words": 4
 }

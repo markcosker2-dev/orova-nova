@@ -40,12 +40,22 @@
    "lines": [
     "Because in your numbers, a slow lead and a bad lead look _identical_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:bar-chart-3",
-    "title": "Same in your numbers",
-    "w": 640
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:bar-chart-3",
+     "title": "Same in your numbers",
+     "w": 640
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "SAME NUMBERS"
+     ],
+     "red": false,
+     "at": "word:and"
+    }
+   ]
   },
   {
    "lines": [
@@ -59,6 +69,14 @@
      "w": 620
     },
     {
+     "type": "sticker",
+     "lines": [
+      "MORNING"
+     ],
+     "red": false,
+     "at": "word:morning"
+    },
+    {
      "type": "stamp",
      "text": "BAD LEAD?",
      "rot": -4,
@@ -70,25 +88,29 @@
    "lines": [
     "Was it bad? You never found _out_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "YOU NEVER",
-     "FOUND OUT"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "YOU NEVER",
+      "FOUND OUT"
+     ],
+     "red": true
+    }
+   ]
   },
   {
    "lines": [
     "Here's the _test_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:search",
-    "title": "Here's the test",
-    "w": 620
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:search",
+     "title": "Here's the test",
+     "w": 620
+    }
+   ]
   },
   {
    "lines": [
@@ -104,6 +126,14 @@
       "Booked?"
      ],
      "w": 640
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "10 LEADS"
+     ],
+     "red": false,
+     "at": "word:one,"
     }
    ]
   },
@@ -111,36 +141,50 @@
    "lines": [
     "If the slow ones never booked, start with your replies, and let the Facebook ads wait a _week_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "REPLIES FIRST.",
-     "ADS CAN WAIT."
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "REPLIES FIRST.",
+      "ADS CAN WAIT."
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "REPLIES"
+     ],
+     "red": false,
+     "at": "word:replies,"
+    }
+   ]
   },
   {
    "lines": [
     "One list. Ten _rows_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:wrench",
-    "title": "One list. Ten rows.",
-    "w": 560
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:wrench",
+     "title": "One list. Ten rows.",
+     "w": 560
+    }
+   ]
   },
   {
    "lines": [
     "Faster first replies. Then, maybe, more _ads_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:timer",
-    "title": "Reply first. Ads second.",
-    "w": 660
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:timer",
+     "title": "Reply first. Ads second.",
+     "w": 660
+    }
+   ]
   },
   {
    "lines": [
@@ -162,8 +206,15 @@
      "w": 680,
      "label": "one-page checklist",
      "at": "word:and"
+    },
+    {
+     "type": "stamp",
+     "text": "BAD LEADS?",
+     "rot": -6,
+     "at": "word:first."
     }
    ]
   }
- ]
+ ],
+ "caption_words": 4
 }

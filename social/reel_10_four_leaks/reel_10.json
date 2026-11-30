@@ -41,59 +41,85 @@
    "lines": [
     "Find yours, and you fix the right _thing_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:search",
-    "title": "Find your leak",
-    "w": 580
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:search",
+     "title": "Find your leak",
+     "w": 580
+    }
+   ]
   },
   {
    "lines": [
     "Number 1. The Facebook _form_."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:clipboard-list",
-    "title": "The form",
-    "w": 560,
-    "label": "01"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:clipboard-list",
+     "title": "The form",
+     "w": 560,
+     "label": "01"
+    }
+   ]
   },
   {
    "lines": [
     "Number 2. The first _reply_, at 9pm or at 9am."
    ],
-   "hero": {
-    "type": "card",
-    "icon": "lucide:message-circle",
-    "title": "The first reply",
-    "w": 560,
-    "label": "02"
-   }
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:message-circle",
+     "title": "The first reply",
+     "w": 560,
+     "label": "02"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "REPLY"
+     ],
+     "red": false,
+     "at": "word:reply,"
+    }
+   ]
   },
   {
    "lines": [
     "If the leak is at the reply, more ads just make the leak _bigger_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "MORE ADS =",
-     "BIGGER LEAK"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "MORE ADS =",
+      "BIGGER LEAK"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "ADS"
+     ],
+     "red": false,
+     "at": "word:ads"
+    }
+   ]
   },
   {
    "lines": [
     "And the sneaky one is number _three_."
    ],
-   "hero": {
-    "type": "stamp",
-    "text": "NUMBER THREE",
-    "rot": -4
-   }
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "NUMBER THREE",
+     "rot": -4
+    }
+   ]
   },
   {
    "lines": [
@@ -121,14 +147,16 @@
    "lines": [
     "No time on the calendar? Then it's still a _maybe_."
    ],
-   "hero": {
-    "type": "sticker",
-    "lines": [
-     "NO TIME BOOKED?",
-     "STILL A MAYBE"
-    ],
-    "red": true
-   }
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "NO TIME BOOKED?",
+      "STILL A MAYBE"
+     ],
+     "red": true
+    }
+   ]
   },
   {
    "lines": [
@@ -168,8 +196,17 @@
      "w": 680,
      "label": "one-page checklist",
      "at": "word:and"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "4 PLACES"
+     ],
+     "red": true,
+     "at": "word:four."
     }
    ]
   }
- ]
+ ],
+ "caption_words": 4
 }
