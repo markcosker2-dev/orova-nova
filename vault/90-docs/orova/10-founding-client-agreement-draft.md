@@ -8,13 +8,15 @@ status: active
 
 # Founding-client agreement: DRAFT
 
+> **OROVA is not a registered company (30 Nov 2026).** Mark signs as a freelancer trading as OROVA, which means he is personally responsible. Register as self-employed and sort out tax on foreign income before the first invoice (see [[09-first-client-delivery]] §4).
+>
 > ⚖️ **Draft, not legal advice.** Written in plain English from the terms Mark set ([[0025-founding-client-offer]]). Have a lawyer (or at least a contractor-friendly template service) check it before anyone signs. `[BRACKETS]` are filled per client. Only Mark sends it.
 
 ---
 
 **OROVA Founding-Client Agreement**
 
-Between **OROVA** (Mark [SURNAME], [ADDRESS], [BUSINESS EMAIL]) and **[CLIENT BUSINESS NAME]** ([CLIENT ADDRESS]) ("you"). Start date: [DATE].
+Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS], [EMAIL]) and **[CLIENT BUSINESS NAME]** ([CLIENT ADDRESS]) ("you"). Start date: [DATE].
 
 **1. What OROVA does**
 - Sets up and manages Meta (Facebook and Instagram) lead ads for your business in [SERVICE AREA].
@@ -48,7 +50,7 @@ Between **OROVA** (Mark [SURNAME], [ADDRESS], [BUSINESS EMAIL]) and **[CLIENT BU
 - You confirm your business is properly licensed for the work you advertise.
 
 **7. Who replies when**
-- During [HOURS, TIME ZONE] the first reply is made by [OWNER / OROVA].
+- During your business hours ([HOURS], Pacific time), **you** make the first reply to new leads (OROVA is on UTC+8, overnight for you). OROVA covers [AGREED OVERLAP HOURS], plus all setup, ads and reporting.
 - Outside those hours, [AGREED PLAN].
 
 **8. Ending early**
@@ -80,4 +82,4 @@ Signed: ____________ (OROVA)   ____________ (Client)   Date: ______
   - $1,500;
   - due date;
   - payment link.
-- **Currency and tax:** a US client is billed in USD. Where OROVA is registered and the tax treatment are **open questions for Mark and an accountant** (⚖️).
+- **Currency and tax:** a US client is billed in USD. As a freelancer, Mark invoices in his own name "trading as OROVA". Registering as self-employed and declaring foreign income are **for Mark and a local accountant** (⚖️). Ask what the client needs from you for their records (US clients often ask a foreign contractor for a W-8BEN form; **unverified**, so check).
