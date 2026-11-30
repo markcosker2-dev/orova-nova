@@ -1,28 +1,175 @@
 {
- "name": "reel_10",
  "format": "9:16",
- "theme": "night",
  "character": "none",
- "colors": {"accent": "#2bd47e"},
- "voice": {"name": "am_michael", "speed": 1.05},
- "music": {"style": "soft"},
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
  "max_hold": 2.6,
+ "caption_y": 260,
+ "theme": "night",
+ "colors": {
+  "accent": "#2bd47e"
+ },
+ "name": "reel_10",
  "beats": [
-  {"lines": ["Between someone seeing your ad and you standing in their _driveway_, there are four handoffs."],
+  {
+   "lines": [
+    "Four places your Facebook leads die before you drive _out_."
+   ],
    "shots": [
-    {"type": "sticker", "lines": ["4 HANDOFFS"], "red": true}]},
-  {"lines": ["The _form_."],
-   "hero": {"type": "card", "icon": "lucide:clipboard-list", "label": "01", "title": "The form", "w": 600}},
-  {"lines": ["The first _reply_."],
-   "hero": {"type": "card", "icon": "lucide:message-circle", "label": "02", "title": "The first reply", "w": 600}},
-  {"lines": ["The qualifying _questions_."],
-   "hero": {"type": "card", "icon": "lucide:list-checks", "label": "03", "title": "The questions", "w": 600}},
-  {"lines": ["And the booked _visit_."],
-   "hero": {"type": "card", "icon": "lucide:calendar-check", "label": "04", "title": "The booked visit", "w": 600}},
-  {"lines": ["When leads don't turn into jobs, the leak is usually in one of those four.", "More ads won't fix a _slow_ reply."],
+    {
+     "type": "sticker",
+     "lines": [
+      "4 PLACES"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:pickup-truck",
+     "title": "Before you drive out",
+     "w": 620,
+     "at": "word:before"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Find yours, and you fix the right _thing_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:search",
+    "title": "Find your leak",
+    "w": 580
+   }
+  },
+  {
+   "lines": [
+    "Number 1. The Facebook _form_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:clipboard-list",
+    "title": "The form",
+    "w": 560,
+    "label": "01"
+   }
+  },
+  {
+   "lines": [
+    "Number 2. The first _reply_, at 9pm or at 9am."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:message-circle",
+    "title": "The first reply",
+    "w": 560,
+    "label": "02"
+   }
+  },
+  {
+   "lines": [
+    "If the leak is at the reply, more ads just make the leak _bigger_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "MORE ADS =",
+     "BIGGER LEAK"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "And the sneaky one is number _three_."
+   ],
+   "hero": {
+    "type": "stamp",
+    "text": "NUMBER THREE",
+    "rot": -4
+   }
+  },
+  {
+   "lines": [
+    "Number 3, the qualifying _questions_. Number 4, the booked visit."
+   ],
    "shots": [
-    {"type": "compare", "left": {"title": "More ads", "text": "same leak"}, "right": {"title": "Fix the leak", "text": "more jobs from the same leads"}, "rightAt": "word:slow"}]},
-  {"lines": ["DM us _MAP_, and we'll walk through yours step by step."],
-   "hero": {"type": "sticker", "lines": ["DM: MAP"], "red": true}}
+    {
+     "type": "card",
+     "icon": "lucide:list-checks",
+     "title": "The questions",
+     "w": 560,
+     "label": "03"
+    },
+    {
+     "type": "card",
+     "icon": "lucide:calendar-check",
+     "title": "The booked visit",
+     "w": 560,
+     "label": "04",
+     "at": "word:4,"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "No time on the calendar? Then it's still a _maybe_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "NO TIME BOOKED?",
+     "STILL A MAYBE"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "Check all four before your next Facebook ad goes _out_."
+   ],
+   "shots": [
+    {
+     "type": "list",
+     "title": "This week",
+     "items": [
+      "Form",
+      "First reply",
+      "Questions",
+      "Booked visit"
+     ],
+     "w": 600
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_, and find your four."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "CHECKLIST"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "title": "The 2-line reply checklist",
+     "w": 680,
+     "label": "one-page checklist",
+     "at": "word:and"
+    }
+   ]
+  }
  ]
 }

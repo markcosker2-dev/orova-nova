@@ -1,29 +1,164 @@
 {
- "name": "reel_09",
  "format": "9:16",
- "theme": "studio",
  "character": "none",
- "colors": {"accent": "#1f8f5a"},
- "voice": {"name": "am_michael", "speed": 1.05},
- "music": {"style": "soft"},
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
  "max_hold": 2.6,
+ "caption_y": 260,
+ "theme": "studio",
+ "colors": {
+  "accent": "#1f8f5a"
+ },
+ "name": "reel_09",
  "beats": [
-  {"lines": ["Before you drive out to give an estimate, ask four _questions_."],
+  {
+   "lines": [
+    "Three questions that save you a wasted drive to a bad _estimate_."
+   ],
    "shots": [
-    {"type": "card", "icon": "fluent-emoji-flat:pickup-truck", "title": "Estimate visit", "w": 620},
-    {"type": "sticker", "lines": ["4 QUESTIONS"], "red": true, "at": "word:questions"}]},
-  {"lines": ["One. Where's the _property_? Is it in your service area?"],
-   "hero": {"type": "card", "icon": "lucide:map-pin", "label": "01", "title": "In your area?", "w": 620}},
-  {"lines": ["Two. Do they _own_ the home?"],
-   "hero": {"type": "card", "icon": "lucide:key-round", "label": "02", "title": "Homeowner?", "w": 620}},
-  {"lines": ["Three. When do they want the work _done_?"],
-   "hero": {"type": "card", "icon": "lucide:calendar", "label": "03", "title": "Timeline?", "w": 620}},
-  {"lines": ["Four. Have they got a _budget_ range in mind?"],
-   "hero": {"type": "card", "icon": "lucide:wallet", "label": "04", "title": "Budget range?", "w": 620}},
-  {"lines": ["The questions are simple. The hard part is asking them _every_ time, quickly."],
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:pickup-truck",
+     "title": "Wasted drive",
+     "w": 600
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "3 QUESTIONS"
+     ],
+     "red": true,
+     "at": "word:wasted"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Because a 40-minute drive to a no costs you half a Saturday _morning_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:clock",
+    "title": "Half a morning",
+    "w": 580
+   }
+  },
+  {
+   "lines": [
+    "Number 1. Do they _own_ the home?"
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:key-round",
+    "title": "Homeowner?",
+    "w": 600,
+    "label": "01"
+   }
+  },
+  {
+   "lines": [
+    "Number 2. When do they want it _done_? This month, or next spring?"
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:calendar",
+    "title": "Timeline?",
+    "w": 600,
+    "label": "02"
+   }
+  },
+  {
+   "lines": [
+    "On a Facebook form, a renter and a next-spring maybe look exactly like a real _job_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "LOOKS LIKE",
+     "A REAL JOB"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "The third one is the one people _skip_."
+   ],
+   "hero": {
+    "type": "stamp",
+    "text": "PEOPLE SKIP THIS",
+    "rot": -4
+   }
+  },
+  {
+   "lines": [
+    "Number 3. Do they have a rough _budget_ in mind?"
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:wallet",
+    "title": "Budget range?",
+    "w": 600,
+    "label": "03"
+   }
+  },
+  {
+   "lines": [
+    "Ask it early, in the first text, and you stop quoting jobs that were never going to _happen_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "ASK IT IN",
+     "THE FIRST TEXT"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "Owner. Timeline. Budget. Then you _drive_."
+   ],
    "shots": [
-    {"type": "list", "title": "Before the drive", "items": ["Area", "Owner", "Timeline", "Budget"], "w": 640}]},
-  {"lines": ["What's the one question you wish every lead _answered_ up front?"],
-   "hero": {"type": "sticker", "lines": ["TELL US BELOW"], "red": true}}
+    {
+     "type": "list",
+     "title": "Before the drive",
+     "items": [
+      "Owner?",
+      "Timeline?",
+      "Budget?"
+     ],
+     "w": 600
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_, and save the wasted drive."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "CHECKLIST"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "title": "The 2-line reply checklist",
+     "w": 680,
+     "label": "one-page checklist",
+     "at": "word:and"
+    }
+   ]
+  }
  ]
 }

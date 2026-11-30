@@ -1,0 +1,222 @@
+{
+ "name": "reel_11",
+ "format": "9:16",
+ "theme": "night",
+ "character": "none",
+ "colors": {
+  "accent": "#2bd47e"
+ },
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
+ "max_hold": 2.6,
+ "_structure": "1 hook | 2 lock-in | 3 body 1 (aha 1) | 4 rehook | 5 body 2 (aha 2) | 6 rehook 2 | 7 body 3 | 8 closing | 9 CTA + lead magnet",
+ "beats": [
+  {
+   "lines": [
+    "Stop buying Facebook leads. Fix this _first_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "STOP BUYING LEADS",
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FIX THIS FIRST"
+     ],
+     "red": true,
+     "at": "word:Fix"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Or you're paying for people you never _answer_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:phone-missed",
+    "title": "Paid for. Never answered.",
+    "w": 660
+   }
+  },
+  {
+   "lines": [
+    "8:40pm. A homeowner fills in your form, and maybe two other shops' _forms_ too."
+   ],
+   "shots": [
+    {
+     "type": "clock",
+     "text": "8:40 PM",
+     "sub": "new quote request"
+    },
+    {
+     "type": "row",
+     "tiles": [
+      {
+       "icon": "fluent-emoji-flat:house",
+       "label": "Your shop"
+      },
+      {
+       "icon": "fluent-emoji-flat:house",
+       "label": "Shop B"
+      },
+      {
+       "icon": "fluent-emoji-flat:house",
+       "label": "Shop C"
+      }
+     ],
+     "at": "word:maybe"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "The first real reply often wins the _visit_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "FIRST REAL REPLY",
+     "WINS THE VISIT"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "Here's what most shops get _wrong_."
+   ],
+   "hero": {
+    "type": "stamp",
+    "text": "MOST SHOPS",
+    "rot": -4
+   }
+  },
+  {
+   "lines": [
+    "They try to answer faster, but nobody types a good reply from the top of a _ladder_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:zap",
+     "title": "\"Just answer faster\"",
+     "w": 620
+    },
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:ladder",
+     "title": "From the top of a ladder?",
+     "w": 640,
+     "at": "word:nobody"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "A fast reply gets decided before the lead _lands_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "DECIDED",
+     "BEFORE THE LEAD LANDS"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "So decide it _tonight_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:moon",
+    "title": "Tonight",
+    "w": 560
+   }
+  },
+  {
+   "lines": [
+    "Who answers after _5pm_.",
+    "And the first two lines they send."
+   ],
+   "shots": [
+    {
+     "type": "list",
+     "title": "Decide tonight",
+     "items": [
+      "Who answers after 5pm",
+      "The first two lines"
+     ],
+     "w": 660
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Line one. Got your request, it's _Mark_.",
+    "Line two. What's the _address_?"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:message-circle",
+     "label": "line 1",
+     "title": "Got your request, it's Mark.",
+     "w": 680
+    },
+    {
+     "type": "card",
+     "icon": "lucide:map-pin",
+     "label": "line 2",
+     "title": "What's the address?",
+     "w": 620,
+     "at": "word:two."
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Do that before you buy another Facebook _lead_."
+   ],
+   "hero": {
+    "type": "stamp",
+    "text": "THEN BUY LEADS",
+    "rot": -5
+   }
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_, and fix this first."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "CHECKLIST"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "label": "one-page checklist",
+     "title": "The 2-line reply checklist",
+     "w": 680,
+     "at": "word:fix"
+    }
+   ]
+  }
+ ],
+ "caption_y": 260
+}

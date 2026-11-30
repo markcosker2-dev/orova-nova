@@ -1,30 +1,169 @@
 {
- "name": "reel_08",
  "format": "9:16",
- "theme": "night",
  "character": "none",
- "colors": {"accent": "#2bd47e"},
- "voice": {"name": "am_michael", "speed": 1.05},
- "music": {"style": "soft"},
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
  "max_hold": 2.6,
+ "caption_y": 260,
+ "theme": "night",
+ "colors": {
+  "accent": "#2bd47e"
+ },
+ "name": "reel_08",
  "beats": [
-  {"lines": ["It's eight forty at night, and a new _quote_ request comes in."],
+  {
+   "lines": [
+    "Stop calling them bad leads. Check your reply time _first_."
+   ],
    "shots": [
-    {"type": "clock", "text": "8:40 PM", "sub": "new quote request"},
-    {"type": "card", "icon": "fluent-emoji-flat:mobile-phone", "title": "New enquiry", "text": "furnace replacement", "w": 600, "at": "word:quote"}]},
-  {"lines": ["You're at dinner, or still finishing a _job_."],
-   "hero": {"type": "card", "icon": "fluent-emoji-flat:hammer-and-wrench", "title": "Still on site", "w": 600}},
-  {"lines": ["By morning, that homeowner may have messaged two _other_ shops."],
+    {
+     "type": "stamp",
+     "text": "BAD LEADS?",
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "CHECK REPLY TIME"
+     ],
+     "red": true,
+     "at": "word:Check"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Because in your numbers, a slow lead and a bad lead look _identical_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:bar-chart-3",
+    "title": "Same in your numbers",
+    "w": 640
+   }
+  },
+  {
+   "lines": [
+    "A furnace lead you answered at 9 the next morning didn't book. Into the spreadsheet it goes: _bad_ lead."
+   ],
    "shots": [
-    {"type": "row", "tiles": [{"icon": "fluent-emoji-flat:house", "label": "Shop A"}, {"icon": "fluent-emoji-flat:house", "label": "Shop B"}, {"icon": "fluent-emoji-flat:house", "label": "You"}]}]},
-  {"lines": ["That's not a marketing problem. It's a _follow-up_ problem."],
-   "hero": {"type": "stamp", "text": "FOLLOW-UP", "rot": -4}},
-  {"lines": ["And it's fixable: a fast, polite first reply that asks one useful _question_."],
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:mobile-phone",
+     "title": "Answered next morning",
+     "w": 620
+    },
+    {
+     "type": "stamp",
+     "text": "BAD LEAD?",
+     "rot": -4,
+     "at": "word:bad"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Was it bad? You never found _out_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "YOU NEVER",
+     "FOUND OUT"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "Here's the _test_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:search",
+    "title": "Here's the test",
+    "w": 620
+   }
+  },
+  {
+   "lines": [
+    "Take your last _10_ Facebook leads. Next to each one, write how long it waited for a reply."
+   ],
    "shots": [
-    {"type": "list", "title": "A good first reply", "items": ["Got it, thanks", "One useful question", "Sent fast"], "w": 680}]},
-  {"lines": ["How long does a new lead wait at your shop?", "Tell us in the _comments_."],
+    {
+     "type": "list",
+     "title": "Last 10 leads",
+     "items": [
+      "Time it came in",
+      "Time you replied",
+      "Booked?"
+     ],
+     "w": 640
+    }
+   ]
+  },
+  {
+   "lines": [
+    "If the slow ones never booked, start with your replies, and let the Facebook ads wait a _week_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "REPLIES FIRST.",
+     "ADS CAN WAIT."
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "One list. Ten _rows_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:wrench",
+    "title": "One list. Ten rows.",
+    "w": 560
+   }
+  },
+  {
+   "lines": [
+    "Faster first replies. Then, maybe, more _ads_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:timer",
+    "title": "Reply first. Ads second.",
+    "w": 660
+   }
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_, and check your reply time first."
+   ],
    "shots": [
-    {"type": "card", "icon": "lucide:timer", "title": "Your reply time?", "w": 640},
-    {"type": "sticker", "lines": ["COMMENT"], "red": true, "at": "word:comments"}]}
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "CHECKLIST"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "title": "The 2-line reply checklist",
+     "w": 680,
+     "label": "one-page checklist",
+     "at": "word:and"
+    }
+   ]
+  }
  ]
 }

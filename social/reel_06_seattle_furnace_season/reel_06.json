@@ -1,35 +1,182 @@
 {
- "name": "reel_06",
  "format": "9:16",
- "theme": "night",
  "character": "none",
- "colors": {"accent": "#2bd47e"},
- "voice": {"name": "am_michael", "speed": 1.05},
- "music": {"style": "soft"},
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
  "max_hold": 2.6,
+ "caption_y": 260,
+ "theme": "night",
+ "colors": {
+  "accent": "#2bd47e"
+ },
+ "name": "reel_06",
  "beats": [
-  {"lines": ["Seattle issued over two thousand _furnace_ permits in ninety days."],
+  {
+   "lines": [
+    "Don't miss this: 2,029 Seattle furnace _permits_ in 90 days."
+   ],
    "shots": [
-    {"type": "num", "value": 2029, "label": "residential furnace permits", "count": 1.6},
-    {"type": "sticker", "lines": ["90 DAYS"], "at": "word:ninety"}]},
-  {"lines": ["Plus fourteen hundred more for refrigeration, which includes _heat_ pumps."],
+    {
+     "type": "num",
+     "value": 2029,
+     "label": "Seattle furnace permits",
+     "count": 1.4
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "90 DAYS"
+     ],
+     "red": true,
+     "at": "word:90"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Every one started with a homeowner asking for a _quote_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "fluent-emoji-flat:house",
+    "title": "A quote request",
+    "w": 620
+   }
+  },
+  {
+   "lines": [
+    "Plus 1,450 refrigeration permits, which can include heat _pumps_."
+   ],
    "shots": [
-    {"type": "num", "value": 1450, "label": "refrigeration permits", "count": 1.4},
-    {"type": "card", "icon": "lucide:thermometer-snowflake", "title": "Heat pumps", "at": "word:heat"}]},
-  {"lines": ["That's a lot of homeowners asking for _quotes_."],
-   "hero": {"type": "card", "icon": "fluent-emoji-flat:house", "label": "this season", "title": "Quote requests", "w": 640}},
-  {"lines": ["And plenty of them land while your crew is _on a job_."],
+    {
+     "type": "num",
+     "value": 1450,
+     "label": "refrigeration permits",
+     "count": 1.2
+    },
+    {
+     "type": "card",
+     "icon": "lucide:thermometer-snowflake",
+     "title": "Heat pumps",
+     "w": 560,
+     "at": "word:heat"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Busy season means more quotes to _answer_. Fast."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "MORE QUOTES",
+     "TO ANSWER. FAST."
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "And here's the _catch_."
+   ],
+   "hero": {
+    "type": "stamp",
+    "text": "THE CATCH",
+    "rot": -4
+   }
+  },
+  {
+   "lines": [
+    "Those requests land while your crew is in someone's _basement_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "fluent-emoji-flat:hammer-and-wrench",
+    "title": "Crew on a job",
+    "w": 600
+   }
+  },
+  {
+   "lines": [
+    "In a busy month, the visit often goes to whoever replies first, even at 7pm on a _Tuesday_."
+   ],
+   "hero": {
+    "type": "sticker",
+    "lines": [
+     "FIRST REPLY",
+     "GETS THE VISIT"
+    ],
+    "red": true
+   }
+  },
+  {
+   "lines": [
+    "So before the rush _peaks_,"
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:calendar",
+    "title": "Before the rush",
+    "w": 560
+   }
+  },
+  {
+   "lines": [
+    "pick who answers after _5pm_, and save your first two lines."
+   ],
    "shots": [
-    {"type": "card", "icon": "fluent-emoji-flat:mobile-phone", "title": "New lead", "w": 600},
-    {"type": "stamp", "text": "UNANSWERED", "rot": -6, "at": "word:job"}]},
-  {"lines": ["The shop that wins often isn't the cheapest.", "It's the _first_ one to reply."],
+    {
+     "type": "list",
+     "title": "Tonight",
+     "items": [
+      "Who answers after 5pm",
+      "Your first two lines"
+     ],
+     "w": 660
+    }
+   ]
+  },
+  {
+   "lines": [
+    "That's how you get your share of the _2,029_."
+   ],
+   "hero": {
+    "type": "card",
+    "icon": "lucide:database",
+    "title": "City of Seattle open data",
+    "w": 680,
+    "label": "source",
+    "text": "Trade permits, 31 Aug - 29 Nov 2026"
+   }
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_, and don't miss this."
+   ],
    "shots": [
-    {"type": "compare", "left": {"title": "Cheapest", "text": "replies tomorrow"}, "right": {"title": "First to reply", "text": "books the visit"}, "rightAt": "word:first"}]},
-  {"lines": ["So, how fast does a new lead hear back from _you_?"],
-   "hero": {"type": "card", "icon": "lucide:timer", "title": "Your reply time?", "w": 640}},
-  {"lines": ["DM me _winter_, and I'll tell you what I'd check first."],
-   "shots": [
-    {"type": "sticker", "lines": ["DM: WINTER"], "red": true},
-    {"type": "card", "icon": "lucide:database", "label": "source", "title": "City of Seattle open data", "text": "Trade permits, 31 Aug - 29 Nov 2026", "w": 700, "at": "word:check"}]}
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "CHECKLIST"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "title": "The 2-line reply checklist",
+     "w": 680,
+     "label": "one-page checklist",
+     "at": "word:and"
+    }
+   ]
+  }
  ]
 }
