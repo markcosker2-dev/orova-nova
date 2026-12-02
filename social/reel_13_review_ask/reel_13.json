@@ -1,0 +1,240 @@
+{
+ "format": "9:16",
+ "theme": "night",
+ "character": "none",
+ "colors": {
+  "accent": "#2bd47e"
+ },
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
+ "max_hold": 2.6,
+ "caption_y": 260,
+ "caption_words": 4,
+ "_structure": "1 hook | 2 lock-in | 3 body 1 (aha 1) | 4 rehook | 5 body 2 (aha 2) | 6 rehook 2 | 7 body 3 | 8 closing | 9 CTA + lead magnet",
+ "name": "reel_13",
+ "beats": [
+  {
+   "lines": [
+    "Don't wait for reviews. Ask while they're still _smiling_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "ASK TODAY",
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "STILL SMILING"
+     ],
+     "red": true,
+     "at": "word:still"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "4pm, the job's done and they _love_ you."
+   ],
+   "shots": [
+    {
+     "type": "clock",
+     "text": "4:00 PM",
+     "sub": "job done"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "A week later the heat works, the invoice is paid, and they've moved _on_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:calendar",
+     "title": "A week later",
+     "w": 600
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "HEAT WORKS"
+     ],
+     "red": false,
+     "at": "word:heat"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "MOVED ON"
+     ],
+     "red": true,
+     "at": "word:moved"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Happy customers rarely review on their own. Nobody _asked_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:star",
+     "title": "No review",
+     "w": 560
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "NOBODY ASKED"
+     ],
+     "red": true,
+     "at": "word:Nobody"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "So ask before you leave the _driveway_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:pickup-truck",
+     "title": "Before you leave",
+     "w": 620
+    }
+   ]
+  },
+  {
+   "lines": [
+    "One text tonight, with the link right in it, because every extra tap loses you _reviews_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:message-square",
+     "title": "One text + the link",
+     "w": 660
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "LINK IN IT"
+     ],
+     "red": false,
+     "at": "word:link"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FEWER TAPS"
+     ],
+     "red": true,
+     "at": "word:every"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Here's the _line_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "THE LINE",
+     "rot": 4
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Thanks for today, Dana. If we did right by you, a 30 second Google review would mean a _lot_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:message-square",
+     "title": "Tonight",
+     "w": 700,
+     "label": "text",
+     "text": "Thanks for today, Dana. If we did right by you, a 30 second Google review would mean a lot."
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "IF WE DID RIGHT"
+     ],
+     "red": false,
+     "at": "word:did"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "30 SECONDS"
+     ],
+     "red": false,
+     "at": "word:30"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "GOOGLE REVIEW"
+     ],
+     "red": true,
+     "at": "word:Google"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Send it by _8pm_."
+   ],
+   "shots": [
+    {
+     "type": "clock",
+     "text": "8:00 PM",
+     "sub": "send by"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment TEXTS and I'll send it with two more, so you ask while they're still _smiling_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "TEXTS"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "title": "3 texts that win jobs back",
+     "w": 700,
+     "label": "one-page sheet",
+     "at": "word:send"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "STILL SMILING"
+     ],
+     "red": true,
+     "at": "word:still"
+    }
+   ]
+  }
+ ]
+}

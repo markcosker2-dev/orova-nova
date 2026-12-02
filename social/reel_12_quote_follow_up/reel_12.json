@@ -1,0 +1,258 @@
+{
+ "format": "9:16",
+ "theme": "night",
+ "character": "none",
+ "colors": {
+  "accent": "#2bd47e"
+ },
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05
+ },
+ "music": {
+  "style": "soft"
+ },
+ "max_hold": 2.6,
+ "caption_y": 260,
+ "caption_words": 4,
+ "_structure": "1 hook | 2 lock-in | 3 body 1 (aha 1) | 4 rehook | 5 body 2 (aha 2) | 6 rehook 2 | 7 body 3 | 8 closing | 9 CTA + lead magnet",
+ "name": "reel_12",
+ "beats": [
+  {
+   "lines": [
+    "Don't let a nine thousand dollar quote die over one missing _text_."
+   ],
+   "shots": [
+    {
+     "type": "num",
+     "value": 9000,
+     "prefix": "$",
+     "label": "furnace quote",
+     "count": 1.2
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "ONE MISSING",
+      "TEXT"
+     ],
+     "red": true,
+     "at": "word:missing"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "A quiet homeowner hasn't said _no_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "NOT A NO",
+     "rot": -5
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Monday, you quote a furnace swap for the Parkers. Thursday? _Nothing_."
+   ],
+   "shots": [
+    {
+     "type": "clock",
+     "text": "MONDAY",
+     "sub": "quote sent"
+    },
+    {
+     "type": "clock",
+     "text": "THURSDAY",
+     "sub": "no reply",
+     "at": "word:Thursday?"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "They probably asked two other shops, and whoever checks in first is the one they _remember_."
+   ],
+   "shots": [
+    {
+     "type": "row",
+     "tiles": [
+      {
+       "icon": "fluent-emoji-flat:house",
+       "label": "Your shop"
+      },
+      {
+       "icon": "fluent-emoji-flat:house",
+       "label": "Shop B"
+      },
+      {
+       "icon": "fluent-emoji-flat:house",
+       "label": "Shop C"
+      }
+     ]
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FIRST TO",
+      "CHECK IN"
+     ],
+     "red": true,
+     "at": "word:whoever"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "REMEMBERED"
+     ],
+     "red": false,
+     "at": "word:remember."
+    }
+   ]
+  },
+  {
+   "lines": [
+    "So here's the _text_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "THE TEXT",
+     "rot": 4
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Day 3: Hi Dana, any questions on the furnace _quote_?"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:message-square",
+     "title": "Day 3",
+     "w": 680,
+     "label": "text",
+     "text": "Hi Dana, any questions on the furnace quote?"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "DAY 3"
+     ],
+     "red": true,
+     "at": "word:questions"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Easy question. Easy _reply_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "EASY QUESTION"
+     ],
+     "red": false
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "EASY REPLY"
+     ],
+     "red": true,
+     "at": "word:Easy"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Still quiet? Send one more on day 7, asking if they want it in before the cold snap, and then _stop_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:message-square",
+     "title": "Day 7",
+     "w": 680,
+     "label": "text",
+     "text": "Want it in before the cold snap?"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "DAY 7"
+     ],
+     "red": true,
+     "at": "word:7,"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "COLD SNAP"
+     ],
+     "red": false,
+     "at": "word:cold"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "THEN STOP"
+     ],
+     "red": true,
+     "at": "word:then"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "That's _it_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "2 TEXTS"
+     ],
+     "red": false
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment TEXTS and I'll send all three, so no quote dies _quiet_ again."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "TEXTS"
+     ],
+     "red": true
+    },
+    {
+     "type": "card",
+     "icon": "lucide:file-check",
+     "title": "3 texts that win jobs back",
+     "w": 700,
+     "label": "one-page sheet",
+     "at": "word:send"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "ONE MISSING",
+      "TEXT"
+     ],
+     "red": true,
+     "at": "word:quiet"
+    }
+   ]
+  }
+ ]
+}
