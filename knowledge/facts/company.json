@@ -21,6 +21,36 @@
       "ad_spend_paid_by": "client, directly to Meta",
       "after_term": "month to month at the same fee",
       "target": "residential HVAC replacement shops (Seattle first), then roofers already running Meta ads"
+    },
+    "never_miss_a_job": {
+      "_doc": "Owner-set 2026-12-02 (ADR-0026): Line 2, sold separately from the Meta lead offer. Delivered with Anthropic's Small Business plugin running in the client's own Claude account; it drafts, and the owner approves every send. No guarantee. Phone answering and missed-call texting are NOT included until a phone tool is approved and funded. Mark quotes it; Nova never does.",
+      "starter": {
+        "setup_usd": 497,
+        "monthly_usd": 297,
+        "includes": "every web form, email and Facebook enquiry answered with a drafted reply the owner approves (speed-to-lead), plus review replies"
+      },
+      "growth": {
+        "setup_usd": 997,
+        "monthly_usd": 597,
+        "includes": "Starter, plus quote follow-up, review requests to finished jobs and CRM kept up to date"
+      },
+      "pro": {
+        "setup_usd": 1497,
+        "monthly_usd": 997,
+        "includes": "Growth, plus weekly social posts and a monthly business report"
+      },
+      "founding_offer": {
+        "plan": "growth",
+        "setup_usd": 0,
+        "monthly_usd": 397,
+        "months": 3,
+        "slots": 3,
+        "in_return": "a testimonial and case-study permission, only if results are real",
+        "after_term": "Growth at the standard price, month to month"
+      },
+      "client_pays": "their own Claude subscription and any tools they choose to connect",
+      "guarantee": "none",
+      "target": "Seattle home-service shops NOT running Meta ads (shops running ads get the Line 1 offer), HVAC first"
     }
   },
   "packages": [
