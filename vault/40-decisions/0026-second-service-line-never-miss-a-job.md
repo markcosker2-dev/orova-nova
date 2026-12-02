@@ -41,7 +41,7 @@ A client can buy either line or both. Each line has its own offer, its own prosp
 
   | Plan | Setup | Monthly | Includes |
   |---|---|---|---|
-  | Starter | $497 | $297 | Every web form, email and Facebook enquiry gets a drafted reply the owner approves; review replies |
+  | Starter | $497 | $297 | Every web form and email enquiry (incl. Facebook lead alerts that arrive by email) gets a drafted reply the owner approves; review replies |
   | Growth | $997 | $597 | Starter, plus quote follow-up, review requests to finished jobs and an up-to-date CRM |
   | Pro | $1,497 | $997 | Growth, plus weekly social posts and a monthly business report |
 
