@@ -57,7 +57,7 @@ This is new. I'm setting it up with the first 3 Seattle shops now, at a founding
 
 ### Next step
 
-Reply to my message, or fill in [TALLY FORM LINK], and we'll find 15 minutes. If it's not a fit, just say so.
+Reply to my message, or fill in https://tally.so/r/LDW0el, and we'll find 15 minutes. If it's not a fit, just say so.
 
 **Mark, OROVA** · [BUSINESS EMAIL] · [POSTAL ADDRESS, required before anything is sent at scale]
 To stop hearing from me, reply "stop" and I won't contact you again.

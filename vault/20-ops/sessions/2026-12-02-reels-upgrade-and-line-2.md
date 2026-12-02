@@ -111,7 +111,7 @@ Follows [[2026-11-30-social-launch]].
 - **Blocked or Mark-only:**
   - **Profile text:** no tool can edit LinkedIn, IG or FB profile text.
   - **Facebook Page post audit:** the Composio token is a user token, but the Page feed needs a Page token.
-  - **Tally publish:** needs the `tally_mcp` connection, a link Mark clicks. Also, the form ID in the notes (`lar8Wp`) isn't in the Tally account's list; the account shows only an older "Builder Pipeline Enquiry" draft.
+  - **Tally: done once Mark connected `tally_mcp`.** The 30 Nov form (`lar8Wp`) was never in the account, so a new one was built for both service lines and **published: https://tally.so/r/LDW0el**. It asks for name, business, area, trade, what would help most, and email, plus an explicit opt-in to be contacted; there's no phone field. Linked from [[11-never-miss-a-job-offer]].
   - **Sender email and postal address:** only Mark can choose these.
   - **DM sending:** Mark sends by hand.
   - **Running the plugin on OROVA's own inbox:** this happens in Mark's Claude app.
