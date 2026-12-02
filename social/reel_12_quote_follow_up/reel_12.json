@@ -24,11 +24,9 @@
    ],
    "shots": [
     {
-     "type": "num",
-     "value": 9000,
-     "prefix": "$",
-     "label": "furnace quote",
-     "count": 1.2
+     "type": "stamp",
+     "text": "$9,000 QUOTE",
+     "rot": -6
     },
     {
      "type": "sticker",
