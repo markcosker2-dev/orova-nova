@@ -19,7 +19,7 @@ tags: [brain, active, session-start]
 - Publishing rule: IG/FB through Metricool, LinkedIn through Composio, and Mark approves every post.
 - The old Make IG publisher is off.
 - Seattle HVAC DM batch 1: warm-up first, then Mark sends by hand from 2 Dec.
-- See [[2026-11-30-social-launch]].
+- See [[2026-11-30-social-launch]] and [[2026-12-02-reels-upgrade-and-line-2]] (Reels re-rendered with the retention upgrades and swapped into Metricool on 30 Nov; DM batch 1 refreshed; DMs from 3 Dec).
 
 **Live-verified 28 Nov 2026 06:23 UTC:** `/health` Operational, build `9a805746ffb0`, db ok, memory ok. Live since 26–28 Nov: CSV imports default to Research Hold; the web stack is upgraded (17 known vulns → 0); the startup pool deadlock is fixed; the Drive backup now also runs on shutdown, so a deploy no longer loses recent writes. No PRs and no issues are open. The dashboard key was rotated (owner); the Render API key is kept for now (owner choice).
 **Lead/Sheet facts below were verified 26 Nov; anything else dated Oct is stale.** Recheck before repeating as current:
@@ -41,7 +41,7 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 | Render deploy | `9a805746ffb0` Operational; web stack fastapi 0.165 / starlette 1.10, 0 known vulns | **28 Nov 2026** |
 | Lead Sheet | "OROVA CRM"/Leads complete: 446 rows ⊇ all 384 DB leads | **26 Nov 2026** |
 | Outreach | Nova automation paused (no automated sends, calls or AgentMail). Manual DMs by Mark from 2 Dec; social posts owner-approved via Metricool/Composio | owner order, **30 Nov 2026** |
-| Social | 6 Reels scheduled (IG + FB, Metricool) 2–14 Dec; LinkedIn: 2 posts live, profile fix in progress (English version showed an old-job headline) | **30 Nov 2026** |
+| Social | 6 upgraded Reels Pending in Metricool (IG + FB), first one 2 Dec 23:00 UTC+8; LinkedIn: 3 posts live (3rd on 2 Dec), headline fixed, photo still missing; Reels not on LinkedIn (not connected in Metricool) | **2 Dec 2026** |
 | Nova Telegram | Truthfulness/`/status`/`/focus` fixes merged in #201/#202 | code only |
 | Telegram bot identity | Bio spam replaced (owner-reported); name/botpic and token rotation pending | 26 Nov 2026 |
 | Drive backup | 3h cadence + after each lead save + **on shutdown (proven live 28 Nov 06:17:54 UTC)** | **28 Nov 2026** |
