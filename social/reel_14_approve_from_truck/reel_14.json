@@ -1,0 +1,258 @@
+{
+ "format": "9:16",
+ "theme": "night",
+ "character": "none",
+ "colors": {
+  "accent": "#2bd47e"
+ },
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.05,
+  "say": {
+   "7am": "seven A M",
+   "9:12pm": "nine twelve P M",
+   "Ballard": "Balerd",
+   "enquiry": "inquiry"
+  }
+ },
+ "music": {
+  "style": "soft"
+ },
+ "max_hold": 2.6,
+ "caption_y": 260,
+ "caption_words": 4,
+ "_structure": "1 hook | 2 lock-in | 3 body 1 (aha 1) | 4 rehook | 5 body 2 (aha 2) | 6 rehook 2 | 7 body 3 | 8 closing | 9 CTA + lead magnet",
+ "name": "reel_14",
+ "beats": [
+  {
+   "lines": [
+    "Don't type replies from the truck. _Approve_ them."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:pickup-truck",
+     "title": "Typing from the truck",
+     "w": 660
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "APPROVE THEM"
+     ],
+     "red": true,
+     "at": "word:Approve"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "9:12pm. A homeowner in Ballard asks for a furnace _quote_."
+   ],
+   "shots": [
+    {
+     "type": "clock",
+     "text": "9:12 PM",
+     "sub": "new quote request"
+    },
+    {
+     "type": "card",
+     "icon": "fluent-emoji-flat:house",
+     "title": "Ballard",
+     "w": 520,
+     "at": "word:Ballard"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "You're wiped, and the phone's still in the _truck_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:phone-off",
+     "title": "Phone in the truck",
+     "w": 620
+    }
+   ]
+  },
+  {
+   "lines": [
+    "By 7am, another shop might have called _back_."
+   ],
+   "shots": [
+    {
+     "type": "clock",
+     "text": "7:00 AM",
+     "sub": "other shop calls"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "TOO LATE?"
+     ],
+     "red": true,
+     "at": "word:called"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Here's what I'm _building_ for shops."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "WHAT I'M BUILDING",
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "lines": [
+    "The enquiry lands, and a reply gets drafted in your words, offering Tuesday at 8 or Wednesday at 2, straight from your _calendar_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:inbox",
+     "title": "Enquiry lands",
+     "w": 560
+    },
+    {
+     "type": "card",
+     "icon": "lucide:pen-line",
+     "title": "Reply drafted in your words",
+     "w": 680,
+     "at": "word:drafted"
+    },
+    {
+     "type": "list",
+     "title": "Offers",
+     "items": [
+      "Tue 8:00 AM",
+      "Wed 2:00 PM"
+     ],
+     "w": 560,
+     "at": "word:Tuesday"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FROM YOUR CALENDAR"
+     ],
+     "red": true,
+     "at": "word:straight"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Read it. Tap send. Twenty _seconds_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "TAP SEND"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "20 SECONDS"
+     ],
+     "red": false,
+     "at": "word:Twenty"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Nothing goes out without _you_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "YOU APPROVE",
+     "rot": 4
+    }
+   ]
+  },
+  {
+   "lines": [
+    "It covers web forms and email, then chases Monday's quotes and asks Friday's jobs for _reviews_."
+   ],
+   "shots": [
+    {
+     "type": "list",
+     "title": "It also",
+     "items": [
+      "Web forms + email",
+      "Chases open quotes",
+      "Asks for reviews"
+     ],
+     "w": 640
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "CHASES QUOTES"
+     ],
+     "red": true,
+     "at": "word:chases"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "FRIDAY'S JOBS"
+     ],
+     "red": false,
+     "at": "word:Friday's"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "ASKS FOR",
+      "REVIEWS"
+     ],
+     "red": false,
+     "at": "word:for"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment SETUP and I'll show you how to approve replies from the _truck_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "SETUP"
+     ],
+     "red": true
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "SEE HOW"
+     ],
+     "red": false,
+     "at": "word:show"
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "APPROVE THEM"
+     ],
+     "red": true,
+     "at": "word:truck."
+    }
+   ]
+  }
+ ]
+}
