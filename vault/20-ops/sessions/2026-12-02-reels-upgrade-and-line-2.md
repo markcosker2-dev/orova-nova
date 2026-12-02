@@ -96,3 +96,23 @@ Follows [[2026-11-30-social-launch]].
 - [ ] Claude: draft new LinkedIn About + offer-page text covering both service lines (Mark approves).
 - [ ] Claude: build a Line 2 offer page and a list of Seattle HVAC shops not running Meta ads (licence/permit sources, not Google Maps), then Line 2 DMs (Mark approves each).
 - [ ] Claude: DM batch 2 for Line 1 (Seattle plumbing or electrical); Reels after 14 Dec.
+
+## Later on 2 Dec ("do all of it")
+
+- **Scheduled (Mark approved):** Reels 12–14, the Never-Miss-A-Job set, on IG + FB for 16, 18 and 21 Dec. LinkedIn post 4, "What OROVA is now", is live (`urn:li:share:7533847621304557568`). The new lead magnet is `social/lead_magnet/OROVA_3_texts_that_win_jobs_back.pdf`, for anyone who comments TEXTS.
+- **Line 2 offer page:** [[11-never-miss-a-job-offer]]. It has no prices; Mark quotes on the call.
+- **Scope correction:** the Small Business plugin reads web forms and email, not Facebook Messenger. Facebook lead alerts are covered only when they arrive by email. Fixed in `knowledge/` and ADR-0026.
+- **Client cost:** each client needs Claude Pro, about $20/mo per Anthropic's support page (checked 2 Dec).
+- **Lists (outside git, prospect data), from Seattle trade permits for the last 90 days plus an active WA L&I licence:**
+  - List A, leads batch 2: 8 HVAC shops with 15–49 permits.
+  - List B, Never-Miss-A-Job: 8 smaller HVAC shops with 2–4 permits.
+  - DMs are drafted. Mark checks the Meta Ad Library by hand to route each shop to the right list.
+  - **Plumbing and electrical aren't reachable** from this environment: Seattle's electrical data sits behind a blocked catalog host, and the L&I register lists almost none.
+- **Blocked or Mark-only:**
+  - **Profile text:** no tool can edit LinkedIn, IG or FB profile text.
+  - **Facebook Page post audit:** the Composio token is a user token, but the Page feed needs a Page token.
+  - **Tally publish:** needs the `tally_mcp` connection, a link Mark clicks. Also, the form ID in the notes (`lar8Wp`) isn't in the Tally account's list; the account shows only an older "Builder Pipeline Enquiry" draft.
+  - **Sender email and postal address:** only Mark can choose these.
+  - **DM sending:** Mark sends by hand.
+  - **Running the plugin on OROVA's own inbox:** this happens in Mark's Claude app.
+- **Check-ins set:** 3 Dec (did Reel 11 publish?) and 5 Dec (first Metricool numbers).
