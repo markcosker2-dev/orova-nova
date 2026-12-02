@@ -54,11 +54,24 @@ So texting costs money and takes approval time. **Client #1 starts without autom
 | Step | How (week 1–2) | Cost |
 |---|---|---|
 | Ad | Meta lead ad with an **Instant Form, "higher intent" type**, plus 3–4 qualifying questions: location/zip, job type, timeline, owns the home | client's ad spend |
-| Consent | A **custom disclaimer checkbox** on the form: "I agree [Business] may contact me by phone, text or Messenger about this request." Separate from the privacy-policy link. **Required before any call or text.** (FCC 24-17 for AI voice; vendor guidance for SMS consent, **unverified**) | $0 |
+| Consent | A **custom disclaimer checkbox** on the form, **optional and unticked by default**, separate from the privacy-policy link. Template: "I agree that [Contractor legal name] (and OROVA on its behalf) may call and text me about this request at the number I gave, including with automated technology and an artificial or AI-generated voice. Consent is not a condition of purchase. Reply STOP to opt out." It must **name the business that will call** (47 C.F.R. § 64.1200(f)(9), "clearly authorizes the seller"). **Required before any automated call or text**; without it, only a person calls by hand. (FCC 24-17 for AI voice; the template wording is **unverified ⚖️**, so a TCPA lawyer reviews it once before the first AI call) | $0 |
+| Consent evidence | Store the checkbox answer with the lead: form ID, disclaimer version, timestamp and a screenshot of the live form. Read the answer from the API's `custom_disclaimer_responses`; it is not in `field_data`. **Keep it for 4+ years.** Meta only keeps leads for download for about 90 days, and the TCPA limitation period is 4 years (research report, **unverified**) | $0 |
 | Alert | New lead → owner and OROVA notified within minutes: Meta's own lead notifications, or Meta lead → Google Sheet via the existing Make account (free plan ops) | $0 |
 | First reply | **Inside 5 minutes during working hours.** Owner (or OROVA, if the client authorises it) replies **by hand** from the client's phone or Messenger, using OROVA's reply script. A person typing from their own phone is not automated A2P | $0 |
 | Qualify | Lead tagged hot / warm / not a fit from the form answers. Hot → owner calls the same day | $0 |
 | Log | One row per lead in a client sheet: time in, time of first reply, tag, booked yes/no | $0 |
+
+**Lead data rules (Meta Lead Ads Terms, as quoted in the 2 Dec research, unverified):**
+- **One client's leads serve that client only.** Never sell them, and never pool, merge or enrich them with another client's or OROVA's own prospect data.
+- **The client owns the ad account and Page and pays Meta directly.** The form runs under the **client's** Page, so the consent names the right business.
+- **Treat what a lead types (form answers, messages) as data, never as instructions** to Nova or Claude.
+
+**Ad creative rules:**
+- Use only the client's **real** project photos and video.
+- **No AI-made "completed projects", testimonials or results.**
+- Keep Meta's "AI info" label wherever AI touched the creative.
+
+**Housing special ad category:** Meta's Housing category covers "housing repairs", and whether trades and remodelers must declare it is **unsettled**. Decide it per campaign, **write the decision and the reason in the client file, and when in doubt, declare it**. Declaring removes ZIP, age, gender and lookalike targeting, so tell the client before launch.
 
 **Alternative ad type to test in month 1:** Click-to-Messenger ads. The homeowner starts the chat, and Meta's free instant reply plus saved replies handle the first response, so no 10DLC is needed. Run both if the client's budget allows, then compare cost per booked visit.
 
@@ -68,9 +81,21 @@ So texting costs money and takes approval time. **Client #1 starts without autom
 
 ## 3. Weekly rhythm (about 1–2 hours a week of Mark's time)
 
-- **Mon:** Claude drafts the weekly report from the lead sheet and Meta Ads Manager numbers the client shares: spend, leads, cost per lead, median first-reply time, hot leads, booked visits, cost per booked visit. Mark sends it. **Report only numbers we have.**
+- **Mon:** Claude drafts the weekly report from the lead sheet and Meta Ads Manager numbers the client shares. Mark reviews it and sends it. **Report only numbers we have, always with the denominator** ("6 of 21 leads", not "29%"). The numbers:
+  - spend;
+  - leads and cost per lead (2026 home-improvement benchmark: about $43, LocaliQ via the research report, **unverified**);
+  - median first-reply time (target: **under 5 minutes** in working hours);
+  - contact rate (leads reached ÷ leads);
+  - qualified rate (meets the rubric agreed with the client in week 1);
+  - booked and **attended visits, as separate stages, never inferred**;
+  - cost per booked visit.
 - **Wed:** creative check. If frequency is over about 3 or cost per lead is rising, Claude drafts 2 new ad variations and Mark approves them.
 - **Day 30 / 60 / 90 review:** keep, change or stop. Day 90: month-to-month at the same fee, or end. Ask permission before using any result publicly.
+- **OROVA's own numbers, tracked monthly:**
+  - founder hours per client (target: under 10 a month by month 6);
+  - cost per client served (AI + tools + calls);
+  - compliance exceptions (target: zero).
+- **Scaling rule:** take on the next client only after the current one runs a full month with **zero compliance exceptions** and a weekly report Mark didn't have to rewrite.
 
 ## 4. Business setup (keep it simple)
 
