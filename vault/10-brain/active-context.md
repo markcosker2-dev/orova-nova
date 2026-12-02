@@ -7,13 +7,15 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-11-30
+# 🧭 Active Context — updated 2026-12-02
 
 **Mode (30 Nov): owner-approved social posts are live, and manual DMs start 2 Dec.** Nova's automated outreach stays PAUSED (no automated sends, calls or AgentMail cold email). Leads stay stored, researched and held. Nothing else is sent, called, posted, deployed or spent without fresh owner approval. Budget is **$0** until the first paying client.
 
-**Social (29–30 Nov, Mark approved each):**
+**Two service lines (2 Dec, Mark, [[0026-second-service-line-never-miss-a-job]]):** Line 1 is Meta leads + fast follow-up ([[0025-founding-client-offer]]). Line 2, "Never-Miss-A-Job", is sold separately: every enquiry answered fast, quote follow-up and reviews, delivered with Anthropic's Small Business plugin in the client's own Claude account (it drafts, the owner approves). Plans $297/$597/$997 a month plus setup; founding offer Growth at $397/mo for 3 months; no guarantee; no phone answering or missed-call texts yet. Target: Seattle shops not running Meta ads. Prices live in `knowledge/` (`pricing.never_miss_a_job`); only Mark quotes them.
+
+**Social (29 Nov–2 Dec, Mark approved each):**
 - 6 Reels scheduled on IG + FB via Metricool for 2–14 Dec.
-- LinkedIn banner, profile copy and 2 posts are live via Composio.
+- LinkedIn banner, profile copy and 3 posts are live via Composio (3rd: the reply-time test, 2 Dec).
 - Publishing rule: IG/FB through Metricool, LinkedIn through Composio, and Mark approves every post.
 - The old Make IG publisher is off.
 - Seattle HVAC DM batch 1: warm-up first, then Mark sends by hand from 2 Dec.
@@ -59,7 +61,7 @@ Work moved from Codex to **Claude Code**. `CLAUDE.md` is now the single agent en
 
 ## Business, in one paragraph
 
-OROVA sells Meta lead generation, plus consent-based AI lead qualification and booking, to service businesses. ICP (from 29 Nov, [[0024-icp-widens-to-residential-trades]]): West Coast residential contractors in plumbing, electrical, roofing, HVAC and general contracting (incl. custom builders/remodelers), tested one trade × metro at a time. Med spas are excluded ([[0015-med-spas-are-not-and-never-were-the-icp]]). OROVA has no paying client, no case studies and no business-domain email. Never invent results, offers, prices, trials, urgency or consent. The unsupported "47 qualified calls in 21 days" claim stays retracted.
+OROVA sells to service businesses through two separate service lines ([[0026-second-service-line-never-miss-a-job]]): (1) Meta lead generation plus consent-based AI lead qualification and booking; (2) "Never-Miss-A-Job", for fast replies to every enquiry, quote follow-up and reviews, run on Anthropic's Small Business plugin. ICP (from 29 Nov, [[0024-icp-widens-to-residential-trades]]): West Coast residential contractors in plumbing, electrical, roofing, HVAC and general contracting (incl. custom builders/remodelers), tested one trade × metro at a time. Med spas are excluded ([[0015-med-spas-are-not-and-never-were-the-icp]]). OROVA has no paying client, no case studies and no business-domain email. Never invent results, offers, prices, trials, urgency or consent. The unsupported "47 qualified calls in 21 days" claim stays retracted.
 
 ## Approved first-conversation path (when outreach is released)
 
