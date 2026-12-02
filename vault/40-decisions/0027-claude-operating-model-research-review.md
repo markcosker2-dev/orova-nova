@@ -52,7 +52,8 @@ Its legal and pricing claims (FCC rule numbers, case law, Meta terms, Claude pla
 8. **Scaling rule:** take the next client only after a full month with zero compliance exceptions.
 
 **Deferred (each needs Mark's yes; revisit at client #1 or #2):**
-- **Claude Max ($100/mo) and capped API workspaces.** This is spend and credential work, and the budget is $0 until the first paying client. Nova already routes LLM calls through free tiers. When the first client pays, create named Console workspaces with hard monthly caps, one key per integration.
+- **Claude Max ($100/mo): not now. Mark decided on 2 Dec to stay on Claude Pro ($20/mo).** Work is paced to Pro's usage limits: batch requests, keep sessions focused, and don't start long multi-agent runs. Revisit only if Pro's limits block client delivery.
+- **Capped API workspaces.** This is spend and credential work, and the budget is $0 until the first paying client. Nova already routes LLM calls through free tiers. When the first client pays, create named Console workspaces with hard monthly caps, one key per integration.
 - **Eval suite** (LLM-judge checks: disclosure said, opt-out honoured, no price promises). It needs 30–50 real anonymised transcripts or leads first.
 - **"OROVA OS" plugin** (skills, subagents and hooks packaged per client). Useful at client #2, premature at zero.
 - **Agent SDK or Managed Agents for Nova's triage**, and **Batch API** reporting: only once the volume makes Make.com brittle or costly.
