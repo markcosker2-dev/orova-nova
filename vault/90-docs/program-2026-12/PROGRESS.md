@@ -17,7 +17,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 3 Dec: Phase 1, slice 2. **Global kill switch** built, with 12 new tests (**1,852 passed, 1 skipped**). Code PR open; it waits for Mark's OK before merging, since merging deploys.
 
 - 3 Dec: **kill switch live-verified in production** (build 6d816c2).
-- 3 Dec: Phase 4. Research report plus [[META_ADS_PLAYBOOK]] written. Still to do in Phase 4: the draft-only ads skill and the client ad-account onboarding checklist (extending doc 09).
+- 3 Dec: Phase 4. Research report plus [[META_ADS_PLAYBOOK]] written. Still to do in Phase 4: the draft-only ads skill. Client ad-account checklist **done** (doc 09 §1.5).
 
 ## In progress
 - Phase 1, slice 4: `scripts/setup.sh` and the `run_dry.sh` dry-run harness.

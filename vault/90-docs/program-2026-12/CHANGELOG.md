@@ -24,3 +24,4 @@ Each entry records what changed, the evidence it works, and its status (local/te
 - **Review fix:** the AgentMail kill-switch check now runs before the provider-policy gate (Kilo review). It was unreachable, though no send was possible. New test; suite 1,853 passed.
 - **Research (Phases 4 and 5):** 5 sourced research tracks plus the report [[Meta ads and outreach research]]. Status: committed.
 - **[[META_ADS_PLAYBOOK]]**: account structure, naming, creative testing, weekly checklist, kill and scale rules K1–K5 / S1–S2, report template, compliance gates and measurement, all tied to the research table of rules. Status: committed.
+- **Day-1 ad-account checklist** added to [[09-first-client-delivery]] §1.5; the Housing check is updated with the research. Status: committed.
