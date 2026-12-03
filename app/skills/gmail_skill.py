@@ -194,6 +194,9 @@ def create_message(sender, to, subject, message_text):
 
 def send_email(to_email: str, subject: str, body: str):
     """Send an email using Gmail API"""
+    from app.core.hardening import kill_switch_engaged
+    if kill_switch_engaged():
+        return {"success": False, "error": "Kill switch engaged: all email sends are stopped."}
     service, error = get_gmail_service()
     if error:
         return {"success": False, "error": error}

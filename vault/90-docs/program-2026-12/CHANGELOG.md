@@ -1,0 +1,23 @@
+---
+name: program-2026-12-changelog
+description: Changelog for the 3 Dec 2026 autonomy program, one entry per verified change
+type: doc
+created: 2026-12-03
+status: active
+---
+
+# Changelog: OROVA autonomy program
+
+Each entry records what changed, the evidence it works, and its status (local/tested → committed → merged → deployed → live-verified).
+
+## 2026-12-03
+- **Program docs created:** PLAN, PROGRESS and this changelog. Status: committed.
+- **Architecture map** written from the code ([[ARCHITECTURE]]). Status: committed.
+- **Global kill switch:**
+  - `kill_switch_engaged()` and `set_kill_switch()` in `app/core/hardening.py`: env `OROVA_KILL_SWITCH` or the runtime flag, failing closed on a read error;
+  - wired into `_safe_job` (the backup lane is exempt), `trigger_retell_call`, AgentMail `send_outreach` and Gmail `send_email`;
+  - `.env.example` documents it;
+  - **evidence:** `tests/test_kill_switch.py` (12 passed), full suite 1,852 passed / 1 skipped, ruff gate and secrets check clean;
+  - one regression test is now isolated from the kill switch so it still covers the $0 guard's own containment.
+
+  Status: committed, **not merged** (deploy needs Mark's OK).
