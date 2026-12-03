@@ -1419,6 +1419,13 @@ def _safe_job(job_fn):
     the exception here keeps the lane on its normal cadence instead.
     """
     try:
+        # Global kill switch: only the backup lane keeps running, so data
+        # stays protected while every outward action stops.
+        if job_fn is not cloud_backup_job:
+            from app.core.hardening import kill_switch_engaged
+            if kill_switch_engaged():
+                logger.warning(f"[KILL] {job_fn.__name__} skipped: kill switch engaged")
+                return
         if zero_budget_mode() and job_fn in (
             fast_lane_job, cold_escalation_job, phone_first_job,
             self_improvement_job, sequence_drip_job, health_check_job,

@@ -313,7 +313,10 @@ async def send_outreach(
                          "Use a researched, individual permitted channel; AgentMail is for verified inbound replies."}
 
     # A funded workflow must still respect the independent $0 operating gate.
-    from app.core.hardening import zero_budget_mode
+    from app.core.hardening import kill_switch_engaged, zero_budget_mode
+    if kill_switch_engaged():
+        return {"status": "blocked", "skipped": True,
+                "error": "Kill switch engaged: all outreach is stopped."}
     if zero_budget_mode():
         return {"status": "blocked", "skipped": True,
                 "error": "$0 mode: automated outreach is disabled. Prepare a contact card with /contact ID."}

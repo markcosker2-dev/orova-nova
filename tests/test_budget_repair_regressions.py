@@ -122,7 +122,11 @@ def test_reply_monitor_does_not_classify_quoted_footer_as_recipient_optout():
 def test_zero_budget_scheduler_contains_guard_failure(caplog):
     from app import worker
     job = MagicMock(__name__="slow_lane_job")
+    # Isolate the $0 guard's own containment. The kill switch also fails closed
+    # on this DB error (covered in tests/test_kill_switch.py), which would
+    # otherwise skip the job before this guard is reached.
     with patch.object(worker, "slow_lane_job", job), \
+         patch("app.core.hardening.kill_switch_engaged", return_value=False), \
          patch.object(DatabaseManager, "connection", side_effect=RuntimeError("database unavailable")):
         worker._safe_job(job)
     job.assert_not_called()

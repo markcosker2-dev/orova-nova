@@ -23,7 +23,10 @@ async def trigger_retell_call(phone: str, context: Dict[str, str]) -> Dict[str, 
     Trigger a Retell AI cold call. Gracefully skips if no API key is configured.
     Returns {"success": True/False, "call_id"/"error", "skipped": bool}
     """
-    from app.core.hardening import zero_budget_mode
+    from app.core.hardening import kill_switch_engaged, zero_budget_mode
+    if kill_switch_engaged():
+        return {"success": False, "skipped": True,
+                "error": "Kill switch engaged: all calls are stopped."}
     if zero_budget_mode():
         return {"success": False, "skipped": True,
                 "error": "$0 mode: paid calls are disabled, including approved calls."}

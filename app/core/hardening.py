@@ -20,6 +20,56 @@ def zero_budget_mode() -> bool:
     return os.getenv("ZERO_BUDGET_MODE", "1").strip() != "0"
 
 
+_KILL_ENV = "OROVA_KILL_SWITCH"
+_KILL_STATE_KEY = "kill_switch"
+_TRUTHY = {"1", "true", "yes", "on"}
+
+
+def kill_switch_engaged() -> bool:
+    """One global stop for every outward action (program 2026-12, Phase 1).
+
+    Engaged when the OROVA_KILL_SWITCH env var is truthy (survives restarts,
+    set in Render) OR the runtime flag `kill_switch` in state_store is truthy
+    (flipped from Telegram /kill without a redeploy).
+
+    Fails CLOSED: if the runtime flag can't be read, report engaged. Every
+    caller is a send, call or lane that can wait; a silent send during a DB
+    fault is the worse outcome.
+    """
+    if os.getenv(_KILL_ENV, "").strip().lower() in _TRUTHY:
+        return True
+    try:
+        from app.core.database import DatabaseManager
+        with DatabaseManager.connection() as conn:
+            row = conn.execute(
+                "SELECT value FROM state_store WHERE key = ?", (_KILL_STATE_KEY,)
+            ).fetchone()
+    except Exception as exc:  # noqa: BLE001 - fail closed on any read error
+        logger.error(f"[KILL] Could not read kill switch, treating as ENGAGED: {exc}")
+        return True
+    if not row:
+        return False
+    value = str(row[0]).strip().strip('"').lower()
+    return value in _TRUTHY
+
+
+def set_kill_switch(engaged: bool) -> None:
+    """Flip the runtime kill switch (used by Telegram /kill and /resume).
+
+    The env var, when set, still wins: /resume can't override a kill that
+    was set in the environment.
+    """
+    from app.core.database import DatabaseManager
+    with DatabaseManager.connection() as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO state_store (key, value, updated_at) "
+            "VALUES (?, ?, CURRENT_TIMESTAMP)",
+            (_KILL_STATE_KEY, "1" if engaged else "0"),
+        )
+        conn.commit()
+    logger.warning(f"[KILL] Runtime kill switch {'ENGAGED' if engaged else 'released'}")
+
+
 def operator_chat_allowed(chat_id) -> bool:
     configured = {os.getenv(k, "").strip() for k in ("ADMIN_CHAT_ID", "PERSONAL_CHAT_ID")}
     return str(chat_id) in configured - {"", "0"}
