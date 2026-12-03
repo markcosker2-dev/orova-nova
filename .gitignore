@@ -72,6 +72,9 @@ docs/
 # keep the rest of .claude/ (caches, worktrees, local settings) ignored.
 !.claude/skills/
 !.claude/agents/
+# The outbound gate (ADR-0027) must travel with every checkout, cloud included.
+!.claude/settings.json
+!.claude/hooks/
 # The `watch` skill's runtime is third-party MIT Python (bradautomates/claude-video)
 # with no role in Nova. Vendoring it into a PUBLIC repo published someone else's
 # transcription tool and raised 7 false-positive CodeQL alerts: load_api_key()

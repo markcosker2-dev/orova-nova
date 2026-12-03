@@ -59,7 +59,10 @@ then build. Small, reversible fixes inside an approved task need no extra plan.
 
 ## Needs Mark's explicit, current approval
 
-Approval for one item does not carry over to the next.
+Approval for one item does not carry over to the next. Posts, sends, schedules,
+shares and deletes through MCP tools also hit a permission prompt from the
+outbound gate hook (`.claude/hooks/outbound_gate.py`, ADR-0027). Never work
+around it.
 
 - Any send, call, DM, email or post to a prospect or the public; releasing held
   leads (lead by lead, or through an explicitly approved campaign gate).
@@ -102,6 +105,7 @@ the newest ICP ADR in `vault/40-decisions/`.
 | `knowledge/` | canonical business facts + compiler (ADR-0005) |
 | `mission-control/` | dashboard UI served by the app |
 | `social/` | Instagram assets, caption style, drafts, lead magnet. **Every Reel follows `.claude/skills/orova-reels`** (10 hooks → 9-part Double Aha script → humanizer → 5-still QA → render → Metricool); rendering via `.claude/skills/beatreel`, hooks via `ig-reel`, de-AI via `humanizer` + `ig-human` |
+| `.claude/hooks/`, `.claude/settings.json` | the outbound gate (ADR-0027): a permission prompt before any MCP post, send, schedule or delete |
 | `.claude/skills/` | project skills (`orova-start`, `orova-experiments`, `sales-intelligence`, vendored MIT marketing skills, …) |
 | `vault/10-brain/` | operating brief, active context, strategy |
 | `vault/20-ops/sessions/` | dated session notes |

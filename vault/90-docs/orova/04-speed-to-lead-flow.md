@@ -60,6 +60,13 @@ Handoff to a human:
 - [ ] Client contract states who the caller of record is.
 - [ ] Consent text approved ⚖️.
 - [ ] A2P 10DLC registration for texting ⚖️.
-- [ ] Retell script states it's automated.
+- [ ] **Locked opening line:** the contractor's registered business name, that the caller is an AI assistant, and why it's calling. Example: "Hi, this is an AI assistant calling for [Business] about the quote request you sent today."
+- [ ] **Locked closing:** a callback number and how to opt out.
+- [ ] **Spoken opt-out detection:** "stop calling", "take me off your list", "don't call me" and similar end the call politely and write to the suppression list at once. (The 2 Dec research says an FCC revocation rule taking effect 25 Nov 2026 requires catching spoken opt-outs and honouring them within 10 business days. **Unverified ⚖️.** OROVA honours them immediately anyway.)
+- [ ] **Recording notice** at the start if calls are recorded. Washington and California require all-party consent to record.
+- [ ] Calls only within the state's allowed calling hours, in the lead's time zone.
+- [ ] **Handoff to a person** for any price, discount, scheduling exception, complaint or legal question. The agent never quotes or agrees to a price.
+- [ ] **No AI calls to cold prospects, ever.** That includes contractors OROVA is prospecting. AI calls go only to leads who ticked the seller-named consent box ([[09-first-client-delivery]]).
+- [ ] A TCPA lawyer has reviewed the consent text and the script once ⚖️.
 - [ ] Opt-out tested end to end.
 - [ ] Mark approves the campaign.
