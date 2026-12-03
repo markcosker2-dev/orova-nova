@@ -37,7 +37,22 @@ status: active
    - working hours;
    - photos of real jobs for the ads.
    - Write it up as a one-page brief, filed outside git (client data).
-4. **Housing ads check.** Check whether the client's ads fall under Meta's special ad category rules (**unverified**). If they do, targeting is limited. Set expectations before launch.
+4. **Housing ads check.** Meta's own pages disagree on whether repair and remodel ads are Housing. Financing in an ad definitely triggers the Financial category. Either one means a radius of at least 15 miles, ages 18–65+, and no ZIP targeting or exclusions. Decide per client, write it down, and declare when in doubt ([[META_ADS_PLAYBOOK]] §7). Set expectations before launch.
+5. **Day-1 ad-account checklist** (tick every box before the first ad; rules in [[META_ADS_PLAYBOOK]]):
+   - [ ] **Partner access confirmed** in OROVA's Business Portfolio: the client's ad account, Page, and dataset/Pixel are all assigned, not just the partner request.
+   - [ ] **Lead access:** OROVA can download leads. If the client's Page restricts lead access, the client grants it in Leads Access settings.
+   - [ ] **Lead Ads Terms accepted on the client's Page**, by the client.
+   - [ ] **Billing:** the client's card is on the ad account; OROVA's card is never used; spend limit set as agreed in writing.
+   - [ ] **Special Ad Category decision** recorded, with the reason.
+   - [ ] **Instant Form built:**
+     - Higher intent, OTP phone verification, and conditional logic (service ZIP, project type, timeline; the homeowner question waits on the lawyer check);
+     - an **optional** call/text consent box naming the client;
+     - a privacy-policy link naming OROVA as the agency.
+   - [ ] **Lead sheet** set up with the Meta Lead ID, campaign/ad set/ad IDs and a timestamp column per stage (Lead → Contacted → Qualified → Booked → Attended → Sold).
+   - [ ] **Test lead** sent with Meta's lead-ads testing tool. Confirm it reaches the sheet, and that the client's alert arrives within minutes.
+   - [ ] **Targets agreed in writing:** average job value, booked-to-sold rate, and the break-even cost per booked visit (used by kill rule K5).
+   - [ ] **Conversions API for CRM:** decide now, build later. It needs a client system-user token, which is **a credential, so Mark approves it**. Only worth enabling at ~200+ leads a month.
+   - [ ] **Mark's explicit yes** to launch, with the first budget.
 
 ## 2. The lead flow for client #1 ($0 to OROVA)
 
