@@ -113,3 +113,12 @@ def test_gmail_send_blocked(monkeypatch):
                         lambda: pytest.fail("must not reach Gmail"))
     res = gmail_skill.send_email("a@example.com", "s", "b")
     assert res["success"] is False and "Kill switch" in res["error"]
+
+
+def test_agentmail_outreach_blocked_by_kill_switch_first(monkeypatch):
+    from app.skills import agentmail_skill
+
+    monkeypatch.setattr(hardening, "kill_switch_engaged", lambda: True)
+    res = asyncio.run(agentmail_skill.send_outreach(
+        to="owner@example.com", subject="s", body="b"))
+    assert res["status"] == "blocked" and "Kill switch" in res["error"]

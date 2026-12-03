@@ -306,6 +306,13 @@ async def send_outreach(
         logger.warning(f"[AgentMail] Invalid email format: {to}. Skipping send.")
         return {"status": "error", "error": f"Invalid email format: {to}"}
 
+    # The global kill switch comes first, so it holds even if the provider
+    # policy below is ever relaxed.
+    from app.core.hardening import kill_switch_engaged, zero_budget_mode
+    if kill_switch_engaged():
+        return {"status": "blocked", "skipped": True,
+                "error": "Kill switch engaged: all outreach is stopped."}
+
     if not _agentmail_allows_unsolicited_outreach():
         logger.info("[AgentMail] Prospect outreach blocked by provider policy; no send or approval requested.")
         return {"status": "blocked", "skipped": True,
@@ -313,10 +320,6 @@ async def send_outreach(
                          "Use a researched, individual permitted channel; AgentMail is for verified inbound replies."}
 
     # A funded workflow must still respect the independent $0 operating gate.
-    from app.core.hardening import kill_switch_engaged, zero_budget_mode
-    if kill_switch_engaged():
-        return {"status": "blocked", "skipped": True,
-                "error": "Kill switch engaged: all outreach is stopped."}
     if zero_budget_mode():
         return {"status": "blocked", "skipped": True,
                 "error": "$0 mode: automated outreach is disabled. Prepare a contact card with /contact ID."}
