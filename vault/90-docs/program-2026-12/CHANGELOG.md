@@ -20,4 +20,7 @@ Each entry records what changed, the evidence it works, and its status (local/te
   - **evidence:** `tests/test_kill_switch.py` (12 passed), full suite 1,852 passed / 1 skipped, ruff gate and secrets check clean;
   - one regression test is now isolated from the kill switch so it still covers the $0 guard's own containment.
 
-  Status: committed, **not merged** (deploy needs Mark's OK).
+  Status: **merged (#248, approved by Mark) → deployed → live-verified 3 Dec 15:13 UTC** (`/health` build `6d816c26ca16`, Operational, db ok).
+- **Review fix:** the AgentMail kill-switch check now runs before the provider-policy gate (Kilo review). It was unreachable, though no send was possible. New test; suite 1,853 passed.
+- **Research (Phases 4 and 5):** 5 sourced research tracks plus the report [[Meta ads and outreach research]]. Status: committed.
+- **[[META_ADS_PLAYBOOK]]**: account structure, naming, creative testing, weekly checklist, kill and scale rules K1–K5 / S1–S2, report template, compliance gates and measurement, all tied to the research table of rules. Status: committed.
