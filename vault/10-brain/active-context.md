@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-02
+# 🧭 Active Context — updated 2026-12-04
+
+**4 Dec (see [[2026-12-04-deploys-cleanup-and-lead-magnets]]):** security upgrade confirmed live; call re-dial fix (#252), dry-run harness + Google Maps scrape removed (#254), Make removed (#255), ADR-0028 (#253) and reel lessons (#256) all merged and deployed. The "47 calls" post is archived. DM skill fixed and saved. First 5-DM Seattle HVAC pack ready (project files, not git). Missed-leads calculator (LEAK) is draft PR #257. **Rule: every deploy needs Mark's own OK plus a fresh Drive backup checked first.** Open: TCPA lawyer review, LEAK reel render, calculator link, Lists A/B.
 
 **Mode (30 Nov): owner-approved social posts are live, and manual DMs start 2 Dec.** Nova's automated outreach stays PAUSED (no automated sends, calls or AgentMail cold email). Leads stay stored, researched and held. Nothing else is sent, called, posted, deployed or spent without fresh owner approval. Budget is **$0** until the first paying client.
 
@@ -27,8 +29,8 @@ tags: [brain, active, session-start]
 - Google OAuth/Drive backup repaired; Google app moved to Production with no new scopes.
 - Telegram @orovaNOVA_bot: spam About/Description **replaced with neutral private-bot text on 26 Nov** (owner-reported via BotFather; name/botpic not yet checked). Token rotation: owner chose to keep the current token for now; if it is ever rotated, update Render's env at the same time.
 
-**ICP changed 29 Nov (owner): residential contractors in plumbing, electrical, roofing, HVAC and general contracting, tested one trade × metro cell at a time** ([[0024-icp-widens-to-residential-trades]]). **First cells (Mark, 29 Nov): Seattle + Portland × roofing + HVAC.** **Offer (29 Nov, [[0025-founding-client-offer]]): founding clients $1,500/mo × 90 days, 3 slots, client pays Meta ad spend directly (min $2,000/mo); only Mark quotes it.** **Outreach channel (29 Nov, Mark): written DMs only — Facebook Messenger + Instagram to contractors' business pages, plus LinkedIn; Claude drafts, Mark sends by hand; no calls, no email, $0.** The user-level `orova-dm-outreach-voice` skill put the demo number in cold DMs and logged to a second sheet — both overridden (ADR-0018, single CRM); a compliant rewrite was proposed 4 Dec and is live once Mark saves it on claude.ai. Scorer keywords + business context updated in a follow-up PR. Acquisition plan: [[2026-11-29-acquisition-experiments-plan]].
-**Next priority: honesty of the public footprint, then prospect research.** Production reliability is done for now. Next: archive the live Instagram posts with unsupported claims (Mark, in Instagram), then the held-lead research briefs. The 62 Sheet-only rows (IG handles only; 15 core ICP) stay held; the 15 are the research queue.
+**ICP changed 29 Nov (owner): residential contractors in plumbing, electrical, roofing, HVAC and general contracting, tested one trade × metro cell at a time** ([[0024-icp-widens-to-residential-trades]]). **First cells (Mark, 29 Nov): Seattle + Portland × roofing + HVAC.** **Offer (29 Nov, [[0025-founding-client-offer]]): founding clients $1,500/mo × 90 days, 3 slots, client pays Meta ad spend directly (min $2,000/mo); only Mark quotes it.** **Outreach channel (29 Nov, Mark): written DMs only — Facebook Messenger + Instagram to contractors' business pages, plus LinkedIn; Claude drafts, Mark sends by hand; no calls, no email, $0.** The user-level `orova-dm-outreach-voice` skill put the demo number in cold DMs and logged to a second sheet — both overridden (ADR-0018, single CRM); a compliant rewrite (no demo number) was saved by Mark on 4 Dec. Scorer keywords + business context updated in a follow-up PR. Acquisition plan: [[2026-11-29-acquisition-experiments-plan]].
+**Next priority: manual DMs and lead magnets, then prospect research.** The fabricated "47 calls" post was archived by Mark on 4 Dec. Next: send the first DM pack by hand, render the LEAK reel, then the held-lead research briefs. The 62 Sheet-only rows (IG handles only; 15 core ICP) stay held; the 15 are the research queue.
 
 Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/playbook/README|playbook]]. History before this rewrite: [[active-context-history-2026-07-to-10]].
 
@@ -38,7 +40,7 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 
 | Area | State | Last verified |
 |---|---|---|
-| Render deploy | `9a805746ffb0` Operational; web stack fastapi 0.165 / starlette 1.10, 0 known vulns | **28 Nov 2026** |
+| Render deploy | `77fa2d3` read live 4 Dec 07:56 UTC (security upgrade in); #251–#256 merged later the same day, so live is now `adfcdfc` or later (not re-read) | **4 Dec 2026** |
 | Lead Sheet | "OROVA CRM"/Leads complete: 446 rows ⊇ all 384 DB leads | **26 Nov 2026** |
 | Outreach | Nova automation paused (no automated sends, calls or AgentMail). Manual DMs by Mark from 2 Dec; social posts owner-approved via Metricool/Composio | owner order, **30 Nov 2026** |
 | Social | 6 upgraded Reels Pending in Metricool (IG + FB), first one 2 Dec 23:00 UTC+8; LinkedIn: 3 posts live (3rd on 2 Dec), headline fixed, photo still missing; Reels not on LinkedIn (not connected in Metricool) | **2 Dec 2026** |
@@ -51,7 +53,7 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 | Calendar `/away` | Code + tests exist; runtime credential proof pending | not live |
 | Make | Only 1 scenario ON: the Nova CRM webhook. The IG Publisher (Sheets queue) is now **OFF** too, as are all cold-email/call scenarios. **Both Facebook/IG connections ("OROVA IG", "OROVA Instagram (Mark Cosker)") expired 15 Oct 2026**; **Mark, 4 Dec: Make is no longer needed — don't reconnect it.** Instagram + Facebook now connect through **Metricool** (brand "orova.co", connected 29 Nov). The Retell → Make CRM forward was removed from `app/main.py` (4 Dec); `MAKE_CRM_WEBHOOK_URL` can be deleted from Render. Still Make-backed but dormant: `app/skills/notion_crm.py` (`MAKE_NOTION_WEBHOOK_URL`, its scenario is off) | **4 Dec 2026** |
 | Cloud tasks | Old IG "DM reply agent" + "lead prospecting agent" are **disabled — keep off** (auto-send, demo number in cold DMs, off-ICP trades, second lead sheet). No social-manager cloud task exists | **29 Nov 2026** |
-| Instagram | Queue safe (5 drafts, none ready). **Live posts with unsupported claims (incl. the fabricated '47 calls' client post) need archiving**; no drafts since 9 Oct (Meta connection expiry) — see [[2026-11-26-instagram-queue-audit]] | **26 Nov 2026** |
+| Instagram | Queue safe (5 drafts, none ready). Fabricated '47 calls' post **archived by Mark 4 Dec**; check other live posts for unsupported claims; no drafts since 9 Oct (Meta connection expiry) — see [[2026-11-26-instagram-queue-audit]] | **26 Nov 2026** |
 | LLM routing | Groq `gpt-oss-120b` → Gemini → OpenRouter free; no paid fallback | 23 Sep 2026 |
 | Apollo | Small manual research only (~175 credits when checked) | ~Oct 2026 |
 
