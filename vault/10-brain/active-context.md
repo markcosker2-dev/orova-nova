@@ -9,7 +9,7 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-04
 
-**4 Dec (see [[2026-12-04-deploys-cleanup-and-lead-magnets]]):** security upgrade confirmed live; call re-dial fix (#252), dry-run harness + Google Maps scrape removed (#254), Make removed (#255), ADR-0028 (#253) and reel lessons (#256) all merged and deployed. The "47 calls" post is archived. DM skill fixed and saved. First 5-DM Seattle HVAC pack ready (project files, not git). Missed-leads calculator (LEAK) is draft PR #257. **Rule: every deploy needs Mark's own OK plus a fresh Drive backup checked first.** Open: TCPA lawyer review, LEAK reel render, calculator link, Lists A/B.
+**4 Dec (see [[2026-12-04-deploys-cleanup-and-lead-magnets]]):** security upgrade confirmed live; call re-dial fix (#252), dry-run harness + Google Maps scrape removed (#254), Make removed (#255), ADR-0028 (#253) and reel lessons (#256) all merged and deployed. The "47 calls" post is archived. DM skill fixed and saved. First 5-DM Seattle HVAC pack ready (project files, not git). Missed-leads calculator (LEAK) merged (#257, Mark OK 4 Dec). **Rule: every deploy needs Mark's own OK plus a fresh Drive backup checked first.** Open: TCPA lawyer review, LEAK reel render, calculator link, Lists A/B.
 
 **Mode (30 Nov): owner-approved social posts are live, and manual DMs start 2 Dec.** Nova's automated outreach stays PAUSED (no automated sends, calls or AgentMail cold email). Leads stay stored, researched and held. Nothing else is sent, called, posted, deployed or spent without fresh owner approval. Budget is **$0** until the first paying client.
 

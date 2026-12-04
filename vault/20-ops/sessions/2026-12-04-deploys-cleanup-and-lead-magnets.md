@@ -27,7 +27,7 @@ Follows [[2026-12-02-reels-upgrade-and-line-2]]. Program state: [[PROGRESS]], [[
 - **First DM pack:** 5 Seattle HVAC DMs plus profile notes are in the project's shared files (`dms/`), not in git, since they hold prospect details. Mark sends by hand, max 5 a day.
 - **Daily engagement check, 7:47 PM SGT:** Mark pastes the handles of people who commented (e.g. CHECKLIST, LEAK); Claude drafts the replies and Mark sends them.
 
-**Lead magnet: missed-leads calculator (draft PR #257, not merged)**
+**Lead magnet: missed-leads calculator (#257, merged 4 Dec with Mark's OK)**
 - Interactive page, a printable worksheet and a PDF; keyword **LEAK** on a Reel, Mark DMs it. No outside stats, starting values labelled as placeholders, revenue plus a half-case line, no prices, no demo number.
 - A private Claude page of the calculator exists (not shared yet). Sharing it is Mark's call.
 
@@ -44,7 +44,7 @@ Follows [[2026-12-02-reels-upgrade-and-line-2]]. Program state: [[PROGRESS]], [[
 ## Follow-ups
 - [ ] TCPA lawyer review before client #1 (no cold calls until DNC is cleared).
 - [ ] Render the LEAK reel through the orova-reels pipeline.
-- [ ] Decide on sharing the calculator link and merging #257.
+- [ ] Decide on sharing the calculator link (the private Claude page). #257 merged 4 Dec.
 - [ ] Lists A/B for the DM experiments.
 - [ ] Optional: delete `MAKE_CRM_WEBHOOK_URL` in Render.
 - [ ] Reply lane tries to create an AgentMail inbox every 5 minutes when it can't list them (harness finding 2).

@@ -16,7 +16,7 @@ Each entry records what changed, the evidence it works, and its status (local/te
 - **Make removed (#255):** Retell → Make CRM forward deleted from `app/main.py`. Merged and deployed 4 Dec. Optional: delete `MAKE_CRM_WEBHOOK_URL` in Render.
 - **Vault notes (#251), ADR-0028 (#253), reel lessons (#256):** merged and deployed 4 Dec.
 - **Security upgrade:** confirmed live 4 Dec 07:56 UTC (build `77fa2d3`). Status: live-verified.
-- **Missed-leads calculator (#257):** page, worksheet, PDF. Status: committed, draft PR.
+- **Missed-leads calculator (#257):** page, worksheet, PDF. Status: merged and deployed 4 Dec (Mark's OK).
 - **ADR-0028: declare Housing when in doubt** on client repair/remodel ads (Mark's yes to handoff decision 1). [[META_ADS_PLAYBOOK]] §2 and §7 and [[09-first-client-delivery]] now state the default. Status: committed.
 - **`orova-dm-outreach-voice` skill** (claude.ai account skill, not in git): rewrite proposed with no demo number, one detail + one question + "— Mark, OROVA", single CRM (Mark's yes to decision 2). Status: saved by Mark on claude.ai, 4 Dec.
 

@@ -24,7 +24,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
   - Harness finding 1: with fewer than 20 leads, the hunt lane's California niches have no registry and fall back to **scraping Google Maps HTML** (`_source_google_maps` in `lead_gen_v3.py`), which CLAUDE.md forbids. **Removed 4 Dec** (Mark asked for findings to be acted on); in the same PR as the harness, which waits for Mark's OK to merge.
   - Harness finding 2: the reply lane, when it can't list AgentMail inboxes, tries to **create** one (`POST /v0/inboxes`) on every 5-minute pass. Not a send; worth a look.
 - 4 Dec: setup + harness + Maps removal **merged (#254) and deployed** with Mark's OK. Make removed (#255), ADR-0028 (#253), vault notes (#251) and reel lessons (#256) merged the same day. Session note: [[2026-12-04-deploys-cleanup-and-lead-magnets]].
-- 4 Dec: missed-leads calculator lead magnet (keyword LEAK) in **draft PR #257**, not merged.
+- 4 Dec: missed-leads calculator lead magnet (keyword LEAK) **merged (#257)** with Mark's OK; Drive backup 10:19 UTC checked first.
 
 ## In progress
 - (none)
@@ -33,7 +33,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - (none yet)
 
 ## Next
-1. Mark's OK on #257 (calculator); each deploy needs his own OK plus a fresh Drive backup checked first.
+1. Share the calculator link and render the LEAK reel. Each deploy needs his own OK plus a fresh Drive backup checked first.
 2. Phase 1, slice 5: move the root scripts to `scripts/legacy/`, then the security and compliance pass.
 
 ## Decisions made
