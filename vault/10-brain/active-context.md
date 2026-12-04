@@ -49,7 +49,7 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 | GitHub | 0 open PRs/issues, CI green. 63 stale pre-rewrite branches checked as safe to delete; **Mark deletes them** (session can't) | **28 Nov 2026** |
 | Retell inbound demo | HOLD — unpublished, legacy Cal tools, unfunded | 30 Sep 2026 |
 | Calendar `/away` | Code + tests exist; runtime credential proof pending | not live |
-| Make | Only 2 scenarios ON: IG Publisher (Sheets queue, daily 17:00 UTC, 30 runs / 0 errors) and the Nova CRM webhook. All cold-email/call scenarios OFF. **Both Facebook/IG connections expired 15 Oct 2026**, so nothing can publish until Mark reconnects | **29 Nov 2026** |
+| Make | Only 1 scenario ON: the Nova CRM webhook. The IG Publisher (Sheets queue) is now **OFF** too, as are all cold-email/call scenarios. **Both Facebook/IG connections ("OROVA IG", "OROVA Instagram (Mark Cosker)") expired 15 Oct 2026**; **Mark, 4 Dec: Make is no longer needed — don't reconnect it.** Instagram + Facebook now connect through **Metricool** (brand "orova.co", connected 29 Nov). The only live tie is the optional, non-fatal Retell → `MAKE_CRM_WEBHOOK_URL` forward in `app/main.py` | **4 Dec 2026** |
 | Cloud tasks | Old IG "DM reply agent" + "lead prospecting agent" are **disabled — keep off** (auto-send, demo number in cold DMs, off-ICP trades, second lead sheet). No social-manager cloud task exists | **29 Nov 2026** |
 | Instagram | Queue safe (5 drafts, none ready). **Live posts with unsupported claims (incl. the fabricated '47 calls' client post) need archiving**; no drafts since 9 Oct (Meta connection expiry) — see [[2026-11-26-instagram-queue-audit]] | **26 Nov 2026** |
 | LLM routing | Groq `gpt-oss-120b` → Gemini → OpenRouter free; no paid fallback | 23 Sep 2026 |
@@ -70,7 +70,7 @@ Individual, researched DM on a public business channel → the prospect *chooses
 ## Open items, in priority order
 
 1. **Lead cleanup:** done 26 Nov ([[2026-11-26-lead-reconciliation]]). Mark is still to archive the stale "OROVA Leads" sheet.
-2. **Live re-verification:** Render `/health` and Drive backup done 28 Nov. Make checked 29 Nov: Meta connection expired 15 Oct (reconnect in Make → Connections → "OROVA IG"; the publisher then posts only rows marked ready). Still open: Telegram webhook/identity.
+2. **Live re-verification:** Render `/health` and Drive backup done 28 Nov. Make retired by Mark 4 Dec (no reconnect). Still open: Telegram webhook/identity.
 3. **Nova quality:** no regression to repetitive or fabricated reports ([[0022-learning-observations-and-no-age-only-pruning]]).
 4. **Calendar proof:** service account, target calendar ID, free/busy only, idempotent test.
 5. **Instagram:** audit queue and publisher; Reel drafts with voiceover; nothing published unverified.
