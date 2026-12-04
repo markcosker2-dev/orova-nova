@@ -875,6 +875,75 @@ async def process_pending_booking_replies():
 
 
 # ═══════════════════════════════════════════════════════
+# CALL CLAIM — a lead is claimed BEFORE it is dialled (audit A2)
+# ═══════════════════════════════════════════════════════
+# Before this, the call lanes wrote 'Cold Call Initiated' only AFTER Retell
+# returned. A crash, a restart (Render free tier restarts often) or a failed
+# status write in that window left the lead in its eligible status, so the next
+# run dialled it again. A raised exception after Retell had placed the call
+# reverted the lead to 'Ready for Call'.
+#
+# Now: compare-and-swap the lead from the status it was selected in to
+# CALL_CLAIM_STATUS before dialling. Neither selection query
+# (get_cold_leads, get_uncontacted_callable_leads) matches that status, so a
+# lead whose run died mid-call can never be re-selected. Every settle only
+# moves a lead OUT of the claim (`WHERE status = CALL_CLAIM_STATUS`), so it
+# cannot overwrite an outcome the post-call webhook already wrote. A lead left
+# in CALL_CLAIM_STATUS by a crash stays there for a person to look at.
+CALL_CLAIM_STATUS = "Calling"
+CALL_PLACED_STATUS = "Cold Call Initiated"
+CALL_FAILED_STATUS = "Call Failed"            # Retell refused it: no call placed
+CALL_UNKNOWN_STATUS = "Call Outcome Unknown"  # may have rung: a person reviews
+
+
+async def _claim_lead_for_call(lead_id, client_id, from_status) -> bool:
+    """Atomically claim a lead for dialling. True only if THIS run claimed it.
+
+    Fails closed: any error, or 0 rows changed (another run claimed it, or its
+    status moved since selection), means do not dial.
+    """
+    try:
+        res = await DatabaseManager.query(
+            "UPDATE leads SET status = ? "
+            "WHERE id = ? AND client_id = ? AND COALESCE(status, '') = ?",
+            (CALL_CLAIM_STATUS, int(lead_id), int(client_id), from_status or ""),
+        )
+    except Exception as e:
+        logger.error(f"📞 [CALL-CLAIM] Could not claim lead {lead_id}; not dialling: {e}")
+        return False
+    return isinstance(res, dict) and res.get("rows_affected") == 1
+
+
+async def _settle_call_claim(lead_id, client_id, new_status, *, touch=True) -> None:
+    """Move a claimed lead to its outcome status. Never raises.
+
+    `touch=False` releases a claim without bumping updated_at, so a lead whose
+    dial was skipped (Retell unconfigured, DNC) keeps its place in the
+    cold-lead age window exactly as before it was claimed.
+    """
+    stamp = ", updated_at = CURRENT_TIMESTAMP" if touch else ""
+    try:
+        await DatabaseManager.query(
+            f"UPDATE leads SET status = ?{stamp} "
+            "WHERE id = ? AND client_id = ? AND status = ?",
+            (new_status, int(lead_id), int(client_id), CALL_CLAIM_STATUS),
+        )
+    except Exception as e:
+        # The lead stays in CALL_CLAIM_STATUS, which no lane selects: safe.
+        logger.error(f"📞 [CALL-CLAIM] Lead {lead_id} left in '{CALL_CLAIM_STATUS}' "
+                     f"(wanted '{new_status}'): {e}")
+
+
+def _failed_call_status(result) -> str:
+    """A 4xx from Retell means the call was refused, so nothing rang. Anything
+    else (5xx, timeout, network error) may have placed the call."""
+    code = (result or {}).get("status_code")
+    if isinstance(code, int) and 400 <= code < 500:
+        return CALL_FAILED_STATUS
+    return CALL_UNKNOWN_STATUS
+
+
+# ═══════════════════════════════════════════════════════
 # LANE 4: COLD LEAD ESCALATION — Auto-call via Retell.AI
 # Runs every 30 minutes
 # When leads don't open/reply to emails after X days,
@@ -990,6 +1059,14 @@ async def run_cold_lead_escalation(client_id=0):
                     break
                 daily_call_counter += 1
 
+            # Claim the lead before dialling, so a crash mid-call cannot
+            # leave it eligible for the next run (audit A2).
+            if not await _claim_lead_for_call(lead_id, client_id, lead.get("status")):
+                logger.info(f"📞 [ESCALATION] {business} already claimed or changed; not dialling.")
+                with _call_counter_lock:
+                    daily_call_counter -= 1
+                continue
+
             context = {
                 "business_name": business,
                 "contact_name": contact,
@@ -1018,16 +1095,14 @@ async def run_cold_lead_escalation(client_id=0):
                     logger.info(f"⏭️ [ESCALATION] Retell not configured — skipping call for {business}. Set RETELL_API_KEY to enable.")
                     with _call_counter_lock:
                         daily_call_counter -= 1  # Release reserved slot
+                    # Nothing was dialled: hand the lead back unchanged.
+                    await _settle_call_claim(lead_id, client_id, lead.get("status") or "", touch=False)
                 elif result.get("success"):
                     call_id = result.get("call_id")
                     called += 1
                     logger.info(f"✅ [ESCALATION] Cold call triggered for {business}. Call ID: {call_id}")
 
-                    # Update lead status in SQLite
-                    await DatabaseManager.query(
-                        "UPDATE leads SET status = 'Cold Call Initiated' WHERE id = ? AND client_id = ?",
-                        (int(lead_id), int(client_id))
-                    )
+                    await _settle_call_claim(lead_id, client_id, CALL_PLACED_STATUS)
 
                     await send_telegram_report(
                         tv.cold_lead_call(business, contact, phone, COLD_LEAD_DAYS_THRESHOLD)
@@ -1035,17 +1110,12 @@ async def run_cold_lead_escalation(client_id=0):
                 else:
                     error = result.get("error", "Unknown")
                     logger.warning(f"⚠️ [ESCALATION] Cold call failed for {business}: {error}")
-                    # Mark as "Ready for Call" as fallback
-                    await DatabaseManager.query(
-                        "UPDATE leads SET status = 'Ready for Call' WHERE id = ? AND client_id = ?",
-                        (int(lead_id), int(client_id))
-                    )
+                    await _settle_call_claim(lead_id, client_id, _failed_call_status(result))
             except Exception as call_err:
+                # Retell may have placed the call before this raised. Never
+                # hand the lead back for another dial; a person reviews it.
                 logger.error(f"❌ [ESCALATION] Call trigger error for {business}: {call_err}")
-                await DatabaseManager.query(
-                    "UPDATE leads SET status = 'Ready for Call' WHERE id = ? AND client_id = ?",
-                    (int(lead_id), int(client_id))
-                )
+                await _settle_call_claim(lead_id, client_id, CALL_UNKNOWN_STATUS)
 
             escalated += 1
 
@@ -1209,6 +1279,13 @@ async def run_phone_first_lane(client_id=0):
                     break
                 daily_call_counter += 1
 
+            # Claim before dialling (audit A2): see _claim_lead_for_call.
+            if not await _claim_lead_for_call(lead_id, client_id, lead.get("status")):
+                logger.info(f"📞 [PHONE-FIRST] {business} already claimed or changed; not dialling.")
+                with _call_counter_lock:
+                    daily_call_counter -= 1
+                continue
+
             context = {
                 "business_name": business,
                 "contact_name": contact,
@@ -1237,17 +1314,15 @@ async def run_phone_first_lane(client_id=0):
                                 f"{result.get('error', 'not configured')}")
                     with _call_counter_lock:
                         daily_call_counter -= 1      # release the reserved slot
+                    # Nothing was dialled: hand the lead back unchanged.
+                    await _settle_call_claim(lead_id, client_id, lead.get("status") or "", touch=False)
                     continue
 
                 if result.get("success"):
                     called += 1
                     call_id = result.get("call_id")
                     logger.info(f"✅ [PHONE-FIRST] Called {business}. Call ID: {call_id}")
-                    await DatabaseManager.query(
-                        "UPDATE leads SET status = 'Cold Call Initiated', "
-                        "updated_at = CURRENT_TIMESTAMP WHERE id = ? AND client_id = ?",
-                        (int(lead_id), int(client_id))
-                    )
+                    await _settle_call_claim(lead_id, client_id, CALL_PLACED_STATUS)
                     await send_telegram_report(
                         tv.first_touch_call(business, contact or '', phone)
                     )
@@ -1256,15 +1331,14 @@ async def run_phone_first_lane(client_id=0):
                                    f"{result.get('error', 'Unknown')}")
                     with _call_counter_lock:
                         daily_call_counter -= 1
-                    await DatabaseManager.query(
-                        "UPDATE leads SET status = 'Ready for Call', "
-                        "updated_at = CURRENT_TIMESTAMP WHERE id = ? AND client_id = ?",
-                        (int(lead_id), int(client_id))
-                    )
+                    await _settle_call_claim(lead_id, client_id, _failed_call_status(result))
             except Exception as call_err:
                 logger.error(f"❌ [PHONE-FIRST] Call error for {business}: {call_err}")
                 with _call_counter_lock:
                     daily_call_counter -= 1
+                # Retell may have placed the call before this raised: a person
+                # reviews it rather than the lane dialling it again.
+                await _settle_call_claim(lead_id, client_id, CALL_UNKNOWN_STATUS)
 
             if called:
                 await asyncio.sleep(5)      # spacing between dials
