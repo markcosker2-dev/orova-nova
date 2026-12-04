@@ -50,7 +50,7 @@ def _run_lane(leads, *, dialer=None, gate=True, counter=0, enabled="1",
 
     async def fake_query(sql, params=(), **kw):
         updates.append((sql, params))
-        return None
+        return {"status": "ok", "rows_affected": 1}
 
     fake_now = MagicMock()
     fake_now.hour = hour
@@ -100,12 +100,17 @@ class TestPhoneFirstDials:
 
     def test_success_marks_the_lead_so_it_is_not_redialled(self):
         r = _run_lane([LICENCE_LEAD])
-        assert any("Cold Call Initiated" in sql for sql, _ in r["updates"])
+        assert any(params and params[0] == "Cold Call Initiated"
+                   for _, params in r["updates"])
 
-    def test_failed_call_falls_back_to_ready_for_call(self):
+    def test_ambiguous_failure_goes_to_review_not_ready_for_call(self):
+        """Audit A2: a 5xx may have rung the phone, so it must not be handed
+        back for another dial. tests/test_call_claim.py covers this end to end."""
         dialer = AsyncMock(return_value={"success": False, "error": "retell 500"})
         r = _run_lane([LICENCE_LEAD], dialer=dialer)
-        assert any("Ready for Call" in sql for sql, _ in r["updates"])
+        assert any(params and params[0] == "Call Outcome Unknown"
+                   for _, params in r["updates"])
+        assert not any("Ready for Call" in sql for sql, _ in r["updates"])
 
 
 class TestGuardrails:
@@ -179,7 +184,9 @@ class TestGuardrails:
     def test_dialer_exception_does_not_kill_the_lane(self):
         dialer = AsyncMock(side_effect=RuntimeError("retell exploded"))
         r = _run_lane([LICENCE_LEAD], dialer=dialer)   # must not raise
-        assert r["counter"] == 0                        # slot released
+        # Retell may have placed the call before raising, so the slot stays
+        # spent: the daily cap must never undercount real calls (audit A2).
+        assert r["counter"] == 1
 
 
 class TestSelectionQuery:

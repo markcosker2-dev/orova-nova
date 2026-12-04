@@ -37,3 +37,5 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 3 Dec: program docs live in `vault/90-docs/program-2026-12/`, not the repo root (CLAUDE.md).
 - 3 Dec: code PRs wait for Mark's explicit OK before merging, because Render auto-deploys `main`.
 - 3 Dec: no demo number and no Google Maps lists, overriding the mission text (ADR-0018 and CLAUDE.md).
+- 4 Dec (Mark): client repair/remodel ads declare Meta's Housing special ad category when in doubt ([[0028-declare-housing-special-ad-category-when-in-doubt|ADR-0028]]).
+- 4 Dec (Mark): the account skill `orova-dm-outreach-voice` is rewritten so cold DMs never carry the demo number (ADR-0018); Mark saves the new version on claude.ai.
