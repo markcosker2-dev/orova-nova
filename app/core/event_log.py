@@ -294,6 +294,7 @@ async def dm_status(now=None) -> dict | None:
     handles: dict = {}
     sent_today = sent_yesterday = 0
     totals = {t: 0 for t in _DM_TYPES}
+    week = {"first_dm": 0, "followup": 0, "dm_reply": 0, "dm_declined": 0}
     for r in rows or []:
         r = dict(r)
         try:
@@ -307,6 +308,11 @@ async def dm_status(now=None) -> dict | None:
         totals[kind] += 1
         h = handles.setdefault(handle, {"sent": 0, "last_sent": None,
                                         "replied": False, "declined": False})
+        if (today - day).days < 7:
+            if kind == "dm_sent":
+                week["followup" if h["sent"] else "first_dm"] += 1
+            else:
+                week[kind] += 1
         if kind == "dm_sent":
             h["sent"] += 1
             h["last_sent"] = day
@@ -326,7 +332,7 @@ async def dm_status(now=None) -> dict | None:
     return {
         "today": today, "sent_today": sent_today, "sent_yesterday": sent_yesterday,
         "followups_due": [name for _, name in followups],
-        "totals": totals, "handles": handles,
+        "totals": totals, "week": week, "handles": handles,
     }
 
 

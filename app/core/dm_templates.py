@@ -6,10 +6,25 @@ noticed into fixed text, so the copy can't drift. It never contains the demo
 number (ADR-0018) or prices. Nova only DRAFTS: Mark copies and sends by hand,
 then logs the send with /dm. Nothing here sends anything.
 """
+import os
+
 from app.core.event_log import _dm_handle, dm_status
 
 SIGN_OFF = "— Mark, OROVA"
-_RAW = "https://raw.githubusercontent.com/markcosker2-dev/orova-nova/main/social/lead_magnet/"
+
+# Keyword → PDF in social/lead_magnet/. Nova serves these at /get/<keyword>
+# (app/main.py), so prospects get a short link on Nova's own domain instead
+# of a raw GitHub file URL. The Dockerfile copies the PDFs into the image.
+LEAD_MAGNET_FILES = {
+    "checklist": "OROVA_2-line_lead_reply_checklist.pdf",
+    "texts": "OROVA_3_texts_that_win_jobs_back.pdf",
+    "leak": "OROVA_missed_leads_cost_worksheet.pdf",
+}
+
+
+def public_link(keyword: str) -> str:
+    base = (os.getenv("RENDER_EXTERNAL_URL") or "https://orova-nova.onrender.com").rstrip("/")
+    return f"{base}/get/{keyword}"
 
 # Trade word → how an enquiry is usually called in that trade.
 TRADE_ENQUIRY = {
@@ -27,9 +42,9 @@ TRADE_ENQUIRY = {
 # Reel comment keyword → (what it is, public link). SETUP is answered by Mark
 # personally. LEAK sends the worksheet until the calculator page is public.
 COMMENT_ASSETS = {
-    "checklist": ("the 2-line lead reply checklist", _RAW + "OROVA_2-line_lead_reply_checklist.pdf"),
-    "texts": ("the 3 texts that win jobs back", _RAW + "OROVA_3_texts_that_win_jobs_back.pdf"),
-    "leak": ("the missed-leads cost worksheet", _RAW + "OROVA_missed_leads_cost_worksheet.pdf"),
+    "checklist": "the 2-line lead reply checklist",
+    "texts": "the 3 texts that win jobs back",
+    "leak": "the missed-leads cost worksheet",
 }
 
 _USAGE = (
@@ -54,7 +69,7 @@ def followup() -> str:
 
 
 def comment_reply(keyword: str) -> str:
-    what, link = COMMENT_ASSETS[keyword]
+    what, link = COMMENT_ASSETS[keyword], public_link(keyword)
     return f"hey, thanks for commenting! here's {what}: {link} takes 2 min. {SIGN_OFF}"
 
 

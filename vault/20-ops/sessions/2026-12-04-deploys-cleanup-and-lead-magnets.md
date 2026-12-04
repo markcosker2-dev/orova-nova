@@ -46,6 +46,8 @@ Follows [[2026-12-02-reels-upgrade-and-line-2]]. Program state: [[PROGRESS]], [[
 - `/dm @handle`, `/reply @handle [stop]`, `/dms` log hand-sent DMs as events (5/day warning, one follow-up after 3 days, a "no" is final). `/kill`, `/resume yes`, `/brief`.
 - Nova runs with no Claude subscription (Render free + free Groq/Gemini/OpenRouter). #260 adds fixed `/opener`, `/followup`, `/comment` drafts (no AI, no demo number; LEAK sends the worksheet PDF until the calculator is public).
 
+- Round 3 ("make it a 10", Mark 4 Dec): `/selftest` (read-only check of every command), short links `/get/checklist|texts|leak` served by Nova (PDFs copied into the Docker image), Sunday 19:00 scorecard, "back online" note on each boot saying whether the DB came back from Drive or started empty. Owner reports now send as plain text (a `_` in a handle broke Telegram Markdown). Under the kill switch the brief/reminder/scorecard also stop (dry-run invariant: only backup runs). Keep-awake ping and AI-down fallback already existed. Later, only with Mark's OK: read IG/FB comments via Meta's Graph API.
+
 ## Follow-ups
 - [ ] TCPA lawyer review before client #1 (no cold calls until DNC is cleared).
 - [ ] Render the LEAK reel through the orova-reels pipeline.

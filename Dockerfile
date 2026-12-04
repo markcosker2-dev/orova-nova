@@ -26,6 +26,8 @@ ENV MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:1000
 COPY app/ app/
 COPY config/ config/
 COPY mission-control/ mission-control/
+# Lead-magnet PDFs served at /get/<keyword> (Telegram /comment links).
+COPY social/lead_magnet/*.pdf social/lead_magnet/
 
 RUN mkdir -p /app/data /app/app/data /app/logs
 

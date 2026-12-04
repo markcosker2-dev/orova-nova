@@ -98,9 +98,9 @@ def test_declined_gets_no_draft(db):
 
 
 def test_comment_keywords(db):
-    assert "lead_reply_checklist.pdf" in _run("/comment @fan CHECKLIST")
-    assert "texts_that_win_jobs_back.pdf" in _run("/comment @fan texts")
-    assert "missed_leads_cost_worksheet.pdf" in _run("/comment @fan LEAK")
+    assert "/get/checklist" in _run("/comment @fan CHECKLIST")
+    assert "/get/texts" in _run("/comment @fan texts")
+    assert "/get/leak" in _run("/comment @fan LEAK")
     assert "personal reply" in _run("/comment @fan SETUP")
     assert "Unknown keyword" in _run("/comment @fan BOGUS")
 
@@ -108,5 +108,6 @@ def test_comment_keywords(db):
 def test_comment_links_point_at_files_in_repo():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1] / "social" / "lead_magnet"
-    for _, link in dm_templates.COMMENT_ASSETS.values():
-        assert (root / link.rsplit("/", 1)[1]).is_file(), link
+    assert set(dm_templates.LEAD_MAGNET_FILES) == set(dm_templates.COMMENT_ASSETS)
+    for fname in dm_templates.LEAD_MAGNET_FILES.values():
+        assert (root / fname).is_file(), fname
