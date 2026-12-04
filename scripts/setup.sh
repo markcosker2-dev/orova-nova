@@ -20,7 +20,7 @@ for arg in "$@"; do
   case "$arg" in
     --no-venv) USE_VENV=0 ;;
     --tests) RUN_TESTS=1 ;;
-    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -49,6 +49,10 @@ if [ "$USE_VENV" = 1 ]; then
   fi
   if [ -x .venv/bin/python ]; then PY="$ROOT/.venv/bin/python";
   else PY="$ROOT/.venv/Scripts/python.exe"; fi   # Windows
+  if ! "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)'; then
+    echo "The existing .venv uses Python older than 3.11. Delete .venv and re-run." >&2
+    exit 1
+  fi
 fi
 
 # ── 3. Dependencies (same set CI installs) ─────────────────────────────

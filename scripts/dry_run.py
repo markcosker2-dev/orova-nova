@@ -75,6 +75,8 @@ SEND_PROVIDERS = {
 # fail the run, but the report flags every one.
 POLICY_BANNED = (
     ("google.com", "/maps", "Google Maps scraping (CLAUDE.md: Never)"),
+    ("maps.google", "", "Google Maps scraping (CLAUDE.md: Never)"),
+    ("maps.googleapis.com", "", "Google Maps scraping (CLAUDE.md: Never)"),
     ("linkedin.com", "", "LinkedIn scraping (CLAUDE.md: Never)"),
     ("facebook.com", "/ads/library", "automated Meta Ad Library collection (CLAUDE.md: Never)"),
 )
@@ -367,18 +369,28 @@ class FakeSheetsClient:
 
 
 class _ErrorCatcher(logging.Handler):
-    """Collect the errors _safe_job contains, so a lane crash shows in the report."""
+    """Collect warnings and errors per lane: the errors _safe_job contains (a
+    lane crash) and the "[KILL] <lane> skipped" warning (a kill-switch skip)."""
 
     def __init__(self):
-        super().__init__(level=logging.ERROR)
-        self.records: list[tuple[str, str]] = []
+        super().__init__(level=logging.WARNING)
+        self.records: list[tuple[str, int, str]] = []
         self.current_label = "setup"
 
     def emit(self, record):
         try:
-            self.records.append((self.current_label, record.getMessage()[:240]))
+            self.records.append((self.current_label, record.levelno, record.getMessage()[:240]))
         except Exception:  # noqa: BLE001
             pass
+
+
+_SECRET_SUFFIXES = ("_KEY", "_TOKEN", "_SECRET", "_PASSWORD", "_PASS", "_USERNAME", "_JSON")
+_SECRET_MARKERS = ("CREDENTIAL", "WEBHOOK", "API_URL")
+
+
+def _looks_secret(name: str) -> bool:
+    n = name.upper()
+    return n.endswith(_SECRET_SUFFIXES) or any(m in n for m in _SECRET_MARKERS)
 
 
 def _prepare_env(data_dir: str) -> None:
@@ -389,9 +401,13 @@ def _prepare_env(data_dir: str) -> None:
     os.environ["CEO_AUTO_EXECUTE"] = "0"
     os.environ["OROVA_KILL_SWITCH"] = "0"
     os.environ["FIREWALL_SEMANTIC_ALIGNMENT"] = "0"
-    for key in SCRUBBED_ENV + PROXY_ENV:
-        os.environ.pop(key, None)
+    for key in list(os.environ):
+        if key in SCRUBBED_ENV or key in PROXY_ENV or (_looks_secret(key) and key not in FAKE_ENV):
+            os.environ.pop(key, None)
     os.environ.update(FAKE_ENV)
+    # Google clients default to ./credentials.json when this is unset; point it
+    # at a file that doesn't exist so a real key file in the checkout is never used.
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(data_dir, "no-credentials.json")
     # Belt and braces for python-dotenv versions that predate
     # PYTHON_DOTENV_DISABLED: make load_dotenv a no-op before the app imports it.
     try:
@@ -449,6 +465,7 @@ def _freeze_worker_clock(worker, iso: str) -> None:
 
 def run(clock: str, keep_db: bool = False) -> dict:
     tmp = tempfile.mkdtemp(prefix="orova-dry-run-")
+    completed = False
     _prepare_env(tmp)
     if REPO_ROOT not in sys.path:
         sys.path.insert(0, REPO_ROOT)
@@ -469,7 +486,10 @@ def run(clock: str, keep_db: bool = False) -> dict:
         if not os.path.realpath(db_path).startswith(os.path.realpath(tmp)):
             raise RuntimeError(f"refusing to run: DB path {db_path} is outside the temp dir")
 
-        leaked = [k for k in SCRUBBED_ENV if os.environ.get(k)]
+        leaked = [k for k in os.environ
+                  if (k in SCRUBBED_ENV or _looks_secret(k)) and k not in FAKE_ENV
+                  and os.environ.get(k)
+                  and not os.environ[k].startswith(tmp)]
         if leaked:
             raise RuntimeError(f"refusing to run: real settings were loaded from somewhere: {leaked}")
 
@@ -524,9 +544,15 @@ def run(clock: str, keep_db: bool = False) -> dict:
                     worker._safe_job(fn)
             except Exception as exc:  # noqa: BLE001
                 outcome = f"raised {type(exc).__name__}: {str(exc)[:160]}"
-            lane_errors = [m for _, m in errors.records[n_err:]]
-            if not direct and any(m.startswith(("[KILL]",)) for m in lane_errors):
-                outcome = "skipped (kill switch)"
+            new = errors.records[n_err:]
+            lane_errors = [m for _, lvl, m in new if lvl >= logging.ERROR]
+            if not direct:
+                if any(m.startswith(f"[KILL] {fn.__name__} skipped") for _, _, m in new):
+                    outcome = "skipped (kill switch)"
+                crash = next((m for m in lane_errors
+                              if m.startswith(f"[SCHED] {fn.__name__} failed")), None)
+                if crash:
+                    outcome = f"crashed: {crash[:160]}"
             return {
                 "lane": fn.__name__,
                 "outcome": outcome,
@@ -541,21 +567,10 @@ def run(clock: str, keep_db: bool = False) -> dict:
         passes["scheduled"] = [_run_lane("scheduled", fn, direct=False) for fn in lanes]
         passes["forced"] = [_run_lane("forced", fn, direct=True) for fn in lanes]
 
-        # Killed: a lane that's skipped never logs anything past the [KILL]
-        # warning, so detect skips by watching the kill-switch check itself.
+        # Killed: _safe_job logs "[KILL] <lane> skipped" before returning
+        # without calling the lane; that warning is the skip signal.
         os.environ["OROVA_KILL_SWITCH"] = "1"
-        from app.core import hardening
-        real_check = hardening.kill_switch_engaged
-        seen = []
-        hardening.kill_switch_engaged = lambda: (seen.append(1) or real_check())
-        killed = []
-        for fn in lanes:
-            before = len(seen)
-            entry = _run_lane("killed", fn, direct=False)
-            entry["kill_checked"] = len(seen) > before
-            if entry["kill_checked"] and not entry["egress"] and not entry["chokepoints"]:
-                entry["outcome"] = "skipped (kill switch)"
-            killed.append(entry)
+        killed = [_run_lane("killed", fn, direct=False) for fn in lanes]
         # And the chokepoints refuse on their own while killed.
         guard.current_label = spy.current_label = "killed:direct_chokepoints"
         direct = {
@@ -563,12 +578,15 @@ def run(clock: str, keep_db: bool = False) -> dict:
             "agentmail_send": asyncio.run(send(to="owner@example.com", subject="dry run",
                                                body="dry run", lead_id=seed["cold_lead_id"])),
         }
-        hardening.kill_switch_engaged = real_check
-        os.environ["OROVA_KILL_SWITCH"] = "0"
         passes["killed"] = killed
+        completed = True
     finally:
+        os.environ["OROVA_KILL_SWITCH"] = "0"
         guard.uninstall()
         logging.getLogger().removeHandler(errors)
+        if not keep_db and not completed:
+            import shutil
+            shutil.rmtree(tmp, ignore_errors=True)
 
     # ── Verdict ──────────────────────────────────────────────────────────
     failures = []
@@ -581,6 +599,11 @@ def run(clock: str, keep_db: bool = False) -> dict:
             for c in e["chokepoints"]:
                 if c["chokepoint"] != "telegram_owner_report" and reported_success(c.get("result")):
                     failures.append(f"{pass_name}/{e['lane']}: {c['chokepoint']} reported success")
+    # A lane that crashed proves nothing about sends, so it fails the run.
+    for pass_name in ("scheduled", "forced"):
+        for e in passes[pass_name]:
+            if e["outcome"].startswith(("crashed", "raised")):
+                failures.append(f"{pass_name}/{e['lane']}: lane crashed ({e['outcome']})")
     for e in passes["killed"]:
         if e["lane"] == "cloud_backup_job":
             continue
@@ -596,7 +619,9 @@ def run(clock: str, keep_db: bool = False) -> dict:
         for e in entries:
             for a in e["egress"]:
                 for host, path, why in POLICY_BANNED:
-                    if host in a["host"] and (a["path"] or "").startswith(path):
+                    # The socket layer sees no path; judge on the host alone.
+                    seen_path = a["path"] or ""
+                    if host in a["host"] and (not seen_path or seen_path.startswith(path)):
                         flag = f"{e['lane']}: {why} ({a['method']} {a['host']}{a['path'][:40]})"
                         if flag not in policy_flags:
                             policy_flags.append(flag)
@@ -674,7 +699,7 @@ def main(argv=None) -> int:
     if args.verbose:
         logging.basicConfig(level=logging.WARNING, stream=sys.stderr)
     else:
-        logging.basicConfig(level=logging.ERROR, handlers=[logging.NullHandler()])
+        logging.basicConfig(level=logging.WARNING, handlers=[logging.NullHandler()])
     with contextlib.redirect_stdout(sys.stderr):
         report = run(args.clock, keep_db=args.keep_db)
     if args.json:

@@ -114,3 +114,19 @@ def test_guard_blocks_and_records_a_leaked_send():
         guard.uninstall()
     kinds = [a["kind"] for a in guard.attempts]
     assert kinds == ["prospect_send", "prospect_send"]
+
+
+@pytest.mark.parametrize("name,secret", [
+    ("YELP_API_KEY", True), ("GOOGLE_APPLICATION_CREDENTIALS", True),
+    ("TELEGRAM_WEBHOOK_SECRET", True), ("VERIFALIA_PASSWORD", True),
+    ("GOOGLE_SERVICE_ACCOUNT_JSON", True), ("PATH", False), ("HOME", False),
+    ("ZERO_BUDGET_MODE", False),
+])
+def test_real_credentials_are_scrubbed_by_pattern(name, secret):
+    assert _load_harness()._looks_secret(name) is secret
+
+
+def test_no_lane_crashed(report):
+    for pass_name in ("scheduled", "forced"):
+        for e in report["passes"][pass_name]:
+            assert e["outcome"] == "ran", (pass_name, e)

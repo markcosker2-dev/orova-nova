@@ -76,7 +76,7 @@ def only_the_registry(monkeypatch):
     async def _none(*a, **k):
         return []
 
-    for fn in ("_source_serpapi_maps", "_source_google_maps", "_source_duckduckgo"):
+    for fn in ("_source_serpapi_maps", "_source_duckduckgo"):
         if hasattr(v3, fn):
             monkeypatch.setattr(v3, fn, _none)
     return _registry

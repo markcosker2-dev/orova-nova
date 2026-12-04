@@ -36,4 +36,7 @@ Each entry records what changed, the evidence it works, and its status (local/te
   - reports policy flags (Google Maps, LinkedIn, Meta Ad Library traffic).
   - **Evidence:** run on 4 Dec: PASS, 10 lanes x 3 passes, 0 prospect sends; the forced pass reached the Retell and AgentMail chokepoints and both refused ($0 mode, provider policy); with the kill switch on, 9 lanes skipped and the backup ran. `tests/test_dry_run_harness.py`: 14 passed.
 
-  Status: local/tested → committed (branch `claude/project-thread-aix4r3`). Not pushed: waiting for Mark's OK.
+  - Review fixes: a lane that crashes now fails the run; kill-switch skips are read from the `[KILL] <lane> skipped` warning, not inferred; real credentials are scrubbed by name pattern (and `GOOGLE_APPLICATION_CREDENTIALS` points at a missing file); cleanup runs on failure too.
+
+  Status: local/tested → committed → draft PR (branch `claude/project-thread-aix4r3`). Merge waits for Mark's OK.
+- **Removed the hunt lane's Google Maps HTML scrape** (`_source_google_maps` in `app/skills/lead_gen_v3.py`). With fewer than 20 leads and no licence registry (every default niche is in California), the hunt fell back to scraping `google.com/maps`, which CLAUDE.md forbids. The dry-run harness caught it. The DuckDuckGo fallback stays. The SerpAPI Google Maps *API* source is untouched. A test keeps the scrape from coming back. Status: local/tested → committed → draft PR; deploys only when Mark merges.
