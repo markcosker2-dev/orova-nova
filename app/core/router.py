@@ -216,6 +216,8 @@ class Router:
         return ("/brief: today's to-do list\n"
                 "/dm @handle: log a DM you sent by hand · /reply @handle: log their reply "
                 "(add 'stop' if they said no) · /dms: today's count and follow-ups\n"
+                "/opener @handle hvac what-you-noticed · /followup @handle · "
+                "/comment @handle CHECKLIST|TEXTS|LEAK: DM drafts for you to send by hand\n"
                 "/kill: stop every send and call now · /resume: turn the kill switch off\n"
                 "/focus or /next — Nova picks and prepares the next safe move\n"
                 "/status — actual pipeline counts and blockers\n"

@@ -1220,6 +1220,17 @@ async def process_telegram_message(data: dict):
         except Exception as e:
             logger.warning(f"[Telegram] DM-log intercept failed (continuing to brain): {e}")
 
+        # Fixed DM / comment-reply drafts ('/opener', '/followup', '/comment').
+        # No AI; it drafts text for Mark to send by hand and sends nothing.
+        try:
+            from app.core.dm_templates import handle_template_command
+            draft = await handle_template_command(text)
+            if draft:
+                await tg_queue.add_message(chat_id, draft)
+                return
+        except Exception as e:
+            logger.warning(f"[Telegram] DM-template intercept failed (continuing to brain): {e}")
+
         # Route to Brain
         result = await router.handle_message(text, chat_id=chat_id, history=None)
         
