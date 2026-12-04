@@ -1254,18 +1254,6 @@ async def retell_webhook(request: Request):
     event = data.get("event", "")
     call = data.get("call", data) or {}
 
-    # Forward a copy to the Make.com CRM scenario (Sheets logging) so the
-    # existing OROVA|Nova CRM flow keeps working now that Retell points here.
-    make_hook = os.getenv("MAKE_CRM_WEBHOOK_URL", "")
-    if make_hook:
-        async def _forward():
-            try:
-                async with httpx.AsyncClient(timeout=10) as client:
-                    await client.post(make_hook, json=data)
-            except Exception as e:
-                logger.debug(f"[Retell] Make forward failed (non-fatal): {e}")
-        _schedule_background(_forward())
-
     if event not in ("call_analyzed", "call_ended"):
         return {"status": "ignored", "event": event}
     # call_ended fires before analysis; only act on the analyzed payload
