@@ -60,6 +60,20 @@ def _canonical_icp_line() -> str:
         return _FALLBACK_ICP
 
 
+def operator_zone():
+    """Mark's IANA zone from business_context.json (the one owner); UTC if unreadable."""
+    import json
+    from pathlib import Path
+    from zoneinfo import ZoneInfo
+    try:
+        path = Path(__file__).with_name("business_context.json")
+        with open(path, encoding="utf-8") as fh:
+            return ZoneInfo(json.load(fh)["company"]["operator_timezone"])
+    except Exception as e:  # noqa: BLE001 - a brief in UTC beats no brief
+        logger.warning(f"[NOVA_CHAT] Operator time zone unreadable, using UTC: {e}")
+        return ZoneInfo("UTC")
+
+
 def _canonical_operator_timezone_line() -> str:
     """Use the operator's IANA zone without inventing working hours."""
     try:
@@ -159,7 +173,62 @@ async def pipeline_status(client_id: int = 0) -> str:
             f"{m.get('meetings_booked', 0)} marked Meeting Booked.\n\n"
             "Those status labels do not prove a message was delivered or a "
             "meeting happened. My next move is /focus: I'll pick one eligible "
-            "lead and prepare a researched first contact. Nothing is sent.")
+            "lead and prepare a researched first contact. Nothing is sent.\n"
+            + safety_line())
+
+
+def safety_line() -> str:
+    """One line of the switches that stop outward action, read live."""
+    import os
+    from app.core.hardening import kill_switch_engaged, zero_budget_mode
+    kill = "ON (everything outward is stopped)" if kill_switch_engaged() else "off"
+    zero = "on" if zero_budget_mode() else "OFF"
+    calls = "ON" if os.getenv("CALLS_AUTOPILOT", "0") == "1" else "off"
+    return f"Safety: kill switch {kill} · $0 mode {zero} · auto-calls {calls}."
+
+
+async def operator_brief() -> str:
+    """Morning to-do list for Mark. Reads only; nothing is sent or called."""
+    import asyncio
+    from datetime import datetime
+    from app.core.event_log import DM_DAILY_CAP, DM_FOLLOWUP_AFTER_DAYS, dm_status
+    from app.core.database import DatabaseManager
+    st = await dm_status()
+    today = datetime.now(operator_zone())
+    lines = [f"Good morning, Mark. Today is {today:%A %-d %b}.", "", "To do today:"]
+    if st is None:
+        lines.append(f"1. Send up to {DM_DAILY_CAP} new DMs by hand. (The DM log "
+                     "couldn't be read, so yesterday's count is unknown.)")
+    else:
+        lines.append(f"1. Send up to {DM_DAILY_CAP} new DMs by hand and log each with "
+                     f"/dm @handle. Yesterday you logged {st['sent_yesterday']}.")
+        due = st["followups_due"]
+        if due:
+            shown = ", ".join(f"@{h}" for h in due[:5])
+            more = f" and {len(due) - 5} more (/dms)" if len(due) > 5 else ""
+            lines.append(f"2. Follow up once with {shown}{more}. No reply after "
+                         f"{DM_FOLLOWUP_AFTER_DAYS}+ days.")
+        else:
+            lines.append("2. No follow-ups due.")
+    lines.append("3. 7:47 PM: engagement check. Reply to "
+                 "commenters and log replies with /reply @handle.")
+    lines.append("4. Need a prospect? Send /focus for the next researched lead.")
+    m = await DatabaseManager.aget_metrics(0)
+    if m.get("metrics_available") is not False:
+        lines += ["", f"CRM: {m.get('leads_found', 0)} stored leads, "
+                      f"{m.get('replies_received', 0)} marked Replied, "
+                      f"{m.get('meetings_booked', 0)} marked Meeting Booked."]
+    lines += ["", await asyncio.to_thread(safety_line)]
+    return "\n".join(lines)
+
+
+async def engagement_reminder() -> str:
+    from app.core.event_log import DM_DAILY_CAP, dm_status
+    st = await dm_status()
+    sent = "unknown" if st is None else f"{st['sent_today']} of {DM_DAILY_CAP}"
+    return ("7:47 PM engagement check. Answer today's comments and DM replies by hand, "
+            "then log them with /reply @handle (or /reply @handle stop if they said no). "
+            f"DMs logged today: {sent}.")
 
 
 async def _contact_candidates(lead_id: int = None):

@@ -41,6 +41,11 @@ Follows [[2026-12-02-reels-upgrade-and-line-2]]. Program state: [[PROGRESS]], [[
 ## New work rule (Mark, 4 Dec)
 **Every deploy needs Mark's own OK, plus a fresh Drive backup (`nova_backup_*.db`) checked first.** A relayed or delegated approval doesn't count. Render's free disk is ephemeral, so a redeploy can wipe the DB.
 
+## Nova Telegram desk (Mark picked, 4 Dec; PR open, not merged)
+- Daily brief moved from 17:00 UTC (1 AM for Mark) to 08:00 in `company.operator_timezone`, now a to-do list: DMs to send, follow-ups due, 7:47 PM check, `/focus`, safety line. Plus a 7:47 PM reminder.
+- `/dm @handle`, `/reply @handle [stop]`, `/dms` log hand-sent DMs as events (5/day warning, one follow-up after 3 days, a "no" is final). `/kill`, `/resume yes`, `/brief`.
+- Nova runs with no Claude subscription (Render free + free Groq/Gemini/OpenRouter). Next PR (Mark, 4 Dec): fixed `/opener` and `/comment` templates, wording approved by Mark, no AI, no demo number.
+
 ## Follow-ups
 - [ ] TCPA lawyer review before client #1 (no cold calls until DNC is cleared).
 - [ ] Render the LEAK reel through the orova-reels pipeline.

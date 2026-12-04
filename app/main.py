@@ -1209,6 +1209,17 @@ async def process_telegram_message(data: dict):
         except Exception as e:
             logger.warning(f"[Telegram] Outcome intercept failed (continuing to brain): {e}")
 
+        # Hand-sent DM log ('/dm @handle', '/reply @handle', '/dms'), same
+        # deterministic intercept as /outcome; it only records, never sends.
+        try:
+            from app.core.event_log import handle_dm_command
+            dm_reply = await handle_dm_command(text)
+            if dm_reply:
+                await tg_queue.add_message(chat_id, f"✉️ {dm_reply}")
+                return
+        except Exception as e:
+            logger.warning(f"[Telegram] DM-log intercept failed (continuing to brain): {e}")
+
         # Route to Brain
         result = await router.handle_message(text, chat_id=chat_id, history=None)
         

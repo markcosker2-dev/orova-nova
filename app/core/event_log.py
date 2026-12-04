@@ -16,6 +16,7 @@ its own errors after logging a warning (fail-open, same posture as the rest
 of app/).
 """
 import json
+import re
 import logging
 
 from app.core.database import DatabaseManager
@@ -230,3 +231,167 @@ async def handle_outcome_command(text: str) -> str | None:
         logger.warning(f"[EVENTS] lead status update failed (event still logged): {e}")
         return f"Logged '{event_type}' for lead {lead_id}; status update failed. The event remains recorded."
     return f"Logged '{event_type}' for lead {lead_id} → status '{status}'."
+
+
+# ── Hand-sent DM log (Telegram /dm, /reply, /dms) ───────────────────────────
+# Mark sends prospect DMs by hand (Instagram / Facebook / LinkedIn), max 5 a
+# day. Before this, nothing recorded them, so "how many DMs, how many replies"
+# lived in his head. Each DM and reply is one event on this same spine
+# (extension-first rule): prospect_id 0, the handle in the payload, because
+# most DM prospects are social handles with no `leads` row. The DB (and with
+# it this table) is restored from the Drive snapshot on boot.
+#
+# Deterministic, like /outcome: never routed through the brain, and it only
+# RECORDS what Mark did by hand. It sends nothing.
+
+DM_DAILY_CAP = 5
+DM_FOLLOWUP_AFTER_DAYS = 3
+_DM_TYPES = ("dm_sent", "dm_reply", "dm_declined")
+_DM_HANDLE_RE = re.compile(r"^@?([A-Za-z0-9._-]{1,60})$")
+# A decline is final: no follow-up is suggested and a later /dm warns.
+_DM_DECLINE_WORDS = {"stop", "no", "ni", "notinterested", "declined", "optout"}
+
+_DM_USAGE = (
+    "Log the DMs you send by hand (nothing is sent by me):\n"
+    "/dm @handle [note]: you sent a DM (a second /dm to the same handle is the follow-up)\n"
+    "/reply @handle [note]: they replied\n"
+    "/reply @handle stop [note]: they said no or asked you to stop (no more follow-ups)\n"
+    "/dms: today's count and follow-ups due")
+
+
+def _dm_handle(raw: str) -> str | None:
+    m = _DM_HANDLE_RE.match((raw or "").strip())
+    return m.group(1).lower() if m else None
+
+
+def _operator_date(ts: str, zone):
+    """Event ts (SQLite CURRENT_TIMESTAMP, UTC) → the operator's local date."""
+    from datetime import datetime, timezone
+    dt = datetime.strptime(str(ts)[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    return dt.astimezone(zone).date()
+
+
+async def dm_status(now=None) -> dict | None:
+    """Counts and follow-ups from the DM events, in Mark's time zone.
+
+    Returns None when the events can't be read, so callers say "unknown"
+    instead of reporting a false zero."""
+    from datetime import datetime, timezone
+    from app.core.nova_chat import operator_zone
+    zone = operator_zone()
+    now = now or datetime.now(timezone.utc)
+    today = now.astimezone(zone).date()
+    try:
+        rows = await DatabaseManager.query(
+            "SELECT ts, event_type, payload FROM events "
+            "WHERE event_type IN (?, ?, ?) AND ts >= datetime('now', '-60 days') "
+            "ORDER BY id ASC",
+            _DM_TYPES, fetchall=True,
+        )
+    except Exception as e:
+        logger.warning(f"[EVENTS] DM read failed: {e}")
+        return None
+    handles: dict = {}
+    sent_today = sent_yesterday = 0
+    totals = {t: 0 for t in _DM_TYPES}
+    for r in rows or []:
+        r = dict(r)
+        try:
+            handle = json.loads(r.get("payload") or "{}").get("handle")
+            day = _operator_date(r["ts"], zone)
+        except (ValueError, TypeError, KeyError):
+            continue
+        if not handle:
+            continue
+        kind = r["event_type"]
+        totals[kind] += 1
+        h = handles.setdefault(handle, {"sent": 0, "last_sent": None,
+                                        "replied": False, "declined": False})
+        if kind == "dm_sent":
+            h["sent"] += 1
+            h["last_sent"] = day
+            if day == today:
+                sent_today += 1
+            elif (today - day).days == 1:
+                sent_yesterday += 1
+        elif kind == "dm_reply":
+            h["replied"] = True
+        else:
+            h["declined"] = True
+    followups = sorted(
+        (h["last_sent"], name) for name, h in handles.items()
+        if h["sent"] == 1 and not h["replied"] and not h["declined"]
+        and h["last_sent"] and (today - h["last_sent"]).days >= DM_FOLLOWUP_AFTER_DAYS
+    )
+    return {
+        "today": today, "sent_today": sent_today, "sent_yesterday": sent_yesterday,
+        "followups_due": [name for _, name in followups],
+        "totals": totals, "handles": handles,
+    }
+
+
+def dm_summary_text(st: dict | None) -> str:
+    if st is None:
+        return "I couldn't read the DM log just now, so these counts are unknown. Try /dms again."
+    due = st["followups_due"]
+    lines = [
+        f"DMs today: {st['sent_today']} of {DM_DAILY_CAP}. Yesterday: {st['sent_yesterday']}.",
+        ("Follow-ups due (no reply after "
+         f"{DM_FOLLOWUP_AFTER_DAYS}+ days): " + ", ".join(f"@{h}" for h in due[:8])
+         + (f" and {len(due) - 8} more" if len(due) > 8 else ""))
+        if due else "No follow-ups due.",
+        (f"Last 60 days: {st['totals']['dm_sent']} DMs logged, "
+         f"{st['totals']['dm_reply']} replies, {st['totals']['dm_declined']} said no."),
+    ]
+    return "\n".join(lines)
+
+
+async def handle_dm_command(text: str) -> str | None:
+    """Parse /dm, /reply and /dms. Returns None when `text` is none of them."""
+    parts = (text or "").strip().split(maxsplit=2)
+    if not parts:
+        return None
+    cmd = parts[0].lower().split("@", 1)[0]
+    if cmd == "/dms":
+        return dm_summary_text(await dm_status())
+    if cmd not in ("/dm", "/reply"):
+        return None
+    if len(parts) < 2:
+        return _DM_USAGE
+    handle = _dm_handle(parts[1])
+    if not handle:
+        return f"'{parts[1][:40]}' doesn't look like a handle. Nothing was logged.\n{_DM_USAGE}"
+    note = parts[2].strip() if len(parts) > 2 else ""
+
+    before = await dm_status()
+    prior = (before or {}).get("handles", {}).get(handle, {})
+
+    if cmd == "/dm":
+        if not await alog_event(0, "dm_sent", "desk", payload={"handle": handle, "note": note[:500]}):
+            return f"Couldn't log the DM to @{handle}. Nothing was recorded; try again."
+        n_today = (before["sent_today"] + 1) if before else None
+        kind = "follow-up" if prior.get("sent") else "first DM"
+        reply = [f"Logged {kind} to @{handle}."]
+        if n_today is None:
+            reply.append("Today's count is unknown (the log couldn't be read).")
+        elif n_today > DM_DAILY_CAP:
+            reply.append(f"That's {n_today} today, over your {DM_DAILY_CAP}-a-day limit. Stop for today.")
+        else:
+            reply.append(f"Today: {n_today} of {DM_DAILY_CAP}.")
+        if prior.get("declined"):
+            reply.append(f"Warning: @{handle} already said no. Don't message them again.")
+        elif prior.get("sent", 0) >= 2:
+            reply.append(f"That's DM number {prior['sent'] + 1} to @{handle}. One follow-up is the limit.")
+        return " ".join(reply)
+
+    words = note.split(maxsplit=1)
+    declined = bool(words) and words[0].lower() in _DM_DECLINE_WORDS
+    if declined:
+        note = words[1] if len(words) > 1 else ""
+    event_type = "dm_declined" if declined else "dm_reply"
+    if not await alog_event(0, event_type, "desk", payload={"handle": handle, "note": note[:500]}):
+        return f"Couldn't log the reply from @{handle}. Nothing was recorded; try again."
+    tail = "" if prior.get("sent") else " (no DM to them is logged yet)"
+    if declined:
+        return f"Logged: @{handle} said no{tail}. No follow-ups will be suggested."
+    return f"Logged reply from @{handle}{tail}. Answer them by hand; I'll stop suggesting a follow-up."

@@ -48,6 +48,10 @@ class Router:
             r"/approve_pruning": self._approve_pruning_handler,
             r"/status": self._status_handler,
             r"/cancel\s+(\S+)": self._cancel_handler,
+            r"/kill": self._kill_handler,
+            r"/resume": self._resume_handler,
+            r"/resume\s+yes": self._resume_confirmed_handler,
+            r"/brief": self._brief_handler,
         }
 
     async def route(self, message: str, chat_id: int, history: list = None, agent_id: str = "nova") -> Union[str, dict]:
@@ -142,6 +146,46 @@ class Router:
         from app.core.nova_chat import operator_focus
         return await operator_focus()
 
+    async def _brief_handler(self):
+        from app.core.nova_chat import operator_brief
+        return await operator_brief()
+
+    async def _kill_handler(self):
+        """Engage the global kill switch. Deterministic; no confirmation, since
+        stopping is always the safe direction."""
+        from app.core.hardening import set_kill_switch, kill_switch_engaged
+        try:
+            await asyncio.to_thread(set_kill_switch, True)
+        except Exception as e:
+            logger.error(f"[Router] /kill could not write the flag: {e}")
+            return ("I couldn't save the kill switch. Set OROVA_KILL_SWITCH=1 in Render "
+                    "to stop everything for sure.")
+        if not await asyncio.to_thread(kill_switch_engaged):
+            return "I saved the kill switch but it doesn't read back as on. Set OROVA_KILL_SWITCH=1 in Render."
+        return ("Kill switch ON. Every send, call and outreach lane is stopped; backups keep running. "
+                "Send /resume to turn it off.")
+
+    async def _resume_handler(self):
+        from app.core.nova_chat import safety_line
+        line = await asyncio.to_thread(safety_line)
+        return (f"{line}\nTo turn the kill switch off, send /resume yes. "
+                "Your other safety settings stay as they are.")
+
+    async def _resume_confirmed_handler(self):
+        from app.core.hardening import set_kill_switch, kill_switch_engaged
+        from app.core.nova_chat import safety_line
+        if os.getenv("OROVA_KILL_SWITCH", "").strip().lower() in {"1", "true", "yes", "on"}:
+            return ("The kill switch is set in Render (OROVA_KILL_SWITCH), so it stays on. "
+                    "Only removing that setting in Render turns it off.")
+        try:
+            await asyncio.to_thread(set_kill_switch, False)
+        except Exception as e:
+            logger.error(f"[Router] /resume could not write the flag: {e}")
+            return "I couldn't change the kill switch, so it stays as it was. Try again."
+        if await asyncio.to_thread(kill_switch_engaged):
+            return "The kill switch still reads as on (the database may be unreachable), so nothing resumed."
+        return "Kill switch off.\n" + await asyncio.to_thread(safety_line)
+
     async def _cancel_handler(self, task_id: str = None):
         """Handle /cancel {task_id} command - cancel pending auto-execution."""
         if not task_id:
@@ -169,7 +213,11 @@ class Router:
         return "✅ System Status: ONLINE"
 
     async def _show_help(self):
-        return ("/focus or /next — Nova picks and prepares the next safe move\n"
+        return ("/brief: today's to-do list\n"
+                "/dm @handle: log a DM you sent by hand · /reply @handle: log their reply "
+                "(add 'stop' if they said no) · /dms: today's count and follow-ups\n"
+                "/kill: stop every send and call now · /resume: turn the kill switch off\n"
+                "/focus or /next — Nova picks and prepares the next safe move\n"
                 "/status — actual pipeline counts and blockers\n"
                 "/leads — five uncontacted prospects\n"
                 "/contact ID — recorded contact details and a manual first-message draft\n"
