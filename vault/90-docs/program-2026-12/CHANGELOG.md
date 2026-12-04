@@ -25,3 +25,15 @@ Each entry records what changed, the evidence it works, and its status (local/te
 - **Research (Phases 4 and 5):** 5 sourced research tracks plus the report [[Meta ads and outreach research]]. Status: committed.
 - **[[META_ADS_PLAYBOOK]]**: account structure, naming, creative testing, weekly checklist, kill and scale rules K1–K5 / S1–S2, report template, compliance gates and measurement, all tied to the research table of rules. Status: committed.
 - **Day-1 ad-account checklist** added to [[09-first-client-delivery]] §1.5; the Housing check is updated with the research. Status: committed.
+
+## 2026-12-04
+- **One-command setup** (`scripts/setup.sh`): Python 3.11+ check, `.venv`, the same deps CI installs, the secret scan, the knowledge check and the dry run; `--tests` adds the full suite, `--no-venv` uses the current Python. It never reads, creates or edits `.env` and never starts the app. Works in Git Bash on Windows.
+- **Dry-run harness** (`scripts/run_dry.sh` → `scripts/dry_run.py`):
+  - temp SQLite DB, `.env` never loaded, real keys scrubbed and fake provider keys set, so Nova's own gates do the holding;
+  - every outbound request blocked at the socket, httpx and DuckDuckGo layers and judged: a prospect send fails the run; owner traffic (Telegram, Drive, Sheets), provider reads and other reads are listed;
+  - lanes are read from the live schedule, so a new lane is covered automatically; each runs as scheduled, forced past `_safe_job`'s $0 skip, and with the kill switch on;
+  - synthetic seed data only (`example.com`, 555-01xx), plus a fake CRM sheet with one `Approved` row; the worker clock is frozen inside calling hours;
+  - reports policy flags (Google Maps, LinkedIn, Meta Ad Library traffic).
+  - **Evidence:** run on 4 Dec: PASS, 10 lanes x 3 passes, 0 prospect sends; the forced pass reached the Retell and AgentMail chokepoints and both refused ($0 mode, provider policy); with the kill switch on, 9 lanes skipped and the backup ran. `tests/test_dry_run_harness.py`: 14 passed.
+
+  Status: local/tested → committed (branch `claude/project-thread-aix4r3`). Not pushed: waiting for Mark's OK.

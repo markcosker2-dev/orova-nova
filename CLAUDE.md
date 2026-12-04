@@ -229,6 +229,9 @@ Your auto-memory directory is for your own recall. Anything Mark should be able 
 
 ## Practical notes
 
+- Setup in one command: `bash scripts/setup.sh` (venv, deps, gates, dry run;
+  never touches `.env`). Prove every worker lane runs with zero real sends:
+  `bash scripts/run_dry.sh` (temp DB, network blocked; exit 0 = PASS).
 - Tests: `pip install -r requirements.txt pytest pytest-asyncio`, then
   `python -m pytest tests -q` (all must pass; the last verified count is in
   the newest session note. Without `pytest-asyncio` about 120 async tests
