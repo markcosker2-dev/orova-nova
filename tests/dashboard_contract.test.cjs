@@ -83,43 +83,50 @@ test('calendar reads tasks once and escapes saved titles', async () => {
     assert.ok(!html.includes('Cold Lead'));
 });
 
-test('agent response envelope is unwrapped without inventing execution', async () => {
-    const agents = [{ id: 'nova', status: 'unknown', task: '' },
-        { id: 'hawk', status: 'working', task: 'stale invented task' },
-        { id: 'closer', status: 'unknown', task: '' }];
-    let response = { status: 'ok', agents: {
-        Nova: { status: 'online', last_action: 'Never' },
-        Closer: { status: 'running', last_action: 'Recorded action' }
-    } };
-    const { context } = harness({ AGENTS: agents, apiFetch: async () => response,
-        renderTeam() {}, renderOffice() {} });
-    vm.runInContext(section('async function refreshAgents()', 'function renderOffice()'), context);
-    await vm.runInContext('refreshAgents()', context);
-    assert.equal(agents[0].status, 'available');
-    assert.equal(agents[0].task, '');
-    assert.equal(agents[1].status, 'unknown');
-    assert.equal(agents[1].task, '');
-    assert.equal(agents[2].status, 'working');
-    assert.equal(agents[2].task, 'Recorded action');
-    response = null;
-    await vm.runInContext('refreshAgents()', context);
-    assert.ok(agents.every(agent => agent.status === 'unknown' && agent.task === ''));
+test('today screen: a failed read shows the login hint, not zeros', async () => {
+    const { nodes, context } = harness({ apiFetch: async () => null });
+    vm.runInContext(section('function todaySet(', 'var btnRefreshToday'), context);
+    await vm.runInContext('renderToday()', context);
+    assert.equal(nodes.get('today-login').style.display, '');
+    assert.ok(!nodes.has('today-dms') || nodes.get('today-dms').textContent === '');
 });
 
-test('office labels and monitors display evidence, not fictional activity', () => {
-    const { context } = harness();
-    vm.runInContext(section('function agentStatusLabel(', 'function agentCard('), context);
-    vm.runInContext(section('function monitorText(', '// ═══════════════════ QUICK ACTIONS'), context);
-    assert.equal(vm.runInContext("agentStatusLabel('unknown')", context), 'Unverified');
-    assert.equal(vm.runInContext("agentStatusLabel('available')", context), 'Configured');
-    assert.equal(vm.runInContext("monitorText({status:'unknown',task:''})", context),
-        '&gt; status: Unverified<br>&gt; No recorded action');
-    assert.ok(vm.runInContext("monitorText({status:'working',task:'<script>'})", context)
-        .includes('&lt;script&gt;'));
+test('today screen: unreadable parts say unknown and stuck leads are named', async () => {
+    const { nodes, context } = harness({ apiFetch: async () => ({
+        status: 'ok',
+        safety: { zero_budget: true, kill_switch: false, email_autopilot: false,
+            reply_autopilot: false, calls_autopilot: false, build: 'abc1234' },
+        dms: null,
+        leads: { by_status: { 'Recovery Hold': 384, 'Calling': 1 }, added_7d: 0,
+            stuck: [{ id: 7, business: '<b>Acme HVAC</b>', status: 'Calling' }] },
+        offers: null,
+    }) });
+    vm.runInContext(section('function todaySet(', 'var btnRefreshToday'), context);
+    await vm.runInContext('renderToday()', context);
+    assert.equal(nodes.get('today-login').style.display, 'none');
+    assert.equal(nodes.get('today-kill').textContent, 'Paused (needs your OK)');
+    assert.equal(nodes.get('today-calls').textContent, 'Off');
+    assert.equal(nodes.get('today-dms').textContent, 'unknown');
+    assert.ok(nodes.get('today-stuck').innerHTML.includes('&lt;b&gt;Acme HVAC'));
+    assert.ok(nodes.get('today-statuses').innerHTML.includes('Recovery Hold'));
+    assert.ok(nodes.get('today-offers').innerHTML.includes('could not be read'));
+    assert.ok(nodes.get('today-week').innerHTML.includes('—'));
+});
+
+test('today screen: kill switch outranks autopilot flags', async () => {
+    const { nodes, context } = harness({ apiFetch: async () => ({ status: 'ok',
+        safety: { zero_budget: true, kill_switch: true, email_autopilot: true },
+        dms: { sent_today: 2, cap: 5, followups_due: [], week: { dm_sent: 4 } },
+        leads: null, offers: [] }) });
+    vm.runInContext(section('function todaySet(', 'var btnRefreshToday'), context);
+    await vm.runInContext('renderToday()', context);
+    assert.equal(nodes.get('today-kill').textContent, 'Kill switch ON: all stopped');
+    assert.equal(nodes.get('today-dms').textContent, '2 of 5');
+    assert.ok(nodes.get('today-week').innerHTML.includes('Said no</span><span class="health-value">0<'), 'a real zero shows as 0');
 });
 
 test('all production dashboard scripts parse', () => {
-    for (const file of ['app.js', 'session.js', 'agents.js']) {
+    for (const file of ['app.js', 'session.js']) {
         const result = spawnSync(process.execPath, ['--check', path.join(root, 'mission-control/js', file)],
             { encoding: 'utf8' });
         assert.equal(result.status, 0, result.stderr);

@@ -30,6 +30,8 @@ COPY mission-control/ mission-control/
 COPY social/lead_magnet/*.pdf social/lead_magnet/
 
 RUN mkdir -p /app/data /app/app/data /app/logs
+# Offer and price facts for the dashboard's Today screen (ADR-0005 owner).
+COPY knowledge/facts/ knowledge/facts/
 
 EXPOSE ${PORT:-18790}
 
