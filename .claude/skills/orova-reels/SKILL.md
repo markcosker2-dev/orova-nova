@@ -11,6 +11,7 @@ Run every Reel through these steps in order. Nothing is scheduled until Mark say
 - Plan topics and the posting mix with `/content-strategy-sms` and `/content-calendar-sms`. Once posts have data, use `/performance-analyzer-sms` and `/content-pattern-analyzer-sms` (feed them Metricool numbers).
 
 ## 1. Research (what's working)
+- Read `reference-reels.md` in this folder: Reels we've studied, the format and hook lessons we kept, and what not to copy.
 - Read the swipe file if one exists (`/ig-viral`). Reading only: no scraping, no logged-in automation of Meta (CLAUDE.md "Never").
 - What contractor-marketing sources agree on (vendor sources, directional):
   - a tense, specific first line in the first 3 seconds;
