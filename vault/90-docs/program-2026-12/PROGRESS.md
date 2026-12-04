@@ -19,14 +19,20 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 3 Dec: **kill switch live-verified in production** (build 6d816c2).
 - 3 Dec: Phase 4. Research report plus [[META_ADS_PLAYBOOK]] written. Still to do in Phase 4: the draft-only ads skill. Client ad-account checklist **done** (doc 09 §1.5).
 
+- 4 Dec: audit A2 (call lanes could re-dial after a crash) **fixed: merged (#252) and deployed**. Both call lanes claim a lead as `Calling` before dialling ([[AUDIT]]).
+- 4 Dec: Phase 1, slice 4. **One-command setup and dry-run harness** built: `scripts/setup.sh`, `scripts/run_dry.sh`, `scripts/dry_run.py`, `tests/test_dry_run_harness.py`. All 10 scheduled lanes run 3 ways (as scheduled, forced past the $0 skip, kill switch on) against a temp DB with the network blocked: **0 prospect sends**. Pushed with a draft PR; merging waits for Mark's OK.
+  - Harness finding 1: with fewer than 20 leads, the hunt lane's California niches have no registry and fall back to **scraping Google Maps HTML** (`_source_google_maps` in `lead_gen_v3.py`), which CLAUDE.md forbids. **Removed 4 Dec** (Mark asked for findings to be acted on); in the same PR as the harness, which waits for Mark's OK to merge.
+  - Harness finding 2: the reply lane, when it can't list AgentMail inboxes, tries to **create** one (`POST /v0/inboxes`) on every 5-minute pass. Not a send; worth a look.
+
 ## In progress
-- Phase 1, slice 4: `scripts/setup.sh` and the `run_dry.sh` dry-run harness.
+- (none)
 
 ## Blocked
 - (none yet)
 
 ## Next
-1. Phase 1, slice 5: move the root scripts to `scripts/legacy/`, then the security and compliance pass.
+1. Mark's OK to merge the setup + harness PR (it deploys the Maps removal).
+2. Phase 1, slice 5: move the root scripts to `scripts/legacy/`, then the security and compliance pass.
 
 ## Decisions made
 - 3 Dec: program docs live in `vault/90-docs/program-2026-12/`, not the repo root (CLAUDE.md).

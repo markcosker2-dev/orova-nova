@@ -149,14 +149,12 @@ def _run_find(serp_leads):
                 "phone_source": "", "phone_verified": False, "ad_signals": ""}
 
     ddg = AsyncMock(return_value=[])
-    gmaps = AsyncMock(return_value=[])
     with patch.object(lead_gen_v3, "_source_serpapi_maps",
                       new=AsyncMock(return_value=serp_leads)), \
          patch.object(lead_gen_v3, "_source_duckduckgo", new=ddg), \
-         patch.object(lead_gen_v3, "_source_google_maps", new=gmaps), \
          patch.object(lead_gen_v3, "enrich_lead_4step", new=_fake_enrich):
         asyncio.run(lead_gen_v3.find_leads_v3(count=10, query="remodelers San Jose"))
-    return ddg, gmaps
+    return ddg
 
 
 def test_partial_serpapi_run_is_not_topped_up_with_url_only_leads():
@@ -165,16 +163,23 @@ def test_partial_serpapi_run_is_not_topped_up_with_url_only_leads():
     serp = [{"business": f"Builder {i}", "url": f"https://b{i}.com",
              "phone": "+14085551000", "address": "1 Main St, San Jose, CA 95124",
              "source": "serpapi_maps"} for i in range(3)]
-    ddg, gmaps = _run_find(serp)
+    ddg = _run_find(serp)
     ddg.assert_not_awaited()
-    gmaps.assert_not_awaited()
 
 
 def test_fallbacks_still_fire_when_serpapi_yields_nothing():
     # No key / quota spent — a degraded source beats no pipeline at all.
-    ddg, gmaps = _run_find([])
+    ddg = _run_find([])
     ddg.assert_awaited()
-    gmaps.assert_awaited()
+
+
+def test_no_google_maps_scrape_source():
+    """CLAUDE.md "Never": no Google Maps scraping. The direct HTML scrape was
+    removed on 4 Dec 2026 after the dry-run harness caught the hunt lane using
+    it as a fallback; keep it from coming back."""
+    import inspect
+    assert not hasattr(lead_gen_v3, "_source_google_maps")
+    assert "google.com/maps" not in inspect.getsource(lead_gen_v3)
 
 
 def test_ddg_lead_shape_cannot_reach_outreach_ready():

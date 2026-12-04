@@ -955,58 +955,8 @@ def _guess_email(owner_name: str, domain: str) -> str:
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# LEAD SOURCES (Google Maps, DDG, Yelp)
+# LEAD SOURCES (DDG, Yelp)
 # ═══════════════════════════════════════════════════════════════════════════════
-
-async def _source_google_maps(query: str, count: int) -> list:
-    """Scrape Google Maps mobile search page."""
-    leads = []
-    try:
-        headers = {
-            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1",
-        }
-        search_url = f"https://www.google.com/maps/search/{quote(query)}"
-        
-        client = await _get_http_client()
-        resp = await client.get(search_url, headers=headers)
-        if resp.status_code != 200:
-            return leads
-        
-        html = resp.text
-        json_match = re.search(r'window\.APP_INITIALIZATION_STATE\s*=\s*(\[.*?\]);', html, re.DOTALL)
-        if json_match:
-            try:
-                data = json.loads(json_match.group(1))
-                for item in data[3] if len(data) > 3 else []:
-                    if isinstance(item, list) and len(item) >= 5:
-                        business = ""
-                        phone = ""
-                        website = ""
-                        i = 0
-                        while i < len(item):
-                            val = item[i]
-                            if isinstance(val, str):
-                                if not business and i >= 2 and not val.startswith("http"):
-                                    business = val
-                                if PHONE_RE.match(val):
-                                    phone = val
-                                if val.startswith("http") and "google.com" not in val:
-                                    website = val
-                            i += 1
-                        if business:
-                            leads.append({
-                                "business": business,
-                                "url": website or "",
-                                "phone": phone,
-                            })
-                            if len(leads) >= count:
-                                break
-            except Exception:
-                pass
-    except Exception as e:
-        logger.error(f"[GMAPS] Error: {e}")
-    return leads[:count]
-
 
 async def _source_duckduckgo(query: str, count: int) -> list:
     """DDGS search for business websites."""
@@ -2347,12 +2297,9 @@ async def find_leads_v3(count: int = 5, query: str = "business leads",
         logger.warning("[V3] SerpAPI produced nothing (no key or quota spent) — "
                        "falling back to legacy sources; expect URL-only leads "
                        "that cannot be called until re-enriched.")
-        try:
-            maps_leads = await _source_google_maps(query, count * 2)
-            all_leads.extend(maps_leads)
-        except Exception as e:
-            logger.warning(f"[V3] Google Maps failed: {e}")
-
+        # The direct Google Maps HTML scrape that used to sit here was removed
+        # on 4 Dec 2026: CLAUDE.md forbids Google Maps scraping, and the dry-run
+        # harness (scripts/dry_run.py) caught this lane doing it.
         try:
             ddg_leads = await _source_duckduckgo(query, count * 2)
             all_leads.extend(ddg_leads)

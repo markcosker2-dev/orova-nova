@@ -73,7 +73,6 @@ def _run_with_stubs(monkeypatch, query, state, registry_states=("WA",)):
     async def _none(*a, **k):
         return []
     monkeypatch.setattr(lead_gen_v3, "_source_serpapi_maps", _none)
-    monkeypatch.setattr(lead_gen_v3, "_source_google_maps", _none)
     monkeypatch.setattr(lead_gen_v3, "_source_duckduckgo", _none)
     monkeypatch.setattr(lead_gen_v3, "_source_yelp_businesses", _none)
 
@@ -164,7 +163,7 @@ def test_licence_lead_provenance_comes_from_the_registry(monkeypatch):
     monkeypatch.setattr(lead_gen_v3, "LICENCE_REGISTRIES", {"OR": _or_like})
     async def _none(*a, **k):
         return []
-    for name in ("_source_serpapi_maps", "_source_google_maps",
+    for name in ("_source_serpapi_maps",
                  "_source_duckduckgo", "_source_yelp_businesses"):
         monkeypatch.setattr(lead_gen_v3, name, _none)
 
