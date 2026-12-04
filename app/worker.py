@@ -1432,15 +1432,23 @@ def ceo_brain_job():
     if zero_budget_mode():
         # A useful daily summary without fabricated learned benchmarks,
         # speculative plans, or an LLM tool-loop competing with chat quota.
-        from app.core.nova_chat import pipeline_status
+        from app.core.nova_chat import operator_brief
         async def report():
-            await send_telegram_report(await pipeline_status())
+            await send_telegram_report(await operator_brief())
         _run_async(report())
         return
     logger.info("[LANE 6] Triggering Nova CEO Brain Morning Brief...")
     from app.core.ceo_brain import CEOBrain
     brain = CEOBrain()
     _run_async(brain.morning_brief())
+
+def engagement_reminder_job():
+    """7:47 PM (Mark's time) nudge for the daily comment/DM-reply check. Sends
+    only to Mark's own Telegram; never to a prospect."""
+    from app.core.nova_chat import engagement_reminder
+    async def remind():
+        await send_telegram_report(await engagement_reminder())
+    _run_async(remind())
 
 def health_check_job():
     logger.info("[LANE 7] Triggering Pipeline Health Check...")
@@ -1538,7 +1546,13 @@ schedule.every(REPLY_CHECK_MINUTES).minutes.do(_safe_job, reply_and_drip_check_j
 schedule.every(COLD_CALL_CHECK_MINUTES).minutes.do(_safe_job, cold_escalation_job)  # Lane 4: Cold lead → call
 schedule.every(PHONE_FIRST_CHECK_MINUTES).minutes.do(_safe_job, phone_first_job)   # Lane 4b: Never-contacted → call (phone-first; Lane 4 only sees already-emailed leads)
 schedule.every(3).hours.do(_safe_job, cloud_backup_job)                           # Lane 5: Google Drive Backup (3h: caps learning-data loss on Render restarts)
-schedule.every().day.at("17:00").do(_safe_job, ceo_brain_job)                     # Lane 6: CEO Morning Brief (17:00 UTC = ~9-10 AM Pacific)
+# Lane 6: Morning brief at 08:00 in Mark's own zone (business_context.json).
+# It was 17:00 UTC, i.e. US morning and 1 AM for Mark.
+# The zone comes from the one canonical owner, not a fixed offset.
+from app.core.nova_chat import operator_zone as _operator_zone
+_OPERATOR_TZ = getattr(_operator_zone(), "key", "UTC")
+schedule.every().day.at("08:00", _OPERATOR_TZ).do(_safe_job, ceo_brain_job)        # Lane 6: Morning brief
+schedule.every().day.at("19:47", _OPERATOR_TZ).do(_safe_job, engagement_reminder_job)  # Lane 6b: engagement check reminder
 schedule.every(2).hours.do(_safe_job, health_check_job)                           # Lane 7: Pipeline Health Check
 schedule.every(6).hours.do(_safe_job, self_improvement_job)                       # Lane 8: Strategy Self-Improvement
 schedule.every(1).hours.do(_safe_job, sequence_drip_job)                          # Lane 9: Drip Sequence Sender
