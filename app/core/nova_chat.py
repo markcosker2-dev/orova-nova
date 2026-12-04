@@ -206,7 +206,7 @@ async def operator_brief() -> str:
         if due:
             shown = ", ".join(f"@{h}" for h in due[:5])
             more = f" and {len(due) - 5} more (/dms)" if len(due) > 5 else ""
-            lines.append(f"2. Follow up once with {shown}{more}. No reply after "
+            lines.append(f"2. Follow up once with {shown}{more} (/followup @handle drafts it). No reply after "
                          f"{DM_FOLLOWUP_AFTER_DAYS}+ days.")
         else:
             lines.append("2. No follow-ups due.")
