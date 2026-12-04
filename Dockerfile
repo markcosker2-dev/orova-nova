@@ -28,6 +28,8 @@ COPY config/ config/
 COPY mission-control/ mission-control/
 
 RUN mkdir -p /app/data /app/app/data /app/logs
+# Offer and price facts for the dashboard's Today screen (ADR-0005 owner).
+COPY knowledge/facts/ knowledge/facts/
 
 EXPOSE ${PORT:-18790}
 

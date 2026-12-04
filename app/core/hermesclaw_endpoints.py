@@ -291,6 +291,13 @@ async def api_booking_link(lead_name: str = "", business_name: str = ""):
     return {"status": "ok", "booking_link": link}
 
 
+@router.get("/dashboard/today")
+async def api_dashboard_today():
+    """Read-only snapshot for the dashboard's Today screen (dashboard_today.py)."""
+    from app.core.dashboard_today import snapshot
+    return await snapshot()
+
+
 def register_hermesclaw_routes(app):
     """Register all HermesClaw endpoints onto a FastAPI app instance."""
     app.include_router(router)

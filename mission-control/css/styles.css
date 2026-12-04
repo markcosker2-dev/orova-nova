@@ -2966,3 +2966,19 @@ td, th { border-bottom: 1px solid var(--border-subtle); padding: 10px 12px; }
 
 /* Empty states shouldn't look broken */
 .agent-queue-item, .empty-state { color: var(--text-dim); }
+
+/* ═══ TODAY (home, 2026-12-04) ═══ */
+.stat-value.today-small { font-size: 1.05rem; line-height: 1.3; }
+.today-note { font-size: 0.8rem; color: var(--text-dim); font-weight: 400; margin-top: 0.5rem; }
+.today-sub { margin: 1rem 0 0.5rem; font-size: 0.85rem; color: var(--text-dim); }
+.today-login {
+    margin-bottom: 1rem; padding: 0.9rem 1rem; border-radius: 10px;
+    border: 1px solid var(--accent); color: var(--text);
+}
+#screen-today .analytics-panels { margin-top: 1rem; }
+#today-status { grid-template-columns: repeat(4, 1fr); }
+#today-status .stat-card { padding: 16px; }
+.stat-value.today-small.health-ok { color: var(--success); }
+.stat-value.today-small.health-warn { color: var(--warning); }
+.stat-value.today-small.health-error { color: var(--danger); }
+@media (max-width: 768px) { #today-status { grid-template-columns: repeat(2, 1fr); } }

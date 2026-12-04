@@ -35,55 +35,42 @@
             <span class="brand-sub">Mission Control</span>
         </div>
 
-        <!-- PHASE 10: Multi-Tenant Workspace Selector -->
-        <div class="workspace-container">
-            <select id="workspace-switcher" class="workspace-dropdown" aria-label="Select Client Workspace">
-                <option value="0">OROVA Internal (Lead Gen)</option>
-            </select>
-            <button id="add-client-btn" class="workspace-add" title="Add New Client">+</button>
-        </div>
-        <!-- Grouped 2026-08-22. Fourteen flat items gave every screen the
-             same weight, so the one that serves the north-star metric —
-             booked meetings — was seventh in a list and the eight
-             machine-introspection screens were indistinguishable from it.
-             Nothing is removed; SYSTEM is collapsed because it answers
-             "how is Nova doing" rather than "who do I call". -->
+        <!-- Rebuilt 2026-12-04 to match how Nova runs now: $0 mode, automatic
+             sending paused, DMs sent by hand. "Today" answers "what needs me";
+             Leads is the pipeline; machine detail sits under System. The old
+             agency screens (Agent Console, Team, Office, Skills Hub, Pipeline
+             Runner, Proofreader, client switcher) were removed: they showed
+             agents and email flows that no longer run. -->
         <ul class="nav-links">
-            <li class="nav-group-label">Pipeline</li>
-            <li class="nav-item active" data-screen="leads">
+            <li class="nav-item active" data-screen="today">
+                <span class="nav-icon">&#9733;</span><span class="nav-label">Today</span>
+            </li>
+            <li class="nav-item" data-screen="leads">
                 <span class="nav-icon">&#9679;</span><span class="nav-label">Leads</span>
                 <span class="nav-count" id="nav-lead-count"></span>
             </li>
-            <li class="nav-item" data-screen="calendar">
-                <span class="nav-icon">&#9638;</span><span class="nav-label">Calendar</span>
-            </li>
-            <li class="nav-item" data-screen="taskboard">
-                <span class="nav-icon">&#9776;</span><span class="nav-label">Tasks</span>
-            </li>
-            <li class="nav-item" data-screen="analytics">
-                <span class="nav-icon">&#9672;</span><span class="nav-label">Analytics</span>
-            </li>
-
-            <li class="nav-group-label">Content</li>
-            <li class="nav-item" data-screen="pipeline">
-                <span class="nav-icon">&#9654;</span><span class="nav-label">Content</span>
-            </li>
-            <li class="nav-item" data-screen="proofreader">
-                <span class="nav-icon">&#10003;</span><span class="nav-label">Proofreader</span>
-            </li>
 
             <!-- No aria-controls: the collapsed items are sibling <li>s matched
-                 by class, and there is no element to point at. A <div> wrapper
-                 inside a <ul> would be invalid, and a dangling reference is
-                 worse than none — it promises a target that does not exist.
-                 aria-expanded carries the state, which is the part that
-                 screen readers actually act on. -->
+                 by class, and there is no element to point at. aria-expanded
+                 carries the state. -->
             <li class="nav-group-label nav-group-toggle" id="system-toggle"
                 role="button" tabindex="0" aria-expanded="false">
                 <span>System</span><span class="nav-chevron">&#9656;</span>
             </li>
             <li class="nav-item nav-system" data-screen="lanes">
                 <span class="nav-icon">&#9881;</span><span class="nav-label">Worker Lanes</span>
+            </li>
+            <li class="nav-item nav-system" data-screen="analytics">
+                <span class="nav-icon">&#9672;</span><span class="nav-label">Analytics</span>
+            </li>
+            <li class="nav-item nav-system" data-screen="taskboard">
+                <span class="nav-icon">&#9776;</span><span class="nav-label">Tasks</span>
+            </li>
+            <li class="nav-item nav-system" data-screen="calendar">
+                <span class="nav-icon">&#9638;</span><span class="nav-label">Calendar</span>
+            </li>
+            <li class="nav-item nav-system" data-screen="pipeline">
+                <span class="nav-icon">&#9654;</span><span class="nav-label">Content</span>
             </li>
             <li class="nav-item nav-system" data-screen="ceobrain">
                 <span class="nav-icon">&#9635;</span><span class="nav-label">CEO Brain</span>
@@ -93,18 +80,6 @@
             </li>
             <li class="nav-item nav-system" data-screen="memory">
                 <span class="nav-icon">&#9673;</span><span class="nav-label">Memory Bank</span>
-            </li>
-            <li class="nav-item nav-system" data-screen="skills">
-                <span class="nav-icon">&#9889;</span><span class="nav-label">Skills Hub</span>
-            </li>
-            <li class="nav-item nav-system" data-screen="workflows">
-                <span class="nav-icon">&#9881;</span><span class="nav-label">Pipeline Runner</span>
-            </li>
-            <li class="nav-item nav-system" data-screen="team">
-                <span class="nav-icon">&#11041;</span><span class="nav-label">Team Structure</span>
-            </li>
-            <li class="nav-item nav-system" data-screen="office">
-                <span class="nav-icon">&#11042;</span><span class="nav-label">Digital Office</span>
             </li>
         </ul>
         <!-- AI-NATIVE: Nova Pulse -->
@@ -134,20 +109,24 @@
         <!-- ─── TOP BAR: Notifications + Quick Actions ─── -->
         <div class="top-bar">
             <div class="workspace-info">
-                <span class="workspace-label">Agency Workspace:</span>
-                <span id="active-workspace-name" class="workspace-name">OROVA Internal</span>
+                <span class="workspace-label">Mode:</span>
+                <span id="active-workspace-name" class="workspace-name">$0 &middot; sending paused &middot; DMs by hand</span>
             </div>
             <div class="quick-actions">
-                <button class="action-btn hunt" id="btn-hunt-leads" title="Hunt Leads">
+                <button class="action-btn hunt" id="btn-hunt-leads"
+                    title="Find new leads and store them on hold. Sends nothing.">
                     <span class="action-icon">🎯</span><span class="action-label">Hunt Leads</span>
                 </button>
-                <button class="action-btn email" id="btn-send-emails" title="Send Emails">
-                    <span class="action-icon">📧</span><span class="action-label">Send Emails</span>
+                <button class="action-btn email" id="btn-send-emails"
+                    title="Check the AgentMail inbox for replies. Sends nothing.">
+                    <span class="action-icon">📥</span><span class="action-label">Check Replies</span>
                 </button>
-                <button class="action-btn report" id="btn-ceo-report" title="CEO Report">
-                    <span class="action-icon">📊</span><span class="action-label">CEO Report</span>
-                </button> <button class="action-btn auth" id="btn-get-session" title="Get Session Token">
-                    <span class="action-icon">🔐</span><span class="action-label">Auth</span>
+                <button class="action-btn report" id="btn-ceo-report"
+                    title="Upload a database snapshot to Google Drive now.">
+                    <span class="action-icon">💾</span><span class="action-label">Back Up Now</span>
+                </button>
+                <button class="action-btn auth" id="btn-get-session" title="Log in with the dashboard key">
+                    <span class="action-icon">🔐</span><span class="action-label">Log In</span>
                 </button>
             </div>
             <div class="notif-area">
@@ -164,100 +143,56 @@
             </div>
         </div>
 
-        <!-- ─── AGENT CONTROL PANEL (AI Agentic Platform) ─── -->
-        <div id="agent-control" class="agent-control">
-            <div class="agent-control-left">
-                <h2>Agent Console</h2>
-                <p class="agent-sub">Control autonomous agents, monitor CEO pulse, and run workflows</p>
-            </div>
-            <div class="agent-list" id="agent-list">
-                <div class="agent-card" data-agent="nova">
-                    <div class="agent-info">
-                        <div class="agent-name">Nova</div>
-                        <div class="agent-role">CEO — Strategy & Orchestration</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="nova">Run</button>
-                        <button class="btn-tertiary config-agent">Config</button>
-                    </div>
+        <!-- ──── TODAY (home) ──── -->
+        <section id="screen-today" class="screen active">
+            <div class="screen-header">
+                <div>
+                    <h1>Today</h1>
+                    <p class="screen-subtitle">What needs you to get client one. Read-only: nothing on this screen sends anything.</p>
                 </div>
-                <div class="agent-card" data-agent="atlas">
-                    <div class="agent-info">
-                        <div class="agent-name">Atlas</div>
-                        <div class="agent-role">Lead Dev — Scraping & Data</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="atlas">Run</button>
-                    </div>
-                </div>
-                <div class="agent-card" data-agent="hawk">
-                    <div class="agent-info">
-                        <div class="agent-name">Hawk</div>
-                        <div class="agent-role">Lead Hunter — Search & Research</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="hawk">Run</button>
-                    </div>
-                </div>
-                <div class="agent-card" data-agent="closer">
-                    <div class="agent-info">
-                        <div class="agent-name">Closer</div>
-                        <div class="agent-role">Sales — Outreach & Calls</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="closer">Run</button>
-                    </div>
-                </div>
-                <div class="agent-card" data-agent="quill">
-                    <div class="agent-info">
-                        <div class="agent-name">Quill</div>
-                        <div class="agent-role">Content — Email & Copywriting</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="quill">Run</button>
-                    </div>
-                </div>
-                <div class="agent-card" data-agent="pixel">
-                    <div class="agent-info">
-                        <div class="agent-name">Pixel</div>
-                        <div class="agent-role">Creative — Visual & Social</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="pixel">Run</button>
-                    </div>
-                </div>
-                <div class="agent-card" data-agent="sentinel">
-                    <div class="agent-info">
-                        <div class="agent-name">Sentinel</div>
-                        <div class="agent-role">Ops — Pipeline & Monitoring</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="sentinel">Run</button>
-                    </div>
-                </div>
-                <div class="agent-card" data-agent="echo">
-                    <div class="agent-info">
-                        <div class="agent-name">Echo</div>
-                        <div class="agent-role">Client Success — Follow-ups</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="echo">Run</button>
-                    </div>
-                </div>
-                <div class="agent-card" data-agent="oracle">
-                    <div class="agent-info">
-                        <div class="agent-name">Oracle</div>
-                        <div class="agent-role">Analytics — Reports & Metrics</div>
-                    </div>
-                    <div class="agent-actions">
-                        <button class="btn-secondary run-agent" data-agent="oracle">Run</button>
-                    </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="btn-refresh-today">↻ Refresh</button>
                 </div>
             </div>
-        </div>
+            <div class="today-login" id="today-login" style="display:none">
+                Tap <strong>Log In</strong> (top right) and enter the dashboard key to see your numbers.
+            </div>
+            <div class="stats-grid" id="today-status">
+                <div class="stat-card"><div class="stat-label">Budget</div><div class="stat-value today-small" id="today-budget">—</div></div>
+                <div class="stat-card"><div class="stat-label">Automatic sending</div><div class="stat-value today-small" id="today-kill">—</div></div>
+                <div class="stat-card"><div class="stat-label">Automatic calls</div><div class="stat-value today-small" id="today-calls">—</div></div>
+                <div class="stat-card"><div class="stat-label">Nova</div><div class="stat-value today-small" id="today-health">—</div></div>
+            </div>
+            <div class="analytics-panels">
+                <div class="analytics-panel">
+                    <h3>DMs you sent today</h3>
+                    <div class="stat-value" id="today-dms">—</div>
+                    <div class="today-note">Log each one in Telegram: <code>/dm @handle</code>. A reply: <code>/reply @handle</code>.</div>
+                    <h4 class="today-sub">Follow-ups due</h4>
+                    <div id="today-followups" class="live-feed"><div class="feed-empty">—</div></div>
+                </div>
+                <div class="analytics-panel">
+                    <h3>Leads needing you</h3>
+                    <div id="today-stuck" class="live-feed"><div class="feed-empty">—</div></div>
+                    <h4 class="today-sub">All leads by status</h4>
+                    <div id="today-statuses" class="health-grid"></div>
+                </div>
+            </div>
+            <div class="analytics-panels">
+                <div class="analytics-panel">
+                    <h3>Your offers <span class="today-note">(only you quote these)</span></h3>
+                    <div id="today-offers" class="live-feed"><div class="feed-empty">—</div></div>
+                </div>
+                <div class="analytics-panel">
+                    <h3>Last 7 days</h3>
+                    <div id="today-week" class="health-grid"></div>
+                    <div class="today-note">The full scorecard comes to Telegram on Sundays.</div>
+                </div>
+            </div>
+        </section>
 
         <!-- ──── SCREEN 1: TASK BOARD ──── -->
-        <section id="screen-taskboard" class="screen active">
+        <section id="screen-taskboard" class="screen">
             <div class="screen-header">
                 <div>
                     <h1>Task Board</h1>
@@ -378,13 +313,6 @@
             <!-- Email Drafts + System Health Row -->
             <div class="analytics-panels" style="margin-top:1.5rem">
                 <div class="analytics-panel">
-                    <h3>✉️ Pending Email Drafts <span id="draft-count" class="draft-badge" style="display:none">0</span>
-                    </h3>
-                    <div id="pending-drafts-list" class="pending-drafts-list">
-                        <div class="feed-empty">No drafts awaiting approval</div>
-                    </div>
-                </div>
-                <div class="analytics-panel">
                     <h3>🏥 System Health</h3>
                     <div class="health-grid" id="health-grid">
                         <div class="health-item">
@@ -395,14 +323,8 @@
                             <span class="health-label">Errors</span>
                             <span class="health-value" id="health-errors">0</span>
                         </div>
-                        <div class="health-item">
-                            <span class="health-label">Agents Online</span>
-                            <span class="health-value" id="health-agents">—</span>
-                        </div>
-                        <div class="health-item">
-                            <span class="health-label">Pending Emails</span>
-                            <span class="health-value" id="health-pending">0</span>
-                        </div>
+
+
                         <div class="health-item">
                             <span class="health-label">Fast Lane</span>
                             <span class="health-value health-ok" id="health-fast">—</span>
@@ -411,10 +333,7 @@
                             <span class="health-label">Slow Lane</span>
                             <span class="health-value health-ok" id="health-slow">—</span>
                         </div>
-                        <div class="health-item">
-                            <span class="health-label">Email Drafter</span>
-                            <span class="health-value health-ok" id="health-email">—</span>
-                        </div>
+
                         <div class="health-item">
                             <span class="health-label">Reply Monitor</span>
                             <span class="health-value health-ok" id="health-reply">—</span>
@@ -489,9 +408,12 @@
             <div class="screen-header">
                 <div>
                     <h1>Lead Pipeline</h1>
-                    <p class="screen-subtitle">Live leads from Google Sheets</p>
+                    <p class="screen-subtitle">Every stored lead, from Nova&rsquo;s database (the Google Sheet is a copy)</p>
                 </div>
                 <div class="header-actions">
+                    <select id="leads-status-filter" class="workspace-dropdown" aria-label="Filter leads by status">
+                        <option value="">All statuses</option>
+                    </select>
                     <button class="btn-primary" id="btn-refresh-leads">↻ Refresh</button>
                 </div>
             </div>
@@ -531,50 +453,6 @@
                 </div>
             </div>
             <div class="memory-grid" id="memory-grid"></div>
-        </section>
-
-        <!-- ──── SCREEN 7: TEAM STRUCTURE ──── -->
-        <section id="screen-team" class="screen">
-            <div class="screen-header">
-                <div>
-                    <h1>Team Structure</h1>
-                    <p class="screen-subtitle">The OROVA AI Agency — 8 specialized agents</p>
-                </div>
-            </div>
-            <div class="org-chart" id="org-chart"></div>
-        </section>
-
-        <!-- ──── SCREEN 8: DIGITAL OFFICE ──── -->
-        <section id="screen-office" class="screen">
-            <div class="screen-header">
-                <div>
-                    <h1>Digital Office</h1>
-                    <p class="screen-subtitle">Live view of your AI team at work</p>
-                </div>
-            </div>
-            <div class="office-floor" id="office-floor"></div>
-        </section>
-
-        <!-- ──── SCREEN 9: SKILLS HUB ──── -->
-        <section id="screen-skills" class="screen">
-            <div class="screen-header">
-                <div>
-                    <h1>Skills Hub</h1>
-                    <p class="screen-subtitle">Available tools and capabilities across the agency</p>
-                </div>
-            </div>
-            <div class="skills-grid" id="skills-grid"></div>
-        </section>
-
-        <!-- ──── SCREEN 10: PIPELINE RUNNER ──── -->
-        <section id="screen-workflows" class="screen">
-            <div class="screen-header">
-                <div>
-                    <h1>Pipeline Runner</h1>
-                    <p class="screen-subtitle">Trigger multi-step autonomous workflows</p>
-                </div>
-            </div>
-            <div class="pipeline-list" id="pipeline-list"></div>
         </section>
 
         <!-- ──── SCREEN 12: CEO BRAIN ──── -->
@@ -622,63 +500,6 @@
                 <div id="cb-brief-output" class="brief-output"
                     style="max-height:300px;overflow-y:auto;padding:1rem;background:var(--bg-tertiary);border-radius:8px;font-size:0.85rem;line-height:1.6;white-space:pre-wrap">
                     Run a morning brief to see the output here.</div>
-            </div>
-        </section>
-
-        <!-- ──── SCREEN 13: PROOFREADER ──── -->
-        <section id="screen-proofreader" class="screen">
-            <div class="screen-header">
-                <div>
-                    <h1>✅ Email Proofreader</h1>
-                    <p class="screen-subtitle">AI quality gate for every outbound email</p>
-                </div>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-value" id="pr-passed">0</div>
-                    <div class="stat-label">Passed</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="pr-rewritten">0</div>
-                    <div class="stat-label">Rewritten</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="pr-rejected">0</div>
-                    <div class="stat-label">Rejected</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="pr-avg-score">—</div>
-                    <div class="stat-label">Avg Quality Score</div>
-                </div>
-            </div>
-            <div class="proofread-tester"
-                style="margin-top:1rem;padding:1.5rem;background:var(--bg-secondary);border-radius:12px;border:1px solid var(--border)">
-                <h3>🧪 Test Proofreader</h3>
-                <div class="form-row" style="display:flex;gap:1rem;flex-wrap:wrap">
-                    <div class="form-group" style="flex:1;min-width:200px">
-                        <label>To</label>
-                        <input type="text" id="pr-to" placeholder="recipient@example.com" style="width:100%">
-                    </div>
-                    <div class="form-group" style="flex:2;min-width:300px">
-                        <label>Subject</label>
-                        <input type="text" id="pr-subject" placeholder="Email subject" style="width:100%">
-                    </div>
-                </div>
-                <div class="form-group" style="margin-top:0.5rem">
-                    <label>Body</label>
-                    <textarea id="pr-body" rows="4" placeholder="Email body text..." style="width:100%"></textarea>
-                </div>
-                <button class="btn-primary" id="btn-run-proofread" style="margin-top:0.5rem">🔍 Run Proofreader</button>
-                <div id="pr-result" style="margin-top:1rem;display:none">
-                    <div class="pr-verdict" id="pr-verdict"></div>
-                    <div class="pr-details" id="pr-details"></div>
-                </div>
-            </div>
-            <div class="analytics-panel" style="margin-top:1rem">
-                <h3>📊 Proofread History</h3>
-                <div id="pr-history" class="live-feed">
-                    <div class="feed-empty">No proofreads yet. Send some emails to see history.</div>
-                </div>
             </div>
         </section>
 
@@ -894,43 +715,6 @@
             </div>
         </div>
 
-        <!-- Add Client Modal (PHASE 10) -->
-        <div class="modal" id="modal-add-client">
-            <div class="modal-header">
-                <h2 id="modal-add-client-title">Add New Client</h2>
-                <button class="modal-close" data-close>&times;</button>
-            </div>
-            <div class="modal-body">
-                <p style="margin-bottom: 1.5rem; color: var(--text-dim); font-size: 0.9rem;">Onboard a new client to the
-                    OROVA Agency Hub.</p>
-                <div class="form-group">
-                    <label>Business Name</label>
-                    <input type="text" id="client-name" placeholder="e.g. Elite Luxury Estates">
-                </div>
-                <div class="form-group">
-                    <label>Niche / Target Audience</label>
-                    <input type="text" id="client-niche" placeholder="e.g. luxury home remodeling">
-                </div>
-                <div class="form-group">
-                    <label>Target Location</label>
-                    <input type="text" id="client-location" placeholder="e.g. Los Angeles, CA">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn-secondary" data-close>Cancel</button>
-                <button class="btn-primary" id="save-client-btn">Create Workspace</button>
-            </div>
-        </div>
-        <div class="agent-meta">
-            <div class="agent-queue" id="agent-queue">
-                <h4>Queued Tasks</h4>
-                <div id="agent-queue-list" class="agent-queue-list">—</div>
-            </div>
-            <div class="agent-logs" id="agent-logs">
-                <h4>Recent Logs</h4>
-                <div id="agent-logs-list" class="agent-logs-list">—</div>
-            </div>
-        </div>
     </div>
 
     <!-- ═══ CHAT WIDGET ═══ -->
@@ -940,13 +724,13 @@
             <div class="chat-header">
                 <div class="chat-header-info">
                     <span class="chat-avatar">N</span>
-                    <div><strong>Nova</strong><br><small>AI CEO</small></div>
+                    <div><strong>Nova</strong><br><small>OROVA assistant</small></div>
                 </div>
                 <button class="chat-close" id="chat-close">✕</button>
             </div>
             <div class="chat-messages" id="chat-messages">
-                <div class="chat-msg nova">Hey Mark! I'm here if you need anything. Ask me to hunt leads, draft emails,
-                    or check the pipeline. 🚀</div>
+                <div class="chat-msg nova">Hey Mark! I'm here if you need anything. Ask me about leads, today's DMs or the
+                    pipeline. I don't send anything from here.</div>
             </div>
             <div class="chat-input-area">
                 <input type="text" id="chat-input" placeholder="Message Nova..." autocomplete="off">
@@ -960,7 +744,6 @@
 
     <script src="js/session.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/agents.js"></script>
 </body>
 
 </html>

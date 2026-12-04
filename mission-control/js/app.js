@@ -35,23 +35,6 @@ const Store = {
 
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-// ═══════════════════ AGENT DATA ═══════════════════
-const AGENTS = [
-    { id: 'nova', name: 'Nova', role: 'CEO & Director', dept: 'Leadership', color: '#6366f1', initial: 'N', desc: 'Orchestrates all operations. The brain behind every decision.', status: 'working', task: 'Coordinating lead outreach campaign' },
-    { id: 'atlas', name: 'Atlas', role: 'Lead Developer', dept: 'Engineering', color: '#3b82f6', initial: 'AT', desc: 'Builds tools, integrations, APIs, and automations.', status: 'working', task: 'Building Mission Control dashboard' },
-    { id: 'pixel', name: 'Pixel', role: 'Creative Director', dept: 'Creative', color: '#ec4899', initial: 'PX', desc: 'B&W luxury aesthetics. Instagram visual identity.', status: 'working', task: 'Designing social media content' },
-    { id: 'quill', name: 'Quill', role: 'Content Strategist', dept: 'Creative', color: '#a855f7', initial: 'QU', desc: 'Cold emails, scripts, blog posts, ad copy.', status: 'idle', task: '' },
-    { id: 'hawk', name: 'Hawk', role: 'Lead Hunter', dept: 'Sales', color: '#f59e0b', initial: 'HK', desc: 'Prospecting, competitive intel, lead research.', status: 'working', task: 'Hunting luxury remodel leads in LA' },
-    { id: 'closer', name: 'Closer', role: 'Sales Director', dept: 'Sales', color: '#ef4444', initial: 'CL', desc: 'Outreach sequences, follow-ups, appointment setting.', status: 'idle', task: '' },
-    { id: 'sentinel', name: 'Sentinel', role: 'Operations Manager', dept: 'Operations', color: '#10b981', initial: 'SN', desc: 'Scheduling, monitoring, CRM, reporting.', status: 'working', task: 'Monitoring reply inbox & cron jobs' },
-    { id: 'echo', name: 'Echo', role: 'Client Success', dept: 'Operations', color: '#14b8a6', initial: 'EC', desc: 'Reply management, relationship nurturing.', status: 'idle', task: '' },
-    { id: 'oracle', name: 'Oracle', role: 'Data Intelligence', dept: 'Analytics', color: '#8b5cf6', initial: 'OR', desc: 'Pipeline analytics, conversion tracking, ROI analysis.', status: 'idle', task: '' },
-    { id: 'viper', name: 'Viper', role: 'Stealth Ops', dept: 'Intelligence', color: '#059669', initial: 'VP', desc: 'Anti-bot scraping, proxy rotation, stealth extraction.', status: 'idle', task: '' },
-];
-
-// A catalog is not activity evidence. Live responses populate these values.
-AGENTS.forEach(function (agent) { agent.status = 'unknown'; agent.task = ''; });
-
 // Memory comes only from the backend; obsolete example instructions are not
 // current evidence of models, permission, deployment or the target market.
 
@@ -221,18 +204,14 @@ document.querySelectorAll('.nav-item').forEach(function (item) {
         sidebar.classList.remove('open');
         sidebarOverlay.classList.remove('visible');
         // Re-render on switch
+        if (screen === 'today') await renderToday();
         if (screen === 'taskboard') await renderTasks();
         if (screen === 'analytics') await renderAnalytics();
         if (screen === 'pipeline') await renderPipeline();
         if (screen === 'calendar') await renderCalendar();
         if (screen === 'leads') await renderLeads();
         if (screen === 'memory') await renderMemories();
-        if (screen === 'team') renderTeam();
-        if (screen === 'skills') renderSkillsHub();
-        if (screen === 'workflows') renderPipelineRunner();
-        if (screen === 'office') renderOffice();
         if (screen === 'ceobrain') renderCEOBrain();
-        if (screen === 'proofreader') renderProofreader();
         if (screen === 'improvement') renderImprovement();
         if (screen === 'lanes') renderLanes();
     });
@@ -243,7 +222,7 @@ var themeBtn = document.getElementById('theme-toggle');
 
 // Quick Auth button (request short-lived session token)
 var authBtn = document.getElementById('btn-get-session');
-if (authBtn) authBtn.addEventListener('click', async function () { showToast('Requesting session token...', 'info'); const t = await window.requestSessionToken(3600); if (t) showToast('Session token saved', 'success'); else showToast('Session token failed', 'error'); });
+if (authBtn) authBtn.addEventListener('click', async function () { showToast('Requesting session token...', 'info'); const t = await window.requestSessionToken(3600); if (t) { showToast('Logged in', 'success'); renderToday(); renderLeads(); } else showToast('Session token failed', 'error'); });
 (function () {
     var saved = localStorage.getItem('orova_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', saved);
@@ -618,6 +597,90 @@ async function refreshLiveFeed() {
     }).join('');
 }
 
+// ═══════════════════ TODAY ═══════════════════
+// Home screen. One read-only call (/api/dashboard/today); every part that the
+// server could not read arrives as null and renders as "unknown", never as 0.
+function todaySet(id, text, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    if (cls !== undefined) el.className = 'stat-value today-small ' + cls;
+}
+
+async function renderToday() {
+    var data = await apiFetch('/api/dashboard/today');
+    var login = document.getElementById('today-login');
+    if (!data || data.status !== 'ok') {
+        if (login) login.style.display = '';
+        return;
+    }
+    if (login) login.style.display = 'none';
+
+    var s = data.safety || {};
+    todaySet('today-budget', s.zero_budget ? '$0 mode on' : '$0 mode OFF', s.zero_budget ? 'health-ok' : 'health-error');
+    if (s.kill_switch) todaySet('today-kill', 'Kill switch ON: all stopped', 'health-warn');
+    else if (s.email_autopilot || s.reply_autopilot) todaySet('today-kill', 'Autopilot ON', 'health-error');
+    else todaySet('today-kill', 'Paused (needs your OK)', 'health-ok');
+    todaySet('today-calls', s.calls_autopilot ? 'Autopilot ON' : 'Off', s.calls_autopilot ? 'health-error' : 'health-ok');
+    todaySet('today-health', 'Build ' + (s.build || 'unknown'), 'health-ok');
+
+    var d = data.dms;
+    var fu = document.getElementById('today-followups');
+    if (!d) {
+        todaySet('today-dms', 'unknown');
+        if (fu) fu.innerHTML = '<div class="feed-empty">The DM log could not be read.</div>';
+    } else {
+        var dmsEl = document.getElementById('today-dms');
+        if (dmsEl) dmsEl.textContent = d.sent_today + ' of ' + d.cap;
+        if (fu) fu.innerHTML = (d.followups_due && d.followups_due.length)
+            ? d.followups_due.map(function (h) { return '<div class="feed-item">@' + esc(h) + '</div>'; }).join('')
+            : '<div class="feed-empty">None due</div>';
+    }
+
+    var l = data.leads;
+    var stuck = document.getElementById('today-stuck');
+    var statuses = document.getElementById('today-statuses');
+    if (!l) {
+        if (stuck) stuck.innerHTML = '<div class="feed-empty">Lead counts could not be read.</div>';
+        if (statuses) statuses.innerHTML = '';
+    } else {
+        if (stuck) stuck.innerHTML = (l.stuck && l.stuck.length)
+            ? l.stuck.map(function (r) {
+                return '<div class="feed-item health-error">' + esc(r.business || ('Lead #' + r.id))
+                    + ' &middot; ' + esc(r.status) + ' (check the call happened, then set the outcome)</div>';
+            }).join('')
+            : '<div class="feed-empty">Nothing stuck in Calling or Call Outcome Unknown</div>';
+        if (statuses) statuses.innerHTML = Object.keys(l.by_status || {}).map(function (k) {
+            return '<div class="health-item"><span class="health-label">' + esc(k) + '</span>'
+                + '<span class="health-value">' + esc(String(l.by_status[k])) + '</span></div>';
+        }).join('') || '<div class="feed-empty">No leads stored</div>';
+    }
+
+    var offers = document.getElementById('today-offers');
+    if (offers) offers.innerHTML = data.offers
+        ? data.offers.map(function (o) {
+            return '<div class="feed-item"><strong>' + esc(o.name) + '</strong><br>' + esc(o.price)
+                + '<br><span class="today-note">' + esc(o.detail) + '</span></div>';
+        }).join('')
+        : '<div class="feed-empty">Offer facts could not be read.</div>';
+
+    var week = document.getElementById('today-week');
+    if (week) {
+        var w = (d && d.week) || null;
+        var item = function (label, v) {
+            return '<div class="health-item"><span class="health-label">' + label + '</span>'
+                + '<span class="health-value">' + (v === null || v === undefined ? '—' : esc(String(v))) + '</span></div>';
+        };
+        week.innerHTML = item('DMs sent', w ? (w.dm_sent || 0) : null)
+            + item('Replies', w ? (w.dm_reply || 0) : null)
+            + item('Said no', w ? (w.dm_declined || 0) : null)
+            + item('New leads stored', l ? l.added_7d : null);
+    }
+}
+
+var btnRefreshToday = document.getElementById('btn-refresh-today');
+if (btnRefreshToday) btnRefreshToday.addEventListener('click', function () { renderToday(); });
+
 // ═══════════════════ LEAD PIPELINE ═══════════════════
 function setNavLeadCount(n) {
     const el = document.getElementById('nav-lead-count');
@@ -641,12 +704,28 @@ async function renderLeads() {
     }
     setNavLeadCount(data.leads.length);
 
-    tbody.innerHTML = data.leads.map(function (lead) {
+    // Status filter: options come from the statuses actually present, so a
+    // new status (e.g. "Call Outcome Unknown") appears without a code change.
+    var filterEl = document.getElementById('leads-status-filter');
+    var chosen = filterEl ? filterEl.value : '';
+    if (filterEl) {
+        var seen = {};
+        data.leads.forEach(function (l) { var k = l.status || 'New'; seen[k] = (seen[k] || 0) + 1; });
+        filterEl.innerHTML = '<option value="">All statuses (' + data.leads.length + ')</option>'
+            + Object.keys(seen).sort().map(function (k) {
+                return '<option value="' + esc(k) + '"' + (k === chosen ? ' selected' : '') + '>'
+                    + esc(k) + ' (' + seen[k] + ')</option>';
+            }).join('');
+    }
+    var shown = chosen ? data.leads.filter(function (l) { return (l.status || 'New') === chosen; }) : data.leads;
+
+    tbody.innerHTML = shown.map(function (lead) {
         var score = lead.score || 0;
         var scoreClass = score >= 80 ? 'health-ok' : (score >= 50 ? 'health-warn' : 'health-error');
         var statusMap = {
             'New': '🟢', 'Contacted': '🔵', 'Replied': '🟡',
-            'Meeting Booked': '🟣', 'Email Sent': '📧', 'Denied': '🔴'
+            'Meeting Booked': '🟣', 'Email Sent': '📧', 'Denied': '🔴',
+            'Calling': '📞', 'Call Outcome Unknown': '⚠️'
         };
         var statusIcon = statusMap[lead.status] || '⚪';
         // Missing data renders as an explicit em-dash — never substitute
@@ -686,6 +765,7 @@ async function renderLeads() {
 }
 
 document.getElementById('btn-refresh-leads').addEventListener('click', function () { renderLeads(); });
+document.getElementById('leads-status-filter').addEventListener('change', function () { renderLeads(); });
 
 // ═══════════════════ MEMORY BANK ═══════════════════
 document.getElementById('memory-search').addEventListener('input', async () => await renderMemories());
@@ -721,101 +801,6 @@ window.deleteMemory = async function (id) {
     }
 };
 
-// ═══════════════════ TEAM STRUCTURE ═══════════════════
-function renderTeam() {
-    var chart = document.getElementById('org-chart');
-    var depts = { Leadership: [], Engineering: [], Creative: [], Sales: [], Operations: [], Analytics: [], Intelligence: [] };
-    AGENTS.forEach(function (a) { if (depts[a.dept]) depts[a.dept].push(a); });
-
-    var html = '<div class="org-tier"><div class="org-tier-label">Leadership</div>' + depts.Leadership.map(function (a) { return agentCard(a, true); }).join('') + '</div>';
-    var groups = [
-        { label: 'Engineering', agents: depts.Engineering },
-        { label: 'Creative', agents: depts.Creative },
-        { label: 'Sales', agents: depts.Sales },
-        { label: 'Operations', agents: depts.Operations },
-        { label: 'Analytics', agents: depts.Analytics },
-        { label: 'Intelligence', agents: depts.Intelligence },
-    ];
-    html += '<div class="org-tier" style="gap:16px"><div class="org-connector"></div>'
-        + groups.map(function (g) {
-            return '<div style="display:flex;flex-direction:column;align-items:center;gap:12px"><div class="org-tier-label">' + g.label + '</div><div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">' + g.agents.map(function (a) { return agentCard(a, false); }).join('') + '</div></div>';
-        }).join('') + '</div>';
-    chart.innerHTML = html;
-}
-
-function agentStatusLabel(status) {
-    return { working: 'Working', available: 'Configured', idle: 'Idle' }[status] || 'Unverified';
-}
-
-function agentCard(a, isLeader) {
-    return '<div class="agent-card ' + (isLeader ? 'leader' : '') + '">'
-        + '<div class="agent-avatar" style="background:' + a.color + '">' + a.initial + '</div>'
-        + '<div class="agent-name">' + a.name + '</div>'
-        + '<div class="agent-role">' + a.role + '</div>'
-        + '<div class="agent-dept">' + a.dept + '</div>'
-        + '<div class="agent-desc">' + a.desc + '</div>'
-        + '<div class="agent-status-badge ' + a.status + '"><span class="status-dot ' + (a.status === 'working' ? 'online' : '') + '"></span>' + agentStatusLabel(a.status) + '</div>'
-        + '</div>';
-}
-
-// ═══════════════════ DIGITAL OFFICE ═══════════════════
-// ═══════════════════ DIGITAL OFFICE ═══════════════════
-async function refreshAgents() {
-    var data = await apiFetch('/api/agents');
-    var payload = data && (data.agents || data);
-
-    // Map backend agent_key -> frontend agent_id
-    var keyToId = {
-        "Nova": "nova",
-        "Hawk": "hawk",
-        "Closer": "closer",
-        "Quill": "quill",
-        "Sentinel": "sentinel",
-        "Oracle": "oracle"
-    };
-
-    var agentData = {};
-    Object.keys(payload || {}).forEach(function (k) {
-        var id = keyToId[k];
-        if (id) agentData[id] = payload[k];
-    });
-
-    AGENTS.forEach(function (agent) {
-        var bd = agentData[agent.id];
-        if (bd) {
-            agent.status = (bd.status === 'running' || bd.status === 'working') ? 'working'
-                : ((bd.status === 'active' || bd.status === 'online') ? 'available' : 'idle');
-            agent.task = bd.last_action && bd.last_action !== 'Never' ? String(bd.last_action) : '';
-        } else {
-            agent.status = 'unknown';
-            agent.task = '';
-        }
-    });
-
-    if (document.getElementById('screen-team').classList.contains('active')) renderTeam();
-    if (document.getElementById('screen-office').classList.contains('active')) renderOffice();
-}
-
-function renderOffice() {
-    var floor = document.getElementById('office-floor');
-    floor.innerHTML = AGENTS.map(function (a) {
-        return '<div class="desk-unit ' + a.status + '">'
-            + '<div class="desk-person" style="background:' + a.color + '"><div class="desk-status-ring"></div>' + a.initial + '</div>'
-            + '<div class="desk-name">' + a.name + '</div>'
-            + '<div class="desk-role">' + a.role + '</div>'
-            + '<div class="desk-monitor"><div class="desk-monitor-content">' + monitorText(a) + '</div></div>'
-            + '<div class="desk-monitor-stand"></div>'
-            + '<div class="desk-current-task">' + esc(a.task || 'No recorded action') + '</div>'
-            + '<div class="desk-status-label ' + a.status + '"><span class="desk-status-indicator"></span>' + agentStatusLabel(a.status) + '</div>'
-            + '</div>';
-    }).join('');
-}
-
-function monitorText(agent) {
-    return '&gt; status: ' + esc(agentStatusLabel(agent.status))
-        + '<br>&gt; ' + esc(agent.task || 'No recorded action');
-}
-
 // ═══════════════════ QUICK ACTIONS ═══════════════════
 document.getElementById('btn-hunt-leads').addEventListener('click', async function () {
     var btn = this;
@@ -824,7 +809,7 @@ document.getElementById('btn-hunt-leads').addEventListener('click', async functi
     var data = await apiFetch('/api/actions/hunt-leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
     btn.classList.remove('loading');
     if (data && data.status === 'ok') {
-        showToast('✅ Lead hunt complete!', 'success');
+        showToast('✅ Lead hunt started. New leads are stored on hold; nothing is sent.', 'success');
     } else {
         showToast('❌ ' + (data ? (data.detail || data.message || 'Lead hunt failed') : 'Network error'), 'error');
     }
@@ -833,22 +818,23 @@ document.getElementById('btn-hunt-leads').addEventListener('click', async functi
 document.getElementById('btn-send-emails').addEventListener('click', async function () {
     var btn = this;
     btn.classList.add('loading');
-    showToast('📧 Sending email batch...', 'info');
+    showToast('📥 Checking AgentMail for replies (nothing is sent)...', 'info');
     var data = await apiFetch('/api/actions/send-emails', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
     btn.classList.remove('loading');
-    showToast((data && data.status === 'ok') ? (data.message || '✅ Outreach check complete') : '❌ Outreach check failed', 'error');
+    if (data && data.status === 'ok') showToast('✅ ' + (data.message || 'Reply check complete'), 'success');
+    else showToast('❌ Reply check failed', 'error');
 });
 
 document.getElementById('btn-ceo-report').addEventListener('click', async function () {
     var btn = this;
     btn.classList.add('loading');
-    showToast('📊 Generating CEO report...', 'info');
+    showToast('💾 Backing up the database to Drive...', 'info');
     var data = await apiFetch('/api/actions/generate-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
     btn.classList.remove('loading');
     if (data && data.report) {
-        showToast('✅ Report generated! Check Telegram.', 'success');
+        showToast('✅ ' + data.report, 'success');
     } else {
-        showToast('❌ ' + (data ? (data.detail || data.message || 'Report failed') : 'Network error'), 'error');
+        showToast('❌ ' + (data ? (data.detail || data.message || 'Backup failed') : 'Network error'), 'error');
     }
 });
 
@@ -941,75 +927,6 @@ async function sendChat() {
 chatSend.addEventListener('click', sendChat);
 chatInput.addEventListener('keypress', function (e) { if (e.key === 'Enter') sendChat(); });
 
-// ═══════════════════ PENDING EMAIL DRAFTS ═══════════════════
-async function refreshPendingDrafts() {
-    var data = await apiFetch('/api/pending-emails');
-    var container = document.getElementById('pending-drafts-list');
-    var badge = document.getElementById('draft-count');
-    if (!container) return;
-
-    if (!data || !data.pending || data.pending.length === 0) {
-        container.innerHTML = '<div class="feed-empty">No drafts awaiting approval</div>';
-        if (badge) badge.style.display = 'none';
-        return;
-    }
-
-    if (badge) {
-        badge.textContent = data.count;
-        badge.style.display = 'inline';
-    }
-
-    container.innerHTML = data.pending.map(function (d) {
-        return '<div class="draft-card" data-draft-id="' + esc(d.id) + '">'
-            + '<div class="draft-header">'
-            + '<span class="draft-to">' + esc(d.contact) + '</span>'
-            + '<span class="draft-company">' + esc(d.company) + '</span>'
-            + '</div>'
-            + '<div class="draft-subject">📧 ' + esc(d.subject) + '</div>'
-            + '<div class="draft-body">' + esc(d.body) + '</div>'
-            + '<div class="draft-actions">'
-            + '<button class="draft-btn approve" onclick="approveDraft(\'' + esc(d.id) + '\')">✅ Approve</button>'
-            + '<button class="draft-btn deny" onclick="denyDraft(\'' + esc(d.id) + '\')">❌ Deny</button>'
-            + '</div>'
-            + '</div>';
-    }).join('');
-}
-
-async function approveDraft(draftId) {
-    showToast('✅ Sending email...', 'info');
-    try {
-        var data = await apiFetch('/api/actions/approve-email', {
-            method: 'POST',
-            body: JSON.stringify({ id: draftId })
-        });
-        if (data && data.status === 'ok') {
-            showToast('📤 ' + data.message, 'success');
-            refreshPendingDrafts();
-        } else {
-            showToast('❌ ' + (data ? (data.detail || data.message || 'Failed') : 'Network error'), 'error');
-        }
-    } catch (e) {
-        showToast('❌ Network error', 'error');
-    }
-}
-
-async function denyDraft(draftId) {
-    try {
-        var data = await apiFetch('/api/actions/deny-email', {
-            method: 'POST',
-            body: JSON.stringify({ id: draftId })
-        });
-        if (data && data.status === 'ok') {
-            showToast('🚫 ' + data.message, 'info');
-            refreshPendingDrafts();
-        } else {
-            showToast('❌ ' + (data ? (data.detail || data.message || 'Failed') : 'Network error'), 'error');
-        }
-    } catch (e) {
-        showToast('❌ Network error', 'error');
-    }
-}
-
 // ═══════════════════ SYSTEM HEALTH ═══════════════════
 async function refreshHealth() {
     var data = await apiFetch('/api/health');
@@ -1022,8 +939,6 @@ async function refreshHealth() {
         el('health-errors').textContent = data.errors || 0;
         el('health-errors').className = 'health-value ' + (data.errors > 0 ? 'health-error' : 'health-ok');
     }
-    if (el('health-agents')) el('health-agents').textContent = (data.agents_online || 0) + '/6';
-    if (el('health-pending')) el('health-pending').textContent = data.pending_emails || 0;
 
     if (data.scheduler) {
         if (el('health-fast')) el('health-fast').textContent = data.scheduler.fast_lane || '—';
@@ -1154,6 +1069,7 @@ function esc(s) {
 
 // ═══════════════════ INIT ═══════════════════
 // seedTasks(); // Handled by backend SQLite
+renderToday();
 renderTasks();
 renderCalendar();
 renderAnalytics();
@@ -1161,7 +1077,6 @@ refreshNotifications();
 refreshHealth();
 renderLeads();
 refreshMetricsChart();
-refreshPendingDrafts();
 
 // Wire refresh leads button
 var btnRefreshLeads = document.getElementById('btn-refresh-leads');
@@ -1171,176 +1086,6 @@ if (btnRefreshLeads) {
         renderLeads();
     });
 }
-
-// ═══════════════════ SKILLS HUB ═══════════════════
-async function renderSkillsHub() {
-    var container = document.getElementById('skills-grid');
-    if (!container) return;
-    var data = await apiFetch('/api/skills');
-    if (!data || !data.skills) {
-        // Fallback to hardcoded skills list
-        data = {
-            skills: [
-                { name: 'find_leads', category: 'Search', status: 'active', agent: 'Hawk' },
-                { name: 'deep_research', category: 'Research', status: 'active', agent: 'Hawk' },
-                { name: 'run_seo_audit', category: 'Research', status: 'active', agent: 'Hawk' },
-                { name: 'analyze_competitor', category: 'Research', status: 'active', agent: 'Hawk' },
-                { name: 'send_outreach', category: 'Email', status: 'active', agent: 'Closer' },
-                { name: 'create_drip_campaign', category: 'Email', status: 'active', agent: 'Quill' },
-                { name: 'write_cold_email', category: 'Copy', status: 'active', agent: 'Quill' },
-                { name: 'write_ad_copy', category: 'Copy', status: 'active', agent: 'Quill' },
-                { name: 'write_content', category: 'Content', status: 'active', agent: 'Quill' },
-                { name: 'create_instagram_post', category: 'Social', status: 'active', agent: 'Pixel' },
-                { name: 'generate_ai_image', category: 'Creative', status: 'active', agent: 'Pixel' },
-                { name: 'pipeline_report', category: 'Analytics', status: 'active', agent: 'Oracle' },
-                { name: 'conversion_analysis', category: 'Analytics', status: 'active', agent: 'Oracle' },
-                { name: 'roi_calculator', category: 'Analytics', status: 'active', agent: 'Oracle' },
-                { name: 'trigger_retell_call', category: 'Outreach', status: 'active', agent: 'Closer' },
-                { name: 'generate_proposal', category: 'Sales', status: 'active', agent: 'Closer' },
-                { name: 'run_pipeline', category: 'Orchestration', status: 'active', agent: 'Nova' },
-            ]
-        };
-    }
-    container.innerHTML = data.skills.map(function (s) {
-        var statusIcon = s.status === 'active' ? '🟢' : '🔴';
-        return '<div class="skill-card">'
-            + '<div class="skill-card-header">'
-            + '<span class="skill-status">' + statusIcon + '</span>'
-            + '<span class="skill-name">' + esc(s.name) + '</span>'
-            + '</div>'
-            + '<div class="skill-meta">'
-            + '<span class="skill-category">' + esc(s.category) + '</span>'
-            + '<span class="skill-agent">' + esc(s.agent) + '</span>'
-            + '</div>'
-            + '</div>';
-    }).join('');
-}
-
-// ═══════════════════ PIPELINE RUNNER ═══════════════════
-async function renderPipelineRunner() {
-    var container = document.getElementById('pipeline-list');
-    if (!container) return;
-    var data = await apiFetch('/api/pipelines');
-    if (!data || !data.pipelines) {
-        data = {
-            pipelines: [
-                { name: 'full_outreach', label: 'Full Outreach', desc: 'Find → Research → Draft → Approve', steps: 3 },
-                { name: 'morning_report', label: 'Morning Report', desc: 'Replies → Analytics → CEO Report', steps: 3 },
-                { name: 'competitor_blitz', label: 'Competitor Blitz', desc: 'Find → SEO Audit → Compare', steps: 3 },
-                { name: 'lead_enrich', label: 'Lead Enrichment', desc: 'Extract → Research → Save to Sheet', steps: 3 },
-            ]
-        };
-    }
-    container.innerHTML = data.pipelines.map(function (p) {
-        return '<div class="pipeline-card">'
-            + '<div class="pipeline-card-header">'
-            + '<span class="pipeline-name">' + esc(p.label) + '</span>'
-            + '<span class="pipeline-steps">' + p.steps + ' steps</span>'
-            + '</div>'
-            + '<div class="pipeline-desc">' + esc(p.desc) + '</div>'
-            + '<button class="pipeline-run-btn" onclick="triggerPipeline(\'' + esc(p.name) + '\')">▶ Run</button>'
-            + '</div>';
-    }).join('');
-}
-
-window.triggerPipeline = async function (name) {
-    showToast('🔄 Starting pipeline: ' + name + '...', 'info');
-    var data = await apiFetch('/api/pipelines/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pipeline: name })
-    });
-    if (data && data.status === 'ok') {
-        showToast('✅ Pipeline started! Check Telegram for results.', 'success');
-    } else {
-        showToast('❌ ' + (data ? (data.detail || data.message || 'Pipeline failed') : 'Network error'), 'error');
-    }
-};
-
-// ═══════════════════ WORKSPACE SWITCHER ═══════════════════
-async function loadWorkspaces() {
-    try {
-        const res = await apiFetch('/api/clients');
-        const select = document.getElementById('workspace-switcher');
-        if (select && res && res.clients) {
-            let html = '<option value="0">OROVA Internal (Lead Gen)</option>';
-            res.clients.forEach(c => {
-                html += `<option value="${c.id}">${c.name} (${c.niche})</option>`;
-            });
-            select.innerHTML = html;
-            select.value = currentClientId;
-        }
-    } catch (e) { console.error("Could not load workspaces", e); }
-}
-
-// ─── MODAL LOGIC (Agency Hub) ───
-document.getElementById('add-client-btn')?.addEventListener('click', () => {
-    openModal('modal-add-client');
-});
-
-document.getElementById('save-client-btn')?.addEventListener('click', async () => {
-    const name = document.getElementById('client-name').value.trim();
-    const niche = document.getElementById('client-niche').value.trim();
-    const location = document.getElementById('client-location').value.trim();
-
-    if (!name) {
-        showToast('❌ Business Name is required', 'error');
-        return;
-    }
-
-    showToast('🚀 Creating workspace...', 'info');
-
-    try {
-        const res = await apiFetch('/api/clients', {
-            method: 'POST',
-            body: JSON.stringify({ name, niche, location })
-        });
-
-        if (res && res.status === 'ok') {
-            showToast(`✅ Workspace '${name}' created!`, 'success');
-            closeModals();
-            // Reset fields
-            document.getElementById('client-name').value = '';
-            document.getElementById('client-niche').value = '';
-            document.getElementById('client-location').value = '';
-            await loadWorkspaces();
-        } else {
-            showToast('❌ Failed to create workspace', 'error');
-        }
-    } catch (err) {
-        showToast('❌ Network error', 'error');
-    }
-});
-
-document.getElementById('workspace-switcher')?.addEventListener('change', async (e) => {
-    currentClientId = parseInt(e.target.value);
-    const selectedText = e.target.options[e.target.selectedIndex].text;
-    showToast('Switched Workspace context to ' + selectedText);
-
-    // Update active workspace label on the top bar
-    const activeLabel = document.getElementById('active-workspace-name');
-    if (activeLabel) {
-        activeLabel.textContent = selectedText;
-    }
-
-    // Force immediate refresh of all components
-    showToast('🔄 Synchronizing data...', 'info');
-    await Promise.all([
-        renderAnalytics(),
-        renderLeads(),
-        refreshAgents(),
-        refreshNotifications(),
-        refreshHealth(),
-        refreshLiveFeed()
-    ]);
-
-    const activeScreen = document.querySelector('.nav-item.active');
-    if (activeScreen) activeScreen.click();
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-    loadWorkspaces();
-});
 
 // ═══════════════════ CEO BRAIN ═══════════════════
 async function renderCEOBrain() {
@@ -1376,53 +1121,6 @@ document.getElementById('btn-health-check')?.addEventListener('click', async fun
     await renderCEOBrain();
     btn.classList.remove('loading');
     showToast('✅ Health check complete', 'success');
-});
-
-// ═══════════════════ PROOFREADER ═══════════════════
-async function renderProofreader() {
-    var data = await apiFetch('/api/outreach_outcomes?limit=100');
-    if (!data || !data.outcomes) return;
-    var outcomes = data.outcomes;
-    var passed = outcomes.filter(function (o) { return o.result === 'sent' && o.quality_score >= 80; }).length;
-    var rewritten = outcomes.filter(function (o) { return o.result === 'sent' && o.quality_score < 80; }).length;
-    var rejected = outcomes.filter(function (o) { return o.result === 'rejected'; }).length;
-    var scores = outcomes.map(function (o) { return o.quality_score || 0; });
-    var avg = scores.length > 0 ? (scores.reduce(function (a, b) { return a + b; }, 0) / scores.length).toFixed(0) : '—';
-    document.getElementById('pr-passed').textContent = passed;
-    document.getElementById('pr-rewritten').textContent = rewritten;
-    document.getElementById('pr-rejected').textContent = rejected;
-    document.getElementById('pr-avg-score').textContent = avg;
-
-    var historyEl = document.getElementById('pr-history');
-    historyEl.innerHTML = outcomes.slice(0, 20).map(function (o) {
-        return '<div class="feed-entry"><span class="feed-time">' + esc(o.recipient || '') + '</span><span class="feed-msg">' + esc(o.result) + ' (score: ' + (o.quality_score || '—') + ')</span></div>';
-    }).join('') || '<div class="feed-empty">No proofreads yet</div>';
-}
-
-document.getElementById('btn-run-proofread')?.addEventListener('click', async function () {
-    var to = document.getElementById('pr-to').value.trim();
-    var subject = document.getElementById('pr-subject').value.trim();
-    var body = document.getElementById('pr-body').value.trim();
-    if (!to || !subject || !body) { showToast('❌ Fill in all fields', 'error'); return; }
-    var btn = this; btn.classList.add('loading');
-    showToast('🔍 Running proofreader...', 'info');
-    var data = await apiFetch('/api/proofread', { method: 'POST', body: JSON.stringify({ to: to, subject: subject, body: body }) });
-    btn.classList.remove('loading');
-    var resultDiv = document.getElementById('pr-result');
-    var verdictEl = document.getElementById('pr-verdict');
-    var detailsEl = document.getElementById('pr-details');
-    if (data && data.verdict) {
-        resultDiv.style.display = 'block';
-        var emoji = data.verdict === 'pass' ? '✅' : (data.verdict === 'rewrite' ? '✏️' : '🚫');
-        verdictEl.innerHTML = '<strong style="font-size:1.2rem">' + emoji + ' Verdict: ' + data.verdict.toUpperCase() + '</strong> (Score: ' + data.score + '/100)';
-        detailsEl.innerHTML = '<p><strong>Fixes:</strong> ' + esc(data.fixes) + '</p>';
-        if (data.improved_body) {
-            detailsEl.innerHTML += '<p><strong>Improved Body:</strong></p><pre style="background:var(--bg-tertiary);padding:0.5rem;border-radius:4px;font-size:0.8rem">' + esc(data.improved_body) + '</pre>';
-        }
-        showToast('✅ Proofread complete', 'success');
-    } else {
-        showToast('❌ Proofreader failed', 'error');
-    }
 });
 
 // ═══════════════════ SELF-IMPROVEMENT ═══════════════════
@@ -1503,13 +1201,10 @@ setInterval(function () {
     if (document.hidden) return; // don't hammer the free-tier backend from background tabs
     refreshLiveFeed();
     refreshNotifications();
-    refreshAgents();
-    refreshPendingDrafts();
     refreshHealth();
     renderAnalytics();
     // Auto-refresh new dashboard screens when active
     if (document.getElementById('screen-ceobrain')?.classList.contains('active')) renderCEOBrain();
-    if (document.getElementById('screen-proofreader')?.classList.contains('active')) renderProofreader();
     if (document.getElementById('screen-improvement')?.classList.contains('active')) renderImprovement();
     if (document.getElementById('screen-lanes')?.classList.contains('active')) renderLanes();
 }, 15000);
@@ -1519,4 +1214,5 @@ setInterval(function () {
     if (document.hidden) return;
     refreshMetricsChart();
     renderLeads();
+    if (document.getElementById('screen-today')?.classList.contains('active')) renderToday();
 }, 60000);
