@@ -49,7 +49,7 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 | GitHub | 0 open PRs/issues, CI green. 63 stale pre-rewrite branches checked as safe to delete; **Mark deletes them** (session can't) | **28 Nov 2026** |
 | Retell inbound demo | HOLD — unpublished, legacy Cal tools, unfunded | 30 Sep 2026 |
 | Calendar `/away` | Code + tests exist; runtime credential proof pending | not live |
-| Make | Only 2 scenarios ON: IG Publisher (Sheets queue, daily 17:00 UTC, 30 runs / 0 errors) and the Nova CRM webhook. All cold-email/call scenarios OFF. **Both Facebook/IG connections expired 15 Oct 2026**, so nothing can publish until Mark reconnects | **29 Nov 2026** |
+| Make | Only 1 scenario ON: the Nova CRM webhook. The IG Publisher (Sheets queue) is now **OFF** too, as are all cold-email/call scenarios. **Both Facebook/IG connections ("OROVA IG", "OROVA Instagram (Mark Cosker)") expired 15 Oct 2026**; reconnecting alone publishes nothing while the publisher is off | **4 Dec 2026** |
 | Cloud tasks | Old IG "DM reply agent" + "lead prospecting agent" are **disabled — keep off** (auto-send, demo number in cold DMs, off-ICP trades, second lead sheet). No social-manager cloud task exists | **29 Nov 2026** |
 | Instagram | Queue safe (5 drafts, none ready). **Live posts with unsupported claims (incl. the fabricated '47 calls' client post) need archiving**; no drafts since 9 Oct (Meta connection expiry) — see [[2026-11-26-instagram-queue-audit]] | **26 Nov 2026** |
 | LLM routing | Groq `gpt-oss-120b` → Gemini → OpenRouter free; no paid fallback | 23 Sep 2026 |
