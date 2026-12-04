@@ -52,6 +52,7 @@ class Router:
             r"/resume": self._resume_handler,
             r"/resume\s+yes": self._resume_confirmed_handler,
             r"/brief": self._brief_handler,
+            r"/selftest": self._selftest_handler,
         }
 
     async def route(self, message: str, chat_id: int, history: list = None, agent_id: str = "nova") -> Union[str, dict]:
@@ -146,6 +147,10 @@ class Router:
         from app.core.nova_chat import operator_focus
         return await operator_focus()
 
+    async def _selftest_handler(self):
+        from app.core.selftest import run_selftest
+        return await run_selftest()
+
     async def _brief_handler(self):
         from app.core.nova_chat import operator_brief
         return await operator_brief()
@@ -218,6 +223,7 @@ class Router:
                 "(add 'stop' if they said no) · /dms: today's count and follow-ups\n"
                 "/opener @handle hvac what-you-noticed · /followup @handle · "
                 "/comment @handle CHECKLIST|TEXTS|LEAK: DM drafts for you to send by hand\n"
+                "/selftest: check every command (sends and logs nothing)\n"
                 "/kill: stop every send and call now · /resume: turn the kill switch off\n"
                 "/focus or /next — Nova picks and prepares the next safe move\n"
                 "/status — actual pipeline counts and blockers\n"

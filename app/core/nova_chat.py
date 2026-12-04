@@ -222,6 +222,30 @@ async def operator_brief() -> str:
     return "\n".join(lines)
 
 
+async def weekly_scorecard() -> str:
+    """Sunday numbers from the DM log. Counts only what Mark logged."""
+    import asyncio
+    from app.core.event_log import dm_status
+    st = await dm_status()
+    if st is None:
+        return "Weekly scorecard: I couldn't read the DM log, so this week's numbers are unknown."
+    w = st["week"]
+    dmed = [h for h in st["handles"].values() if h["sent"]]
+    replied = sum(1 for h in dmed if h["replied"] or h["declined"])
+    rate = f"{round(100 * replied / len(dmed))}%" if dmed else "n/a"
+    lines = [
+        "Weekly scorecard (last 7 days, from what you logged):",
+        f"First DMs: {w['first_dm']} · Follow-ups: {w['followup']}",
+        f"Replies: {w['dm_reply']} · Said no: {w['dm_declined']}",
+        f"Reply rate so far (last 60 days, any answer incl. no): {replied} of {len(dmed)} people ({rate}).",
+        f"Follow-ups due now: {len(st['followups_due'])}.",
+    ]
+    if w["first_dm"] < 10:
+        lines.append("Fewer than 10 first DMs this week (your 5-a-day limit allows up to 35).")
+    lines.append(await asyncio.to_thread(safety_line))
+    return "\n".join(lines)
+
+
 async def engagement_reminder() -> str:
     from app.core.event_log import DM_DAILY_CAP, dm_status
     st = await dm_status()

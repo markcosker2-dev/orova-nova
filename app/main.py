@@ -56,6 +56,10 @@ TOPIC_AGENT_MAP = {
 AGENT_QUEUE = []
 BACKGROUND_LOOP = None
 _keep_alive_client = None  # Module-level sentinel for keep-alive httpx client
+# What happened to the database on this boot, for the "back online" Telegram
+# note. Render's free disk is wiped on every deploy, so this says whether the
+# history (DM log, events) came back or started empty.
+_boot_restore_note = "kept the existing database (no restore needed)"
 _task_loop_event = asyncio.Event()  # Thread-safe event for task loop coordination
 _shutdown_event = asyncio.Event()  # Graceful shutdown signal
 
@@ -252,6 +256,8 @@ async def lifespan(app: FastAPI):
                 await _ensure_auxiliary_restore_schema()
                 logger.info(f"♻️ Restored database snapshot from Drive: {restore_res.get('filename')}")
                 restored_ok = True
+                globals()["_boot_restore_note"] = (
+                    f"restored everything from Drive backup {restore_res.get('filename')}")
             except Exception as adopt_err:
                 logger.error(f"⚠️ Restored snapshot could not be opened ({adopt_err}); falling back to a fresh DB + Sheets.")
         if not restored_ok:
@@ -280,6 +286,9 @@ async def lifespan(app: FastAPI):
             logger.info(f"ℹ️ No Drive snapshot ({restore_res.get('error') or 'unusable'}) — "
                         f"optional tier. Restoring leads from Google Sheets...")
             leads = await restore_leads_from_sheets()
+            globals()["_boot_restore_note"] = (
+                "WARNING: no usable Drive backup, so leads came back from Sheets but "
+                "the DM log and other history started EMPTY")
             # The consent ledger lives in DatabaseManager state, which this
             # ephemeral disk has just destroyed. Rebuild it from the Consent
             # tab, or every lawfully-consented number is refused until someone
@@ -422,6 +431,20 @@ async def lifespan(app: FastAPI):
                     pass
                 await asyncio.sleep(60)
         asyncio.create_task(_ping())
+
+    # "Back online" note to Mark's own chat after each boot (deploy/restart),
+    # so a deploy is visible without opening /health. Plain text; never fatal.
+    async def _announce_boot():
+        try:
+            from app.worker import send_telegram_report
+            build = (os.getenv("RENDER_GIT_COMMIT") or os.getenv("BUILD_SHA") or "unknown")[:7]
+            await send_telegram_report(
+                f"Nova is back online (build {build}). On start it {_boot_restore_note}. "
+                "Send /selftest to check every command.", parse_mode=None)
+        except Exception as e:
+            logger.warning(f"[BOOT] back-online note failed: {e}")
+    if os.getenv("TELEGRAM_BOT_TOKEN") and os.getenv("RENDER_EXTERNAL_URL"):
+        asyncio.create_task(_announce_boot())
     
     # Restore persisted agent queue and logs into memory (best-effort)
     try:
@@ -1417,6 +1440,21 @@ async def cal_webhook(request: Request):
     from app.skills.cal_booking import handle_cal_booking_webhook
     result = await handle_cal_booking_webhook(payload)
     return {"status": "ok", "result": result}
+
+
+@app.get("/get/{keyword}")
+async def lead_magnet_pdf(keyword: str):
+    """Public lead-magnet PDFs (already public in the repo) behind a short link
+    for Reel-comment DMs. Allow-listed names only; no user path reaches disk."""
+    from pathlib import Path
+    from fastapi.responses import FileResponse
+    from app.core.dm_templates import LEAD_MAGNET_FILES
+    fname = LEAD_MAGNET_FILES.get((keyword or "").lower())
+    path = Path(__file__).resolve().parents[1] / "social" / "lead_magnet" / fname if fname else None
+    if not path or not path.is_file():
+        return JSONResponse(status_code=404, content={"status": "not_found"})
+    return FileResponse(path, media_type="application/pdf", filename=fname,
+                        content_disposition_type="inline")
 
 
 @app.post("/telegram")

@@ -201,15 +201,24 @@ def _get_sheets_client():
 _TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 _TG_CHAT_ID = os.getenv("PERSONAL_CHAT_ID") or os.getenv("ADMIN_CHAT_ID")
 
-async def send_telegram_report(message):
-    """Send a report to Mark via Telegram (async, non-blocking)."""
+async def send_telegram_report(message, parse_mode="Markdown"):
+    """Send a report to Mark via Telegram (async, non-blocking).
+
+    parse_mode=None sends plain text. Use it for anything carrying user data
+    such as @handles: an underscore in a handle breaks Telegram Markdown and
+    the whole message is rejected (400), silently losing the report."""
     if not _TG_TOKEN or not _TG_CHAT_ID:
         logger.warning("Telegram report skipped: TOKEN or CHAT_ID missing.")
         return
     url = f"https://api.telegram.org/bot{_TG_TOKEN}/sendMessage"
     try:
         async with httpx.AsyncClient(timeout=10) as client:
-            await client.post(url, data={"chat_id": _TG_CHAT_ID, "text": message, "parse_mode": "Markdown"})
+            data = {"chat_id": _TG_CHAT_ID, "text": message}
+            if parse_mode:
+                data["parse_mode"] = parse_mode
+            resp = await client.post(url, data=data)
+            if resp.status_code != 200:
+                logger.error(f"Telegram report rejected: {resp.status_code} {resp.text[:200]}")
     except Exception as e:
         logger.error(f"Failed to send Telegram report: {e}")
 
@@ -1434,7 +1443,7 @@ def ceo_brain_job():
         # speculative plans, or an LLM tool-loop competing with chat quota.
         from app.core.nova_chat import operator_brief
         async def report():
-            await send_telegram_report(await operator_brief())
+            await send_telegram_report(await operator_brief(), parse_mode=None)
         _run_async(report())
         return
     logger.info("[LANE 6] Triggering Nova CEO Brain Morning Brief...")
@@ -1447,8 +1456,15 @@ def engagement_reminder_job():
     only to Mark's own Telegram; never to a prospect."""
     from app.core.nova_chat import engagement_reminder
     async def remind():
-        await send_telegram_report(await engagement_reminder())
+        await send_telegram_report(await engagement_reminder(), parse_mode=None)
     _run_async(remind())
+
+def weekly_scorecard_job():
+    """Sunday 7 PM (Mark's time): the week's DM numbers. Owner chat only."""
+    from app.core.nova_chat import weekly_scorecard
+    async def send():
+        await send_telegram_report(await weekly_scorecard(), parse_mode=None)
+    _run_async(send())
 
 def health_check_job():
     logger.info("[LANE 7] Triggering Pipeline Health Check...")
@@ -1553,6 +1569,7 @@ from app.core.nova_chat import operator_zone as _operator_zone
 _OPERATOR_TZ = getattr(_operator_zone(), "key", "UTC")
 schedule.every().day.at("08:00", _OPERATOR_TZ).do(_safe_job, ceo_brain_job)        # Lane 6: Morning brief
 schedule.every().day.at("19:47", _OPERATOR_TZ).do(_safe_job, engagement_reminder_job)  # Lane 6b: engagement check reminder
+schedule.every().sunday.at("19:00", _OPERATOR_TZ).do(_safe_job, weekly_scorecard_job)   # Lane 6c: weekly DM scorecard
 schedule.every(2).hours.do(_safe_job, health_check_job)                           # Lane 7: Pipeline Health Check
 schedule.every(6).hours.do(_safe_job, self_improvement_job)                       # Lane 8: Strategy Self-Improvement
 schedule.every(1).hours.do(_safe_job, sequence_drip_job)                          # Lane 9: Drip Sequence Sender
