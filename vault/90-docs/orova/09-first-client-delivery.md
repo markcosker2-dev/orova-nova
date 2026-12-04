@@ -37,13 +37,13 @@ status: active
    - working hours;
    - photos of real jobs for the ads.
    - Write it up as a one-page brief, filed outside git (client data).
-4. **Housing ads check.** Meta's own pages disagree on whether repair and remodel ads are Housing. Financing in an ad definitely triggers the Financial category. Either one means a radius of at least 15 miles, ages 18–65+, and no ZIP targeting or exclusions. Decide per client, write it down, and declare when in doubt ([[META_ADS_PLAYBOOK]] §7). Set expectations before launch.
+4. **Housing ads check.** Meta's own pages disagree on whether repair and remodel ads are Housing. Financing in an ad definitely triggers the Financial category. Either one means a radius of at least 15 miles, ages 18–65+, and no ZIP targeting or exclusions. **Default: declare Housing when in doubt** (Mark, 4 Dec, [[0028-declare-housing-special-ad-category-when-in-doubt|ADR-0028]]). Skip it only when the campaign clearly isn't Housing, and write the reason in the client file ([[META_ADS_PLAYBOOK]] §7). Set expectations before launch.
 5. **Day-1 ad-account checklist** (tick every box before the first ad; rules in [[META_ADS_PLAYBOOK]]):
    - [ ] **Partner access confirmed** in OROVA's Business Portfolio: the client's ad account, Page, and dataset/Pixel are all assigned, not just the partner request.
    - [ ] **Lead access:** OROVA can download leads. If the client's Page restricts lead access, the client grants it in Leads Access settings.
    - [ ] **Lead Ads Terms accepted on the client's Page**, by the client.
    - [ ] **Billing:** the client's card is on the ad account; OROVA's card is never used; spend limit set as agreed in writing.
-   - [ ] **Special Ad Category decision** recorded, with the reason.
+   - [ ] **Special Ad Category decision** recorded, with the reason (default: Housing declared when in doubt, ADR-0028).
    - [ ] **Instant Form built:**
      - Higher intent, OTP phone verification, and conditional logic (service ZIP, project type, timeline; the homeowner question waits on the lawyer check);
      - an **optional** call/text consent box naming the client;
@@ -86,7 +86,7 @@ So texting costs money and takes approval time. **Client #1 starts without autom
 - **No AI-made "completed projects", testimonials or results.**
 - Keep Meta's "AI info" label wherever AI touched the creative.
 
-**Housing special ad category:** Meta's Housing category covers "housing repairs", and whether trades and remodelers must declare it is **unsettled**. Decide it per campaign, **write the decision and the reason in the client file, and when in doubt, declare it**. Declaring removes ZIP, age, gender and lookalike targeting, so tell the client before launch.
+**Housing special ad category:** Meta's Housing category covers "housing repairs", and whether trades and remodelers must declare it is **unsettled**. **OROVA's default is to declare it when in doubt** (Mark, 4 Dec, [[0028-declare-housing-special-ad-category-when-in-doubt|ADR-0028]]). Decide it per campaign and **write the decision and the reason in the client file**. Declaring removes ZIP, age, gender and lookalike targeting, so tell the client before launch.
 
 **Alternative ad type to test in month 1:** Click-to-Messenger ads. The homeowner starts the chat, and Meta's free instant reply plus saved replies handle the first response, so no 10DLC is needed. Run both if the client's budget allows, then compare cost per booked visit.
 

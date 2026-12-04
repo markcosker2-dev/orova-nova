@@ -10,6 +10,10 @@ status: active
 
 Each entry records what changed, the evidence it works, and its status (local/tested → committed → merged → deployed → live-verified).
 
+## 2026-12-04
+- **ADR-0028: declare Housing when in doubt** on client repair/remodel ads (Mark's yes to handoff decision 1). [[META_ADS_PLAYBOOK]] §2 and §7 and [[09-first-client-delivery]] now state the default. Status: committed.
+- **`orova-dm-outreach-voice` skill** (claude.ai account skill, not in git): rewrite proposed with no demo number, one detail + one question + "— Mark, OROVA", single CRM (Mark's yes to decision 2). Status: proposed; Mark saves it on claude.ai.
+
 ## 2026-12-03
 - **Program docs created:** PLAN, PROGRESS and this changelog. Status: committed.
 - **Architecture map** written from the code ([[ARCHITECTURE]]). Status: committed.

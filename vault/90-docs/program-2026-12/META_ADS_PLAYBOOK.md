@@ -26,7 +26,7 @@ status: active
 | Learning | Expect **"Learning limited"**. Meta says it's not a penalty. Exiting learning needs ≈ 7.14 × CPL per day (~$300/day at $43). Don't chase it | R2 |
 | Audience | **Advantage+ Audience** on; location = service area; age minimum only if the client's job needs it (and not when a Special Ad Category applies) | R6, R7 |
 | Placements | **Advantage+ Placements**. Act only when the breakdown shows a placement with a worse **booked rate**, using a placement value rule, not removal (ad-set placement controls are being retired for Leads) | R6 |
-| Special Ad Category | **Housing:** treat repair and remodel ads as possibly Housing, and declare it or ask Meta support in writing ([§7](#7-compliance-gates-before-any-ad-goes-live)). **Financial:** mandatory if the ad mentions financing, 0% APR or $X/month, so keep financing **out of the ad** | R7 |
+| Special Ad Category | **Housing:** declare it by default on repair and remodel ads whenever it's unclear (Mark, 4 Dec, [[0028-declare-housing-special-ad-category-when-in-doubt|ADR-0028]]); skip it only when the campaign clearly isn't Housing, with the reason in the client file ([§7](#7-compliance-gates-before-any-ad-goes-live)). **Financial:** mandatory if the ad mentions financing, 0% APR or $X/month, so keep financing **out of the ad** | R7 |
 | Radius | Plan for **≥15 miles**, with ZIP screening done in the form, not in targeting | R7 |
 | Form | **Instant Form, Higher intent** + **SMS/WhatsApp OTP** + conditional logic (homeowner, service ZIP, project type, timeline) + optional call/text consent checkbox naming the client | R8, R9 |
 | Budget | Start at what the client's capacity supports, typically **$30–$50/day** (≈ 21–35 leads/month at $43 CPL, unverified for any single trade) | R11 |
@@ -128,7 +128,7 @@ Notes: only numbers we have; nothing estimated.
 
 ## 7. Compliance gates before any ad goes live
 
-- [ ] **Special Ad Category decision written in the client file** (declare Housing or not, and why). Mark decides the default; the research recommends declaring when in doubt.
+- [ ] **Special Ad Category decision written in the client file** (declare Housing or not, and why). **Default: declare when in doubt** (Mark, 4 Dec, [[0028-declare-housing-special-ad-category-when-in-doubt|ADR-0028]]).
 - [ ] No financing in the ad, or the Financial category is declared.
 - [ ] Copy has passed the R10 bans list; every claim can be backed up; photos are the client's real work.
 - [ ] Form: Higher intent, OTP, ZIP and homeowner questions (the homeowner question waits on a lawyer: Fair Housing, open question), and an **optional** consent box that names the client, with a privacy policy that names the agency (R9).
