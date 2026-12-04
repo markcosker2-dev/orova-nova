@@ -184,7 +184,9 @@ class TestGuardrails:
     def test_dialer_exception_does_not_kill_the_lane(self):
         dialer = AsyncMock(side_effect=RuntimeError("retell exploded"))
         r = _run_lane([LICENCE_LEAD], dialer=dialer)   # must not raise
-        assert r["counter"] == 0                        # slot released
+        # Retell may have placed the call before raising, so the slot stays
+        # spent: the daily cap must never undercount real calls (audit A2).
+        assert r["counter"] == 1
 
 
 class TestSelectionQuery:

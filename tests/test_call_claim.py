@@ -42,6 +42,13 @@ _LEAD = dict(
     owner_confidence=90, phone="+12535550102", phone_verified=1, email="",
     website="", url="", vertical="", score=45, state="WA", icebreaker="",
 )
+_INSERT = """
+INSERT INTO leads (id, client_id, business, owner, owner_title, owner_confidence,
+    phone, phone_verified, email, website, url, vertical, status, score, state,
+    icebreaker, updated_at)
+VALUES (:id, :client_id, :business, :owner, :owner_title, :owner_confidence,
+    :phone, :phone_verified, :email, :website, :url, :vertical, :status, :score,
+    :state, :icebreaker, :updated_at)"""
 _OLD = "2026-01-01 00:00:00"   # old enough for the cold-lead age window
 
 
@@ -67,10 +74,8 @@ def db(tmp_path, monkeypatch):
     class DB:
         def add(self, status):
             row = dict(_LEAD, status=status, updated_at=_OLD)
-            cols = ",".join(row)
             with sqlite3.connect(path) as c:
-                c.execute(f"INSERT INTO leads ({cols}) VALUES ({','.join('?' * len(row))})",
-                          tuple(row.values()))
+                c.execute(_INSERT, row)
 
         def row(self):
             with sqlite3.connect(path) as c:
@@ -151,8 +156,9 @@ class TestNoRedialAfterCrash:
 
     def test_exception_after_dial_goes_to_review_not_back_to_ready(self, db, lane, eligible):
         db.add(eligible)
-        _run(lane, AsyncMock(side_effect=RuntimeError("socket closed mid-response")))
+        counter = _run(lane, AsyncMock(side_effect=RuntimeError("socket closed mid-response")))
         assert db.row()["status"] == worker.CALL_UNKNOWN_STATUS
+        assert counter == 1                # may have rung: slot stays spent
 
         second = _ok()
         _run(lane, second)
@@ -167,9 +173,10 @@ class TestNoRedialAfterCrash:
 
     def test_retell_refusal_is_a_failed_call(self, db, lane, eligible):
         db.add(eligible)
-        _run(lane, AsyncMock(return_value={
+        counter = _run(lane, AsyncMock(return_value={
             "success": False, "error": "invalid number", "status_code": 400, "skipped": False}))
         assert db.row()["status"] == worker.CALL_FAILED_STATUS
+        assert counter == 0                # nothing rang: slot released
 
     @pytest.mark.parametrize("result", [
         {"success": False, "error": "retell 500", "status_code": 500, "skipped": False},
@@ -178,8 +185,9 @@ class TestNoRedialAfterCrash:
     def test_ambiguous_failure_goes_to_review(self, db, lane, eligible, result):
         """A 5xx or a timeout may have rung the phone."""
         db.add(eligible)
-        _run(lane, AsyncMock(return_value=result))
+        counter = _run(lane, AsyncMock(return_value=result))
         assert db.row()["status"] == worker.CALL_UNKNOWN_STATUS
+        assert counter == 1                # may have rung: slot stays spent
 
     def test_skipped_dial_hands_lead_back_unchanged(self, db, lane, eligible):
         """Retell unconfigured or DNC: nothing rang, so the lead returns to its

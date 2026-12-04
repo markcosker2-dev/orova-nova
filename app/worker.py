@@ -921,13 +921,16 @@ async def _settle_call_claim(lead_id, client_id, new_status, *, touch=True) -> N
     dial was skipped (Retell unconfigured, DNC) keeps its place in the
     cold-lead age window exactly as before it was claimed.
     """
-    stamp = ", updated_at = CURRENT_TIMESTAMP" if touch else ""
+    sql = (
+        "UPDATE leads SET status = ?, updated_at = CURRENT_TIMESTAMP "
+        "WHERE id = ? AND client_id = ? AND status = ?"
+        if touch else
+        "UPDATE leads SET status = ? "
+        "WHERE id = ? AND client_id = ? AND status = ?"
+    )
     try:
         await DatabaseManager.query(
-            f"UPDATE leads SET status = ?{stamp} "
-            "WHERE id = ? AND client_id = ? AND status = ?",
-            (new_status, int(lead_id), int(client_id), CALL_CLAIM_STATUS),
-        )
+            sql, (new_status, int(lead_id), int(client_id), CALL_CLAIM_STATUS))
     except Exception as e:
         # The lead stays in CALL_CLAIM_STATUS, which no lane selects: safe.
         logger.error(f"📞 [CALL-CLAIM] Lead {lead_id} left in '{CALL_CLAIM_STATUS}' "
@@ -1110,7 +1113,13 @@ async def run_cold_lead_escalation(client_id=0):
                 else:
                     error = result.get("error", "Unknown")
                     logger.warning(f"⚠️ [ESCALATION] Cold call failed for {business}: {error}")
-                    await _settle_call_claim(lead_id, client_id, _failed_call_status(result))
+                    outcome = _failed_call_status(result)
+                    if outcome == CALL_FAILED_STATUS:
+                        # Retell refused it, so nothing rang: the slot is unspent.
+                        # A possible call keeps its slot so the cap never undercounts.
+                        with _call_counter_lock:
+                            daily_call_counter -= 1
+                    await _settle_call_claim(lead_id, client_id, outcome)
             except Exception as call_err:
                 # Retell may have placed the call before this raised. Never
                 # hand the lead back for another dial; a person reviews it.
@@ -1329,15 +1338,19 @@ async def run_phone_first_lane(client_id=0):
                 else:
                     logger.warning(f"⚠️ [PHONE-FIRST] Call failed for {business}: "
                                    f"{result.get('error', 'Unknown')}")
-                    with _call_counter_lock:
-                        daily_call_counter -= 1
-                    await _settle_call_claim(lead_id, client_id, _failed_call_status(result))
+                    outcome = _failed_call_status(result)
+                    if outcome == CALL_FAILED_STATUS:
+                        # Retell refused it, so nothing rang: the slot is unspent.
+                        # A possible call keeps its slot so the cap never undercounts.
+                        with _call_counter_lock:
+                            daily_call_counter -= 1
+                    await _settle_call_claim(lead_id, client_id, outcome)
             except Exception as call_err:
+                # Retell may have placed the call before this raised (or it
+                # raised after a placed call, e.g. in the Telegram report), so
+                # the slot stays spent and a person reviews the lead rather
+                # than the lane dialling it again.
                 logger.error(f"❌ [PHONE-FIRST] Call error for {business}: {call_err}")
-                with _call_counter_lock:
-                    daily_call_counter -= 1
-                # Retell may have placed the call before this raised: a person
-                # reviews it rather than the lane dialling it again.
                 await _settle_call_claim(lead_id, client_id, CALL_UNKNOWN_STATUS)
 
             if called:
