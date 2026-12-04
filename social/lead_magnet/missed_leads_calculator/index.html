@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missed Leads Calculator</title>
+<meta name="description" content="A free calculator for contractors: what slow or missed lead replies cost you each month and each year.">
+<style>
+:root{
+  --bg:#f6f8f7;--card:#ffffff;--ink:#111;--muted:#555;--line:#dfe5e2;
+  --accent:#12BE60;--accent-ink:#0b7d3f;--accent-soft:#e8f8ef;--warn:#b42318;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1412;--card:#171e1b;--ink:#eef3f0;--muted:#a4b0aa;--line:#2a3430;
+    --accent:#2bd47e;--accent-ink:#5fe39f;--accent-soft:#16291f;--warn:#ff7a6b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1412;--card:#171e1b;--ink:#eef3f0;--muted:#a4b0aa;--line:#2a3430;
+  --accent:#2bd47e;--accent-ink:#5fe39f;--accent-soft:#16291f;--warn:#ff7a6b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.field{margin:0 0 18px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}
+.hint{display:block;color:var(--muted);font-size:13px;margin:0 0 8px}
+.row{display:flex;align-items:center;gap:8px}
+.row input[type=range]{flex:1;accent-color:var(--accent)}
+.num{flex:0 0 132px;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.num input{-moz-appearance:textfield}
+.num span{color:var(--muted);font-size:15px}
+.num input{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;font-weight:600;padding:9px 4px;text-align:right}
+.num input:focus{outline:none}
+.num:focus-within{border-color:var(--accent)}
+.result{background:var(--accent-soft);border-color:var(--accent)}
+.big{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:2px 0 0;color:var(--ink)}
+.big-label{font-size:14px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px}
+.stat small{color:var(--muted);font-size:12.5px}
+.low{margin:14px 0 0;font-size:14px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:0 0 10px}
+ul{padding-left:20px;margin:0}
+li{margin:0 0 6px;font-size:14.5px}
+.cta{font-size:15px}
+.cta a{color:var(--accent-ink);font-weight:700}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.example{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>What are missed leads costing you?</h1>
+  <p class="sub">For HVAC, roofing, plumbing, electrical and remodeling shops. Put in your own numbers. It takes about a minute.</p>
+
+  <section class="card" aria-label="Your numbers">
+    <div class="field">
+      <label for="leads">New leads a month</label>
+      <span class="hint">Calls, texts, web forms, Facebook and Instagram messages. Everyone who asked about a job.</span>
+      <div class="row">
+        <input type="range" id="leads_r" min="1" max="300" step="1" aria-hidden="true" tabindex="-1">
+        <div class="num"><input id="leads" type="number" inputmode="numeric" min="0" step="1"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="missed">Missed or answered too late</label>
+      <span class="hint">Your honest guess. "Too late" means they'd likely moved on to someone else by the time you replied.</span>
+      <div class="row">
+        <input type="range" id="missed_r" min="0" max="100" step="1" aria-hidden="true" tabindex="-1">
+        <div class="num"><input id="missed" type="number" inputmode="numeric" min="0" max="100" step="1"><span>%</span></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="close">Close rate when you answer fast</label>
+      <span class="hint">Out of 10 leads you get back to quickly, how many turn into a paid job?</span>
+      <div class="row">
+        <input type="range" id="close_r" min="0" max="100" step="1" aria-hidden="true" tabindex="-1">
+        <div class="num"><input id="close" type="number" inputmode="numeric" min="0" max="100" step="1"><span>%</span></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="job">Average job value</label>
+      <span class="hint">What a typical paid job is worth to you, in dollars.</span>
+      <div class="row">
+        <input type="range" id="job_r" min="100" max="30000" step="100" aria-hidden="true" tabindex="-1">
+        <div class="num"><span>$</span><input id="job" type="number" inputmode="numeric" min="0" step="50"></div>
+      </div>
+    </div>
+    <p class="example" id="exampleNote">The starting numbers are only an example so the page isn't blank. They aren't industry averages. Change them to yours.</p>
+  </section>
+
+  <section class="card result" aria-live="polite">
+    <p class="big-label">Work that slips away each year</p>
+    <p class="big" id="yearly">$0</p>
+    <p class="big-label" id="monthlyLine">$0 a month</p>
+    <div class="grid">
+      <div class="stat"><b id="missedCount">0</b><small>leads a month missed or late</small></div>
+      <div class="stat"><b id="jobsLost">0</b><small>jobs a month you'd normally win from them</small></div>
+    </div>
+    <p class="low" id="halfLine"></p>
+  </section>
+
+  <section class="card">
+    <h2>How the math works</h2>
+    <ul>
+      <li>Leads × % missed = leads that went cold.</li>
+      <li>Leads that went cold × your close rate = jobs you'd normally have won.</li>
+      <li>Jobs × average job value = work lost a month. × 12 = a year.</li>
+      <li>This is revenue, not profit. Your margin decides how much of it you'd keep.</li>
+      <li>It assumes a missed lead would have closed at your normal rate. Some wouldn't have, which is why the half-case line is there too.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Not sure of your numbers?</h2>
+    <ul>
+      <li>For one week, write down three things for every lead: the time it came in, the time of your first reply, and whether it booked.</li>
+      <li>Count the ones nobody answered, or answered the next day. That's your "missed or too late."</li>
+      <li>Come back and put the real numbers in.</li>
+    </ul>
+  </section>
+
+  <section class="card cta">
+    <p style="margin:0">Want a second pair of eyes on your number? DM <a href="https://www.instagram.com/orova.co/" rel="noopener">@orova.co</a> on Instagram and Mark will look at it with you.</p>
+  </section>
+
+  <div class="foot">
+    <span>OROVA · Mark</span>
+    <span>Nothing you type here is saved or sent anywhere.</span>
+  </div>
+</main>
+<script>
+(function(){
+  // Example starting values. Not industry data: placeholders so the page isn't empty.
+  var defaults = {leads:30, missed:25, close:30, job:1500};
+  var ids = ["leads","missed","close","job"];
+  var limits = {leads:[0,100000], missed:[0,100], close:[0,100], job:[0,10000000]};
+  var usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  var one = new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
+
+  function val(id){
+    var v = parseFloat(document.getElementById(id).value);
+    if (!isFinite(v)) v = 0;
+    var l = limits[id];
+    return Math.min(Math.max(v, l[0]), l[1]);
+  }
+
+  function render(){
+    var leads = val("leads"), missed = val("missed")/100, close = val("close")/100, job = val("job");
+    var missedCount = leads * missed;
+    var jobsLost = missedCount * close;
+    var monthly = jobsLost * job;
+    var yearly = monthly * 12;
+    document.getElementById("yearly").textContent = usd.format(yearly);
+    document.getElementById("monthlyLine").textContent = usd.format(monthly) + " a month";
+    document.getElementById("missedCount").textContent = one.format(missedCount);
+    document.getElementById("jobsLost").textContent = one.format(jobsLost);
+    document.getElementById("halfLine").textContent =
+      "Even if only half of those leads could have been won back, that's still " +
+      usd.format(yearly/2) + " a year.";
+  }
+
+  ids.forEach(function(id){
+    var box = document.getElementById(id), slider = document.getElementById(id+"_r");
+    box.value = defaults[id]; slider.value = defaults[id];
+    box.addEventListener("input", function(){ slider.value = box.value; render(); });
+    slider.addEventListener("input", function(){ box.value = slider.value; render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
