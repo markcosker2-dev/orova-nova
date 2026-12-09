@@ -46,7 +46,7 @@ async def build_dossier(lead: dict) -> dict:
                 continue
             fetched += 1
             html = page.get("html") or page.get("markdown") or ""
-            clean = re.sub(r"<script[^>]*>.*?</script>|<style[^>]*>.*?</style>",
+            clean = re.sub(r"<script[^>]*>.*?</script\s*[^>]*>|<style[^>]*>.*?</style\s*[^>]*>",
                            " ", html, flags=re.DOTALL | re.IGNORECASE)
             clean = re.sub(r"<[^>]+>", " ", clean)
             clean = re.sub(r"\s+", " ", clean).strip()

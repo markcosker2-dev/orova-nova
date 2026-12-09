@@ -642,7 +642,8 @@ async def health_check():
             checks["db"] = "not_ready"
             checks["status"] = "Degraded"
     except Exception as e:
-        checks["db"] = f"error: {e}"
+        logger.warning("health db check failed: %s", e)
+        checks["db"] = "error"
         checks["status"] = "Degraded"
     # Check memory
     try:
