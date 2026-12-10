@@ -70,12 +70,12 @@ const SCENES = [
   { id: 4, group: 3, t0: 13.0, t1: 17.9, shot: 'STATIC',
     head: [{ w: '1 slow reply a week. *50 weeks.', at: 13.0, step: 0.11 }],
     read: { text: '$200,000', at: 13.3, countBlocks: true, per: 4000, n: 50 },
-    foot: { text: 'Revenue in play, not profit. A slow reply lowers the odds. It does not zero them.', at: 14.2 } },
+    foot: { text: 'Revenue at risk, not profit. A slow reply lowers the odds. It does not zero them.', at: 14.2 } },
   { id: 5, group: 4, t0: 17.9, t1: 21.2, shot: 'PUSH-IN',
     head: [{ w: 'The *first useful reply gets the visit.', at: 17.9, step: 0.1 }] },
   { id: 6, group: 5, t0: 21.2, t1: 24.6, shot: 'STATIC',
     head: [{ w: 'Comment *CHECKLIST for the 2-line reply.', at: 21.2, step: 0.1 }],
-    foot: { text: 'Example maths. Revenue in play, not profit.', at: 22.1 } },
+    foot: { text: 'Example maths. Revenue at risk, not profit.', at: 22.1 } },
 ];
 const END_STICKER_AT = 21.22, END_LOGO_AT = 22.4;
 const TOTAL = SCENES[SCENES.length - 1].t1;
@@ -167,7 +167,7 @@ function resetSim() {
   for (let i = 0; i < 50; i++) {
     const pile = i < 25 ? 0 : 1, k = i % 25;
     S.cards.push({ pile, k, x: PILE_X[pile] + (r() - 0.5) * 26, y: -760, vy: 0, rot: (r() - 0.5) * 0.5, rest: (r() - 0.5) * 0.05,
-      drop: 13.35 + 3.1 * Math.pow(i / 50, 0.7), live: false, done: false, b: 0 });
+      drop: 13.3 + 2.2 * Math.pow(i / 50, 0.7), live: false, done: false, b: 0 });
   }
 }
 function settle(o, rest, t, type, e = 0.28, g = G, key = 'y') {
