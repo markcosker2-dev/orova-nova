@@ -9,6 +9,8 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-10
 
+**10 Dec, later:** alert sweep done; PR #268 (AgentMail inbox-create loop fix) merged and deployed, see [[2026-12-10-alert-sweep-agentmail-inbox-fix]]. Mark's rule: log every change in the vault.
+
 **10 Dec (see [[2026-12-10-content-directive-voiced-reels-and-lead-finding]]):** content is now faceless, voiced physics reels in a black/white/silver look (no green, OROVA said "oh-RO-va"). IG/FB slots 10-21 Dec and LinkedIn (Buffer) 11-23 Dec are all the new style; nothing queued after. Lead-magnet refresh is PR #265 (open, unmerged; merging deploys, so Mark's OK plus a fresh Drive backup first). Open: calculator public link, TCPA lawyer review, formula reel slot.
 
 **4 Dec (see [[2026-12-04-deploys-cleanup-and-lead-magnets]]):** security upgrade confirmed live; call re-dial fix (#252), dry-run harness + Google Maps scrape removed (#254), Make removed (#255), ADR-0028 (#253) and reel lessons (#256) all merged and deployed. The "47 calls" post is archived. DM skill fixed and saved. First 5-DM Seattle HVAC pack ready (project files, not git). Missed-leads calculator (LEAK) merged (#257, Mark OK 4 Dec). **Rule: every deploy needs Mark's own OK plus a fresh Drive backup checked first.** Open: TCPA lawyer review, LEAK reel render, calculator link, Lists A/B.
