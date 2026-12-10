@@ -9,7 +9,7 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-10
 
-**10 Dec, deploy safety (PR open, not merged):** docs/vault/social-only merges stop redeploying; a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
+**10 Dec, deploy safety (PR 270 merged + deployed, live-verified 14:29 UTC):** docs/vault/social-only merges stop redeploying; a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
 
 **10 Dec, later:** alert sweep done; PR #268 (AgentMail inbox-create loop fix) merged and deployed, see [[2026-12-10-alert-sweep-agentmail-inbox-fix]]. Mark's rule: log every change in the vault.
 

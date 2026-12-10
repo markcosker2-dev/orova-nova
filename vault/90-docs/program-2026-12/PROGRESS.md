@@ -25,7 +25,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
   - Harness finding 2: the reply lane, when it can't list AgentMail inboxes, tries to **create** one (`POST /v0/inboxes`) on every 5-minute pass. Not a send; worth a look.
 - 4 Dec: setup + harness + Maps removal **merged (#254) and deployed** with Mark's OK. Make removed (#255), ADR-0028 (#253), vault notes (#251) and reel lessons (#256) merged the same day. Session note: [[2026-12-04-deploys-cleanup-and-lead-magnets]].
 - 4 Dec: missed-leads calculator lead magnet (keyword LEAK) **merged (#257)** with Mark's OK; Drive backup 10:19 UTC checked first.
-- 10 Dec: **deploy safety** (Mark: "make it safe"). Docs/vault/social-only commits no longer redeploy (Render build filter + workflow `paths-ignore`); a boot that fails its Drive restore is marked degraded and can't overwrite the good backup; restore retries Drive; backups hourly; public `/health` shows backup freshness and `scripts/predeploy_check.py` is the pre-merge check. Local/tested (1953 passed, dry run PASS), PR open, not merged. [[2026-12-10-deploy-safety]]
+- 10 Dec: **deploy safety** (Mark: "make it safe"). Docs/vault/social-only commits no longer redeploy (Render build filter + workflow `paths-ignore`); a boot that fails its Drive restore is marked degraded and can't overwrite the good backup; restore retries Drive; backups hourly; public `/health` shows backup freshness and `scripts/predeploy_check.py` is the pre-merge check. Merged (#270) and deployed with Mark's OK; live /health verified (build 2f0bf2b, not degraded). [[2026-12-10-deploy-safety]]
 
 ## In progress
 - (none)

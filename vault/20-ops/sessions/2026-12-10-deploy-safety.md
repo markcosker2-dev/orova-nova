@@ -10,7 +10,7 @@ status: active
 
 Mark: "fix that so its safe". Every merge to `main` redeploys Nova, Render's
 free disk is wiped, and the database comes back only from the newest Drive
-snapshot (`nova_backup_*.db`). Status: **local/tested, PR open, not merged**.
+snapshot (`nova_backup_*.db`). Status: **merged (PR 270, 2f0bf2b) and deployed 10 Dec with Mark's OK; live-verified 14:29 UTC**.
 
 ## What was already in place (checked in code, not changed)
 - Shutdown backup on SIGTERM (lifespan shutdown, 20 s cap; Dockerfile `exec uvicorn --timeout-graceful-shutdown 5`).
@@ -43,6 +43,13 @@ snapshot (`nova_backup_*.db`). Status: **local/tested, PR open, not merged**.
 ## Verified
 - 1953 passed, 1 skipped (full suite); 17 new tests in `tests/test_deploy_safety.py`.
 - `scripts/run_dry.sh` PASS (0 prospect sends); secrets and knowledge gates OK; CI ruff gate OK.
+
+## Deploy (10 Dec)
+- Backup checked first: nova_backup_20261210T140836Z.db. CI green, merged 14:25 UTC.
+- Live /health 14:29 UTC: build 2f0bf2b45e42, db ok, backup.degraded false, last_verified_at 14:25:57 (the boot restored from Drive).
+- The old instance's shutdown backup landed at 14:26:02, after the new one had restored: the hand-over gap below, seen live. Same file size, so likely nothing was lost.
+- Telegram boot note: not read from the cloud session.
+- DB host decision: stay on Drive backups for now (Mark: "do whats best"); revisit before client #1.
 
 ## Still open
 - [ ] **Build filters in render.yaml only apply if the service is Blueprint-synced.**
