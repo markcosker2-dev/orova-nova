@@ -1,181 +1,139 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missed Leads Calculator</title>
-<meta name="description" content="A free calculator for contractors: what slow or missed lead replies cost you each month and each year.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Work out what slow or missed lead replies cost your shop, with your own numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap">
 <style>
-:root{
-  --bg:#f6f8f7;--card:#ffffff;--ink:#111;--muted:#555;--line:#dfe5e2;
-  --accent:#12BE60;--accent-ink:#0b7d3f;--accent-soft:#e8f8ef;--warn:#b42318;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1412;--card:#171e1b;--ink:#eef3f0;--muted:#a4b0aa;--line:#2a3430;
-    --accent:#2bd47e;--accent-ink:#5fe39f;--accent-soft:#16291f;--warn:#ff7a6b;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1412;--card:#171e1b;--ink:#eef3f0;--muted:#a4b0aa;--line:#2a3430;
-  --accent:#2bd47e;--accent-ink:#5fe39f;--accent-soft:#16291f;--warn:#ff7a6b;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.45}
-main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:26px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
-.field{margin:0 0 18px}
-.field:last-child{margin-bottom:0}
-label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}
-.hint{display:block;color:var(--muted);font-size:13px;margin:0 0 8px}
-.row{display:flex;align-items:center;gap:8px}
-.row input[type=range]{flex:1;accent-color:var(--accent)}
-.num{flex:0 0 132px;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
-.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.num input{-moz-appearance:textfield}
-.num span{color:var(--muted);font-size:15px}
-.num input{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;font-weight:600;padding:9px 4px;text-align:right}
-.num input:focus{outline:none}
-.num:focus-within{border-color:var(--accent)}
-.result{background:var(--accent-soft);border-color:var(--accent)}
-.big{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:2px 0 0;color:var(--ink)}
-.big-label{font-size:14px;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.stat b{display:block;font-size:20px}
-.stat small{color:var(--muted);font-size:12.5px}
-.low{margin:14px 0 0;font-size:14px}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:0 0 10px}
-ul{padding-left:20px;margin:0}
-li{margin:0 0 6px;font-size:14.5px}
-.cta{font-size:15px}
-.cta a{color:var(--accent-ink);font-weight:700}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
-.example{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* VOICE work: a tradesman's own paperwork, plain and sure of itself
+   IDEA the estimate sheet he writes every week, filled out for the jobs he never got
+   PICTURE the sheet itself: line items you type into, a ruled total at the bottom
+   COLOUR white paper, black ink, a gold pencil for the loss (OROVA logo palette, no green)
+   TYPE Archivo condensed 800 for heads and totals + Archivo for text
+   LAYOUT one sheet, max 760px; on a phone the same sheet full width */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#121311);--paper:light-dark(#ffffff,#1c1d1a);--ink:light-dark(#111,#f1f0ec);--soft:light-dark(#5b5b57,#a9a8a2);--rule:light-dark(#d9d8d3,#33342f);--heavy:light-dark(#111,#f1f0ec);--green:light-dark(#111,#f1f0ec);--red:light-dark(#8a6a2f,#c9a86a);--field:light-dark(#f6f6f3,#151613)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-block:clamp(16px,4vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);border:1px solid var(--rule);padding:clamp(20px,4vw,40px)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--heavy);padding-bottom:16px}
+h1{font-stretch:75%;font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.02;letter-spacing:-.01em;margin:0}
+.from{text-align:right;font-size:14px;color:var(--soft);line-height:1.4}
+.from b{color:var(--ink)}
+.lede{margin:16px 0 4px;font-size:17px;max-width:56ch}
+.lines{margin-top:12px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.line label{font-weight:600;font-size:17px}
+.line small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.box{display:flex;align-items:center;gap:4px;background:var(--field);border:1px solid var(--rule);border-bottom:2px solid var(--heavy);padding:6px 10px;width:132px}
+.box:focus-within{border-color:var(--green);border-bottom-color:var(--green)}
+.box span{color:var(--soft);font-size:17px}
+.box input{width:100%;border:0;background:transparent;color:var(--ink);font:600 20px/1.2 Archivo,Arial,sans-serif;text-align:right;padding:2px 0;-moz-appearance:textfield}
+.box input:focus{outline:none}
+.box input::-webkit-outer-spin-button,.box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc{grid-column:1/-1;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.calc b{color:var(--red);font-weight:600}
+.totals{margin-top:24px;border-top:3px solid var(--heavy)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tot span{font-size:16px}
+.tot strong{font-stretch:75%;font-weight:800;font-size:28px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot.main{border-bottom:3px double var(--heavy);padding:16px 0}
+.tot.main span{font-weight:600;font-size:18px}
+.tot.main strong{font-size:clamp(44px,9vw,64px);color:var(--red);line-height:1}
+.tot.half strong{color:var(--ink)}
+.note{margin:20px 0 0;font-size:14px;color:var(--soft)}
+.below{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media(min-width:640px){.below{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.below h2{font-stretch:75%;font-weight:800;font-size:24px;line-height:1.1;margin:0 0 8px}
+.below p{margin:0 0 10px;font-size:16px}
+.below a,.sign a{color:var(--green);font-weight:600}
+.sign{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:block;height:25px;width:auto;margin-top:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:invert(1)}}
+:root[data-theme=dark] .logo{filter:invert(1)}
+@media(max-width:520px){.line{grid-template-columns:minmax(0,1fr)}.box{width:100%}.from{text-align:left}}
 </style>
-</head>
-<body>
-<main>
-  <h1>What are missed leads costing you?</h1>
-  <p class="sub">For HVAC, roofing, plumbing, electrical and remodeling shops. Put in your own numbers. It takes about a minute.</p>
 
-  <section class="card" aria-label="Your numbers">
-    <div class="field">
-      <label for="leads">New leads a month</label>
-      <span class="hint">Calls, texts, web forms, Facebook and Instagram messages. Everyone who asked about a job.</span>
-      <div class="row">
-        <input type="range" id="leads_r" min="1" max="300" step="1" aria-hidden="true" tabindex="-1">
-        <div class="num"><input id="leads" type="number" inputmode="numeric" min="0" step="1"></div>
+<div class="wrap">
+  <div class="sheet">
+    <div class="head">
+      <h1>The jobs you<br>never got</h1>
+      <div class="from"><img class="logo" alt="OROVA" width="120" height="25" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAABLCAYAAABdqh35AAA5H0lEQVR42u19ebgkVZHvL7Pq3tsbTdM0DQ02u4AIyI6ICsg6IqLIDK7Pp4wz47jh+nQGl6c+HHedUZ/z3J6KMqK4ICAoqNgwoIALiIDIIns3a3ffpW5VZeb8ERFfRkXFycqqW3VvFU5+X313rcqT58SJ+MUvlhNh8FfELwBInb9XAIzxa5x/jvk9TQA1ALMA6j189l/ypecmM19H7TliHrtd45hlpqpe+pmbABr8qpeYo2yI5yD7b5Ge8/xNANgVwAEA9gOwE4DlLEd1AL8HcAGAX7PMxAutV6IBKwcr9EsBbANgewBrebJ2ALCCJ2oZgEW80WTSNgLYAOBuALcDuBfAegAPAHjY2bD92mgTvIBL+WfZ5LNGWWQllWSvcx8VKC35W8LKqAlghl+eQoqHXBF1GutyANvxujwFwG4AVrL8TChlnfD7ZnkuHgNwP4C7WH7uZxlabz5/EPOzL4A9AEypz7Vrmpm1rQLYEsAaANcAuHKElXSV12oly2fEICziPZTxesn/yt8SXo97APypD8p5PwBvBvB01kFbsLzoq8F65TIAnwJw40Ir6WgAn2cV80oA+wDYH8DBAPYG8CRWfGNKGZcZSwPANIBNAG4B8EsANwH4FYA7zEbrFVXL+LcF8EUec52FaxbAZhaexGyYtEtl7W3SKKCoIud3sYMWazy+x9ig/RnAnQD+yEopG3JF7cnPKkY8B/Fa7MWKaxnLT1kZFkXQ4Pm5A8B1AH7Lr5uVUZuL/Og1SgE8A8A5rBSaHRCxlpExAItZtl8A4MER84Lk+fcB8B8AdmT59IBbqrxpeZ/I6D8C+HaPilLudQSAz7AOkvsl6h6JGvMYf38zgNcB+NkwIOl+LQiUcB0O4N0ALmLkIqguUcpuVqGcmqIzGub3DX6PKMZUKcRpANeyxXsRb4Qi5VZ2YSsAvqCUX6oEa1RedUaJVwH4dwCnscH01mwYaAyNug4G8M8AfsyopqE8l4Sfra68Gv39rPldQ70SM0cNALexEn0le3ehcfVqcD6q7pWYMaRGnhPzjBmA1wzZenUD/j6gnitT3ydmP2fOc/+UvaNewKTM/VoA69R+0JSXyEtN6RntJf8BwFNHcO6DVr8K4ChWbHcqZTzDLt6Umoxp9f2MmrCas/lqatM1FKJtmoV/lN3BdwHYZQ6KSP7/EEaiKY+xYXhNbTSa6ndN87ckIJSpeX/TfH7D4VHrzhi8/xFh1IZlIwv9q9nFGwbB00owBvBsAF9ihNtUG2tWyc2UMeo6TtEwClr/zVPkTTU/mwH8BsD72S0vQ1WVkaM92eNL1PqF5EKv6Syv3zUAth4wLTkI5bw9eycpr1vdyHBT/ayBm8jxGQpZ9zqG96M1HiEyNF0gG01lJL7M9Fk0InPfcumJO4BR2r1qo0wBmGRKYlJNzIz5qierpnjUmvpaV99bdCTfa0t8E4AzjWBHPRied5pN3TAKuGksb90ozWbBKzHjDylZ/fuGmosZMxd1c8+6UfJa4X2f1wwLKHzaODwNwOfZlRfD5XlZWjamjfGum7WoBebHrlXDzE/GhvmjzB/PxeOQ93xQzX3IUGuZ0M8+zd7hqCA5GeNrDDJtGKPpgS3xlG5U3kyvAGsv5q9Ttf4zxrjPKD01Y/Z4AuARAEcu1NxXenxfpEj+bQG8AcCHGD0vUQ8XK9I/xOtFJTnc1ExS5nC32n3aDsAx7CpvZB42U7xTWQt8A6Px/XmBq+peWYA/tc/j0Q/atUXgM2H+X79fK1XrJur7W6465TV5Cs/PZt4M6TwqaT1Xq5hn/BCAE5h3rZs50s8a+h5mbrw5zMwcx2ocOjiVsmv9DB7TIuYkZ7qQH8uDTgM4kT83DYwbyANpenwTPK4f8tdhRnLyvFUA7wAF5zy+1/LpmVnX/wvgQvQWHJX3vB3AyYr7z0rKgv6MpTzmHy0ED12ZwwJEAJ4D4OMAXsVINTEPDCcoEopgRwEFGVKAWeB7IfTFvd8TwHG8MW5ihVTpQknP8vueDsoeaDjPlwYWHYHfwVHuKDGmTp9rAzCRo9xjpQhWAjiaYwbXsWIc9ObXCu4ZAD4M4O85dlBXysszyFFJtJ8FvkdAccOZn4YyIMczkr4dFGzthQ9dD8ro2B95ECx2jDQChmg5c6n3DbmClvXdH8CbeN8l6JzOGCua9Des3Df1ONcZo+f3sV4SA5wW3D+kfyosAz/mNYyGWUHL5C8B8EZGPQfwxtKZAUUKsGzaWVRiA6YdrKJwT0tBkdx9eZPd04VbH4PS+e4DcCwoeyAuMDRZgWGaS8pdVvJ/QkbM2/xN3hDP5DVdN2CEJgppKaPmD4OCyeLeV5QBhEE2cObS+33WxRxmAWWdKq9PQMc+zI8/DMqX7YYW0p9zIiNyz6Ai8JwpgK3Y3b58RLjQV4KC0uJ1avQcOaBKz9WHQKlu3XorWke9AsBL1VrqQKXneXnyIV7VFkzdXjnMClo21zY8gW9i69RUCjkrsUliI3w2ZSxyXiGFFhLsKtpTyhIAuwN4Fm+ymxBObbOfGTNFspw3qXWLog7jt6+44DnL/j42c1dmvjxqqMFfDwEFWX/V48YoKz+7sGJ+MyOTWccTqTrzGzJ0Rd5Z2Stz1jtWxkpQ7mqmhSZBmUPdcvf3ATiUvbqmQ99FBYZeCrou6RFZzie9sYbR65MUZRMF9m6k9McYU0kfAKVC9nr/bUAZQLuoNQyBlSzgsYh+TFgex0Bxm9p8zn2lh831WQAvR15IUnGsUhlFAfh5wZGjeOISKLQIZWq3fltGwhXeZM0SEy4LfCu/d3tjmdGFci5SvggocXSYgyiALFGCVqkojvBg5qNv77OSFvfyQFAg+RTkgZuqUoAhg4cA2kIAEaGkvBStd6IQlI6TLGLKYxbAf3ZhGGLkAajnMq/sGc/QzwnL7u+QF1AMW060jOmvmLbSa++BKpv/XGH5OL9H7jlWXsrrlH6LSvDHIUpV3reaqZdb5nPuK10o571AxP1zFeqKDW9naYbIUZJwFLCnmGMHKXpKPQog69SZaEGM44yEtwTlCNdLKP6YkctyRlFZYCxRAaqN+vQqq8g7FUNEhu7YilHPxaDIdtSnTZuCCk2+BOAwRWNEDqUQFyjeuIMxzgLzjBI/W6ojCqxxymjqKFa4V6N88DlSKPrJCt1FHShB+fsivufFBoEP07UMwFmg4KAXC7H7VBB0lfn994Ly3nsNxi7m+x+gvHvAD8ZHHWjGSMnvEtYTF2Eeg4WVkg+9Nyvn5yhllhnl1TSbpILWQE9UoIRhFHHsBBWygEJCB0WZmfvpzIDDQUGMK7oQ+Hv5fTuZDdYtQkMH5Zl1QXmEFE5UwOfCKMcxXtud2YW/so/KeT9QVeaBhmO2xjN20FYMv2eG57ZGCo3FjiJAwNuDYxhiM67IPFOVjTxAFa1JCaUSs4vc5L2k5T1ED0bG29kWefHOMKFoGfvTAbwFeZ49HEqwojwmKFryh6BUy6xHWct4Xt/GijqkjLvxsvTf1oDqCO6fr7mvlJjwtaAyyWONEtPwP3WQsP595KDnivO9ZF8kaE3Ts//jbbjYsdCeNZQgpjzLoXzPdSWpjo2gaO6zGHFmjnHp9CrDUccBxauFvRL47KaZFxQofsvzVpgjvYrRXjyHDZMyIv8cKBDZcOQFBUg2VvEEyxNXmCaQdgGy6XWxg3y2cIjyP4lj8FMUB3/hyL4o6SobtKSkDN3NHsWeiuPMOsRVhOZYzvL3cwxXfw5Zw7ewh9nsQDsmRo5nmHu+uUeZk2ZIZzGAaqI1dS4L0GJRAf2nfxYP82FQ+fe8TWqRcl7KnPMrkXd3srm2Re+PzddxtTiPgqoNbwUF4NaDUuBq/P8TPCG7gJri7Mrc70qzGa3SSQMoJDNKPFWBiSkA/4ByNf8yZ0ewcl/GzzXhUD2hnO8M5VLrvKwM+Uzp1bCEqZpVoMZTq3kTJ2hPCdQpd7ExsmKs6+xKfwJUkdlLzw4Z8zJQCf6rlLuZBlzd0LNXkefVSzMkMN10PxuR20Hl2o+wDM3w/y1lGdqDZWg3UH78UuQZPlAGe8zcO3UUtx3zOM/zu3jOygTJUwAvBFXcLuH7V9Ce827BRcJydiPz4OuHREnrvhvf473aKFCAmVJ6YmivAOUsb+7hmeT+hwP4FvLgJBwF7e3LtEAvityl/PV2ACeBCmAG3qOj2kEJnQngJWhtXmIftlMKlG5A8mdQlsAvQOWrdwB4vMRDLmIqYi0j12MZgazmv8869ErmIOxEoc5Z5AGylaC+ITewwSiaePncK/tEA/TDyI6zst6KYwV/zUK0GnnRh+feiwKqqK8yd0eyMru/hw0j9zgTwP8wRjoNeEJWuVfQWvQwwcb7t4zufwxKd3sUrZ3iQpd0UtyH4yjHssJuKjRsOeEI7YVRFvEnLN/vBmUGXVpCfiL+v3Uc0KrxGnbi2Cv8v3uCCmi+NiQKWubiJJ7TekAeUvO7MTWH32Tl3IvSk+c/hXVEwyjmogyOzNFf+ne6MK0OygR7BXPlCzLvIiQvYDivy5Z1PwRdtq1Lt21Ne8Yb6YOgPORK4J5FL3st4SDNJ0FRVdlkulTTa4ZiS4f131IAX2FFV4ZX1lWSC/GKUZy9cAobnBR5SastqddrNmnmbj0rMnTJsct6vQSUKiW0VUPdW8+9XoM62suyM0bLP+SNsW0BfVVEKdlrH1C6363Iy+Klz4fMS83It+4fo8uVazzOn4FSTzs1WZK/nQYqbZ9Ea5sDu8em1b6a4Xv9AH4myEJRGyvY6GRob1jVUPrDluFn7P3sZOamW3nbi+mRBO1tE7SMzZh5lTLvSTYQk+ZnkYdNyDtZ/h7Una+X8fZFOe/OSDdzJrXmCLKub68r1PYIu7h7BjZT1KUQeAp7XwD/CuoZLf0btFGpG8GfNQulu+xNshJYaKHvdZPYgNahAK7nZ9PKxvY80cpb5qQB4CNz2Cw3IO/gJptzusBo2gY68vVyUB+KZY4MRV3KkDaqch0A4N9AxUupUc41I/PTzrxpY9cE8NoSGzdWSu1i/pzNAYNgDYPI68McEJt3JRFY85P4GWzjIdsvR/c9kWZQZ2PuDanO5M+ade5vFbQ1hJPmNaUU95Rag01qnd64EHMv7vJnkOepNs0Gm1YPEOoolrErerpCzN0q5TKbTdMoJ4PyUnWgMVUbvYb2tqbSKGVWWfPfIe+EN6otBiM17yeBIv6JY0w9hSA/J8wnLu7CYAmd9WWlnK38zDrejG3qlPGY38c0i3bx+yk/uoveCYyAparRKmIr6/p38nwJ6DSOtSXmTP72cla2wp9PO2syZYyDIPZP93FPzQUYTAD4Ko9pxlnfUPvXlGnPA3rcb/Lcq5n2yhzFbF92/1ulrBXzjIOsNyNvhboNBtxorGI2VwaKwJ7FnF3TBJNC1Vw6TagCyhV8LSjSDMM59uuylYK3Mre9BtQIyOvHEKpK05zs9rx4l2H0r5iDGmtA6U9e7wnL0em0t82ghjWbUC6FLGVq5Z9NfMP21YicuID83xgoaPxGUNHCJPxc1n7Ij+bG/8Qu+jgoLXAcrfn+Vil4Uf+E5/pxlsWiOZP3bABluKw1MRLNg1t5lQynbdiorMfCpNzJPQ/kNV8CP3PLPrPOgjmPqcVegtFy/1NBhTGdqpmzgEdus28iR3b1eqS8zrcyoBvY3MdmwpYA+Du2SNKnQaOaqIBkl4j7OaA+rn9Af06m6HTpLITbQNkY56C1OYq3SF7vBQmavRJUVZeNMIrOlNL4GqO0cbR32Su61oAyQ8ogmQyU+/p3/NX2XfAa1egURYmS3wTK+rhAKapkgMpHy8+DoBza9zN6mkBrJkdonlNDobyUab1O74v5npcog+Y1HLO50JIBsTvyXOyFlLFTODZQL+ltiSF6GHTaSplqXk/mUlDG0it4rbIOil4HK8dA6Y5fYYOqAaY2kJZWlc9fBuDFoAyqDANC0VZ4jgMF35oBtGwfXvoDCDVyHoC3AnhoQKi5SFBk0R9lPuoLaC/VLVJKutJwW1D2QQWjfYng3IQ8d7OKcIm9Vlgi/Nt2oaCPZ4XRNAqnyPsRBDPOBvYMpqoqmL9juTKFSpvMvb+baYVxtOaW2+5zFo01WTm/pKQRBCP3u5WSSZ29p/tG68yCU0GByflsF6vR61pQMFkorbjkeytsmHo9b1Ge9TkMpvS9i1o+aJn7HHtq1yj0X6ZATJ71WcozHZiClhuOgaLKW6tN1VTC4eVlygYcA6UMvZO5tIU6w0uU9EZQu8JvFigJDwVp1HkyI5R0xFF0jLwQJytw2b25HEPrEVlFSGYZgL9hQQ/lgduqLslFrjDn/HpQVV5lwKgZHYx0BAocfiJA6XnPpI/killB79XBC5P73QgKho6j9fgrby1FScvXQ0FtWxcKPT+Pn3MW7Yewes8rKZSPA/gG2iuTu7n/GBuoreD3P/dAhICBX7J+qDOw3GioCo/K0p/dZE/xNJRvX9yzggaof+uz0F5gksAvjZVrjN20s0CE/0IfsChIaCMbjHXGVbUN7/WCJGoz7QDqlfxEuTagval/UaGSFAstK4lkDuL5agaQn9faU9BgHdQh8cdKOQ8DNfQJAN+BX4QER4YS5YXtASpGKVNZmIIKLB7k/ZTAbyiv0bsExMQwVgeJ5ALKbjmj58UIB3C99rsxKEvs6i68DA+9P509flunUeRNCm37VZ5viZldwc+RBjhrz9ikoODy3oOiQ/UHPhOU22cDOiGLFCsK4NOsCIfl9FspurgPlOu6ngU/1OAoM4ss6PH5oGDpfLuPg7hm4Zd+h6r6IiXQZVD6iYxkGs7neO1kxdWsglLNvoJyXcfm0/PYDMokuclwnHBov9hxsZ9Xgn4QmbwaFFgcDyi2KECxJEwr7VOS/+2XggYrx2egvfmVVXD6q/T8/qaDWrtdn5OYYqmjczP+SOmFWxkMyN+mAXydx1MJ0CLeczUYyL14kDxSypbjGcbCeWXTNlWuypbnCxiuvgAaSV8G4Lto5cuLWnbqZ96H3bf5Evz5QIYwa5sFaKwygURZ862ZC6yqOU7R3u/CylGVqY1PgLI1hkmGxGD/kcc3g3ZePHLoHJ3iuCeo7BkdFLTQUF8HpXeNFVA89jisBqi0+bR5mhd55nEGMCsRbl1gy6vF4F/PRnku6HlnRq+2oVYRxSGK9kcA7kJrxtKlyDNvJN5QLQANmmU4hRV131G0fNgu7C54ll03GbIIbBLUfeqRIVTQUFzRl1kRVIxQWC9Bl4pLytSz8cS4YrSfQGOVjId4GiWQ1D68YRAQUH3Sjs6WiUAVglcPEXr29sB32SWfUJs2c/aEpiaaoEKUQ0saA7CCuIoVtOaa0wBtpMf4It7Hg/b25NmfBur77AVNPdnSY/8P5IkEveqMo5haSIzR91pSaMP5OKgKE0avTYI48Rr8QyBCDcuaDOJOHgTFJIJ1CCujrIBHsuW0VVAxyk+GWDmLsP4WlLYVqbEXcVaaHz0UefBmlK/FRkFGAcrDutSzJVD5UcqVRwFfp2WpAurz8YUhppBkrI+DmsjPKtmx3QStByYG6WilcDuh6ClQSmRNUR2hNql6/uusJF44D96ejONUUM1AEqA2mmhvNDUGCoj22pBfH//1Mp6jBP5hzd6xYRF7/NcEvMifMrofR2uaaAy/L7gOep6OPMEi6qeCrrIQ6ZNRPGK/aqx9ysr5sR5dlfm6JEXqXN5ouiFQiva0MxhDtQfyXOBRpDlkXXaGn0ubOJyxfJ0FpS0WIakqI2jboMo2va+g/eTmS0GnVAwjerbXpaBe4FUHMaNAfvZhRVZWfq4AVSOOB3jQCH6HtgzUJGvbARo8ATW7KUqlU0qbzbu/gOdxLql1xzBwaqK9E6DX71sMYB0U9G3C72n/EKh6NnVov6jAQCagTnrP7beeiJlD2ruAP5IbJgYZbEAr0T7MCioCHW91Jdorh7zTxzWvuBuAp46ogtbR9mMMt9ppE1dAQbIHO9xjDfJGN4CfXufN3Sy7mskIyA+Ys7zcICjvEAEY47S92l9RCW9vPdpP7UjRmtliK93E4zuIvZlBy+rpTKc0HRrLZpno9rj3swLs9RgyKTA5HZS9YlsIFx27VwFV/V3SwbBcBmrANmZQstevvapowAlQgdXKfhrImN2FLboQVHnfLaAAyjCjZ71ZphkFJQ6HFLqkQfrOI0prCOI5mGmsVD2XZ5ysgn4ElAnjrbH8/04lEaI+VbnKsnP9iHgggr4uYq6yalCtdwCBPlF+j5L7RD7jIlCJ/hha2y10ovPGQBkFiweAokVBrma+1fOYLGUQG1Dwc6Y4eu0xDvb2n62eLzHfW4Ohx3E+qHrR475Tpdd+rua+SC7EA62wfBzabwMZg5rRbOEgSA9R6QW5lumNYTy8MnT9HJSrPYb2XFvrEmnlvtMIGKIQel4M4G/Z0DQRPgnHO1FkPSvpog2zHfJCgdD/aW9F6JXrQYFbYHT4/buUR5Gp+Ywd11dnLjy5pPzI/9+MvK90gva8aJvHr/nUI0C9MfqNouWzjgX1KknR+VxHabcwzrriG8rg9JJaV2UDtBqtHHEFfv+MqtJd9zK9UmbPXMAMgaQEhg5RsGu/FFSgtAh9ChjGrHyWmYnNOri+deYOR0VhyThvYwsZofMJ2PraBXke7CjQHDpN8gzkp2hDUQo2uOVl6tzKnkfRtZ0SSE8JhSiPP6C1MGgU5GcDexSa4vCaJtln3g6tx1qVURLfZkpgEYqrKrWL3wCdrPPX6H/gXlLrjmejnwSeOwsY5svRe1m3yOYByA9sTh2ax6Z3agR8Hstz0f3lM69iADGB1uPRQsdk6eK+o0Apy31T0DuwEHicWqjb2UZGoqNyyWTVkQe9Op3oq68dGIEOO2KO0Xqs1ItBXcYmAkrSNvrRgb/NoKh2qDuY/LylszmLFA9449w1gpTR4wr1V0o8t8jVClAJfBlZk8/6NSjboKhwQiM7HfA9AXlHx34YQFE+hyoFCRSXpcvfq2zkz2N6qFf0XAEFJnc0lEYCP6VO74n7QJWaaQcFLbI+C0oFlKPTEnTuKyTGYRXvu74wCzFvsKJDK70Hfti4eqOkqGcD1r7oWoHOJc+espyPl60yS1hIXg/g46CofuJwhNbw6o5iFeZAf1niWccdNIGA8RNXdHMBdTLMVx3UehWGXuh0LWf3t6yMxqwcJLWvUjCvsdnPDVCBzMkDADgngIpiLMViFaTt8XMNKPjWS7aOKLq92BPMHHrSyrPuSCfo/bddovdL2dte5BijzKBum6lyPPpU/h3zAOxhsBmKj3/fyNZwlC4Z+4xRoqKcigzT0pIIyLq48/GStVrCQnEGc30fY+Vc62B4Y4WapdoSoO53D6DcIahAccdAq8ymWIZGzQNLeexQqAoFBl++LlHy0w2lcjkj6UUBCtIGKbUcPw/9SbkT+diRP1MXL3Vq6xmznvgqiIPutSkSWDnvjva0UI+i0EBjGpQtVLYpk6z1Q0wz6XmP0Z6tY/d6g2nj5/dD8OTk46iDG5sZ93cK7QdDjso1bVySrMAd0RtsaRf3OAHUJ0DPURN+tNlTapovlpfuNzDGyHUZe0DLQM3bdwaVFk8gP9km7qAw9WaSXgWPg6rn0j64avYgAImOj6r8TDrItdM1oZRsWSURs5dxHsp1q4sM3XEoqPz+XPSHjz6WUWzDgJAiLncRqALzYvSe95yxoTkJ+enrXiBf71dN2wl678bbl8//IegggLXIe9lkBcZBH3T8MgZKc2ogV0VrQnxR3bl19ZojusGaHSiOLGBRK10s7IkA3jAAFOdVk1khabCXYKP8Xmc0OG56hZXCNSVdUpsF0ulgB7l/dcTkxlZW6lNU7PmImVFUMbrvLS6f8SPQIQh7Iz+WzVNQ3onZL2X0OI25Ve5tCQo8LuK9L4oyLvAcBIh8H3m2V9rjnB8LOns0Nc/qncitqR8pUNvU5f3lPrcyUHkb8mPNqmg94ceWtcvc7A3izD8+V4oj6uACRw4lUMXoNrMfdxa1CA2I6zjbJcrSpws3FRJuOr8rejXR2pNBfqdf+qDO1GwQz+3Ua19VHOciUH7yp9DbKRdFchYbRDkxovKTOcY76mC8Kj0q6AjAHchPl8kC82mVlcjzkch77PRaHALkqXuJ433ZfRQrA3ETG/teEbyc8nQq8lN60g6KNlaA6i7kxXS9GuTvg1L0JtB6vqqde01zyLy9AlQj0HNGR6xcNq97XQgBLRpBBCTjX+ZYeW/z6Qmd7dIlF3dH92vwemqX4aq9gJ4O+CXwezx3aruYGeU8zkjj3aA83EpJxGHLx0MnUNiTeKoYzcuixE4ZAVBGtdd7fR906vg4Wqt6IwdkaS50C1Bebq8KUhTuC5hC00UzWuZ03rFW1N9BnpbYS2odABwGaoWclqBWbEXn93jeeglOynivBcVjqobCQIGnKGh9bzYuPdNLMbs/KYoPhrWncIyj8+kJw3ptYZ4pQjhCLl/lROWyV+IsYFoSMdtX6nxvK7dscLco7QnGaEjv6xqA9zLiiVG+ab79bLtRdCpfRVECi0fUwC81chIXABmZEzmlG11uVvnf34E63Y0ZyiRyULwdwzGgPP5uUZwg9v2ZYpD4QYbWXHrrQcjxd3ewgpwLehXjsDrAPXvzLjTDg6Ce072iV90G9pugeEAV7TEZz5uBmq8XgQq5ehqHpPMkKE6PshtwGbqLSg8LfziGPJ9Z9zfIOmyQzfwqu8ESZ6PqNLhusjSSDsi6G4pBu3+xUs51UGP6f0P3QcF6h3m3JdEZK7kVIyg/VVYWgH98WOjajDz7oxcl0QR1uXtMeTa20Cj0vrXIMwp6UVQnI29jaj21NOAlxUzL3NIjepXP2xfUoS81RqnTEWQRKDB5I+bWiEue5xegKuQqOhe32X16IFNNPc2/dHBqBDgVBKz0SlCuba+LvlDXcqUY4oD77QnAfeguLSztgGSzHl8o8X4PVaTwT5MZB2Vs/C9QWl43il8+y8tq8HozZMYD22oEva+tWFl5VFJWsMEf5nnuVUlEoKDtz5Efv9VAeyaOnXspFDmR5b4sihOl9iTkfY6B1sZWISQrp3X/AL2n+OnUurUOwEHBnpUiq+9g7o24dE76uWxktZGIA2PIlLe4nI3M4l5QdAwiwGedDWZd1UhN0BagvMhR4w135JftaRAHEKe87za0N/Iuuk9RC8q4j88Uo3PZutc6VlD0nwD8A4B/Dfx/mU30AAuw16/Ae3bZtLv34PIv9LWtkp+0xNzI1/XIM2uyHhX0JCudGvKAVeQoh8hwoQkoTe/ILhW00CP7GYoqK+Bd5fWfyIucek2tk1NiNFXWNHLkXRXmjNehP+mFGkVfq+agUoLyEzroJFA70p4U9ANscWwrvVCxihyRdSBGq1ESeMxPQnuajueO6/Slu7r0Fry2rVHA2nrn9cFwt95nRV2i3chQGueDDhs9D52Pqy+67keexhSaCw9NHwEKPA3ksM0BGfidQX01sgD153mhGRvCuXibcr8rQD0i4gD/C0d2BVCdoDjkMuh5Bait5xg6VxlHSoHPgAo8ZuaoIF8EyrsOHeLq9ZKpsAE7H/07Qk33ij4fxbUB+jDkTCnzrfl5qt2OJ2brPlUgQDbfU9wmvcGiId9cQtgfhdZm/SEjpOenhrzlZjcUR+og6graszpCilqf/GLzaD0E1+lEY0mjuwfAP4F61/4G7U3Vu1UadyNv4egFzfRJyvJzAxR8OnhEaDLZlIfzHIY6snn53nXkbRGiOSqJ+5lbDTWR15/fNIr1BFZ4nQyifMbTQcUuutjJO7dSA4UKI+eL57BXM9Yrpynj4DVhkr2kx1QFVV526vnc6/UjUG50Ba1d9Gz7Bc+Tej56KP8Wy7DBQXDeTeQEgyaoGcsobDAZ276gyqrUuGSRoTXs8zzag4LW7qCXKxsbxVtFa1qefkXGo7GbsQhJaWVfA0XVXwrgk+w19eMU9gcA3OnMm+XG7ZmIS5jfHJaT4DvJz2p2+e3hFUWyPwbKALq/j+O5GHl1Ggp40MjM+44s/2WNkRwImwTWUyvMMUWnfI/3TC/etczl8aAzD20an826kl7M+qDi81mf9bObn4Ct21lJ64y3CtpPu9EgDYqyOb1bwyFHy/++wEXXA9RpU1uDSPzKkG8wfW7eGhQH1rz33cOvbiZW9/FNC/6nYhS1fdn/r5Zwb71rHBRkejWolaJuRzrXea0xqkAH9B6hNfsg5Y24+5DTHDLHRzIoSRRY6eR1VtlDvbkDHdKNkriBqY4Y/tmS+v91BlAVVA24DcLBO/mMA0CBRY+iKnrWu0FNhubi6W4BSq2TwpQoMM9271Z5nn8wINAon3cO64Nu28dmoC53T+5G3uWfrkRrErrnpuqb6dMN9nMs+bBtrm1BCeP6sMfUscyps7i3o/vOa5KSNcHKsapeY/yqOgq5al7j6jPk+zGFWEL8NRyedHu0ngzTD3Qha34VKMslDrjeHv2T8HheOCB3tF/yk4HSSl8Misg3jIxEzl7Rz34r8hal/aLrzmdgVYV/3JNeH+21HADguAIFlin+d2e0tkWA4xFWjKH4AagStdfUOjDKfw7aqxY9MGW93u+C8q8H4ZXpA6h/4ujJ2PEa9JjroD45r+zmplLNdR278Tsh3MhHIyBx83YBVSr9bog3WArqwnWQejahH0KnqugI+LW8Kcssuvx9HdMIixxl5nHdngBqN07GKtTSkWg9tSFCa3DC3qcJOlfxLFBfh0fR3wj3dWzIDkR71o9VIDqWsZhR3bmMvoaN7hAZOAF0zFINrbm+WQG9IMHYCxT4Sfs035cz13usUmRpgeGQeV8CKj/+HtqDeDK+nViJ23Sx0CU0w4OggHPWI72Rsky/kKmVBjrHR7T3sB7U3GiQMTGZ568zPbfKANukgCKW358K4IugxIPSe3CCoXvKQjXD3NkUfz+JvBpqlidP+kncorjoeMg2F0B5lOt4ImrIe1fU+BmlSrCBvHeG5Jj+GRTMGqZnWw1Kt8rUWPXzTPFrUj2bPF8NVMpd6ZIi6XRVAHxOyY/0BpExTapxTfHvRJZmAbx9COVH5mcVqBtaouZ0SsmO7IuaembpJHgj8nTUuM9yfQavaYK8Qda0M98zSq5TUD728c6Y5PtX8Hua6vNFhmbU9zXzrN9AuUKOomc6lIGiyJE826zzkoZt0kDqy4qLHvS1CMBXkB+M21RjnlVyUHP0ZQrgjWVlQrjPWea1vHO+JAPCujqi/XcB8FZ2/1IMR8BQC8lrQPX8TcflA/ymL1BI+A89uOBF0fVu3md/J6epfxYUeKqg9dDMNIDK5TUO6rJ3Yh+RhqDMy1g5aLdX8+xA+4npgr5ehTzftjJECjrjsT0LeRe3UJ8RLUOyDj8D1RnMle/3ENml7Lnqft6RQcNwUPSWoGBVBe2tYJcw/7tI0RuhU0h0oHuaaZcm5t7zeY2zV0PvSfi5N7CCbsyD/olY8X4d+bmFCNCjluaQ+TmFvYRSe1A2z1OYL8uUZZxlK1xTFnpWWWRBbpsAvGcAyKzXCZRJewG7XqlCz2LVZhwkp7vMbWTXdhDILgq8yrxPgoWf5ueaVQh52iDVKeMlCNq4po/ITt6/BhTLyJRsWGQ/6aDpzfyebzLXO0zycxgoQ6Vu0HIIPevuhTXFrw9CfgDgncgDlk21T2d5XvXaa6T3EPIud9qAHsZ/S9VnzjjPWlfINmNOdvkc0fMOyE/81p5hM4CgG4py+q5Cz/OhoCNQu4JvKxSdoLWzZM2g6Lqa0ylW0h1lQxP8tzAKsknuVbR2z/KQ5xgjs79H+WOkBs0bHgbgg6Bsk7rh0mzCOwxvGqO1GqnfvGinMu1O72sC+DwoIBMqPbXoJFZ89GEA3qxiEHNZK5mvBxhFJYbD93hRnTc7zmM6jcc0LPKzO4APgIJlOvZSZFArygu4GlR91q331Y2CvlDJgOX+K2aN9L6Wg2VtQdqpvF909lHVQYK6rHqW0esmzK1w7VTQUV1146knBXtBmnx9S6HnQcfCZB6nWN43KZmJOngIUgOwBBSILX0QtWzs45gDahi+eca8asqSaQt9H3NjWAAkpBXUIYwSM8MBzRgeTT+j7dX8siHkRe16vdVY7ppBd5ov3cx/l/9/FHkTnbhPCmMtqNItc5DEtIOkJ9V6NJgffb1RePN5yf2ezMqvYbysWsE+0DGMaeTR+nhAsi5fP6tQp8iBRvl6/ILgMlC2wx5qn64Bpdtm6jOsTE07n3M9qLqyF6Mq917BFGumPK+64ZtnnbnOGEitmGejrg8DvtRw0ZYzt1y0GL97lBcTdxJI0eL3gKpdDkTn445sxVQTFJUXvu469OfIpLIKSyz8CaBTDA5Ga4S7iXDvAp2uVuVJ/z9obyI1LJeMVQK0u6tn7WQYhf9dxu+7BHmKXDbHNdjIqOAY5BkcFQc9e4haWpAeoTZ+A37/h0EZvJS9i0+CsjZStBaEhM7ptPGaK1h+avMg8xWW+cVo7RGROuPUiHoFKPNhHf/uZaAipgpaj4xKHZ2hvc4vArgIvfd8liq716I1dhGK39gj2j6MPLd/PjPJpInSOAPbbkriE57/TUwPdSWkR4ACUKmxXjUHDc04qHSW0dnZ7C7pgMIgUfNSRl938gTNKP6qZtBPzaAK3X95I/wo97Ci6OOYN0zUs2qOXWIEk85aZQD+Bf1p4iTCt1KhoVm1BhaNyZg0MhNUNAXgM8jztqMByo8+JeNvQIG3uhpXw5EfT+a1l/bieUB08tnL2ciKzDfUmPVYLYebgZqAHceGep3hf2U9dDbItOGy17NB62WviLyMA/iSunetADlr/jsDFe3svECUmK4w/aXx1r1sjpqZ24wB1lO6mT8R2H9RsL1hbjaD9gDUTEAJXghKnYHhQaM+KGX9QAcyD7YZeWqOdvuL3FK9uTJWDFUsfLCqrJKOAHxUCbg1SDXkwbgpI+QJKIh6dJ8Mkrz/FDZ0qVHQepNPqjFNO+NKmcc92Xx+3Id1sQp/FccrHlTKueZsMKuYdTBdOvqdw2g2xvwErMDoU8txwxhqz5iI8bwbFJzTgf+6Q+noYLQY0m/xs84lOHgIe+6pGm/NUc7TaE9Z+6cFjlfIfd+u9I5+Wf2jg8gi5+/uVkGD+ahfoDVC7ClobV09hJ2COnmdhdYqNr3ZvOCLR0F4Ar8zKJL9R8X9zaI9muplbAhyriuB+w3a+/0Ou4IGj/k3Ssg14tmE1tzYaYW05Lm/Cyqt7YfxtKioDj+6PeMY+VmjIDL2xj7JfGkn+enGqINpnhcykNioZLce4Jw9r1FnG9wL6iExX96X3GNXRsOZGtOsUdAzZs51ZkdmYhn2+WsOop0CBbp6fVZZsw84MQvNQ884qLrJemXvBfZ05b67MaefGgNSN4ZRni1Re+96UJWvq3MqgZtuBlW6HAfKmwy15wxtDNk0dUYnz2aUtpTd8UklGN1kL4AVyT4A/ifoFJDTmUqxh5xmAa4wVfyV5kg3A3jHAvFZvV7C5z7Gz38MK0edm1tF+5FAmndPWcHfASpjneuzC8d2G6/7GrRnQdheBEVnvC3mYMpxoOj3o7xWnvx4xzDZfPAqKKXrr0Cpoa9H3mVMKgBRUjZto6L3ID/gNZ3H9d/IYOVwtB5H5VWnei1tvXM5vfFX1Bz9BMBH0N1ZnZZ73hV0zNq2CFf12q8Jy/j3kBeLZAu4/2Lef7shr7fo1A5YV1tuB6q1cPdeJfDmCm/YSVA56VgJVBkFUIskvO/ACuQEUNnx9vy7ZTzhug2ovHcR6BSLPfjhTwbwJgBngppgr0VrADDU7s9uqAStZ+SNgU4U+XwByT+slwjDn0DFHnsrw6O/6qR/qywXgbptXcbC1o+A4UOgrJ7jWbEmAS8oQ3HjHhn7tqAeDcez/OzAsjGh3MvQCS5LWRkcBeBvQdkvUhwzxuim4ijzIhnX8zfOKPzdmP/Asqyv5F3rkztskzO7L2z/86IgV9UAr7NBbRDmIisSmAydPmRb9krnuo0Mzm4fAjAlxnga1FJiiQMM9PhtF8IKy+cFyA8FCSpV+/sKgA8BeItZxAStuZWeAOiWnplyfXU7vhoHGjawMXiY0VHK/7sFqPvWDozEFqkHazjIPjQe25pTV95NgIok/pEXPhoxBa2F5GhQX4tt0NroJnEUYmzWZwxU/PI2dH/mYRFKegeA9xvlrNFZGjCoVmHajImE0fQGUA723cwhP8abRbyt1YxudmMjtBx53mqdFU8jYLhCR5bpdrLjAG5iZfO7BZAfud9SluPnq+exp8B76wMH8ds513JSZe/oGKZ0uvUWZLxbgwo9jjZGregwDdmv3wHwcoXeF3K/apDz/9mjt31EbNvdyGEaXgo6vb1T75M2pbYlgK+iNQhVD/BzNvdyUpHjdRNo0IG5Tq/UEO8NxU/ZvhNeQLBuuFDNcf6Ulf+o8M5FCrHCnkCG9gwcnYOsg7x1NaePIg/K9SurYxGAT6E1zzxFa85ozeF5p43s6HXTY7ay0jRxBv23RiBeYgNhtcBYvIyTBzC4itNuudAzzB6x+fF27afRHgDV+eo6NqCzD76K3oOguufHJPLso3qBXpk1z3NqAQOwkPP/EvVMWrY9Pt9mdHyb90oLbVwpceMaqIR3e3YJGwH+LdTlKwu4hV5fhqITrzPHFQu1WrT8eGxQj1jiq0EFBfdg9I7v8hRiCkrdOR55T4MI7Uda2fxjQaRbgLqZ/ZA3aD+yJZosPytBOdsp/DMKMyNLUQDReX2PMyMnsSNbDbTnBhfxugn8Axzk+3H2+F7H8zUMnfgeZkpyezOvWcCjLAJmlsPXJ8F/ENR7uds9o0Hf/2Y6ro7WCsjM2dMVhd5/DcoxnxnCPfgA02g7obWyULMI1juR360Cxb/u1vPaSUGLsE+B8iR3AvWUTQxXbJWEdxJ4yFXMUHzaNVBcGm25Z09Rw7jXEzwZr2budthP9egmYPE4G9UT0Vqm6xnMWFEgFVZiO/N6X9EnoyUu3C+YnzsIefsAzTOPq/jAeEBeigoAUCA7gN+r2TPm9mCBxMgZGOk8yPGQ84ZEfqRQaBfQIbGhs/xC7/Womcj8bQyUdXB2jwpS5OlkUEe30Kk0WWB9Y9ABx5cNIaCSplHLmP7RLRiSwD7UCnpL3neX6v+rdLHxRUlvzUi6ivb+FUA4uyN0THtRpBMBRZ85wmU5RKC9ibZEoC8F9Q354xNEOdtNdQuor8F+DqL05js1c7Yno957+7QRYnbl1vHXAxitC09eVUi3yLgXHZCalUCLZYJ/NlYB5N3VYjbuN4GyP74/RPIjczAN4Lk8v1nJOYSD7vT+kUBkdQ4KUnPl72PZTNTnxB3WbwxUhPZ+UAB6WGNFD7CC3l7JTUinaSYiBlUX/hQUV4kBZGU5HHFxJnlxpkD5nluivcQ4VJobo7gFZzcZIkWHruroqKY0xnmsXwJlgdz9BFTOMjcNpm2O50XP0H6ArUWKTd4ETVB2hJS8N/uE7qVRzFWgrol7gYK/do0rCKfLFXlhZWWnrOxFhjKZ4K8XgQLKV2F+ytC7vR5i5aeNc4i6KPpqUe9cFaR8zmGgwPG4Q7d5FEdFGfFzQW0+geE9IGQjKDB9tNItnY4FFD20ipXzFd0gaIuk6yycv2eec3e05hQnzgbrtq1m2cmIHFfM1rxLe84/gdKgzkbee+KJppy1MryfDeizEU5lixRPHJt13hWUlfDHPq8ZkHdOHGNFvRg5X14x7mGnntpRgVyEXOZOY0yNW7qUZeYjoOq1Pw+p/IhxboBSvibQnjkQ6kcDhAvERFecw69uFaQ2vu8A8ExDHUUG6Nl+HFVQwdXZoAySYY0XxcqLeR7vv8wwDKF+LtLHZSUDo8cAxJUeN7/k3V7CE7sP8n6wCdrTlbr5fKBzZWFU8H9QvOo487Hnskt6CVqPXHqiXiIod4CaV+2I4ubnMmdNpRyXgXKPL0R+PFI/x/co6ITkO0F57tsbA1/kMRVRGJ2Muac4LP0mymOc+eZrQcHAL/FcDLv8PMLrvgtaY0VRgUELcfOipDeACnHu7kFByv/vBSpMWakUtj6qzXLhuq3pj0EVpc0h33sRKFj7VNBpTBqwpg5YqqA1JXYbUJHgrwBElTlusknQ+Wg38KRvx2gjDvDHkXl/XGC5i6gW+78VtOYZyikxvwCVgn8UlG9dGWL3aBAoWvphPAd5DrqNlus5BVqrD3dkYbumz6hFc46/Z8RQBxUerUD7aRqeAvECX5EDDiwF5vF/NhtojNHnQ6BubW9EXuk17PJTQd5z5bloPVgWDpApUtj6Mz8L4GtzHNsbeExeT/mQAZGe0x9Afypd5wMcNXncJ6O1y10nUCqgYBXoAN6pfgxGd9V6Eaivw+NKYercVZ376tXee12s6s7vdFMX3U9AOqFdDkpkX2HG+pd0ibAvBwWzdB67bkqj804lT1bmOGNP6aAeKLGyY9Trsj+oUdctaM1r1nnPurucza+3HdtsgyDda6OmFJl8lXveBmqadfiIyo8Ymfci7/3g7R1vH+keGJKjeyEjuzIUUchL2RV5r/AmWlNovSZNulbhUqYLern/Qsw9QHGcdWjtR9NE8dmhIodNUJyjbwPSG3cL0GkNXwOV+npFBA1HOLxOUPZoLa3kdZFCyrzg10EVXVsFjMhf2iVK5UTk/U+04auhvfCo5syxNFMa1Aaxa7QvI6arWXh106462ts61p2XKIEm/Cbw+hDPjOfnSnbjn4b2+MaoGWdBY+9D3mnP21ezaG9ROqv21oXIG53Fc5DBM5EXqWn5apqfdTFbwuM5fcSMpIzzXWjvmCmd+ULH080g7+S4ZpBoaByUj/lOtoDrDUrRr8RR1rJwieKo9GualfJ3QKXoh6A1f/YvWTHbNakC+ATKVW3adREF9nE4lU4DVtRrQSWw/w/UUGYT/OpBCeppeWmalydDm0EZJf/O3t92BfKMEVXSMaix2I1oLz22ilL//W5G4Fv3QTnvwjRoN7InY/kDCrq9DbmC3hUUZM8KZDY13+uq17OiAQmGPcdvBagPwlNA1WR786ItBxUvLGPOz7tk8I+DAhX3g05ruYof/h60nlzhdfH6S1fS0vvgPcxHx2zMqs56aY9I58ZuABX23IDB56DaNYxZfnYEBZoOBuVSb82u73Lkh4Z6V8IIZRMDhZuZz7wWFKS8z+Gh0yfQ2gNUZHYy8gb9K3juJH0wAWUO3AnqVPctUHxA5j/tcR1TUHXdx3iv6ziAbsBk5Wmc3/sxppuA0WtiloFK2s9kr97GSPSZoJIFJ3M2BuCqQZ/44DXHAQvFKobwO7Ky3pIXcFwNWFyux0HFAbeAAje1gMX6b8VcLCwRz/syM9e6c5go6Al+NXn+RbnNzPO4Q42LtuJneTIrnK34mRYrwRdKZxMrnlvY63oo4GmkT0D5idBaETkG4pN3Z2O3in83A+opfh0raiDP353rnEywEZ0wsjjGayWKSbdkWMTjuA0lmwcN8b5bxWBC76sx9dy6UnNMeTcb/gujY0GNsu+algAAAABJRU5ErkJggg=="></div>
+    </div>
+    <p class="lede">Fill this in like an estimate, with your own numbers. It shows the work that went to someone else because a call rang out, or the reply came too late.</p>
+
+    <div class="lines">
+      <div class="line">
+        <label for="calls">Calls you miss in a week<small>Rang out, went to voicemail, or got a reply the next day. Include web forms and messages that waited.</small></label>
+        <div class="box"><input id="calls" type="number" inputmode="decimal" min="0" step="0.5"></div>
+      </div>
+      <div class="line">
+        <label for="close">Close rate when you do answer<small>Of every 10 callers you talk to, how many become paid jobs?</small></label>
+        <div class="box"><input id="close" type="number" inputmode="numeric" min="0" max="100" step="1"><span>%</span></div>
+      </div>
+      <div class="line">
+        <label for="job">Average job<small>What a typical paid job comes to</small></label>
+        <div class="box"><span>$</span><input id="job" type="number" inputmode="numeric" min="0" step="50"></div>
+        <div class="calc">So one missed call is worth about <b id="percall">$0</b> in work.</div>
+      </div>
+      <div class="line">
+        <label for="weeks">Weeks a year these calls come in<small>50 for most shops. Seasonal work (AC, storm repairs): count only your busy weeks.</small></label>
+        <div class="box"><input id="weeks" type="number" inputmode="numeric" min="0" max="52" step="1"></div>
+        <div class="calc">That's <b id="calls_yr">0</b> missed calls a year.</div>
+      </div>
+      <div class="line">
+        <label for="margin">Your margin<small>What you keep after materials, labor and overheads</small></label>
+        <div class="box"><input id="margin" type="number" inputmode="numeric" min="0" max="100" step="1"><span>%</span></div>
       </div>
     </div>
-    <div class="field">
-      <label for="missed">Missed or answered too late</label>
-      <span class="hint">Your honest guess. "Too late" means they'd likely moved on to someone else by the time you replied.</span>
-      <div class="row">
-        <input type="range" id="missed_r" min="0" max="100" step="1" aria-hidden="true" tabindex="-1">
-        <div class="num"><input id="missed" type="number" inputmode="numeric" min="0" max="100" step="1"><span>%</span></div>
-      </div>
+
+    <div class="totals" aria-live="polite">
+      <div class="tot main"><span>Work lost in a year (revenue)</span><strong id="year">$0</strong></div>
+      <div class="tot"><span>Profit in that work</span><strong id="profit">$0</strong></div>
+      <div class="tot half"><span>If only half would have booked</span><strong id="half">$0</strong></div>
     </div>
-    <div class="field">
-      <label for="close">Close rate when you answer fast</label>
-      <span class="hint">Out of 10 leads you get back to quickly, how many turn into a paid job?</span>
-      <div class="row">
-        <input type="range" id="close_r" min="0" max="100" step="1" aria-hidden="true" tabindex="-1">
-        <div class="num"><input id="close" type="number" inputmode="numeric" min="0" max="100" step="1"><span>%</span></div>
-      </div>
-    </div>
-    <div class="field">
-      <label for="job">Average job value</label>
-      <span class="hint">What a typical paid job is worth to you, in dollars.</span>
-      <div class="row">
-        <input type="range" id="job_r" min="100" max="30000" step="100" aria-hidden="true" tabindex="-1">
-        <div class="num"><span>$</span><input id="job" type="number" inputmode="numeric" min="0" step="50"></div>
-      </div>
-    </div>
-    <p class="example" id="exampleNote">The starting numbers are only an example so the page isn't blank. They aren't industry averages. Change them to yours.</p>
-  </section>
-
-  <section class="card result" aria-live="polite">
-    <p class="big-label">Work that slips away each year</p>
-    <p class="big" id="yearly">$0</p>
-    <p class="big-label" id="monthlyLine">$0 a month</p>
-    <div class="grid">
-      <div class="stat"><b id="missedCount">0</b><small>leads a month missed or late</small></div>
-      <div class="stat"><b id="jobsLost">0</b><small>jobs a month you'd normally win from them</small></div>
-    </div>
-    <p class="low" id="halfLine"></p>
-  </section>
-
-  <section class="card">
-    <h2>How the math works</h2>
-    <ul>
-      <li>Leads × % missed = leads that went cold.</li>
-      <li>Leads that went cold × your close rate = jobs you'd normally have won.</li>
-      <li>Jobs × average job value = work lost a month. × 12 = a year.</li>
-      <li>This is revenue, not profit. Your margin decides how much of it you'd keep.</li>
-      <li>It assumes a missed lead would have closed at your normal rate. Some wouldn't have, which is why the half-case line is there too.</li>
-    </ul>
-  </section>
-
-  <section class="card">
-    <h2>Not sure of your numbers?</h2>
-    <ul>
-      <li>For one week, write down three things for every lead: the time it came in, the time of your first reply, and whether it booked.</li>
-      <li>Count the ones nobody answered, or answered the next day. That's your "missed or too late."</li>
-      <li>Come back and put the real numbers in.</li>
-    </ul>
-  </section>
-
-  <section class="card cta">
-    <p style="margin:0">Want a second pair of eyes on your number? DM <a href="https://www.instagram.com/orova.co/" rel="noopener">@orova.co</a> on Instagram and Mark will look at it with you.</p>
-  </section>
-
-  <div class="foot">
-    <span>OROVA · Mark</span>
-    <span>Nothing you type here is saved or sent anywhere.</span>
+    <p class="note">The numbers already filled in are the example from our roofing video: a $9,000 roof (low end of a 2026 Seattle price range), 1 caller in 4 signing, 2 missed calls a week. They are an example, not an industry average. Put yours in.</p>
   </div>
-</main>
+
+  <div class="below">
+    <div>
+      <h2>Don't know your numbers?</h2>
+      <p>Most shops don't. Open your phone's call log and count last week's missed calls that you never called back, or called back the next day.</p>
+      <p>For your close rate, take your last 10 quotes and count how many booked. Then come back and fill this in again.</p>
+    </div>
+    <div>
+      <h2>How it's worked out</h2>
+      <p>Missed calls a week &times; weeks &times; close rate &times; average job. Profit is that times your margin.</p>
+      <p>It assumes missed callers would have booked at your normal rate. Some wouldn't have, which is why the half line is there. The total is revenue, not profit.</p>
+    </div>
+  </div>
+
+  <div class="sign">
+    <span>Want a second opinion on your number? DM <a href="https://www.instagram.com/orova.co/" rel="noopener">@orova.co</a> on Instagram.</span>
+    <span>Nothing you type here is saved or sent.</span>
+  </div>
+</div>
+
 <script>
-(function(){
-  // Example starting values. Not industry data: placeholders so the page isn't empty.
-  var defaults = {leads:30, missed:25, close:30, job:1500};
-  var ids = ["leads","missed","close","job"];
-  var limits = {leads:[0,100000], missed:[0,100], close:[0,100], job:[0,10000000]};
-  var usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
-  var one = new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
-
-  function val(id){
-    var v = parseFloat(document.getElementById(id).value);
-    if (!isFinite(v)) v = 0;
-    var l = limits[id];
-    return Math.min(Math.max(v, l[0]), l[1]);
-  }
-
-  function render(){
-    var leads = val("leads"), missed = val("missed")/100, close = val("close")/100, job = val("job");
-    var missedCount = leads * missed;
-    var jobsLost = missedCount * close;
-    var monthly = jobsLost * job;
-    var yearly = monthly * 12;
-    document.getElementById("yearly").textContent = usd.format(yearly);
-    document.getElementById("monthlyLine").textContent = usd.format(monthly) + " a month";
-    document.getElementById("missedCount").textContent = one.format(missedCount);
-    document.getElementById("jobsLost").textContent = one.format(jobsLost);
-    document.getElementById("halfLine").textContent =
-      "Even if only half of those leads could have been won back, that's still " +
-      usd.format(yearly/2) + " a year.";
-  }
-
-  ids.forEach(function(id){
-    var box = document.getElementById(id), slider = document.getElementById(id+"_r");
-    box.value = defaults[id]; slider.value = defaults[id];
-    box.addEventListener("input", function(){ slider.value = box.value; render(); });
-    slider.addEventListener("input", function(){ box.value = slider.value; render(); });
-  });
+{
+  const defaults = {calls:2, close:25, job:9000, weeks:50, margin:30};
+  const limits = {calls:[0,10000], close:[0,100], job:[0,10000000], weeks:[0,52], margin:[0,100]};
+  const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  const one = new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
+  const el = id => document.getElementById(id);
+  const val = id => {let v = parseFloat(el(id).value); if (!isFinite(v)) v = 0; return Math.min(Math.max(v, limits[id][0]), limits[id][1]);};
+  const render = () => {
+    const perCall = val("job") * val("close") / 100;
+    const callsYr = val("calls") * val("weeks");
+    const year = perCall * callsYr;
+    el("percall").textContent = usd.format(perCall);
+    el("calls_yr").textContent = one.format(callsYr);
+    el("year").textContent = usd.format(year);
+    el("profit").textContent = usd.format(year * val("margin") / 100);
+    el("half").textContent = usd.format(year / 2);
+  };
+  Object.keys(defaults).forEach(id => { el(id).value = defaults[id]; el(id).addEventListener("input", render); });
   render();
-})();
+}
 </script>
-</body>
-</html>
