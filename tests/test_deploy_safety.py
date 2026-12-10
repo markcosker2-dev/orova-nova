@@ -13,8 +13,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import re
+
 import pytest
-import yaml
 
 from app.skills import vault_skill
 
@@ -199,17 +200,27 @@ def test_predeploy_check_decisions(backup, code):
 
 # ── build filters ────────────────────────────────────────────────────────
 
+def _quoted_list_after(path: Path, key: str) -> list:
+    # PyYAML is not a dependency, so read the simple `- "glob"` list that
+    # follows `key:` until the first line that is not a list item.
+    lines = path.read_text().splitlines()
+    start = next(i for i, ln in enumerate(lines) if ln.strip() == key + ":")
+    items = []
+    for ln in lines[start + 1:]:
+        m = re.match(r'\s*- "([^"]+)"\s*$', ln)
+        if not m:
+            break
+        items.append(m.group(1))
+    return items
+
+
 def _render_ignored():
-    svc = yaml.safe_load((ROOT / "render.yaml").read_text())["services"][0]
-    return svc["buildFilter"]["ignoredPaths"]
+    return _quoted_list_after(ROOT / "render.yaml", "ignoredPaths")
 
 
 def test_build_filter_lists_match_and_keep_runtime_files_deploying():
-    wf = yaml.safe_load((ROOT / ".github/workflows/render-deploy.yml").read_text())
-    on = wf.get("on", wf.get(True))  # PyYAML reads the bare key `on` as True
-    assert on["push"]["paths-ignore"] == _render_ignored()
-
-    import re
+    workflow = _quoted_list_after(ROOT / ".github/workflows/render-deploy.yml", "paths-ignore")
+    assert workflow and workflow == _render_ignored()
 
     def to_regex(glob):
         # Render/GitHub glob subset: ** = any dirs, * and ? stop at "/".
