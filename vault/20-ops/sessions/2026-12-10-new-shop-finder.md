@@ -12,7 +12,7 @@ status: active
 Claude thread did by hand that day, with improvements. Plan approved by Mark
 in the project thread before building.
 
-**What shipped (PR, not yet merged):** `app/skills/new_shop_finder.py`.
+**What shipped (PR #267, merged + deployed 10 Dec):** `app/skills/new_shop_finder.py`.
 - WA L&I licences (`m8qx-ubtq`), Seattle metro, roofing / HVAC / remodel,
   two windows: licensed in the last ~3 months, and 6-18 months ago.
 - Drops apartment addresses (solo operators) and firms with more than 4
@@ -53,4 +53,6 @@ Sent / Replied there. Never writes "Leads" or rewrites these tabs' headers.
 Uses Nova's existing Sheets service account; switch off with
 `OUTREACH_SHEET_SYNC_ENABLED=0`. A Sheets failure never blocks the pick.
 No-contact rows are not written to "Outreach Needs contact" (it would add
-dozens a day). Tests: 30 in the file, full suite 1,973 passed, run_dry PASS.
+dozens a day). Tests: 30 in the file, full suite 1,973 passed, run_dry PASS. PR #273.
+
+**Deployed and live-verified 10 Dec 14:37 UTC:** Mark said "do whats best and deploy"; Drive backup `nova_backup_20261210T142602Z.db` checked first; PR #267 squash-merged as `1eb84b9`. `/health`: Operational, build `1eb84b9a07a1`, db ok, backup restore verified 14:35:17 UTC, not degraded. Telegram /help shows the new commands. First real run: 07:30 SGT 11 Dec.
