@@ -12,7 +12,7 @@ status: active
 Claude thread did by hand that day, with improvements. Plan approved by Mark
 in the project thread before building.
 
-**What shipped (PR, not yet merged):** `app/skills/new_shop_finder.py`.
+**What shipped (PR #267, merged + deployed 10 Dec):** `app/skills/new_shop_finder.py`.
 - WA L&I licences (`m8qx-ubtq`), Seattle metro, roofing / HVAC / remodel,
   two windows: licensed in the last ~3 months, and 6-18 months ago.
 - Drops apartment addresses (solo operators) and firms with more than 4
@@ -42,3 +42,17 @@ hard-coded semaphore, was fixed and re-run); knowledge + secrets gates OK;
 `run_dry.sh` PASS (new lane runs, blocked from data.wa.gov in the dry run, and
 skips under the kill switch). Not live-verified.
 CodeQL then flagged clear-text logging of the registry phone in `website_resolver` (the evidence string names it); the two log lines no longer include it. CI green on the PR after that.
+
+**Follow-up (Mark, 10 Dec: "does it add the lead into the sheet automatically?"):**
+new picks are appended to the OROVA CRM "Outreach Ready" tab, mapped by the tab's
+own header names (Company, Trade, City, Socials, Best channel, Recommended pitch,
+Draft first message, Status "Not sent", L&I source, Instagram...). The finder
+dedupes against all three Outreach tabs (company name, ignoring case, punctuation
+and LLC/Inc). `/sent`, `/replied` and a matching `/dm @handle` set Status to
+Sent / Replied there. Never writes "Leads" or rewrites these tabs' headers.
+Uses Nova's existing Sheets service account; switch off with
+`OUTREACH_SHEET_SYNC_ENABLED=0`. A Sheets failure never blocks the pick.
+No-contact rows are not written to "Outreach Needs contact" (it would add
+dozens a day). Tests: 20 in the file (4 new for the sheet), full suite 1,973 passed, run_dry PASS. PR #273.
+
+**Deployed and live-verified 10 Dec 14:37 UTC:** Mark said "do whats best and deploy"; Drive backup `nova_backup_20261210T142602Z.db` checked first; PR #267 squash-merged as `1eb84b9`. `/health`: Operational, build `1eb84b9a07a1`, db ok, backup restore verified 14:35:17 UTC, not degraded. Telegram /help shows the new commands. First real run: 07:30 SGT 11 Dec.

@@ -27,6 +27,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 4 Dec: missed-leads calculator lead magnet (keyword LEAK) **merged (#257)** with Mark's OK; Drive backup 10:19 UTC checked first.
 - 10 Dec: **new-shop lead finder** for Nova built (PR #267, merged 10 Dec with Mark's OK after the 14:26 UTC Drive backup). 16 new tests; full suite 1,951 passed; `run_dry.sh` PASS with 13 lanes. CodeQL flagged the registry phone in website-resolver logs; fixed in the same PR. Session note: [[2026-12-10-new-shop-finder]].
 - 10 Dec: **deploy safety** (Mark: "make it safe"). Docs/vault/social-only commits no longer redeploy (Render build filter + workflow `paths-ignore`); a boot that fails its Drive restore is marked degraded and can't overwrite the good backup; restore retries Drive; backups hourly; public `/health` shows backup freshness and `scripts/predeploy_check.py` is the pre-merge check. Local/tested (1953 passed, dry run PASS), PR open, not merged. [[2026-12-10-deploy-safety]]
+- 10 Dec: new-shop finder now also appends picks to the CRM "Outreach Ready" tab and syncs Status on /sent and /replied (follow-up PR; merging redeploys, so it needs Mark's OK + a fresh Drive backup).
 
 ## In progress
 - (none)

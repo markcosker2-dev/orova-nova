@@ -9,7 +9,7 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-10
 
-**10 Dec (see [[2026-12-10-new-shop-finder]]):** Nova learns the new-licence lead method. PR #267 merged 10 Dec with Mark's OK (Drive backup 14:26 UTC checked first): up to 5 new WA roofing/HVAC/remodel shops a day as `DM Ready`, with `/leads`, `/contact <id>` drafts, `/sent` and `/replied`. Needs `OROVA_POSTAL_ADDRESS` in Render before any email draft is sent. **Rule (Mark, 10 Dec): log every change in this vault.**
+**10 Dec (see [[2026-12-10-new-shop-finder]]):** Nova learns the new-licence lead method. PR #267 merged 10 Dec with Mark's OK (Drive backup 14:26 UTC checked first): up to 5 new WA roofing/HVAC/remodel shops a day as `DM Ready`, with `/leads`, `/contact <id>` drafts, `/sent` and `/replied`. Needs `OROVA_POSTAL_ADDRESS` in Render before any email draft is sent. Follow-up PR: picks also go to the CRM "Outreach Ready" tab, with Status synced. **Rule (Mark, 10 Dec): log every change in this vault.**
 
 **10 Dec, deploy safety (PR open, not merged):** docs/vault/social-only merges stop redeploying; a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
 
