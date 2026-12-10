@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>OROVA: ask for the review today</title>
+<style>
+  html,body{margin:0;background:#000}
+  canvas{display:block;width:540px;height:960px}
+  body.render canvas{width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Review ask: same jobs, more reviews. Plain HTML + Canvas 2D, no libraries.
+   Contract: window.ready (Promise), window.renderAt(seconds), window.TOTAL,
+   window.__events (physics impacts for the sound mix), window.__violations. */
+
+const W = 1080, H = 1920, FPS = 30, DT = 1 / 240;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const qs = new URLSearchParams(location.search);
+if (qs.has('render')) document.body.classList.add('render');
+const SEED = parseInt(qs.get('seed') || '7', 10);
+
+/* ---------- strict layout rules ---------- */
+// Instagram covers ~230px at the top and ~380px at the bottom, plus the right rail.
+const SAFE = { x: 96, y: 230, w: 888, h: 1310 };          // nothing typographic outside this
+const TEXT = { x: 96, y: 230, w: 888, h: 430 };           // ends 660: 64px clear of the HUD line           // all overlay type lives here
+const HUD_Y = 724;                                         // one mono line between type and picture
+const VIEW = { x: 0, y: 750, w: 1080, h: 1170 };           // all graphics live here (clipped); key content stays above 1540
+const VC = { x: 540, y: 1145 };
+
+/* ---------- palette: logo colours only (black / off-white / greys) ---------- */
+const PALETTES = [
+  { name: 'ink',      bg: '#0a0a0b', ink: '#f1efea', mid: '#2c2c31', soft: '#9b9994', acc: '#c9a86a', sil: '#a7a9ad' },
+  { name: 'paper',    bg: '#efede8', ink: '#0a0a0b', mid: '#d3d0c9', soft: '#5f5c57', acc: '#8a6a2f', sil: '#8d8f93' },
+  { name: 'graphite', bg: '#1d1d21', ink: '#f1efea', mid: '#3b3b42', soft: '#a3a19c', acc: '#c9a86a', sil: '#a7a9ad' },
+  { name: 'concrete', bg: '#cfccc6', ink: '#0a0a0b', mid: '#b2aea7', soft: '#45433f', acc: '#7a5c24', sil: '#7d7f83' },
+  { name: 'white',    bg: '#ffffff', ink: '#0a0a0b', mid: '#e3e1dc', soft: '#5f5c57', acc: '#8a6a2f', sil: '#8d8f93' },
+];
+function lum(hex) {
+  const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255)
+    .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrast(a, b) { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 2 ** 32; }; }
+
+window.__violations = [];
+function violation(msg) { if (window.__violations.length < 50 && !window.__violations.includes(msg)) window.__violations.push(msg); }
+
+// Only palettes that pass the contrast rules are allowed in the draw.
+const OK_PALETTES = PALETTES.filter(p => {
+  const ok = contrast(p.ink, p.bg) >= 7 && contrast(p.soft, p.bg) >= 4.5;
+  if (!ok) violation('palette rejected for contrast: ' + p.name);
+  return ok;
+});
+
+/* ---------- scenes ---------- */
+// group = scenes that share one world and one palette (continuous camera, no cut)
+const SCENES = [
+  { id: 1, group: 0, t0: 0.0,  t1: 3.4,  shot: 'STATIC',
+    head: [{ w: 'Done at *4 PM.', at: -0.6, step: 0.06 }, { w: "The heat's back on.", at: 1.05, step: 0.09 }] },
+  { id: 2, group: 1, t0: 3.4,  t1: 5.9,  shot: 'TRACK →',
+    head: [{ w: "Wait a week. The moment's *gone.", at: 3.4, step: 0.09 }] },
+  { id: 3, group: 2, t0: 5.9,  t1: 10.4, shot: 'PUSH-IN',
+    head: [{ w: '4 jobs a week x *50 weeks.', at: 5.9, step: 0.1 }],
+    read: { text: '200', at: 6.2, countBlocks: true, per: 1, n: 200, plain: true, suffix: ' finished jobs' } },
+  { id: 4, group: 3, t0: 10.4, t1: 18.0, shot: 'STATIC',
+    head: [{ w: 'Unasked: *1 in 10.', at: 10.4, step: 0.1 }, { w: 'Asked same day: *1 in 3.', at: 14.0, step: 0.1 }],
+    foot: { text: 'Both rates are assumptions. 200 x 1/10 = 20. 200 x 1/3 = 66, rounded down.', at: 11.2 } },
+  { id: 5, group: 3, t0: 18.0, t1: 21.5, shot: 'PUSH-IN',
+    head: [{ w: 'Same jobs. *3.3x the reviews.', at: 18.0, step: 0.1 }] },
+  { id: 6, group: 4, t0: 21.5, t1: 24.8, shot: 'STATIC',
+    head: [{ w: 'Comment *TEXTS for the review ask.', at: 21.5, step: 0.1 }],
+    foot: { text: 'Example maths. Count your own finished jobs.', at: 22.4 } },
+];
+const END_STICKER_AT = 21.52, END_LOGO_AT = 22.7;
+const TOTAL = SCENES[SCENES.length - 1].t1;
+
+function sceneAt(t) { for (const s of SCENES) if (t < s.t1) return s; return SCENES[SCENES.length - 1]; }
+// ---- time warp: real scene lengths come from the voiceover (?dur=a,b,c...), design times stay as written
+const REAL_DUR = (qs.get('dur') || '').split(',').filter(Boolean).map(Number);
+const SEG = []; { let r = 0; SCENES.forEach((s, i) => { const d = REAL_DUR[i] || (s.t1 - s.t0); SEG.push({ d0: s.t0, d1: s.t1, r0: r, r1: r + d }); r += d; }); }
+const REAL_TOTAL = SEG[SEG.length - 1].r1;
+function toDesign(tr) { for (const g of SEG) if (tr < g.r1) return g.d0 + (Math.max(tr, g.r0) - g.r0) * (g.d1 - g.d0) / (g.r1 - g.r0); return TOTAL - 1e-6; }
+window.__seg = SEG;
+
+
+
+// Seeded palette per group: adjacent groups must differ clearly in brightness so every cut reads.
+function pickPalettes(seed) {
+  const r = mulberry32(seed), out = [];
+  for (let g = 0; g < 6; g++) {
+    for (let tries = 0; tries < 200; tries++) {
+      const p = OK_PALETTES[Math.floor(r() * OK_PALETTES.length)];
+      const prev = out[g - 1];
+      if (prev && (p === prev || Math.abs(lum(p.bg) - lum(prev.bg)) < 0.3)) continue;
+      out.push(p); break;
+    }
+    if (!out[g]) out.push(OK_PALETTES[g % OK_PALETTES.length]);
+  }
+  return out;
+}
+const PAL = pickPalettes(SEED);
+window.__palettes = PAL.map(p => p.name);
+
+/* ---------- easing + springs (closed form, so stills match the video) ---------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeInOutSine = p => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+const easeInOutCubic = p => { p = clamp(p, 0, 1); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+// damped spring from x0 to 1. zeta < 1 gives a small, honest overshoot.
+function spring(t, x0, omega = 20, zeta = 0.62) {
+  if (t <= 0) return x0;
+  const wd = omega * Math.sqrt(1 - zeta * zeta);
+  return 1 + (x0 - 1) * Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
+}
+
+/* ---------- camera ---------- */
+const DAYP = 250;                                    // scene 2: Today + 7 days
+const JAR = { w: 300, h: 520, floor: 330 }, JX = [-230, 230], SP = 38, SCOLS = 7;
+function camAt(t) {
+  const s = sceneAt(t);
+  if (s.id === 2) { const p = easeInOutSine((t - s.t0 - 0.15) / (s.t1 - s.t0 - 0.3)); return { x: lerp(330, 7 * DAYP - 330, p), y: 0, z: 1.0 }; }
+  if (s.id === 3) { const p = easeInOutSine((t - s.t0) / (s.t1 - s.t0)); return { x: 0, y: 0, z: lerp(0.98, 1.14, p) }; }
+  if (s.id === 5) { const p = easeInOutCubic((t - s.t0) / (s.t1 - s.t0)); return { x: lerp(0, 90, p), y: lerp(0, -40, p), z: lerp(1.0, 1.16, p) }; }
+  return { x: 0, y: 0, z: 1 };
+}
+/* ---------- physics world ---------- */
+const G = 2900;
+let S = null;
+window.__events = [];
+function ev(t, type, amp) { window.__events.push({ t: +t.toFixed(4), type, amp: +clamp(amp, 0, 1).toFixed(3) }); }
+function resetSim() {
+  const r = mulberry32(SEED * 7 + 11);
+  window.__events = [];
+  S = {
+    t: 0, card: { y: -330, vy: 300, done: false, b: 0 }, dayT: Array(8).fill(-1),
+    pops: Array.from({ length: 200 }, (_, i) => ({ i, at: 6.15 + 2.35 * Math.pow(i / 200, 0.9) })),
+    stars: [], landed: 0, readVal: null,
+    badge: { y: -700, vy: 0, live: false, landed: false, squashT: -1 },
+    stk: { y: -560, vy: 700, live: false, landed: false, squashT: -1 },
+  };
+  const add = (jar, n, t0, t1) => { for (let k = 0; k < n; k++) { const row = Math.floor(k / SCOLS), col = k % SCOLS;
+    S.stars.push({ jar, k, x: JX[jar] + (col - (SCOLS - 1) / 2) * SP + (row % 2 ? SP / 4 : -SP / 4), rest: JAR.floor - 22 - row * (SP - 4), y: -650 - r() * 120, vy: 0, drop: t0 + (t1 - t0) * k / n, live: false, done: false, b: 0, rot: r() * 6 }); } };
+  add(0, 20, 11.0, 13.3); add(1, 66, 14.3, 17.3);
+}
+function settle(o, rest, t, type, e = 0.28, g = G) {
+  o.vy += g * DT; o.y += o.vy * DT;
+  if (o.y > rest) {
+    if (!o.b) ev(t, type, clamp(o.vy / 3000, 0.2, 1));
+    o.b = (o.b || 0) + 1; o.y = rest; o.vy = -o.vy * e;
+    if (o.b > 2 || Math.abs(o.vy) < 60) { o.done = true; o.vy = 0; }
+    return true;
+  }
+  return false;
+}
+function stepSim(dt) {
+  const t = S.t + dt;
+  if (t < 3.4 && !S.card.done) settle(S.card, -260, t, 'slam', 0.25);
+  if (t >= 3.4 && t < 5.9) { const cam = camAt(t); for (let d = 0; d < 8; d++) if (S.dayT[d] < 0 && d * DAYP < cam.x + 360) { S.dayT[d] = t; ev(t, 'tick', 0.7); } }
+  if (t >= 5.9 && t < 10.4) { let n = 0; for (const p of S.pops) if (t >= p.at) n++; if (n !== S.landed) { if (Math.floor(n / 10) !== Math.floor(S.landed / 10)) ev(t, 'tick', 0.5); S.landed = n; } }
+  if (t >= 10.4 && t < 21.5) for (const o of S.stars) { if (o.done) continue; if (!o.live && t >= o.drop) o.live = true; if (o.live) settle(o, o.rest, t, 'tick', 0.25, G * 1.2); }
+  if (t >= 18.0 && t < 21.5) { const k = S.badge; if (!k.live && t >= 18.75) k.live = true; if (k.live && !k.landed) { k.vy += G * 1.2 * dt; k.y += k.vy * dt; if (k.y > -330) { k.y = -330; k.landed = true; k.squashT = t; ev(t, 'slam', 1); } } }
+  if (t >= 21.5) { const k = S.stk; if (!k.live && t >= END_STICKER_AT) k.live = true;
+    if (k.live && !k.landed) { k.vy += G * dt; k.y += k.vy * dt; if (k.y > 120) { k.y = 120; k.landed = true; k.squashT = t; ev(t, 'slam', 1); } } }
+  S.t = t;
+}
+function advanceTo(t) { if (!S || t < S.t - 1e-9) resetSim(); while (S.t + DT <= t + 1e-9) stepSim(DT); }
+
+/* ---------- drawing helpers ---------- */
+const FONT = '"Inter Display", Inter, system-ui, sans-serif';
+const MONO = '"DejaVu Sans Mono", monospace';
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function toScreen(cam, wx, wy) { return [VC.x + (wx - cam.x) * cam.z, VC.y + (wy - cam.y) * cam.z]; }
+function withCam(cam, fn) {
+  ctx.save(); ctx.translate(VC.x, VC.y); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y); fn(); ctx.restore();
+}
+
+let LOGO = null, LOGO_TINT = {};
+function tintedLogo(color) {
+  if (LOGO_TINT[color]) return LOGO_TINT[color];
+  const c = document.createElement('canvas'); c.width = LOGO.width; c.height = LOGO.height;
+  const x = c.getContext('2d'); x.drawImage(LOGO, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return (LOGO_TINT[color] = c);
+}
+
+/* ---------- type: fit inside TEXT, never outside SAFE ---------- */
+function parseWords(str) { return str.split(' ').filter(Boolean).map(w => ({ text: w.replace(/^\*/, ''), hi: w.startsWith('*') })); }
+function layoutType(s, P) {
+  // items top-down: headline words, readout, then footnote anchored to the bottom of TEXT
+  const words = [];
+  for (const h of (s.head || [])) parseWords(h.w).forEach((w, i) => words.push({ ...w, at: h.at + i * (h.step || 0) }));
+  const HEAD_MAX = 112, READ_MAX = 150, FOOT = 30, GAP = 26;
+  for (let sc = 1; sc > 0.3; sc -= 0.03) {
+    const hs = Math.round(HEAD_MAX * sc), rs = Math.round(READ_MAX * sc);
+    ctx.font = `900 ${hs}px ${FONT}`;
+    const pad = hs * 0.14, space = ctx.measureText(' ').width, lh = hs * 1.04;
+    const lines = [[]]; let lw = 0, fits = true;
+    for (const w of words) {
+      const ww = ctx.measureText(w.text).width + (w.hi ? pad * 2 : 0);
+      if (ww > TEXT.w) { fits = false; break; }
+      const add = (lines[lines.length - 1].length ? space : 0) + ww;
+      if (lw + add > TEXT.w && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
+      const L = lines[lines.length - 1];
+      L.push({ ...w, x: lw + (L.length ? space : 0), w: ww }); lw += (L.length > 1 ? space : 0) + ww;
+    }
+    if (!fits) continue;
+    let h = lines.length * lh;
+    let readW = 0;
+    if (s.read) { ctx.font = `900 ${rs}px ${FONT}`; readW = ctx.measureText(s.read.text.replace(/\*/g, '') + (s.read.suffix || '')).width + rs * 0.3; h += GAP + rs * 1.05; if (readW > TEXT.w) continue; }
+    const footH = s.foot ? FOOT * 1.3 * 2 + GAP : 0;
+    if (s.foot) { ctx.font = `500 ${FOOT}px ${FONT}`; if (ctx.measureText(s.foot.text).width > TEXT.w * 2) continue; }
+    if (h + footH > TEXT.h) continue;
+    return { hs, rs, lh, pad, lines, readY: TEXT.y + lines.length * lh + GAP, readW };
+  }
+  violation('type did not fit in scene ' + s.id);
+  return null;
+}
+function checkBox(x, y, w, h, what) {
+  if (x < SAFE.x - 0.5 || y < SAFE.y - 0.5 || x + w > SAFE.x + SAFE.w + 0.5 || y + h > SAFE.y + SAFE.h + 0.5) violation('outside safe area: ' + what);
+  if (x < TEXT.x - 0.5 || y < TEXT.y - 0.5 || x + w > TEXT.x + TEXT.w + 0.5 || y + h > TEXT.y + TEXT.h + 0.5) violation('outside text zone: ' + what);
+}
+function drawType(s, P, t) {
+  const L = layoutType(s, P); if (!L) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(TEXT.x - 20, TEXT.y - 10, TEXT.w + 40, TEXT.h + 20); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  L.lines.forEach((line, li) => {
+    const base = TEXT.y + li * L.lh + L.hs * 0.86;
+    for (const w of line) {
+      checkBox(TEXT.x + w.x, TEXT.y + li * L.lh, w.w, L.lh, 'word ' + w.text);
+      const lt = t - w.at; if (lt < 0) continue;
+      const k = spring(lt, 0, 24, 0.6), sc = 1 + 0.16 * (1 - k), a = clamp(lt / 0.08, 0, 1);
+      const cx = TEXT.x + w.x + w.w / 2, cy = base - L.hs * 0.36;
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy + 26 * (1 - k)); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+      ctx.font = `900 ${L.hs}px ${FONT}`;
+      if (w.hi) {
+        ctx.fillStyle = P.ink; rrect(TEXT.x + w.x, base - L.hs * 0.84, w.w, L.hs * 1.0, 6); ctx.fill();
+        ctx.fillStyle = P.bg; ctx.fillText(w.text, TEXT.x + w.x + L.pad, base);
+      } else { ctx.fillStyle = P.ink; ctx.fillText(w.text, TEXT.x + w.x, base); }
+      ctx.restore();
+    }
+  });
+  if (s.read && t >= s.read.at) {
+    const lt = t - s.read.at, k = spring(lt, 0, 22, 0.58);
+    let txt = s.read.text.replace(/\*/g, '');
+    if (s.read.count) { const p = easeInOutCubic(lt / s.read.dur); txt = (s.read.prefix ?? '= $') + Math.round(lerp(s.read.count[0], s.read.count[1], p) / 10 * 10).toLocaleString('en-US'); }
+    if (s.read.countBlocks) txt = (s.read.plain ? '' : '$') + (S.readVal != null ? S.readVal : S.landed * s.read.per).toLocaleString('en-US');
+    const hi = s.read.text.startsWith('*') || (s.read.countBlocks && (S.readVal != null ? S.readDone : S.landed === s.read.n));
+    ctx.font = `900 ${L.rs}px ${FONT}`;
+    const y = L.readY, x = TEXT.x;
+    checkBox(x, y, L.readW, L.rs * 1.05, 'readout');
+    ctx.save(); ctx.globalAlpha = clamp(lt / 0.08, 0, 1); ctx.translate(0, 30 * (1 - k));
+    if (hi) { const bw = ctx.measureText(txt).width + L.rs * 0.3; ctx.fillStyle = P.ink; rrect(x, y, bw, L.rs * 1.05, 8); ctx.fill(); ctx.fillStyle = P.bg; ctx.fillText(txt, x + L.rs * 0.15, y + L.rs * 0.86);
+      if (s.read.suffix) { ctx.font = `700 ${Math.round(L.rs * 0.4)}px ${FONT}`; ctx.fillStyle = P.soft; ctx.fillText(s.read.suffix, x + bw + 16, y + L.rs * 0.86); } }
+    else {
+      ctx.fillStyle = P.ink; ctx.fillText(txt, x, y + L.rs * 0.86);
+      if (s.read.suffix) { const tw = ctx.measureText(txt).width; ctx.font = `700 ${Math.round(L.rs * 0.4)}px ${FONT}`; ctx.fillStyle = P.soft; ctx.fillText(s.read.suffix, x + tw + 16, y + L.rs * 0.86); }
+    }
+    ctx.restore();
+  }
+  if (s.foot && t >= s.foot.at) {
+    ctx.font = `500 30px ${FONT}`; ctx.fillStyle = P.soft; ctx.globalAlpha = clamp((t - s.foot.at) / 0.25, 0, 1);
+    const fl = [''];  // wrap to the text width, at most two lines, bottom-anchored
+    for (const w of s.foot.text.split(' ')) { const tryL = fl[fl.length - 1] ? fl[fl.length - 1] + ' ' + w : w; if (ctx.measureText(tryL).width > TEXT.w && fl[fl.length - 1]) fl.push(w); else fl[fl.length - 1] = tryL; }
+    if (fl.length > 2) violation('footnote longer than 2 lines in scene ' + s.id);
+    fl.forEach((ln, i) => { const y = TEXT.y + TEXT.h - 8 - (fl.length - 1 - i) * 39; ctx.fillText(ln, TEXT.x, y); checkBox(TEXT.x, y - 30, ctx.measureText(ln).width, 38, 'footnote'); });
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* ---------- HUD (shot label, timecode, crop marks) ---------- */
+function drawHud(s, P, t) {
+  ctx.save(); ctx.font = `500 24px ${MONO}`; ctx.fillStyle = P.soft; ctx.textBaseline = 'middle';
+  const label = `SHOT ${String(s.id).padStart(2, '0')}/06  ${s.shot}`;
+  ctx.fillText(label, SAFE.x, HUD_Y);
+  const rt = window.__rt ?? t, f = Math.floor(rt * FPS), tc = `00:00:${String(Math.floor(rt)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`;
+  const tw = ctx.measureText(tc).width; ctx.fillText(tc, SAFE.x + SAFE.w - tw, HUD_Y);
+  ctx.strokeStyle = P.soft; ctx.lineWidth = 3; const m = 34, L = 40;
+  const x0 = SAFE.x - 40, x1 = SAFE.x + SAFE.w + 40, y0 = VIEW.y + 24, y1 = SAFE.y + SAFE.h - 24;
+  for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+    ctx.beginPath(); ctx.moveTo(x, y + sy * L); ctx.lineTo(x, y); ctx.lineTo(x + sx * L, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* ---------- scene graphics (world space, clipped to VIEW) ---------- */
+function starPath(x, y, r, rot = 0) { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = rot - Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); }
+function houseGlyph(x, y, s, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - s * 0.5, y); ctx.lineTo(x, y - s * 0.45); ctx.lineTo(x + s * 0.5, y); ctx.closePath(); ctx.fill(); ctx.fillRect(x - s * 0.36, y, s * 0.72, s * 0.5); }
+function drawHouse(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, 330, 2000, 900); ctx.fillStyle = P.ink; ctx.fillRect(-1000, 330, 2000, 6);
+    // house outline, warm level rising inside as the heat comes back
+    const warm = clamp(spring(t - 0.5, 0, 4.5, 0.9), 0, 1);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(-300, -60); ctx.lineTo(0, -300); ctx.lineTo(300, -60); ctx.lineTo(300, 330); ctx.lineTo(-300, 330); ctx.closePath();
+    ctx.fillStyle = P.bg; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = P.acc; ctx.globalAlpha = 0.85; ctx.fillRect(-310, 330 - 640 * warm, 620, 640); ctx.restore();
+    ctx.lineWidth = 12; ctx.strokeStyle = P.ink; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();
+    // thermostat: 58 to 70 degrees
+    const deg = Math.round(58 + 12 * warm);
+    ctx.fillStyle = P.ink; rrect(-110, 20, 220, 220, 110); ctx.fill();
+    ctx.fillStyle = P.bg; ctx.font = `900 92px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(deg + '°', 0, 162); ctx.textAlign = 'left';
+    // job card drops on top
+    const c = S.card; ctx.save(); ctx.translate(-40, c.y); ctx.rotate(-0.05);
+    ctx.fillStyle = P.ink; rrect(-230, -60, 520, 120, 24); ctx.fill();
+    ctx.fillStyle = P.acc; ctx.beginPath(); ctx.arc(-175, 0, 30, 0, 7); ctx.fill();
+    ctx.strokeStyle = P.bg; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-189, 1); ctx.lineTo(-178, 12); ctx.lineTo(-160, -10); ctx.stroke();
+    ctx.fillStyle = P.bg; ctx.font = `800 42px ${FONT}`; ctx.fillText('Job done · 4:00 PM', -130, 15); ctx.restore();
+  });
+}
+function drawDays(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-600, 200, 8 * DAYP + 1200, 900); ctx.fillStyle = P.ink; ctx.fillRect(-600, 200, 8 * DAYP + 1200, 6);
+    for (let d = 0; d < 8; d++) {
+      const x = d * DAYP, fade = Math.exp(-0.55 * d), lit = S.dayT[d] >= 0 && t >= S.dayT[d];
+      if (!lit) continue; const k = spring(t - S.dayT[d], 0, 16, 0.5);
+      ctx.fillStyle = P.soft; ctx.font = `800 34px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(d ? 'DAY ' + d : 'TODAY', x, 160);
+      const r = 40 + 70 * fade;
+      ctx.save(); ctx.translate(x, -40); ctx.scale(0.4 + 0.6 * k, 0.4 + 0.6 * k);
+      starPath(0, 0, r); if (fade > 0.25) { ctx.fillStyle = P.acc; ctx.globalAlpha = 0.3 + 0.7 * fade; ctx.fill(); ctx.globalAlpha = 1; } else { ctx.strokeStyle = P.soft; ctx.lineWidth = 5; ctx.stroke(); }
+      ctx.restore();
+    }
+    ctx.textAlign = 'left';
+  });
+}
+function drawJobs(P, t) {
+  withCam(camAt(t), () => {
+    for (const p of S.pops) {
+      const col = p.i % 20, row = Math.floor(p.i / 20), x = (col - 9.5) * 40, y = (row - 4.5) * 46 + 40;
+      if (t < p.at) { ctx.fillStyle = P.mid; ctx.fillRect(x - 3, y - 3, 6, 6); continue; }
+      const k = spring(t - p.at, 0, 22, 0.5); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); houseGlyph(0, 4, 28, P.ink); ctx.restore();
+    }
+  });
+}
+function drawJars(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, JAR.floor, 2000, 900); ctx.fillStyle = P.ink; ctx.fillRect(-1000, JAR.floor, 2000, 6);
+    const n = [0, 0];
+    for (const o of S.stars) if (o.live) { n[o.jar] += o.b ? 1 : 0; starPath(o.x, o.y, 17, o.rot * (o.b ? 0.1 : 1)); ctx.fillStyle = o.jar ? P.acc : P.sil; ctx.fill(); }
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+    for (const x of JX) { ctx.beginPath(); ctx.moveTo(x - JAR.w / 2, JAR.floor - JAR.h); ctx.lineTo(x - JAR.w / 2, JAR.floor); ctx.lineTo(x + JAR.w / 2, JAR.floor); ctx.lineTo(x + JAR.w / 2, JAR.floor - JAR.h); ctx.stroke(); }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = P.soft; ctx.font = `800 28px ${FONT}`; ctx.fillText('NOT ASKED', JX[0], JAR.floor + 46); ctx.fillText('ASKED SAME DAY', JX[1], JAR.floor + 46);
+    ctx.font = `900 80px ${FONT}`;
+    if (t >= 11.0) { ctx.fillStyle = P.ink; ctx.fillText(String(n[0]), JX[0], JAR.floor - JAR.h - 24); }
+    if (t >= 14.3) { ctx.fillStyle = P.ink; ctx.fillText(String(n[1]), JX[1], JAR.floor - JAR.h - 24); }
+    ctx.textAlign = 'left';
+    const k = S.badge;
+    if (k.live) {
+      let sx = 1, sy = 1; if (k.landed) { const lt = t - k.squashT, sq = 0.2 * Math.exp(-8 * lt) * Math.cos(28 * lt); sy = 1 - sq; sx = 1 + sq * 0.7; }
+      ctx.save(); ctx.translate(JX[1] + 120, k.y); ctx.rotate(0.1); ctx.scale(sx, sy);
+      ctx.fillStyle = P.acc; rrect(-110, -56, 220, 112, 18); ctx.fill();
+      ctx.fillStyle = P.bg; ctx.font = `900 72px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('3.3x', 0, 26); ctx.textAlign = 'left'; ctx.restore();
+    }
+  });
+}
+function drawEnd(P, t) {
+  const cam = camAt(t), k = S.stk;
+  withCam(cam, () => {
+    if (k.live) {
+      let sx = 1, sy = 1;
+      if (k.landed) { const lt = t - k.squashT; const sq = 0.16 * Math.exp(-7 * lt) * Math.cos(26 * lt); sy = 1 - sq; sx = 1 + sq * 0.7; }
+      const rot = k.landed ? -0.06 * Math.exp(-6 * (t - k.squashT)) * Math.cos(18 * (t - k.squashT)) : -0.06;
+      ctx.save(); ctx.translate(0, k.y); ctx.rotate(rot); ctx.scale(sx, sy);
+      ctx.font = `900 210px ${FONT}`; const tw = ctx.measureText('TEXTS').width + 120;
+      ctx.fillStyle = P.ink; rrect(-tw / 2, -270, tw, 270, 26); ctx.fill();
+      ctx.fillStyle = P.bg; ctx.textAlign = 'center'; ctx.fillText('TEXTS', 0, -58); ctx.textAlign = 'left';
+      ctx.restore();
+    }
+    if (LOGO && t >= END_LOGO_AT) {
+      const a = clamp((t - END_LOGO_AT) / 0.3, 0, 1), img = tintedLogo(P.ink), lw = 300, lh = lw * LOGO.height / LOGO.width;
+      ctx.globalAlpha = a; ctx.drawImage(img, -lw / 2, 230 + 20 * (1 - a), lw, lh); ctx.globalAlpha = 1;
+    }
+  });
+}
+
+
+/* ---------- frame ---------- */
+function renderDesign(t) {
+  t = clamp(t, 0, TOTAL - 1e-6);
+  advanceTo(t);
+  const s = sceneAt(t), P = PAL[s.group];
+  ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.beginPath(); ctx.rect(VIEW.x, VIEW.y, VIEW.w, VIEW.h); ctx.clip();
+  if (s.id === 1) drawHouse(P, t);
+  else if (s.id === 2) drawDays(P, t);
+  else if (s.id === 3) drawJobs(P, t);
+  else if (s.id === 4 || s.id === 5) drawJars(P, t);
+  else drawEnd(P, t);
+  ctx.restore();
+  drawHud(s, P, t);
+  drawType(s, P, t);
+}
+window.TOTAL = REAL_TOTAL;
+window.renderAt = tr => { window.__rt = tr; renderDesign(toDesign(tr)); };
+window.SCENES = SCENES;
+
+window.ready = (async () => {
+  await document.fonts.load(`900 100px ${FONT}`); await document.fonts.load(`500 30px ${FONT}`); await document.fonts.load(`800 60px ${FONT}`);
+  LOGO = new Image(); LOGO.src = 'logo.png'; await LOGO.decode().catch(() => { LOGO = null; violation('logo missing'); });
+  resetSim(); renderDesign(0);
+})();
+
+// live preview when opened directly in a browser
+if (!qs.has('render')) {
+  window.ready.then(() => { const t0 = performance.now(); (function loop() { const t = ((performance.now() - t0) / 1000) % REAL_TOTAL; window.renderAt(t); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>

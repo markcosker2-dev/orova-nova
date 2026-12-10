@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>OROVA: one missed roof call</title>
+<style>
+  html,body{margin:0;background:#000}
+  canvas{display:block;width:540px;height:960px}
+  body.render canvas{width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* One missed roof call. Plain HTML + Canvas 2D, no libraries.
+   Contract: window.ready (Promise), window.renderAt(seconds), window.TOTAL,
+   window.__events (physics impacts for the sound mix), window.__violations. */
+
+const W = 1080, H = 1920, FPS = 30, DT = 1 / 240;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const qs = new URLSearchParams(location.search);
+if (qs.has('render')) document.body.classList.add('render');
+const SEED = parseInt(qs.get('seed') || '7', 10);
+
+/* ---------- strict layout rules ---------- */
+// Instagram covers ~230px at the top and ~380px at the bottom, plus the right rail.
+const SAFE = { x: 96, y: 230, w: 888, h: 1310 };          // nothing typographic outside this
+const TEXT = { x: 96, y: 230, w: 888, h: 430 };           // ends 660: 64px clear of the HUD line           // all overlay type lives here
+const HUD_Y = 724;                                         // one mono line between type and picture
+const VIEW = { x: 0, y: 750, w: 1080, h: 1170 };           // all graphics live here (clipped); key content stays above 1540
+const VC = { x: 540, y: 1145 };
+
+/* ---------- palette: logo colours only (black / off-white / greys) ---------- */
+const PALETTES = [
+  { name: 'ink',      bg: '#0a0a0b', ink: '#f1efea', mid: '#2c2c31', soft: '#9b9994' },
+  { name: 'paper',    bg: '#efede8', ink: '#0a0a0b', mid: '#d3d0c9', soft: '#5f5c57' },
+  { name: 'graphite', bg: '#1d1d21', ink: '#f1efea', mid: '#3b3b42', soft: '#a3a19c' },
+  { name: 'concrete', bg: '#cfccc6', ink: '#0a0a0b', mid: '#b2aea7', soft: '#45433f' },
+  { name: 'white',    bg: '#ffffff', ink: '#0a0a0b', mid: '#e3e1dc', soft: '#5f5c57' },
+];
+function lum(hex) {
+  const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255)
+    .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrast(a, b) { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 2 ** 32; }; }
+
+window.__violations = [];
+function violation(msg) { if (window.__violations.length < 50 && !window.__violations.includes(msg)) window.__violations.push(msg); }
+
+// Only palettes that pass the contrast rules are allowed in the draw.
+const OK_PALETTES = PALETTES.filter(p => {
+  const ok = contrast(p.ink, p.bg) >= 7 && contrast(p.soft, p.bg) >= 4.5;
+  if (!ok) violation('palette rejected for contrast: ' + p.name);
+  return ok;
+});
+
+/* ---------- scenes ---------- */
+// group = scenes that share one world and one palette (continuous camera, no cut)
+const SCENES = [
+  { id: 1, group: 0, t0: 0.0,  t1: 2.8,  shot: 'STATIC',
+    head: [{ w: 'What does one missed roof call', at: -0.6, step: 0.07 }, { w: '*cost?', at: 0.12 }] },
+  { id: 2, group: 1, t0: 2.8,  t1: 6.0,  shot: 'TRACK ←',
+    head: [{ w: 'A Seattle roof replacement runs', at: 2.8, step: 0.10 }],
+    read: { text: '$9,000–$22,000', at: 3.9 },
+    foot: { text: 'Range: 2026 Seattle-area roof replacement price guide.', at: 4.2 } },
+  { id: 3, group: 1, t0: 6.0,  t1: 8.4,  shot: 'PUSH-IN',
+    head: [{ w: 'Take the low end.', at: 6.0, step: 0.12 }],
+    read: { text: '*$9,000', at: 6.75 } },
+  { id: 4, group: 2, t0: 8.4,  t1: 11.6, shot: 'STATIC',
+    head: [{ w: 'Say *1-in-4 callers sign.', at: 8.4, step: 0.12 }],
+    read: { text: '= $2,250', at: 9.95, count: [0, 2250], dur: 0.7, suffix: ' a call' } },
+  { id: 5, group: 3, t0: 11.6, t1: 15.2, shot: 'PUSH-IN',
+    head: [{ w: 'Miss 2 a week. For *50 weeks.', at: 11.6, step: 0.11 }],
+    read: { text: '$225,000', at: 12.2, countBlocks: true } },
+  { id: 6, group: 4, t0: 15.2, t1: 18.6, shot: 'STATIC',
+    head: [{ w: 'Comment *LEAK for the free calculator.', at: 15.2, step: 0.10 }],
+    foot: { text: 'Example maths. Revenue, not profit. Close rate assumed.', at: 16.2 } },
+];
+const TOTAL = SCENES[SCENES.length - 1].t1;
+
+function sceneAt(t) { for (const s of SCENES) if (t < s.t1) return s; return SCENES[SCENES.length - 1]; }
+// ---- time warp: real scene lengths come from the voiceover (?dur=a,b,c...), design times stay as written
+const REAL_DUR = (qs.get('dur') || '').split(',').filter(Boolean).map(Number);
+const SEG = []; { let r = 0; SCENES.forEach((s, i) => { const d = REAL_DUR[i] || (s.t1 - s.t0); SEG.push({ d0: s.t0, d1: s.t1, r0: r, r1: r + d }); r += d; }); }
+const REAL_TOTAL = SEG[SEG.length - 1].r1;
+function toDesign(tr) { for (const g of SEG) if (tr < g.r1) return g.d0 + (Math.max(tr, g.r0) - g.r0) * (g.d1 - g.d0) / (g.r1 - g.r0); return TOTAL - 1e-6; }
+window.__seg = SEG;
+
+
+// Seeded palette per group: adjacent groups must differ clearly in brightness so every cut reads.
+function pickPalettes(seed) {
+  const r = mulberry32(seed), out = [];
+  for (let g = 0; g < 5; g++) {
+    for (let tries = 0; tries < 200; tries++) {
+      const p = OK_PALETTES[Math.floor(r() * OK_PALETTES.length)];
+      const prev = out[g - 1];
+      if (prev && (p === prev || Math.abs(lum(p.bg) - lum(prev.bg)) < 0.3)) continue;
+      out.push(p); break;
+    }
+    if (!out[g]) out.push(OK_PALETTES[g % OK_PALETTES.length]);
+  }
+  return out;
+}
+const PAL = pickPalettes(SEED);
+window.__palettes = PAL.map(p => p.name);
+
+/* ---------- easing + springs (closed form, so stills match the video) ---------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeInOutSine = p => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+const easeInOutCubic = p => { p = clamp(p, 0, 1); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+// damped spring from x0 to 1. zeta < 1 gives a small, honest overshoot.
+function spring(t, x0, omega = 20, zeta = 0.62) {
+  if (t <= 0) return x0;
+  const wd = omega * Math.sqrt(1 - zeta * zeta);
+  return 1 + (x0 - 1) * Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
+}
+
+/* ---------- camera ---------- */
+function camAt(t) {
+  const s = sceneAt(t);
+  if (s.id === 1) return { x: 0, y: 0, z: 1 };
+  if (s.id === 2) { // side tracking: constant-feel pan right to left along the street
+    const p = easeInOutSine((t - s.t0) / (s.t1 - s.t0));
+    return { x: lerp(1640, 60, p), y: -140, z: 1 };
+  }
+  if (s.id === 3) { // slow push-in on the cheapest roof
+    const p = easeInOutCubic((t - s.t0) / (s.t1 - s.t0));
+    return { x: lerp(60, 0, p), y: lerp(-140, -215, p), z: lerp(1.0, 1.55, p) };
+  }
+  if (s.id === 4) return { x: 0, y: 0, z: 1 };
+  if (s.id === 5) { // slow push-in while the grid fills
+    const p = easeInOutSine((t - s.t0) / (s.t1 - s.t0));
+    return { x: 0, y: lerp(20, 0, p), z: lerp(0.92, 1.04, p) };
+  }
+  return { x: 0, y: 0, z: 1 };
+}
+
+/* ---------- physics world ---------- */
+const G = 2900; // px/s^2
+const HOUSES = [0, 420, 840, 1260, 1680].map((x, i) => ({ x, price: ['$9,000', '$12,000', '$15,000', '$18,000', '$22,000'][i] }));
+const GROUND = 250, ANCHOR_Y = -560, ROPE = 190;
+let S = null;
+window.__events = [];
+function ev(t, type, amp) { window.__events.push({ t: +t.toFixed(4), type, amp: +clamp(amp, 0, 1).toFixed(3) }); }
+
+function resetSim() {
+  const r = mulberry32(SEED * 31 + 5);
+  window.__events = [];
+  S = {
+    t: 0,
+    // scene 1: the call card
+    card: { y: -250, vy: 0, a: 0, va: 0, x: 0, vx: 0, falling: false, rings: [0.35, 0.75, 1.15, 1.55], ri: 0, entered: false },
+    // scenes 2-3: hanging price tags, rope constraint + pendulum
+    tags: HOUSES.map(h => ({ hx: h.x, price: h.price, dropped: false, x: h.x + (r() - 0.5) * 90, y: ANCHOR_Y - 120, vx: (r() - 0.5) * 260, vy: 0 })),
+    // scene 4: four callers, circles with gravity and collisions
+    balls: [-330, -110, 110, 330].map((x, i) => ({ x: x + (r() - 0.5) * 70, y: -470 - i * 60, vx: (r() - 0.5) * 120, vy: 700, r: 100, live: false, drop: 8.42 + i * 0.12 })),
+    pick: 2,
+    // scene 5: 100 blocks = 2 missed calls a week x 50 weeks
+    blocks: [],
+    landed: 0,
+    // scene 6: the LEAK sticker
+    stk: { y: -560, vy: 700, live: false, landed: false, squashT: -1, squashV: 0 },
+    skyline: Array.from({ length: 26 }, (_, i) => ({ x: -700 + i * 150 + r() * 60, w: 90 + r() * 70, h: 120 + r() * 260 })),
+  };
+  const N = 100, D = 1.9;
+  for (let i = 0; i < N; i++) {
+    const col = i % 10, row = Math.floor(i / 10);
+    S.blocks.push({ col, row, y: -760, vy: 0, drop: 11.7 + D * Math.pow(i / N, 0.62), live: false, done: false, bounces: 0 });
+  }
+}
+
+const BLOCK = 58, PITCH = 68, GRID_FLOOR = 350;
+function blockRestY(b) { return GRID_FLOOR - (b.row + 1) * PITCH + (PITCH - BLOCK); }
+
+function stepSim(dt) {
+  const t = S.t + dt;
+  // --- scene 1: enter on a spring, ring impulses, then drop out on gravity
+  const c = S.card;
+  if (t < 2.25) {
+    // vertical spring towards y=0 (k=190, c=17: a small overshoot)
+    const k = 190, d = 17;
+    c.vy += (-k * c.y - d * c.vy) * dt; c.y += c.vy * dt;
+    // angular spring for the ring shake
+    c.va += (-950 * c.a - 9 * c.va) * dt; c.a += c.va * dt;
+    if (c.ri < c.rings.length && t >= c.rings[c.ri]) { c.va += (c.ri % 2 ? -1 : 1) * 6.5; ev(c.rings[c.ri], 'ring', 0.8); c.ri++; }
+  } else {
+    if (!c.falling) { c.falling = true; c.vy = -520; c.vx = 140; c.va = 1.6; ev(t, 'drop', 0.6); }
+    c.vy += G * dt; c.y += c.vy * dt; c.x += c.vx * dt; c.a += c.va * dt;
+  }
+  // --- scenes 2-3: rope + pendulum tags. A tag drops as the tracking camera reaches its house.
+  if (t >= 2.8 && t < 8.4) {
+    const cam = camAt(t);
+    for (const g of S.tags) {
+      if (!g.dropped && cam.x - 560 < g.hx + 220) { g.dropped = true; g.dropT = t; g.vy = 900; }
+      if (!g.dropped) continue;
+      g.vy += G * dt; g.x += g.vx * dt; g.y += g.vy * dt;
+      const dx = g.x - g.hx, dy = g.y - ANCHOR_Y, dist = Math.hypot(dx, dy);
+      if (dist > ROPE && dy > 0) {
+        const nx = dx / dist, ny = dy / dist;
+        g.x = g.hx + nx * ROPE; g.y = ANCHOR_Y + ny * ROPE;
+        const vr = g.vx * nx + g.vy * ny;
+        if (vr > 0) {
+          if (vr > 500) ev(t, 'snap', vr / 2200);
+          g.vx -= 1.12 * vr * nx; g.vy -= 1.12 * vr * ny;
+        }
+      }
+      g.vx *= (1 - 0.55 * dt); g.vy *= (1 - 0.55 * dt);
+    }
+  }
+  // --- scene 4: circles with gravity, floor, walls and pairwise collisions
+  if (t >= 8.4 && t < 11.6) {
+    const FLOOR = 220, WALL = 500, E = 0.32;
+    for (const b of S.balls) {
+      if (!b.live && t >= b.drop) b.live = true;
+      if (!b.live) continue;
+      b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.y + b.r > FLOOR) { if (b.vy > 260) ev(t, 'thud', b.vy / 2400); b.y = FLOOR - b.r; b.vy = -b.vy * E; b.vx *= 0.9; if (Math.abs(b.vy) < 40) b.vy = 0; }
+      if (b.x - b.r < -WALL) { b.x = -WALL + b.r; b.vx = -b.vx * E; }
+      if (b.x + b.r > WALL) { b.x = WALL - b.r; b.vx = -b.vx * E; }
+      b.vx *= (1 - 1.2 * dt);
+    }
+    for (let i = 0; i < S.balls.length; i++) for (let j = i + 1; j < S.balls.length; j++) {
+      const a = S.balls[i], b = S.balls[j]; if (!a.live || !b.live) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), min = a.r + b.r;
+      if (d < min && d > 0.001) {
+        const nx = dx / d, ny = dy / d, over = (min - d) / 2;
+        a.x -= nx * over; a.y -= ny * over; b.x += nx * over; b.y += ny * over;
+        const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (rv < 0) {
+          const jimp = -(1 + 0.3) * rv / 2;
+          a.vx -= jimp * nx; a.vy -= jimp * ny; b.vx += jimp * nx; b.vy += jimp * ny;
+          if (-rv > 300) ev(t, 'knock', -rv / 2600);
+        }
+      }
+    }
+  }
+  // --- scene 5: blocks fall into a 10 x 10 stack, each one bounces once and settles
+  if (t >= 11.6 && t < 15.2) {
+    for (const b of S.blocks) {
+      if (b.done) continue;
+      if (!b.live && t >= b.drop) b.live = true;
+      if (!b.live) continue;
+      b.vy += G * 1.25 * dt; b.y += b.vy * dt;
+      const rest = blockRestY(b);
+      if (b.y > rest) {
+        if (b.bounces === 0) { ev(t, 'tick', 0.35 + 0.4 * (b.vy / 3800)); S.landed++; }
+        b.y = rest; b.vy = -b.vy * 0.22; b.bounces++;
+        if (b.bounces > 2 || Math.abs(b.vy) < 60) { b.done = true; b.vy = 0; }
+      }
+    }
+  }
+  // --- scene 6: the sticker falls, lands, squashes on a spring
+  if (t >= 15.2) {
+    const k = S.stk, FLOOR = 120;
+    if (!k.live && t >= 15.22) k.live = true;
+    if (k.live && !k.landed) {
+      k.vy += G * dt; k.y += k.vy * dt;
+      if (k.y > FLOOR) { k.y = FLOOR; k.landed = true; k.squashT = t; k.squashV = k.vy; ev(t, 'slam', 1); }
+    }
+  }
+  S.t = t;
+}
+function advanceTo(t) {
+  if (!S || t < S.t - 1e-9) resetSim();
+  while (S.t + DT <= t + 1e-9) stepSim(DT);
+}
+
+/* ---------- drawing helpers ---------- */
+const FONT = '"Inter Display", Inter, system-ui, sans-serif';
+const MONO = '"DejaVu Sans Mono", monospace';
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function toScreen(cam, wx, wy) { return [VC.x + (wx - cam.x) * cam.z, VC.y + (wy - cam.y) * cam.z]; }
+function withCam(cam, fn) {
+  ctx.save(); ctx.translate(VC.x, VC.y); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y); fn(); ctx.restore();
+}
+
+let LOGO = null, LOGO_TINT = {};
+function tintedLogo(color) {
+  if (LOGO_TINT[color]) return LOGO_TINT[color];
+  const c = document.createElement('canvas'); c.width = LOGO.width; c.height = LOGO.height;
+  const x = c.getContext('2d'); x.drawImage(LOGO, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return (LOGO_TINT[color] = c);
+}
+
+/* ---------- type: fit inside TEXT, never outside SAFE ---------- */
+function parseWords(str) { return str.split(' ').filter(Boolean).map(w => ({ text: w.replace(/^\*/, ''), hi: w.startsWith('*') })); }
+function layoutType(s, P) {
+  // items top-down: headline words, readout, then footnote anchored to the bottom of TEXT
+  const words = [];
+  for (const h of (s.head || [])) parseWords(h.w).forEach((w, i) => words.push({ ...w, at: h.at + i * (h.step || 0) }));
+  const HEAD_MAX = 112, READ_MAX = 150, FOOT = 30, GAP = 26;
+  for (let sc = 1; sc > 0.3; sc -= 0.03) {
+    const hs = Math.round(HEAD_MAX * sc), rs = Math.round(READ_MAX * sc);
+    ctx.font = `900 ${hs}px ${FONT}`;
+    const pad = hs * 0.14, space = ctx.measureText(' ').width, lh = hs * 1.04;
+    const lines = [[]]; let lw = 0, fits = true;
+    for (const w of words) {
+      const ww = ctx.measureText(w.text).width + (w.hi ? pad * 2 : 0);
+      if (ww > TEXT.w) { fits = false; break; }
+      const add = (lines[lines.length - 1].length ? space : 0) + ww;
+      if (lw + add > TEXT.w && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
+      const L = lines[lines.length - 1];
+      L.push({ ...w, x: lw + (L.length ? space : 0), w: ww }); lw += (L.length > 1 ? space : 0) + ww;
+    }
+    if (!fits) continue;
+    let h = lines.length * lh;
+    let readW = 0;
+    if (s.read) { ctx.font = `900 ${rs}px ${FONT}`; readW = ctx.measureText(s.read.text.replace(/\*/g, '') + (s.read.suffix || '')).width + rs * 0.3; h += GAP + rs * 1.05; if (readW > TEXT.w) continue; }
+    const footH = s.foot ? FOOT * 1.3 * 2 + GAP : 0;
+    if (s.foot) { ctx.font = `500 ${FOOT}px ${FONT}`; if (ctx.measureText(s.foot.text).width > TEXT.w * 2) continue; }
+    if (h + footH > TEXT.h) continue;
+    return { hs, rs, lh, pad, lines, readY: TEXT.y + lines.length * lh + GAP, readW };
+  }
+  violation('type did not fit in scene ' + s.id);
+  return null;
+}
+function checkBox(x, y, w, h, what) {
+  if (x < SAFE.x - 0.5 || y < SAFE.y - 0.5 || x + w > SAFE.x + SAFE.w + 0.5 || y + h > SAFE.y + SAFE.h + 0.5) violation('outside safe area: ' + what);
+  if (x < TEXT.x - 0.5 || y < TEXT.y - 0.5 || x + w > TEXT.x + TEXT.w + 0.5 || y + h > TEXT.y + TEXT.h + 0.5) violation('outside text zone: ' + what);
+}
+function drawType(s, P, t) {
+  const L = layoutType(s, P); if (!L) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(TEXT.x - 20, TEXT.y - 10, TEXT.w + 40, TEXT.h + 20); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  L.lines.forEach((line, li) => {
+    const base = TEXT.y + li * L.lh + L.hs * 0.86;
+    for (const w of line) {
+      checkBox(TEXT.x + w.x, TEXT.y + li * L.lh, w.w, L.lh, 'word ' + w.text);
+      const lt = t - w.at; if (lt < 0) continue;
+      const k = spring(lt, 0, 24, 0.6), sc = 1 + 0.16 * (1 - k), a = clamp(lt / 0.08, 0, 1);
+      const cx = TEXT.x + w.x + w.w / 2, cy = base - L.hs * 0.36;
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy + 26 * (1 - k)); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+      ctx.font = `900 ${L.hs}px ${FONT}`;
+      if (w.hi) {
+        ctx.fillStyle = P.ink; rrect(TEXT.x + w.x, base - L.hs * 0.84, w.w, L.hs * 1.0, 6); ctx.fill();
+        ctx.fillStyle = P.bg; ctx.fillText(w.text, TEXT.x + w.x + L.pad, base);
+      } else { ctx.fillStyle = P.ink; ctx.fillText(w.text, TEXT.x + w.x, base); }
+      ctx.restore();
+    }
+  });
+  if (s.read && t >= s.read.at) {
+    const lt = t - s.read.at, k = spring(lt, 0, 22, 0.58);
+    let txt = s.read.text.replace(/\*/g, '');
+    if (s.read.count) { const p = easeInOutCubic(lt / s.read.dur); txt = '= $' + Math.round(lerp(s.read.count[0], s.read.count[1], p) / 10 * 10).toLocaleString('en-US'); }
+    if (s.read.countBlocks) txt = '$' + (S.landed * 2250).toLocaleString('en-US');
+    const hi = s.read.text.startsWith('*') || (s.read.countBlocks && S.landed === 100);
+    ctx.font = `900 ${L.rs}px ${FONT}`;
+    const y = L.readY, x = TEXT.x;
+    checkBox(x, y, L.readW, L.rs * 1.05, 'readout');
+    ctx.save(); ctx.globalAlpha = clamp(lt / 0.08, 0, 1); ctx.translate(0, 30 * (1 - k));
+    if (hi) { ctx.fillStyle = P.ink; rrect(x, y, ctx.measureText(txt).width + L.rs * 0.3, L.rs * 1.05, 8); ctx.fill(); ctx.fillStyle = P.bg; ctx.fillText(txt, x + L.rs * 0.15, y + L.rs * 0.86); }
+    else {
+      ctx.fillStyle = P.ink; ctx.fillText(txt, x, y + L.rs * 0.86);
+      if (s.read.suffix) { const tw = ctx.measureText(txt).width; ctx.font = `700 ${Math.round(L.rs * 0.4)}px ${FONT}`; ctx.fillStyle = P.soft; ctx.fillText(s.read.suffix, x + tw + 16, y + L.rs * 0.86); }
+    }
+    ctx.restore();
+  }
+  if (s.foot && t >= s.foot.at) {
+    ctx.font = `500 30px ${FONT}`; ctx.fillStyle = P.soft; ctx.globalAlpha = clamp((t - s.foot.at) / 0.25, 0, 1);
+    const y = TEXT.y + TEXT.h - 8; ctx.fillText(s.foot.text, TEXT.x, y);
+    checkBox(TEXT.x, y - 30, ctx.measureText(s.foot.text).width, 38, 'footnote');
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* ---------- HUD (shot label, timecode, crop marks) ---------- */
+function drawHud(s, P, t) {
+  ctx.save(); ctx.font = `500 24px ${MONO}`; ctx.fillStyle = P.soft; ctx.textBaseline = 'middle';
+  const label = `SHOT ${String(s.id).padStart(2, '0')}/06  ${s.shot}`;
+  ctx.fillText(label, SAFE.x, HUD_Y);
+  const rt = window.__rt ?? t, f = Math.floor(rt * FPS), tc = `00:00:${String(Math.floor(rt)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`;
+  const tw = ctx.measureText(tc).width; ctx.fillText(tc, SAFE.x + SAFE.w - tw, HUD_Y);
+  ctx.strokeStyle = P.soft; ctx.lineWidth = 3; const m = 34, L = 40;
+  const x0 = SAFE.x - 40, x1 = SAFE.x + SAFE.w + 40, y0 = VIEW.y + 24, y1 = SAFE.y + SAFE.h - 24;
+  for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+    ctx.beginPath(); ctx.moveTo(x, y + sy * L); ctx.lineTo(x, y); ctx.lineTo(x + sx * L, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------- scene graphics (world space, clipped to VIEW) ---------- */
+function phoneGlyph(x, y, r, col) { // simple handset, two rounded ends and a bar
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-0.6); ctx.fillStyle = col;
+  rrect(-r * 0.62, -r * 0.18, r * 1.24, r * 0.36, r * 0.18); ctx.fill();
+  rrect(-r * 0.7, -r * 0.18, r * 0.36, r * 0.62, r * 0.14); ctx.fill();
+  rrect(r * 0.34, -r * 0.18, r * 0.36, r * 0.62, r * 0.14); ctx.fill();
+  ctx.restore();
+}
+function drawScene1(P, t) {
+  const c = S.card, cam = camAt(t);
+  withCam(cam, () => {
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a);
+    const w = 760, h = 250;
+    ctx.fillStyle = P.mid; rrect(-w / 2, -h / 2, w, h, 44); ctx.fill();
+    const missed = t >= 1.9;
+    ctx.fillStyle = missed ? P.ink : P.bg; ctx.beginPath(); ctx.arc(-w / 2 + 125, 0, 78, 0, 7); ctx.fill();
+    phoneGlyph(-w / 2 + 125, 0, 62, missed ? P.bg : P.ink);
+    if (missed) { ctx.strokeStyle = P.bg; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-w / 2 + 75, -50); ctx.lineTo(-w / 2 + 175, 50); ctx.stroke(); }
+    ctx.fillStyle = P.ink; ctx.font = `800 58px ${FONT}`; ctx.fillText(missed ? 'Missed call' : 'Incoming call', -w / 2 + 240, -10);
+    ctx.fillStyle = P.soft; ctx.font = `500 36px ${FONT}`; ctx.fillText('Mobile · 4:12 PM', -w / 2 + 240, 52);
+    ctx.restore();
+    // ring arcs while it rings
+    if (t < 1.9) {
+      for (let i = 0; i < c.rings.length; i++) {
+        const lt = t - c.rings[i]; if (lt < 0 || lt > 0.6) continue;
+        const p = lt / 0.6; ctx.strokeStyle = P.ink; ctx.globalAlpha = 1 - p; ctx.lineWidth = 8;
+        rrect(-380 - 70 * p, c.y - 125 - 40 * p, 760 + 140 * p, 250 + 80 * p, 44 + 20 * p); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+    }
+  });
+}
+function house(x, P, hi) {
+  ctx.fillStyle = hi ? P.ink : P.mid; ctx.fillRect(x - 150, GROUND - 190, 300, 190);
+  ctx.fillStyle = P.ink; ctx.beginPath(); ctx.moveTo(x - 185, GROUND - 186); ctx.lineTo(x, GROUND - 330); ctx.lineTo(x + 185, GROUND - 186); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = P.bg; ctx.fillRect(x - 30, GROUND - 110, 60, 110); ctx.fillRect(x - 115, GROUND - 150, 55, 50); ctx.fillRect(x + 60, GROUND - 150, 55, 50);
+}
+function drawStreet(P, t) {
+  const cam = camAt(t);
+  // far skyline: half-speed parallax so the tracking shot has depth
+  ctx.save(); ctx.translate(VC.x, VC.y); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x * 0.5, -cam.y);
+  ctx.fillStyle = P.mid; ctx.globalAlpha = 0.45;
+  for (const b of S.skyline) ctx.fillRect(b.x, GROUND - b.h - 40, b.w, b.h + 40);
+  ctx.globalAlpha = 1; ctx.restore();
+  withCam(cam, () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, GROUND, 4000, 900);
+    ctx.fillStyle = P.ink; ctx.fillRect(-1000, GROUND, 4000, 6);
+    HOUSES.forEach((h, i) => house(h.x, P, false));
+    for (const g of S.tags) {
+      if (!g.dropped) continue;
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(g.hx, ANCHOR_Y - 400); ctx.lineTo(g.hx, ANCHOR_Y); ctx.lineTo(g.x, g.y); ctx.stroke();
+      const th = Math.atan2(-(g.x - g.hx), g.y - ANCHOR_Y);
+      ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(th);
+      const low = g.price === '$9,000' && t >= 6.0;
+      ctx.font = `900 60px ${FONT}`; const tw = ctx.measureText(g.price).width + 64;
+      ctx.fillStyle = low ? P.ink : P.bg; ctx.strokeStyle = P.ink; ctx.lineWidth = 5;
+      rrect(-tw / 2, 0, tw, 104, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = low ? P.bg : P.ink; ctx.beginPath(); ctx.arc(0, 18, 8, 0, 7); ctx.fill();
+      ctx.textAlign = 'center'; ctx.fillText(g.price, 0, 84); ctx.textAlign = 'left';
+      ctx.restore();
+    }
+  });
+}
+function personGlyph(x, y, r, col) {
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y - r * 0.22, r * 0.26, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y + r * 0.42, r * 0.46, r * 0.32, 0, Math.PI, 0); ctx.fill();
+}
+function drawCallers(P, t) {
+  const cam = camAt(t);
+  withCam(cam, () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, 220, 2000, 900);
+    ctx.fillStyle = P.ink; ctx.fillRect(-1000, 220, 2000, 6);
+    S.balls.forEach((b, i) => {
+      if (!b.live) return;
+      const chosen = i === S.pick && t >= 9.8, dim = i !== S.pick && t >= 9.8;
+      const sc = chosen ? 1 + 0.14 * spring(t - 9.8, 0, 18, 0.5) : 1;
+      ctx.save(); ctx.globalAlpha = dim ? 0.3 : 1; ctx.translate(b.x, b.y); ctx.scale(sc, sc);
+      ctx.fillStyle = chosen ? P.ink : P.mid; ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 7); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 7); ctx.clip(); personGlyph(0, 0, b.r, chosen ? P.bg : P.ink); ctx.restore();
+      if (chosen) { // signed: a check badge springs on
+        const k = spring(t - 10.0, 0, 20, 0.5); if (t >= 10.0) {
+          ctx.save(); ctx.translate(70, -70); ctx.scale(k, k); ctx.fillStyle = P.bg; ctx.strokeStyle = P.ink; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = P.ink; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-16, 2); ctx.lineTo(-4, 14); ctx.lineTo(18, -12); ctx.stroke(); ctx.restore();
+        }
+      }
+      ctx.restore();
+    });
+  });
+}
+function drawBlocks(P, t) {
+  const cam = camAt(t);
+  withCam(cam, () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, GRID_FLOOR, 2000, 900);
+    ctx.fillStyle = P.ink; ctx.fillRect(-1000, GRID_FLOOR, 2000, 6);
+    // faint empty slots show the 10 x 10 target from the first frame
+    ctx.strokeStyle = P.mid; ctx.lineWidth = 3;
+    for (let i = 0; i < 100; i++) { const c = i % 10, r = Math.floor(i / 10); ctx.strokeRect(-335 + c * PITCH + 1, GRID_FLOOR - (r + 1) * PITCH + (PITCH - BLOCK) + 1, BLOCK - 2, BLOCK - 2); }
+    for (const b of S.blocks) {
+      if (!b.live) continue;
+      ctx.fillStyle = P.ink; rrect(-335 + b.col * PITCH, b.y, BLOCK, BLOCK, 8); ctx.fill();
+    }
+  });
+}
+function drawEnd(P, t) {
+  const cam = camAt(t), k = S.stk;
+  withCam(cam, () => {
+    if (k.live) {
+      let sx = 1, sy = 1;
+      if (k.landed) { const lt = t - k.squashT; const sq = 0.16 * Math.exp(-7 * lt) * Math.cos(26 * lt); sy = 1 - sq; sx = 1 + sq * 0.7; }
+      const rot = k.landed ? -0.06 * Math.exp(-6 * (t - k.squashT)) * Math.cos(18 * (t - k.squashT)) : -0.06;
+      ctx.save(); ctx.translate(0, k.y); ctx.rotate(rot); ctx.scale(sx, sy);
+      ctx.font = `900 210px ${FONT}`; const tw = ctx.measureText('LEAK').width + 120;
+      ctx.fillStyle = P.ink; rrect(-tw / 2, -270, tw, 270, 26); ctx.fill();
+      ctx.fillStyle = P.bg; ctx.textAlign = 'center'; ctx.fillText('LEAK', 0, -58); ctx.textAlign = 'left';
+      ctx.restore();
+    }
+    if (LOGO && t >= 16.3) {
+      const a = clamp((t - 16.3) / 0.3, 0, 1), img = tintedLogo(P.ink), lw = 300, lh = lw * LOGO.height / LOGO.width;
+      ctx.globalAlpha = a; ctx.drawImage(img, -lw / 2, 230 + 20 * (1 - a), lw, lh); ctx.globalAlpha = 1;
+    }
+  });
+}
+
+/* ---------- frame ---------- */
+function renderDesign(t) {
+  t = clamp(t, 0, TOTAL - 1e-6);
+  advanceTo(t);
+  const s = sceneAt(t), P = PAL[s.group];
+  ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.beginPath(); ctx.rect(VIEW.x, VIEW.y, VIEW.w, VIEW.h); ctx.clip();
+  if (s.id === 1) drawScene1(P, t);
+  else if (s.id === 2 || s.id === 3) drawStreet(P, t);
+  else if (s.id === 4) drawCallers(P, t);
+  else if (s.id === 5) drawBlocks(P, t);
+  else drawEnd(P, t);
+  ctx.restore();
+  drawHud(s, P, t);
+  drawType(s, P, t);
+}
+window.TOTAL = REAL_TOTAL;
+window.renderAt = tr => { window.__rt = tr; renderDesign(toDesign(tr)); };
+window.SCENES = SCENES;
+
+window.ready = (async () => {
+  await document.fonts.load(`900 100px ${FONT}`); await document.fonts.load(`500 30px ${FONT}`); await document.fonts.load(`800 60px ${FONT}`);
+  LOGO = new Image(); LOGO.src = 'logo.png'; await LOGO.decode().catch(() => { LOGO = null; violation('logo missing'); });
+  resetSim(); renderDesign(0);
+})();
+
+// live preview when opened directly in a browser
+if (!qs.has('render')) {
+  window.ready.then(() => { const t0 = performance.now(); (function loop() { const t = ((performance.now() - t0) / 1000) % REAL_TOTAL; window.renderAt(t); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>

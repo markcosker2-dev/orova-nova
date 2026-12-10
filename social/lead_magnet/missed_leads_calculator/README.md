@@ -1,6 +1,6 @@
-# Missed-leads cost calculator (lead magnet, draft v1)
+# Missed-calls cost calculator (lead magnet, v3)
 
-Status: **draft, 4 Dec 2026. Not published, not scheduled.** Mark approves hosting, the Reel and every post.
+Status: **v3, 10 Dec 2026.** Rebuilt around missed calls a week so the example matches the roofing reel ($9,000 x 25% = $2,250 a call; 2 a week x 50 weeks = $225,000 revenue). Hosted as Mark's private Claude artifact (https://claude.ai/artifact/4EssURishjqv7oV5FQDRqW); Mark shares it from the page's Share menu. OROVA branding only, no green, no personal name. Mark approves every post.
 
 ## What's here
 
@@ -12,12 +12,12 @@ Status: **draft, 4 Dec 2026. Not published, not scheduled.** Mark approves hosti
 
 ## The math (all in `index.html`)
 
-- leads a month × % missed or too late = leads gone cold
-- leads gone cold × close rate when you answer fast = jobs lost a month
-- jobs lost × average job value = revenue lost a month; × 12 = a year
-- "half-case" line: the yearly figure ÷ 2, because not every cold lead would have booked
+- average job × close rate = what one missed call is worth
+- missed calls a week × weeks a year these calls come in = missed calls a year
+- the two multiplied = revenue lost a year; × margin = profit in that work
+- "half-case" line: the yearly figure ÷ 2, because not every missed caller would have booked
 
-It says on the page that this is revenue, not profit. The starting values (30 leads, 25%, 30%, $1,500) are **placeholders, not industry data**, and the page says so. No outside statistics are quoted anywhere.
+It says on the page that this is revenue, not profit. The starting values (2 calls a week, 25%, $9,000, 50 weeks, 30% margin) are the roofing reel's example, and the page says so. $9,000 is the low end of a 2026 Seattle-area price range; the rest are assumptions. No outside statistics are quoted anywhere.
 
 ## Comment keyword
 
@@ -25,7 +25,7 @@ It says on the page that this is revenue, not profit. The starting values (30 le
 
 DM reply Mark can paste (by hand, to people who commented LEAK):
 
-> Hey [first name], here's the missed-leads calculator: [link]. Put your own numbers in, it takes about a minute. Happy to look at what you get if you want a second opinion. Mark, OROVA
+> See /mnt/project-files/directive-test/lead-magnets/dm-replies.md (10 Dec) for the current DM text for LEAK, CHECKLIST and TEXTS.
 
 ## Reel script (draft, needs the orova-reels pipeline before render)
 
