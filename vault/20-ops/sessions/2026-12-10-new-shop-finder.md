@@ -41,3 +41,4 @@ finder does not write those tabs yet (follow-up if Mark wants it).
 hard-coded semaphore, was fixed and re-run); knowledge + secrets gates OK;
 `run_dry.sh` PASS (new lane runs, blocked from data.wa.gov in the dry run, and
 skips under the kill switch). Not live-verified.
+CodeQL then flagged clear-text logging of the registry phone in `website_resolver` (the evidence string names it); the two log lines no longer include it. CI green on the PR after that.

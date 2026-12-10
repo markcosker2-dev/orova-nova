@@ -25,6 +25,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
   - Harness finding 2: the reply lane, when it can't list AgentMail inboxes, tries to **create** one (`POST /v0/inboxes`) on every 5-minute pass. Not a send; worth a look.
 - 4 Dec: setup + harness + Maps removal **merged (#254) and deployed** with Mark's OK. Make removed (#255), ADR-0028 (#253), vault notes (#251) and reel lessons (#256) merged the same day. Session note: [[2026-12-04-deploys-cleanup-and-lead-magnets]].
 - 4 Dec: missed-leads calculator lead magnet (keyword LEAK) **merged (#257)** with Mark's OK; Drive backup 10:19 UTC checked first.
+- 10 Dec: **new-shop lead finder** for Nova built (PR #267, draft, CI green, waits for Mark's OK + a fresh Drive backup to merge). 16 new tests; full suite 1,951 passed; `run_dry.sh` PASS with 13 lanes. CodeQL flagged the registry phone in website-resolver logs; fixed in the same PR. Session note: [[2026-12-10-new-shop-finder]].
 
 ## In progress
 - (none)
