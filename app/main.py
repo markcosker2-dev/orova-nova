@@ -1281,6 +1281,16 @@ async def process_telegram_message(data: dict):
         except Exception as e:
             logger.warning(f"[Telegram] DM-log intercept failed (continuing to brain): {e}")
 
+        # New-shop lead status ('/sent 12', '/replied 12'); records only.
+        try:
+            from app.skills.new_shop_finder import handle_status_command
+            status_reply = await handle_status_command(text)
+            if status_reply:
+                await tg_queue.add_message(chat_id, f"✉️ {status_reply}")
+                return
+        except Exception as e:
+            logger.warning(f"[Telegram] New-shop status intercept failed (continuing to brain): {e}")
+
         # Fixed DM / comment-reply drafts ('/opener', '/followup', '/comment').
         # No AI; it drafts text for Mark to send by hand and sends nothing.
         try:
