@@ -294,7 +294,8 @@ def test_pick_appends_to_outreach_ready_and_dedupes_sheet(db, sheet, monkeypatch
     assert rep["sheet_rows"] == 2
     row = dict(zip(READY_HEADERS, ready[1]))
     assert row["Status"] == "Not sent" and row["Best channel"] == "IG DM"
-    assert row["Instagram"] == "@sample1roofing" and row["L&I source"].startswith("https://secure.lni")
+    assert row["Instagram"] == "@sample1roofing"
+    assert row["L&I source"] == nsf.LNI_VERIFY.format(lic="SAMPL001")
     assert row["Meta Ad Library (Mark checks)"] == "Check by hand"
     assert "http" not in row["Draft first message"]
     assert row["Send day (5/day)"] == "" and row["LinkedIn (public)"] == ""
