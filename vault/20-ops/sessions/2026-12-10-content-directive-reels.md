@@ -21,7 +21,7 @@ status: done
 ## Rules learned
 - Never claim OROVA answers phones, texts back or auto-sends (ADR-0026). The setup reel says "what I'm building OROVA to do".
 - Every number is sourced or labelled as an assumption; totals are labelled revenue, not profit. Mark found "in play" unclear, so use "revenue at risk".
-- CI: the secret scan reads 4294967296 as a phone number (write `2 ** 32`); CodeQL wants `replace(/\*/g, '')`.
+- CI: the secret scan reads the literal value of 2 to the power 32 as a phone number, so write it as `2 ** 32`; CodeQL wants `replace(/\*/g, '')`.
 
 ## Open
 - Mark to make the LEAK calculator artifact public from its Share menu.
