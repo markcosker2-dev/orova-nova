@@ -324,8 +324,10 @@ async def resolve_website(business: str, phone: str = "", city: str = "",
                                 "confidence": v["confidence"],
                                 "evidence": v["evidence"]}
                     if best["confidence"] >= 0.95:
+                        # Evidence names the registry phone, so it stays out
+                        # of the logs (CodeQL clear-text logging).
                         logger.info(f"[WEBSITE] {business} -> {best['website']} "
-                                    f"(guess, {best['evidence']})")
+                                    f"(guess, conf {best['confidence']})")
                         return best
                     break        # https answered; no need to retry http
 
@@ -349,8 +351,7 @@ async def resolve_website(business: str, phone: str = "", city: str = "",
 
     if best["website"]:
         logger.info(f"[WEBSITE] {business} -> {best['website']} "
-                    f"({best['source']}, conf {best['confidence']}, "
-                    f"{best['evidence']})")
+                    f"({best['source']}, conf {best['confidence']})")
     else:
         logger.debug(f"[WEBSITE] {business}: no domain verified")
     return best
