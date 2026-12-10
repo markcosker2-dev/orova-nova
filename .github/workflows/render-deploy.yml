@@ -3,6 +3,23 @@ name: Deploy to Render
 on:
   push:
     branches: [main]
+    # Same list as buildFilter.ignoredPaths in render.yaml: a docs, vault,
+    # test or social-media-only merge must not trigger a deploy (which wipes
+    # the free plan's disk) through this API path either.
+    paths-ignore:
+      - "**/*.md"
+      - "vault/**"
+      - "tests/**"
+      - ".github/**"
+      - ".claude/**"
+      - "social/reel_*/**"
+      - "social/carousel_*/**"
+      - "social/static_*/**"
+      - "social/drafts_*/**"
+      - "social/linkedin/**"
+      - "social/_test/**"
+      - "social/proof_template*/**"
+      - "social/*.txt"
 
 permissions:
   contents: read
