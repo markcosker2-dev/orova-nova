@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import random
+import re
 import threading
 import time
 from datetime import datetime
@@ -902,3 +903,80 @@ async def sync_lead_outcome_to_sheets(lead_id: int, action: str, result: str, de
     except Exception as exc:
         logger.error(f"[SheetsSync] sync_lead_outcome_to_sheets failed: {exc}")
         return {"ok": False, "error": str(exc)}
+
+
+# ── Outreach tabs (10 Dec 2026) ─────────────────────────────────────────────
+# Mark keeps hand-worked DM leads on three tabs of the same CRM workbook. Nova's
+# new-shop finder appends to "Outreach Ready" and syncs its Status column;
+# it never writes "Leads" from here and never rewrites these tabs' headers.
+# Columns are found BY HEADER NAME on every call, so Mark can reorder or add
+# columns in the sheet without breaking the sync.
+OUTREACH_READY = "Outreach Ready"
+OUTREACH_TABS = (OUTREACH_READY, "Outreach Needs contact", "Outreach Dropped")
+
+
+def outreach_company_key(name: str) -> str:
+    """Case/punctuation/legal-suffix-insensitive company key for dedupe."""
+    s = re.sub(r"(?i)\b(llc|l\.l\.c\.|inc|corp|co|company|ltd|pllc)\b\.?", " ", name or "")
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+async def _outreach_ws(tab: str):
+    ws = await _get_worksheet(tab)
+    headers = await asyncio.wait_for(asyncio.to_thread(ws.row_values, 1),
+                                     timeout=SHEETS_READ_TIMEOUT_S)
+    return ws, [str(h).strip() for h in (headers or [])]
+
+
+async def outreach_known_companies() -> Optional[set]:
+    """Company keys already on any Outreach tab. None when unreadable."""
+    keys: set = set()
+    try:
+        for tab in OUTREACH_TABS:
+            ws, headers = await _outreach_ws(tab)
+            if "Company" not in headers:
+                continue
+            col = await asyncio.wait_for(
+                asyncio.to_thread(ws.col_values, headers.index("Company") + 1),
+                timeout=SHEETS_READ_TIMEOUT_S)
+            keys |= {outreach_company_key(v) for v in (col or [])[1:] if str(v).strip()}
+        return keys
+    except Exception as exc:
+        logger.warning(f"[SheetsSync] could not read Outreach companies: {exc}")
+        return None
+
+
+def outreach_row(headers: list, values: dict) -> list:
+    return [str(values.get(h, "") or "") for h in headers]
+
+
+async def append_outreach_ready(values: dict) -> dict:
+    """Append one lead to "Outreach Ready", matched to its live header row."""
+    try:
+        ws, headers = await _outreach_ws(OUTREACH_READY)
+        if "Company" not in headers:
+            return {"ok": False, "error": "Outreach Ready has no Company column"}
+        return await _append_with_backoff(ws, outreach_row(headers, values))
+    except Exception as exc:
+        logger.warning(f"[SheetsSync] Outreach Ready append failed: {exc}")
+        return {"ok": False, "error": str(exc)[:200]}
+
+
+async def update_outreach_status(company: str, status: str) -> dict:
+    """Set Status for `company` on "Outreach Ready". ok=False if not found."""
+    try:
+        ws, headers = await _outreach_ws(OUTREACH_READY)
+        if "Company" not in headers or "Status" not in headers:
+            return {"ok": False, "error": "missing Company or Status column"}
+        col = await asyncio.wait_for(
+            asyncio.to_thread(ws.col_values, headers.index("Company") + 1),
+            timeout=SHEETS_READ_TIMEOUT_S)
+        key = outreach_company_key(company)
+        for i, v in enumerate(col or [], start=1):
+            if i > 1 and outreach_company_key(v) == key:
+                await asyncio.to_thread(ws.update_cell, i, headers.index("Status") + 1, status)
+                return {"ok": True, "row": i}
+        return {"ok": False, "error": "company not on Outreach Ready"}
+    except Exception as exc:
+        logger.warning(f"[SheetsSync] Outreach status update failed: {exc}")
+        return {"ok": False, "error": str(exc)[:200]}

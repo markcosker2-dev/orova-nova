@@ -223,6 +223,54 @@ def build_notes(lead: dict) -> str:
     return "\n".join(lines)
 
 
+_TRADE_LABEL = {"roofing": "Roofing", "hvac": "HVAC", "remodel": "Remodel"}
+
+
+def outreach_values(lead: dict) -> dict:
+    """One "Outreach Ready" row, keyed by the tab's own header names."""
+    ig, fb, email = lead.get("instagram") or "", lead.get("facebook") or "", lead.get("email") or ""
+    socials = " · ".join(x for x in (f"IG @{ig}" if ig else "", f"FB {fb}" if fb else "") if x)
+    channel = "IG DM" if ig else ("FB DM" if fb else "Email")
+    days = lead.get("days_old") or 0
+    saw = (f"New WA L&I licence ({days} days old)" if lead.get("window") == "new"
+           else f"WA L&I licence about {max(1, days // 30)} months old")
+    draft = dm_draft(lead) if (ig or fb) else email_draft(lead)
+    owner = (lead.get("owner") or "").split()
+    return {
+        "Priority": "1" if ig else "2",
+        "Company": display_name(lead["business"]),
+        "Trade": _TRADE_LABEL.get(lead.get("trade") or "", (lead.get("trade") or "").title()),
+        "City": (lead.get("city") or "").title(),
+        "Owner first name (L&I record)": owner[0] if owner else "",
+        "Licensed since": lead.get("licensed") or "",
+        "Website": (lead.get("website") or "").split("//")[-1].rstrip("/"),
+        "Socials": socials,
+        "Email (business-published)": f"{email} (site)" if email else "",
+        "Best channel": channel,
+        "What we saw": f"{saw}; found by Nova",
+        "Recommended pitch": pitch_for(days),
+        "Meta Ad Library (Mark checks)": "Check by hand",
+        "Draft first message": draft,
+        "If they reply": "Offer the LEAK calculator only after they reply; Mark quotes price live",
+        "Status": "Not sent",
+        "L&I source": LNI_VERIFY.format(lic=lead.get("licence") or ""),
+        "Instagram": f"@{ig}" if ig else "",
+    }
+
+
+def _sheet_enabled() -> bool:
+    return os.getenv("OUTREACH_SHEET_SYNC_ENABLED", "1") == "1"
+
+
+async def _sheet_status(company: str, status: str) -> str:
+    """Mirror a status change onto the sheet; returns a short note for Mark."""
+    if not _sheet_enabled():
+        return ""
+    from app.skills.sheets_sync import update_outreach_status
+    res = await update_outreach_status(company, status)
+    return " Sheet updated." if res.get("ok") else " (Sheet not updated: row not found or Sheets unavailable.)"
+
+
 def notes_field(notes: str, label: str) -> str:
     for line in (notes or "").splitlines():
         if line.startswith(label + ": "):
@@ -332,7 +380,8 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
     from app.skills.lead_gen_v3 import _attach_wa_principal_counts, _normalize_phone_to_e164
     from app.skills.owner_finder import _is_plausible_name, _person_from_principal
 
-    report = {"stored": 0, "checked": 0, "no_contact": 0, "skipped": {}, "candidates": 0}
+    report = {"stored": 0, "checked": 0, "no_contact": 0, "skipped": {}, "candidates": 0,
+              "sheet_rows": 0}
     if os.getenv(_ENV_FLAG, "1") != "1":
         report["disabled"] = True
         return report
@@ -350,6 +399,10 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
     cutoff = (today - timedelta(days=_RECHECK_DAYS)).isoformat()
     checked = {k: v for k, v in checked.items() if v >= cutoff}
     names, phones, handles = await _known_keys()
+    sheet_keys: set = set()
+    if rows and _sheet_enabled():
+        from app.skills.sheets_sync import outreach_known_companies
+        sheet_keys = await outreach_known_companies() or set()
 
     def _skip(why):
         report["skipped"][why] = report["skipped"].get(why, 0) + 1
@@ -368,6 +421,11 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
         if r["businessname"].strip().lower() in names or (phone and phone in phones):
             _skip("already stored or contacted")
             continue
+        if sheet_keys:
+            from app.skills.sheets_sync import outreach_company_key
+            if outreach_company_key(r["businessname"]) in sheet_keys:
+                _skip("already on an Outreach tab")
+                continue
         r["_phone"], r["_ubi"] = phone, (r.get("ubi") or "").strip()
         pool.append(r)
 
@@ -427,6 +485,11 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
             lead_id = await DatabaseManager.asave_lead(row)
             if lead_id and lead_id > 0:
                 report["stored"] += 1
+                if _sheet_enabled():
+                    from app.skills.sheets_sync import append_outreach_ready
+                    lead["owner"] = row["owner"]
+                    res = await append_outreach_ready(outreach_values(lead))
+                    report["sheet_rows"] = report.get("sheet_rows", 0) + (1 if res.get("ok") else 0)
                 if c.get("instagram"):
                     handles.add(c["instagram"].lower())
             else:
@@ -520,13 +583,15 @@ async def handle_status_command(text: str) -> Optional[str]:
         tail = f" Today: {n} of {DM_DAILY_CAP}." if n is not None else ""
         if n is not None and n > DM_DAILY_CAP:
             tail += " That's over your daily limit. Stop for today."
-        return f"Marked #{lead_id} {r['business']} as Sent.{tail}"
+        note = await _sheet_status(display_name(r["business"]), "Sent")
+        return f"Marked #{lead_id} {r['business']} as Sent.{tail}{note}"
     if not await alog_event(lead_id, "dm_reply", "desk",
                             payload={"handle": handle, "note": "new-shop lead"}):
         return "Couldn't log it. Nothing was changed; try again."
     await DatabaseManager.query("UPDATE leads SET status = 'Replied', "
                                 "updated_at = CURRENT_TIMESTAMP WHERE id = ?", (lead_id,))
-    return (f"Marked #{lead_id} {r['business']} as Replied. Answer them by hand; "
+    note = await _sheet_status(display_name(r["business"]), "Replied")
+    return (f"Marked #{lead_id} {r['business']} as Replied.{note} Answer them by hand; "
             "now's the time to offer the LEAK calculator.")
 
 
@@ -537,12 +602,13 @@ async def mark_contacted_by_handle(handle: str) -> Optional[int]:
     if not h:
         return None
     rows = await DatabaseManager.query(
-        "SELECT id, notes FROM leads WHERE client_id = 0 AND status = ? AND notes LIKE ?",
+        "SELECT id, business, notes FROM leads WHERE client_id = 0 AND status = ? AND notes LIKE ?",
         (STATUS_READY, NOTES_MARKER + "%"), fetchall=True) or []
     for r in rows:
         r = dict(r)
         if notes_field(r.get("notes") or "", "IG").lstrip("@").lower() == h:
             await DatabaseManager.query("UPDATE leads SET status = 'Contacted', "
                                         "updated_at = CURRENT_TIMESTAMP WHERE id = ?", (r["id"],))
+            await _sheet_status(display_name(r.get("business") or ""), "Sent")
             return r["id"]
     return None

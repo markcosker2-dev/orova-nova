@@ -42,3 +42,15 @@ hard-coded semaphore, was fixed and re-run); knowledge + secrets gates OK;
 `run_dry.sh` PASS (new lane runs, blocked from data.wa.gov in the dry run, and
 skips under the kill switch). Not live-verified.
 CodeQL then flagged clear-text logging of the registry phone in `website_resolver` (the evidence string names it); the two log lines no longer include it. CI green on the PR after that.
+
+**Follow-up (Mark, 10 Dec: "does it add the lead into the sheet automatically?"):**
+new picks are appended to the OROVA CRM "Outreach Ready" tab, mapped by the tab's
+own header names (Company, Trade, City, Socials, Best channel, Recommended pitch,
+Draft first message, Status "Not sent", L&I source, Instagram...). The finder
+dedupes against all three Outreach tabs (company name, ignoring case, punctuation
+and LLC/Inc). `/sent`, `/replied` and a matching `/dm @handle` set Status to
+Sent / Replied there. Never writes "Leads" or rewrites these tabs' headers.
+Uses Nova's existing Sheets service account; switch off with
+`OUTREACH_SHEET_SYNC_ENABLED=0`. A Sheets failure never blocks the pick.
+No-contact rows are not written to "Outreach Needs contact" (it would add
+dozens a day). Tests: 30 in the file, full suite 1,973 passed, run_dry PASS.

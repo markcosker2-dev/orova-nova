@@ -105,6 +105,7 @@ def test_notes_round_trip():
 
 @pytest.fixture
 def db(monkeypatch):
+    monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "0")
     conn = sqlite3.connect(":memory:")
     conn.row_factory = sqlite3.Row
     conn.executescript("""
@@ -229,3 +230,93 @@ def test_operator_day_start_is_mark_midnight(monkeypatch):
     monkeypatch.setattr("app.core.nova_chat.operator_zone", lambda: ZoneInfo("Asia/Manila"))
     now = datetime(2026, 12, 9, 23, 30, tzinfo=timezone.utc)   # 07:30 on 10 Dec in Manila
     assert nsf.operator_day_start_utc(now) == "2026-12-09 16:00:00"
+
+
+# ── Outreach sheet sync (fakes only; never the real workbook) ──────────────
+
+from app.skills import sheets_sync  # noqa: E402
+
+READY_HEADERS = ["Priority", "Send day (5/day)", "Company", "Trade", "City",
+                 "Owner first name (L&I record)", "Licensed since", "Website", "Socials",
+                 "Email (business-published)", "Best channel", "What we saw",
+                 "Recommended pitch", "Meta Ad Library (Mark checks)", "Draft first message",
+                 "If they reply", "Status", "L&I source", "Instagram", "LinkedIn (public)",
+                 "Service area"]
+
+
+class FakeWS:
+    def __init__(self, rows):
+        self.rows = [list(r) for r in rows]
+
+    def row_values(self, i):
+        return self.rows[i - 1] if len(self.rows) >= i else []
+
+    def col_values(self, c):
+        return [r[c - 1] if len(r) >= c else "" for r in self.rows]
+
+    def append_row(self, row, value_input_option=None):
+        self.rows.append(list(row))
+        return {"updates": {"updatedRange": f"A{len(self.rows)}"}}
+
+    def update_cell(self, r, c, v):
+        self.rows[r - 1][c - 1] = v
+
+
+@pytest.fixture
+def sheet(monkeypatch):
+    tabs = {
+        "Outreach Ready": FakeWS([READY_HEADERS]),
+        "Outreach Needs contact": FakeWS([["Company", "Trade"], ["Sample2 Roofing", "Roofing"]]),
+        "Outreach Dropped": FakeWS([["Company", "Reason"]]),
+    }
+
+    async def get_ws(tab, workbook_name=None):
+        if tab not in tabs:
+            raise AssertionError(f"wrote to an unexpected tab: {tab}")
+        return tabs[tab]
+
+    monkeypatch.setattr(sheets_sync, "_get_worksheet", get_ws)
+    return tabs
+
+
+def test_company_key_ignores_case_suffix_and_punctuation():
+    k = sheets_sync.outreach_company_key
+    assert k("ACME HEATING & AIR LLC") == k("Acme Heating & Air") == "acmeheatingair"
+
+
+def test_pick_appends_to_outreach_ready_and_dedupes_sheet(db, sheet, monkeypatch):
+    monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
+    rep = _pick(_rows(4))
+    ready = sheet["Outreach Ready"].rows
+    companies = [r[2] for r in ready[1:]]
+    assert companies == ["Sample1 Roofing", "Sample3 Roofing"]   # 0: no contact, 2: on Needs contact
+    assert rep["skipped"].get("already on an Outreach tab") == 1
+    assert rep["sheet_rows"] == 2
+    row = dict(zip(READY_HEADERS, ready[1]))
+    assert row["Status"] == "Not sent" and row["Best channel"] == "IG DM"
+    assert row["Instagram"] == "@sample1roofing" and row["L&I source"].startswith("https://secure.lni")
+    assert row["Meta Ad Library (Mark checks)"] == "Check by hand"
+    assert "http" not in row["Draft first message"]
+    assert row["Send day (5/day)"] == "" and row["LinkedIn (public)"] == ""
+
+
+def test_sent_and_replied_update_sheet_status(db, sheet, monkeypatch):
+    monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
+    _pick(_rows(2))
+    lead_id = db.execute("SELECT id FROM leads LIMIT 1").fetchone()["id"]
+    status_col = READY_HEADERS.index("Status")
+    assert "Sheet updated" in asyncio.run(nsf.handle_status_command(f"/sent {lead_id}"))
+    assert sheet["Outreach Ready"].rows[1][status_col] == "Sent"
+    asyncio.run(nsf.handle_status_command(f"/replied {lead_id}"))
+    assert sheet["Outreach Ready"].rows[1][status_col] == "Replied"
+
+
+def test_sheet_failure_never_blocks_the_pick(db, monkeypatch):
+    monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
+
+    async def broken(*a, **k):
+        raise RuntimeError("Google Sheets workbook unavailable")
+
+    monkeypatch.setattr(sheets_sync, "_get_worksheet", broken)
+    rep = _pick(_rows(3))
+    assert rep["stored"] == 2 and rep["sheet_rows"] == 0
