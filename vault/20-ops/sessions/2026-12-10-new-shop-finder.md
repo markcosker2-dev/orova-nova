@@ -56,3 +56,5 @@ No-contact rows are not written to "Outreach Needs contact" (it would add
 dozens a day). Tests: 20 in the file (4 new for the sheet), full suite 1,973 passed, run_dry PASS. PR #273.
 
 **Deployed and live-verified 10 Dec 14:37 UTC:** Mark said "do whats best and deploy"; Drive backup `nova_backup_20261210T142602Z.db` checked first; PR #267 squash-merged as `1eb84b9`. `/health`: Operational, build `1eb84b9a07a1`, db ok, backup restore verified 14:35:17 UTC, not degraded. Telegram /help shows the new commands. First real run: 07:30 SGT 11 Dec.
+
+**Sheet sync deployed and live-verified 10 Dec 18:35 UTC:** Mark chose "deploy when green"; Drive backup 17:35 UTC and /health (not degraded) checked first; PR #273 squash-merged as `c102137`. `/health`: Operational, build `c102137cbaa8`, db ok, restore verified 18:29:25 UTC. First sheet rows expected from the 07:30 SGT run on 11 Dec.
