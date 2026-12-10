@@ -212,7 +212,19 @@ async def operator_brief() -> str:
             lines.append("2. No follow-ups due.")
     lines.append("3. 7:47 PM: engagement check. Reply to "
                  "commenters and log replies with /reply @handle.")
-    lines.append("4. Need a prospect? Send /focus for the next researched lead.")
+    try:
+        from app.skills.new_shop_finder import DAILY_CAP as _SHOP_CAP, picked_today
+        picks = await picked_today()
+        ready = sum(1 for p in picks if p.get("status") == "DM Ready")
+        if picks:
+            lines.append(f"4. New-shop leads: {len(picks)} found today, {ready} not sent yet "
+                         f"(cap {_SHOP_CAP}). Send /leads, then /contact <id> for drafts. "
+                         "Check each in the Meta Ad Library by hand first.")
+        else:
+            lines.append("4. No new-shop leads found today. Send /focus for the next researched lead.")
+    except Exception as e:
+        logger.warning(f"[BRIEF] new-shop picks unreadable: {e}")
+        lines.append("4. Need a prospect? Send /focus for the next researched lead.")
     m = await DatabaseManager.aget_metrics(0)
     if m.get("metrics_available") is not False:
         lines += ["", f"CRM: {m.get('leads_found', 0)} stored leads, "

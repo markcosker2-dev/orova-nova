@@ -384,6 +384,13 @@ async def handle_dm_command(text: str) -> str | None:
             reply.append(f"That's {n_today} today, over your {DM_DAILY_CAP}-a-day limit. Stop for today.")
         else:
             reply.append(f"Today: {n_today} of {DM_DAILY_CAP}.")
+        try:
+            from app.skills.new_shop_finder import mark_contacted_by_handle
+            lead_id = await mark_contacted_by_handle(handle)
+            if lead_id:
+                reply.append(f"New-shop lead #{lead_id} marked Sent.")
+        except Exception as e:
+            logger.warning(f"[EVENTS] new-shop status update failed: {e}")
         if prior.get("declined"):
             reply.append(f"Warning: @{handle} already said no. Don't message them again.")
         elif prior.get("sent", 0) >= 2:
