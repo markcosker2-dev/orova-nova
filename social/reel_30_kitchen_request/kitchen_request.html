@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>OROVA: the 9:14 PM kitchen request</title>
+<style>
+  html,body{margin:0;background:#000}
+  canvas{display:block;width:540px;height:960px}
+  body.render canvas{width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Kitchen remodel: the request that waited overnight. Plain HTML + Canvas 2D, no libraries.
+   Contract: window.ready (Promise), window.renderAt(seconds), window.TOTAL,
+   window.__events (physics impacts for the sound mix), window.__violations. */
+
+const W = 1080, H = 1920, FPS = 30, DT = 1 / 240;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const qs = new URLSearchParams(location.search);
+if (qs.has('render')) document.body.classList.add('render');
+const SEED = parseInt(qs.get('seed') || '7', 10);
+
+/* ---------- strict layout rules ---------- */
+// Instagram covers ~230px at the top and ~380px at the bottom, plus the right rail.
+const SAFE = { x: 96, y: 230, w: 888, h: 1310 };          // nothing typographic outside this
+const TEXT = { x: 96, y: 230, w: 888, h: 430 };           // ends 660: 64px clear of the HUD line           // all overlay type lives here
+const HUD_Y = 724;                                         // one mono line between type and picture
+const VIEW = { x: 0, y: 750, w: 1080, h: 1170 };           // all graphics live here (clipped); key content stays above 1540
+const VC = { x: 540, y: 1145 };
+
+/* ---------- palette: logo colours only (black / off-white / greys) ---------- */
+const PALETTES = [
+  { name: 'ink',      bg: '#0a0a0b', ink: '#f1efea', mid: '#2c2c31', soft: '#9b9994', acc: '#c9a86a', sil: '#a7a9ad' },
+  { name: 'paper',    bg: '#efede8', ink: '#0a0a0b', mid: '#d3d0c9', soft: '#5f5c57', acc: '#8a6a2f', sil: '#8d8f93' },
+  { name: 'graphite', bg: '#1d1d21', ink: '#f1efea', mid: '#3b3b42', soft: '#a3a19c', acc: '#c9a86a', sil: '#a7a9ad' },
+  { name: 'concrete', bg: '#cfccc6', ink: '#0a0a0b', mid: '#b2aea7', soft: '#45433f', acc: '#7a5c24', sil: '#7d7f83' },
+  { name: 'white',    bg: '#ffffff', ink: '#0a0a0b', mid: '#e3e1dc', soft: '#5f5c57', acc: '#8a6a2f', sil: '#8d8f93' },
+];
+function lum(hex) {
+  const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255)
+    .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrast(a, b) { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+window.__violations = [];
+function violation(msg) { if (window.__violations.length < 50 && !window.__violations.includes(msg)) window.__violations.push(msg); }
+
+// Only palettes that pass the contrast rules are allowed in the draw.
+const OK_PALETTES = PALETTES.filter(p => {
+  const ok = contrast(p.ink, p.bg) >= 7 && contrast(p.soft, p.bg) >= 4.5;
+  if (!ok) violation('palette rejected for contrast: ' + p.name);
+  return ok;
+});
+
+/* ---------- scenes ---------- */
+// group = scenes that share one world and one palette (continuous camera, no cut)
+const SCENES = [
+  { id: 1, group: 0, t0: 0.0,  t1: 4.6,  shot: 'STATIC',
+    head: [{ w: 'Kitchen request: *9:14 PM.', at: -0.6, step: 0.06 }, { w: 'You saw it at 7 AM.', at: 2.55, step: 0.1 }] },
+  { id: 2, group: 1, t0: 4.6,  t1: 8.3,  shot: 'TRACK →',
+    head: [{ w: 'Sent to *3 remodelers.', at: 4.6, step: 0.11 }, { w: 'You replied last.', at: 6.5, step: 0.1 }] },
+  { id: 3, group: 2, t0: 8.3,  t1: 13.0, shot: 'PUSH-IN',
+    head: [{ w: 'Minor kitchen: $20,000. *1 in 5 books.', at: 8.3, step: 0.12 }],
+    read: { text: '= $4,000', at: 11.5, count: [0, 4000], dur: 0.6, suffix: ' each' },
+    foot: { text: 'Minor kitchen remodel median: $20,000 (Houzz 2026). 1 in 5 is an assumption.', at: 9.4 } },
+  { id: 4, group: 3, t0: 13.0, t1: 17.9, shot: 'STATIC',
+    head: [{ w: '1 slow reply a week. *50 weeks.', at: 13.0, step: 0.11 }],
+    read: { text: '$200,000', at: 13.3, countBlocks: true, per: 4000, n: 50 },
+    foot: { text: 'Revenue in play, not profit. A slow reply lowers the odds. It does not zero them.', at: 14.2 } },
+  { id: 5, group: 4, t0: 17.9, t1: 21.2, shot: 'PUSH-IN',
+    head: [{ w: 'The *first useful reply gets the visit.', at: 17.9, step: 0.1 }] },
+  { id: 6, group: 5, t0: 21.2, t1: 24.6, shot: 'STATIC',
+    head: [{ w: 'Comment *CHECKLIST for the 2-line reply.', at: 21.2, step: 0.1 }],
+    foot: { text: 'Example maths. Revenue in play, not profit.', at: 22.1 } },
+];
+const END_STICKER_AT = 21.22, END_LOGO_AT = 22.4;
+const TOTAL = SCENES[SCENES.length - 1].t1;
+
+function sceneAt(t) { for (const s of SCENES) if (t < s.t1) return s; return SCENES[SCENES.length - 1]; }
+// ---- time warp: real scene lengths come from the voiceover (?dur=a,b,c...), design times stay as written
+const REAL_DUR = (qs.get('dur') || '').split(',').filter(Boolean).map(Number);
+const SEG = []; { let r = 0; SCENES.forEach((s, i) => { const d = REAL_DUR[i] || (s.t1 - s.t0); SEG.push({ d0: s.t0, d1: s.t1, r0: r, r1: r + d }); r += d; }); }
+const REAL_TOTAL = SEG[SEG.length - 1].r1;
+function toDesign(tr) { for (const g of SEG) if (tr < g.r1) return g.d0 + (Math.max(tr, g.r0) - g.r0) * (g.d1 - g.d0) / (g.r1 - g.r0); return TOTAL - 1e-6; }
+window.__seg = SEG;
+
+
+
+// Seeded palette per group: adjacent groups must differ clearly in brightness so every cut reads.
+function pickPalettes(seed) {
+  const r = mulberry32(seed), out = [];
+  for (let g = 0; g < 6; g++) {
+    for (let tries = 0; tries < 200; tries++) {
+      const p = OK_PALETTES[Math.floor(r() * OK_PALETTES.length)];
+      const prev = out[g - 1];
+      if (prev && (p === prev || Math.abs(lum(p.bg) - lum(prev.bg)) < 0.3)) continue;
+      out.push(p); break;
+    }
+    if (!out[g]) out.push(OK_PALETTES[g % OK_PALETTES.length]);
+  }
+  return out;
+}
+const PAL = pickPalettes(SEED);
+window.__palettes = PAL.map(p => p.name);
+
+/* ---------- easing + springs (closed form, so stills match the video) ---------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeInOutSine = p => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+const easeInOutCubic = p => { p = clamp(p, 0, 1); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+// damped spring from x0 to 1. zeta < 1 gives a small, honest overshoot.
+function spring(t, x0, omega = 20, zeta = 0.62) {
+  if (t <= 0) return x0;
+  const wd = omega * Math.sqrt(1 - zeta * zeta);
+  return 1 + (x0 - 1) * Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
+}
+
+/* ---------- camera ---------- */
+const HOUR_PX = 190;                                   // timeline: 9 PM at x = -300
+const tX = (h, m) => -300 + ((h < 12 ? h + 24 : h) - 21 + m / 60) * HOUR_PX;
+const REPLIES = [
+  { name: 'Remodeler A', time: '9:20 PM', x: tX(21, 20), y: -250, at: 4.75 },
+  { name: 'Remodeler B', time: '9:41 PM', x: tX(21, 41), y: -60, at: 5.05 },
+  { name: 'You', time: '7:02 AM', x: tX(7, 2), y: -160, at: 7.15, you: true },
+];
+function camAt(t) {
+  const s = sceneAt(t);
+  if (s.id === 2) { const p = easeInOutSine((t - s.t0 - 0.9) / (s.t1 - s.t0 - 1.2)); return { x: lerp(-90, tX(7, 2) - 120, p), y: 0, z: 1.0 }; }
+  if (s.id === 3) { const p = easeInOutSine((t - s.t0) / (s.t1 - s.t0)); return { x: 0, y: lerp(-110, -60, p), z: lerp(1.0, 1.14, p) }; }
+  if (s.id === 4) return { x: 0, y: -10, z: 1.0 };
+  if (s.id === 5) { const p = easeInOutCubic((t - s.t0) / (s.t1 - s.t0)); return { x: 0, y: lerp(30, -10, p), z: lerp(0.98, 1.22, p) }; }
+  return { x: 0, y: 0, z: 1 };
+}
+/* clock: minutes since midnight, 9:14 PM spinning to 7:00 AM on a damped spring */
+const CLK0 = 21 * 60 + 14, CLK1 = 24 * 60 + 7 * 60;
+function clockMin(t) { return CLK0 + (CLK1 - CLK0) * clamp(spring(t - 2.45, 0, 5.2, 0.86), 0, 1); }
+
+/* ---------- physics world ---------- */
+const G = 2900;
+let S = null;
+window.__events = [];
+function ev(t, type, amp) { window.__events.push({ t: +t.toFixed(4), type, amp: +clamp(amp, 0, 1).toFixed(3) }); }
+const COUNTER_Y = 40, FLOOR3 = 250, TAG_ANCHOR = -600, TAG_ROPE = 200;
+const PILE_FLOOR = 330, CARD_W = 330, CARD_P = 20, PILE_X = [-215, 215];
+const SLOT = { w: 440, h: 124 };
+
+function resetSim() {
+  const r = mulberry32(SEED * 31 + 5);
+  window.__events = [];
+  S = {
+    t: 0, hour: Math.floor(CLK0 / 60), formY: -200, formVy: 0, formDone: false, formB: 0,
+    replies: REPLIES.map(o => ({ ...o, py: o.y - 330, vy: 0, live: false, done: false, b: 0 })),
+    tag: { x: (r() - 0.5) * 80, y: TAG_ANCHOR - 120, vx: (r() - 0.5) * 320, vy: 900, live: false },
+    tok: [-240, -120, 0, 120, 240].map((x, k) => ({ x, y: -760 - k * 40, vy: 0, drop: 9.85 + k * 0.13, live: false, done: false })),
+    cards: [], landed: 0,
+    race: [
+      { name: 'Remodeler A', sub: 'Replied 9:20 PM', drop: 18.2, x: 0, y: -620, vx: 0, vy: 0, rot: 0, vr: 0, st: 'wait', lock: true },
+      { name: 'Remodeler B', sub: 'Replied 9:41 PM', drop: 18.85, x: 30, y: -620, vx: 0, vy: 0, rot: 0, vr: 0, st: 'wait', dir: 1 },
+      { name: 'You', sub: 'Replied 7:02 AM', drop: 19.55, x: -30, y: -620, vx: 0, vy: 0, rot: 0, vr: 0, st: 'wait', dir: -1, you: true },
+    ],
+    stk: { y: -560, vy: 700, live: false, landed: false, squashT: -1 },
+  };
+  for (let i = 0; i < 50; i++) {
+    const pile = i < 25 ? 0 : 1, k = i % 25;
+    S.cards.push({ pile, k, x: PILE_X[pile] + (r() - 0.5) * 26, y: -760, vy: 0, rot: (r() - 0.5) * 0.5, rest: (r() - 0.5) * 0.05,
+      drop: 13.35 + 3.1 * Math.pow(i / 50, 0.7), live: false, done: false, b: 0 });
+  }
+}
+function settle(o, rest, t, type, e = 0.28, g = G, key = 'y') {
+  o.vy += g * DT; o[key] += o.vy * DT;
+  if (o[key] > rest) {
+    if (!o.b) ev(t, type, clamp(o.vy / 3000, 0.2, 1));
+    o.b = (o.b || 0) + 1; o[key] = rest; o.vy = -o.vy * e;
+    if (o.b > 2 || Math.abs(o.vy) < 60) { o.done = true; o.vy = 0; }
+    return true;
+  }
+  return false;
+}
+function stepSim(dt) {
+  const t = S.t + dt;
+  // scene 1: form card drops in, the clock ticks every hour it passes
+  if (t < 4.6) {
+    if (!S.formDone) { const o = { y: S.formY, vy: S.formVy, b: S.formB }; settle(o, -170, t, 'thud', 0.3); S.formY = o.y; S.formVy = o.vy; S.formB = o.b; S.formDone = !!o.done; }
+    const h = Math.floor(clockMin(t) / 60); if (h !== S.hour) { S.hour = h; ev(t, 'tick', 0.9); }
+  }
+  // scene 2: each reply card drops onto its pin
+  if (t >= 4.6 && t < 8.3) for (const o of S.replies) {
+    if (!o.live && t >= o.at) o.live = true;
+    if (o.live && !o.done) { const q = { y: o.py, vy: o.vy, b: o.b }; settle(q, o.y, t, o.you ? 'slam' : 'thud', 0.3); o.py = q.y; o.vy = q.vy; o.b = q.b; o.done = !!q.done; }
+  }
+  // scene 3: price tag on a rope, five enquiries land on the counter
+  if (t >= 8.3 && t < 13.0) {
+    const g = S.tag;
+    if (!g.live && t >= 8.35) g.live = true;
+    if (g.live) {
+      g.vy += G * dt; g.x += g.vx * dt; g.y += g.vy * dt;
+      const dx = g.x, dy = g.y - TAG_ANCHOR, d = Math.hypot(dx, dy);
+      if (d > TAG_ROPE && dy > 0) {
+        const nx = dx / d, ny = dy / d; g.x = nx * TAG_ROPE; g.y = TAG_ANCHOR + ny * TAG_ROPE;
+        const vr = g.vx * nx + g.vy * ny; if (vr > 0) { if (vr > 500) ev(t, 'snap', vr / 2200); g.vx -= 1.12 * vr * nx; g.vy -= 1.12 * vr * ny; }
+      }
+      g.vx *= (1 - 0.55 * dt); g.vy *= (1 - 0.55 * dt);
+    }
+    for (const o of S.tok) { if (!o.live && t >= o.drop) o.live = true; if (o.live && !o.done) settle(o, COUNTER_Y - 46, t, 'thud', 0.32); }
+  }
+  // scene 4: 50 enquiry cards, one a week, fall into two piles with a little tilt
+  if (t >= 13.0 && t < 17.9) for (const o of S.cards) {
+    if (o.done) continue; if (!o.live && t >= o.drop) o.live = true; if (!o.live) continue;
+    const was = o.b;
+    settle(o, PILE_FLOOR - 9 - o.k * CARD_P, t, 'tick', 0.18, G * 1.3);
+    if (o.b) o.rot += (o.rest - o.rot) * clamp(30 * dt, 0, 1);
+    if (!was && o.b) S.landed++;
+  }
+  // scene 5: three replies race for one site-visit slot
+  if (t >= 17.9 && t < 21.2) for (const o of S.race) {
+    if (o.st === 'wait' && t >= o.drop) o.st = 'fall';
+    if (o.st === 'fall') {
+      const restY = o.lock ? 0 : -SLOT.h;
+      o.vy += G * dt; o.y += o.vy * dt;
+      if (o.y > restY) {
+        o.y = restY; ev(t, o.lock ? 'slam' : 'thud', clamp(o.vy / 3000, 0.3, 1));
+        if (o.lock) { o.vy = 0; o.st = 'rest'; o.lockT = t; }
+        else { o.vy = -o.vy * 0.18; o.vx = o.dir * 620; o.vr = o.dir * 0.4; o.st = 'slide'; }
+      }
+    } else if (o.st === 'slide') {
+      o.x += o.vx * dt; o.vx *= (1 - 0.6 * dt); o.vy += G * dt; o.y = Math.min(o.y + o.vy * dt, -SLOT.h); if (o.y >= -SLOT.h) o.vy = 0;
+      if (Math.abs(o.x) > SLOT.w * 0.62) { o.st = 'drop'; o.vr = o.dir * 2.2; ev(t, 'tick', 0.6); }
+    } else if (o.st === 'drop') { o.x += o.vx * dt; o.vy += G * dt; o.y += o.vy * dt; o.rot += o.vr * dt; }
+  }
+  // scene 6: sticker
+  if (t >= 21.2) {
+    const k = S.stk; if (!k.live && t >= END_STICKER_AT) k.live = true;
+    if (k.live && !k.landed) { k.vy += G * dt; k.y += k.vy * dt; if (k.y > 120) { k.y = 120; k.landed = true; k.squashT = t; ev(t, 'slam', 1); } }
+  }
+  S.t = t;
+}
+function advanceTo(t) { if (!S || t < S.t - 1e-9) resetSim(); while (S.t + DT <= t + 1e-9) stepSim(DT); }
+
+/* ---------- drawing helpers ---------- */
+const FONT = '"Inter Display", Inter, system-ui, sans-serif';
+const MONO = '"DejaVu Sans Mono", monospace';
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function toScreen(cam, wx, wy) { return [VC.x + (wx - cam.x) * cam.z, VC.y + (wy - cam.y) * cam.z]; }
+function withCam(cam, fn) {
+  ctx.save(); ctx.translate(VC.x, VC.y); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y); fn(); ctx.restore();
+}
+
+let LOGO = null, LOGO_TINT = {};
+function tintedLogo(color) {
+  if (LOGO_TINT[color]) return LOGO_TINT[color];
+  const c = document.createElement('canvas'); c.width = LOGO.width; c.height = LOGO.height;
+  const x = c.getContext('2d'); x.drawImage(LOGO, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return (LOGO_TINT[color] = c);
+}
+
+/* ---------- type: fit inside TEXT, never outside SAFE ---------- */
+function parseWords(str) { return str.split(' ').filter(Boolean).map(w => ({ text: w.replace(/^\*/, ''), hi: w.startsWith('*') })); }
+function layoutType(s, P) {
+  // items top-down: headline words, readout, then footnote anchored to the bottom of TEXT
+  const words = [];
+  for (const h of (s.head || [])) parseWords(h.w).forEach((w, i) => words.push({ ...w, at: h.at + i * (h.step || 0) }));
+  const HEAD_MAX = 112, READ_MAX = 150, FOOT = 30, GAP = 26;
+  for (let sc = 1; sc > 0.3; sc -= 0.03) {
+    const hs = Math.round(HEAD_MAX * sc), rs = Math.round(READ_MAX * sc);
+    ctx.font = `900 ${hs}px ${FONT}`;
+    const pad = hs * 0.14, space = ctx.measureText(' ').width, lh = hs * 1.04;
+    const lines = [[]]; let lw = 0, fits = true;
+    for (const w of words) {
+      const ww = ctx.measureText(w.text).width + (w.hi ? pad * 2 : 0);
+      if (ww > TEXT.w) { fits = false; break; }
+      const add = (lines[lines.length - 1].length ? space : 0) + ww;
+      if (lw + add > TEXT.w && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
+      const L = lines[lines.length - 1];
+      L.push({ ...w, x: lw + (L.length ? space : 0), w: ww }); lw += (L.length > 1 ? space : 0) + ww;
+    }
+    if (!fits) continue;
+    let h = lines.length * lh;
+    let readW = 0;
+    if (s.read) { ctx.font = `900 ${rs}px ${FONT}`; readW = ctx.measureText(s.read.text.replace('*', '') + (s.read.suffix || '')).width + rs * 0.3; h += GAP + rs * 1.05; if (readW > TEXT.w) continue; }
+    const footH = s.foot ? FOOT * 1.3 * 2 + GAP : 0;
+    if (s.foot) { ctx.font = `500 ${FOOT}px ${FONT}`; if (ctx.measureText(s.foot.text).width > TEXT.w * 2) continue; }
+    if (h + footH > TEXT.h) continue;
+    return { hs, rs, lh, pad, lines, readY: TEXT.y + lines.length * lh + GAP, readW };
+  }
+  violation('type did not fit in scene ' + s.id);
+  return null;
+}
+function checkBox(x, y, w, h, what) {
+  if (x < SAFE.x - 0.5 || y < SAFE.y - 0.5 || x + w > SAFE.x + SAFE.w + 0.5 || y + h > SAFE.y + SAFE.h + 0.5) violation('outside safe area: ' + what);
+  if (x < TEXT.x - 0.5 || y < TEXT.y - 0.5 || x + w > TEXT.x + TEXT.w + 0.5 || y + h > TEXT.y + TEXT.h + 0.5) violation('outside text zone: ' + what);
+}
+function drawType(s, P, t) {
+  const L = layoutType(s, P); if (!L) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(TEXT.x - 20, TEXT.y - 10, TEXT.w + 40, TEXT.h + 20); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  L.lines.forEach((line, li) => {
+    const base = TEXT.y + li * L.lh + L.hs * 0.86;
+    for (const w of line) {
+      checkBox(TEXT.x + w.x, TEXT.y + li * L.lh, w.w, L.lh, 'word ' + w.text);
+      const lt = t - w.at; if (lt < 0) continue;
+      const k = spring(lt, 0, 24, 0.6), sc = 1 + 0.16 * (1 - k), a = clamp(lt / 0.08, 0, 1);
+      const cx = TEXT.x + w.x + w.w / 2, cy = base - L.hs * 0.36;
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy + 26 * (1 - k)); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+      ctx.font = `900 ${L.hs}px ${FONT}`;
+      if (w.hi) {
+        ctx.fillStyle = P.ink; rrect(TEXT.x + w.x, base - L.hs * 0.84, w.w, L.hs * 1.0, 6); ctx.fill();
+        ctx.fillStyle = P.bg; ctx.fillText(w.text, TEXT.x + w.x + L.pad, base);
+      } else { ctx.fillStyle = P.ink; ctx.fillText(w.text, TEXT.x + w.x, base); }
+      ctx.restore();
+    }
+  });
+  if (s.read && t >= s.read.at) {
+    const lt = t - s.read.at, k = spring(lt, 0, 22, 0.58);
+    let txt = s.read.text.replace('*', '');
+    if (s.read.count) { const p = easeInOutCubic(lt / s.read.dur); txt = '= $' + Math.round(lerp(s.read.count[0], s.read.count[1], p) / 10 * 10).toLocaleString('en-US'); }
+    if (s.read.countBlocks) txt = '$' + (S.landed * s.read.per).toLocaleString('en-US');
+    const hi = s.read.text.startsWith('*') || (s.read.countBlocks && S.landed === s.read.n);
+    ctx.font = `900 ${L.rs}px ${FONT}`;
+    const y = L.readY, x = TEXT.x;
+    checkBox(x, y, L.readW, L.rs * 1.05, 'readout');
+    ctx.save(); ctx.globalAlpha = clamp(lt / 0.08, 0, 1); ctx.translate(0, 30 * (1 - k));
+    if (hi) { ctx.fillStyle = P.ink; rrect(x, y, ctx.measureText(txt).width + L.rs * 0.3, L.rs * 1.05, 8); ctx.fill(); ctx.fillStyle = P.bg; ctx.fillText(txt, x + L.rs * 0.15, y + L.rs * 0.86); }
+    else {
+      ctx.fillStyle = P.ink; ctx.fillText(txt, x, y + L.rs * 0.86);
+      if (s.read.suffix) { const tw = ctx.measureText(txt).width; ctx.font = `700 ${Math.round(L.rs * 0.4)}px ${FONT}`; ctx.fillStyle = P.soft; ctx.fillText(s.read.suffix, x + tw + 16, y + L.rs * 0.86); }
+    }
+    ctx.restore();
+  }
+  if (s.foot && t >= s.foot.at) {
+    ctx.font = `500 30px ${FONT}`; ctx.fillStyle = P.soft; ctx.globalAlpha = clamp((t - s.foot.at) / 0.25, 0, 1);
+    const fl = [''];  // wrap to the text width, at most two lines, bottom-anchored
+    for (const w of s.foot.text.split(' ')) { const tryL = fl[fl.length - 1] ? fl[fl.length - 1] + ' ' + w : w; if (ctx.measureText(tryL).width > TEXT.w && fl[fl.length - 1]) fl.push(w); else fl[fl.length - 1] = tryL; }
+    if (fl.length > 2) violation('footnote longer than 2 lines in scene ' + s.id);
+    fl.forEach((ln, i) => { const y = TEXT.y + TEXT.h - 8 - (fl.length - 1 - i) * 39; ctx.fillText(ln, TEXT.x, y); checkBox(TEXT.x, y - 30, ctx.measureText(ln).width, 38, 'footnote'); });
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* ---------- HUD (shot label, timecode, crop marks) ---------- */
+function drawHud(s, P, t) {
+  ctx.save(); ctx.font = `500 24px ${MONO}`; ctx.fillStyle = P.soft; ctx.textBaseline = 'middle';
+  const label = `SHOT ${String(s.id).padStart(2, '0')}/06  ${s.shot}`;
+  ctx.fillText(label, SAFE.x, HUD_Y);
+  const rt = window.__rt ?? t, f = Math.floor(rt * FPS), tc = `00:00:${String(Math.floor(rt)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`;
+  const tw = ctx.measureText(tc).width; ctx.fillText(tc, SAFE.x + SAFE.w - tw, HUD_Y);
+  ctx.strokeStyle = P.soft; ctx.lineWidth = 3; const m = 34, L = 40;
+  const x0 = SAFE.x - 40, x1 = SAFE.x + SAFE.w + 40, y0 = VIEW.y + 24, y1 = SAFE.y + SAFE.h - 24;
+  for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+    ctx.beginPath(); ctx.moveTo(x, y + sy * L); ctx.lineTo(x, y); ctx.lineTo(x + sx * L, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* ---------- scene graphics (world space, clipped to VIEW) ---------- */
+function fmtClock(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return `${(h % 12) || 12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; }
+function card(x, y, w, h, fill, ink, line1, line2, sub) {
+  ctx.fillStyle = fill; rrect(x - w / 2, y - h / 2, w, h, 22); ctx.fill();
+  ctx.fillStyle = ink; ctx.font = `800 40px ${FONT}`; ctx.fillText(line1, x - w / 2 + 30, y - 8);
+  ctx.globalAlpha = 0.75; ctx.font = `500 28px ${FONT}`; ctx.fillText(line2, x - w / 2 + 30, y + 34); ctx.globalAlpha = 1;
+}
+function drawClock(P, t) {
+  withCam(camAt(t), () => {
+    const cx = -220, cy = -40, R = 215, m = clockMin(t);
+    const e = spring(t + 0.4, 0, 11, 0.7);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(e, e);
+    ctx.fillStyle = P.mid; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 10; ctx.stroke();
+    ctx.fillStyle = P.ink;
+    for (let i = 0; i < 12; i++) { ctx.save(); ctx.rotate(i * Math.PI / 6); ctx.fillRect(-4, -R + 20, 8, i % 3 ? 22 : 40); ctx.restore(); }
+    const ha = ((m / 60) % 12) / 12 * Math.PI * 2, ma = (m % 60) / 60 * Math.PI * 2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(ha) * R * 0.5, -Math.cos(ha) * R * 0.5); ctx.stroke();
+    ctx.strokeStyle = P.acc; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(ma) * R * 0.78, -Math.cos(ma) * R * 0.78); ctx.stroke();
+    ctx.fillStyle = P.ink; ctx.beginPath(); ctx.arc(0, 0, 16, 0, 7); ctx.fill();
+    ctx.restore();
+    // digital readout under the clock
+    ctx.fillStyle = P.ink; ctx.font = `900 64px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(fmtClock(m), cx, cy + R + 96); ctx.textAlign = 'left';
+    // the web form that came in: drops in, gets a "seen 7:00 AM" stamp once the clock lands
+    const fy = S.formY;
+    ctx.save(); ctx.translate(255, fy);
+    ctx.fillStyle = P.ink; rrect(-190, -120, 380, 240, 26); ctx.fill();
+    ctx.fillStyle = P.acc; ctx.beginPath(); ctx.arc(-140, -66, 16, 0, 7); ctx.fill();
+    ctx.fillStyle = P.bg; ctx.font = `800 40px ${FONT}`; ctx.fillText('Quote request', -112, -52);
+    ctx.font = `500 30px ${FONT}`; ctx.globalAlpha = 0.8; ctx.fillText('Kitchen remodel', -160, 6); ctx.fillText('Web form · 9:14 PM', -160, 50); ctx.globalAlpha = 1;
+    ctx.restore();
+    if (t >= 3.55) {
+      const k = spring(t - 3.55, 0, 18, 0.5);
+      ctx.save(); ctx.translate(255, fy + 190); ctx.rotate(-0.08); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); ctx.globalAlpha = clamp((t - 3.55) / 0.08, 0, 1);
+      ctx.strokeStyle = P.acc; ctx.lineWidth = 6; rrect(-160, -40, 320, 80, 14); ctx.stroke();
+      ctx.fillStyle = P.acc; ctx.font = `900 40px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('SEEN 7:00 AM', 0, 14); ctx.textAlign = 'left';
+      ctx.restore();
+    }
+  });
+}
+function drawTimeline(P, t) {
+  const cam = camAt(t);
+  withCam(cam, () => {
+    const AX = 60, x0 = tX(21, 0) - 300, x1 = tX(7, 30) + 400;
+    ctx.fillStyle = P.mid; ctx.fillRect(x0, AX + 4, x1 - x0, 900);
+    ctx.fillStyle = P.ink; ctx.fillRect(x0, AX - 3, x1 - x0, 6);
+    ctx.font = `700 28px ${FONT}`; ctx.fillStyle = P.soft;
+    for (let h = 21; h <= 31; h++) { const x = tX(h % 24, 0); ctx.fillRect(x - 2, AX, 4, 18); ctx.textAlign = 'center'; ctx.fillText(fmtClock(h * 60).replace(':00', ''), x, AX + 58); }
+    ctx.textAlign = 'left';
+    // the gap the request sat unanswered, drawn as the camera travels
+    const gx0 = tX(21, 14), gx1 = Math.min(tX(7, 2), cam.x + 420);
+    if (gx1 > gx0) { ctx.fillStyle = P.acc; ctx.fillRect(gx0, AX - 7, gx1 - gx0, 14); }
+    if (cam.x > tX(1, 0)) { ctx.globalAlpha = clamp((cam.x - tX(1, 0)) / 200, 0, 1); ctx.fillStyle = P.acc; ctx.font = `900 46px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('9 h 48 min unanswered', clamp(cam.x - 120, tX(1, 0), tX(5, 0)), AX - 30); ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+    ctx.fillStyle = P.acc; ctx.beginPath(); ctx.arc(gx0, AX, 18, 0, 7); ctx.fill();
+    ctx.fillStyle = P.ink; ctx.font = `800 30px ${FONT}`; ctx.fillText('Request 9:14 PM', gx0 - 90, AX + 110);
+    for (const o of S.replies) {
+      if (!o.live) continue;
+      if (o.done) { ctx.fillStyle = P.ink; ctx.fillRect(o.x - 2, o.y + 65, 4, Math.max(0, AX - o.y - 65)); }
+      if (o.you) card(o.x, o.py, 300, 130, P.ink, P.bg, o.name, 'Replied ' + o.time);
+      else card(o.x, o.py, 300, 130, P.bg, P.ink, o.name, 'Replied ' + o.time);
+      if (!o.you) { ctx.strokeStyle = P.ink; ctx.lineWidth = 4; rrect(o.x - 150, o.py - 65, 300, 130, 22); ctx.stroke(); }
+      else { const k = spring(t - o.at - 0.35, 0, 18, 0.5); if (t > o.at + 0.35) { ctx.save(); ctx.translate(o.x + 140, o.py - 66); ctx.scale(k, k); ctx.fillStyle = P.acc; rrect(-62, -26, 124, 52, 26); ctx.fill(); ctx.fillStyle = P.bg; ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('3RD', 0, 11); ctx.textAlign = 'left'; ctx.restore(); } }
+    }
+  });
+}
+function personGlyph(x, y, r, col) {
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y - r * 0.22, r * 0.26, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y + r * 0.42, r * 0.46, r * 0.32, 0, Math.PI, 0); ctx.fill();
+}
+function drawKitchen(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, FLOOR3, 2000, 900); ctx.fillStyle = P.ink; ctx.fillRect(-1000, FLOOR3, 2000, 6);
+    // base cabinets + countertop
+    ctx.fillStyle = P.ink; ctx.fillRect(-370, COUNTER_Y, 740, 24);
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 6;
+    for (let i = 0; i < 4; i++) { const x = -330 + i * 165; rrect(x + 6, COUNTER_Y + 36, 153, FLOOR3 - COUNTER_Y - 56, 10); ctx.stroke(); ctx.fillStyle = P.ink; ctx.fillRect(x + (i % 2 ? 20 : 133), COUNTER_Y + 70, 8, 60); }
+    const g = S.tag;
+    if (g.live) {
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, TAG_ANCHOR - 400); ctx.lineTo(0, TAG_ANCHOR); ctx.lineTo(g.x, g.y); ctx.stroke();
+      const th = Math.atan2(-g.x, g.y - TAG_ANCHOR); ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(th);
+      ctx.font = `900 64px ${FONT}`; const tw = ctx.measureText('$20,000').width + 64;
+      ctx.fillStyle = P.bg; ctx.strokeStyle = P.ink; ctx.lineWidth = 5; rrect(-tw / 2, 0, tw, 108, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = P.ink; ctx.beginPath(); ctx.arc(0, 18, 8, 0, 7); ctx.fill(); ctx.textAlign = 'center'; ctx.fillText('$20,000', 0, 88); ctx.textAlign = 'left'; ctx.restore();
+    }
+    S.tok.forEach((o, k) => {
+      if (!o.live) return; const PICK = 11.0, pick = k === 2 && t >= PICK, dim = k !== 2 && t >= PICK;
+      const sc = pick ? 1 + 0.18 * spring(t - PICK, 0, 18, 0.5) : 1;
+      ctx.save(); ctx.globalAlpha = dim ? 0.35 : 1; ctx.translate(o.x, o.y); ctx.scale(sc, sc);
+      ctx.fillStyle = pick ? P.acc : P.mid; ctx.beginPath(); ctx.arc(0, 0, 46, 0, 7); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 46, 0, 7); ctx.clip(); personGlyph(0, 0, 46, pick ? P.bg : P.ink); ctx.restore(); ctx.restore();
+    });
+  });
+}
+function drawPiles(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, PILE_FLOOR, 2000, 900); ctx.fillStyle = P.ink; ctx.fillRect(-1000, PILE_FLOOR, 2000, 6);
+    ctx.fillStyle = P.soft; ctx.font = `700 28px ${FONT}`; ctx.textAlign = 'center';
+    ctx.fillText('WEEKS 1–25', PILE_X[0], PILE_FLOOR + 50); ctx.fillText('WEEKS 26–50', PILE_X[1], PILE_FLOOR + 50); ctx.textAlign = 'left';
+    for (const o of S.cards) {
+      if (!o.live) continue;
+      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.rot);
+      ctx.fillStyle = P.ink; rrect(-CARD_W / 2, -8, CARD_W, 16, 4); ctx.fill();
+      ctx.fillStyle = P.acc; ctx.fillRect(-CARD_W / 2 + 14, -3, 40, 6);
+      ctx.restore();
+    }
+  });
+}
+function drawSlot(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; rrect(-360, -330, 720, 560, 30); ctx.fill();
+    ctx.fillStyle = P.ink; ctx.font = `900 44px ${FONT}`; ctx.fillText('SATURDAY', -320, -262);
+    ctx.fillStyle = P.soft; ctx.font = `600 28px ${FONT}`; ctx.fillText('Site visits', -320, -222);
+    ctx.fillText('9 AM', -330, -SLOT.h - 70); ctx.fillText('10 AM', -330, -70); ctx.fillText('11 AM', -330, SLOT.h - 70);
+    ctx.strokeStyle = P.soft; ctx.lineWidth = 4; ctx.setLineDash([16, 12]); rrect(-SLOT.w / 2, -SLOT.h / 2, SLOT.w, SLOT.h, 22); ctx.stroke(); ctx.setLineDash([]);
+    for (const o of S.race) {
+      if (o.st === 'wait') continue;
+      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.rot);
+      if (o.lock) card(0, 0, SLOT.w, SLOT.h, P.ink, P.bg, o.name, o.sub);
+      else if (o.you) card(0, 0, SLOT.w, SLOT.h, P.acc, P.bg, o.name, o.sub);
+      else { card(0, 0, SLOT.w, SLOT.h, P.bg, P.ink, o.name, o.sub); ctx.strokeStyle = P.ink; ctx.lineWidth = 4; rrect(-SLOT.w / 2, -SLOT.h / 2, SLOT.w, SLOT.h, 22); ctx.stroke(); }
+      if (o.lock && o.lockT && t > o.lockT + 0.15) {
+        const k = spring(t - o.lockT - 0.15, 0, 18, 0.5);
+        ctx.translate(SLOT.w / 2 - 70, 0); ctx.scale(k, k); ctx.fillStyle = P.acc; ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fill();
+        ctx.strokeStyle = P.bg; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-17, 2); ctx.lineTo(-4, 15); ctx.lineTo(19, -12); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  });
+}
+function drawEnd(P, t) {
+  const cam = camAt(t), k = S.stk;
+  withCam(cam, () => {
+    if (k.live) {
+      let sx = 1, sy = 1;
+      if (k.landed) { const lt = t - k.squashT; const sq = 0.16 * Math.exp(-7 * lt) * Math.cos(26 * lt); sy = 1 - sq; sx = 1 + sq * 0.7; }
+      const rot = k.landed ? -0.06 * Math.exp(-6 * (t - k.squashT)) * Math.cos(18 * (t - k.squashT)) : -0.06;
+      ctx.save(); ctx.translate(0, k.y); ctx.rotate(rot); ctx.scale(sx, sy);
+      let fs = 170; ctx.font = `900 ${fs}px ${FONT}`; while (ctx.measureText('CHECKLIST').width > 700) { fs -= 4; ctx.font = `900 ${fs}px ${FONT}`; }
+      const tw = ctx.measureText('CHECKLIST').width + 100;
+      ctx.fillStyle = P.ink; rrect(-tw / 2, -fs * 1.3, tw, fs * 1.3, 26); ctx.fill();
+      ctx.fillStyle = P.bg; ctx.textAlign = 'center'; ctx.fillText('CHECKLIST', 0, -fs * 0.3); ctx.textAlign = 'left';
+      ctx.restore();
+    }
+    if (LOGO && t >= END_LOGO_AT) {
+      const a = clamp((t - END_LOGO_AT) / 0.3, 0, 1), img = tintedLogo(P.ink), lw = 300, lh = lw * LOGO.height / LOGO.width;
+      ctx.globalAlpha = a; ctx.drawImage(img, -lw / 2, 230 + 20 * (1 - a), lw, lh); ctx.globalAlpha = 1;
+    }
+  });
+}
+
+
+/* ---------- frame ---------- */
+function renderDesign(t) {
+  t = clamp(t, 0, TOTAL - 1e-6);
+  advanceTo(t);
+  const s = sceneAt(t), P = PAL[s.group];
+  ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.beginPath(); ctx.rect(VIEW.x, VIEW.y, VIEW.w, VIEW.h); ctx.clip();
+  if (s.id === 1) drawClock(P, t);
+  else if (s.id === 2) drawTimeline(P, t);
+  else if (s.id === 3) drawKitchen(P, t);
+  else if (s.id === 4) drawPiles(P, t);
+  else if (s.id === 5) drawSlot(P, t);
+  else drawEnd(P, t);
+  ctx.restore();
+  drawHud(s, P, t);
+  drawType(s, P, t);
+}
+window.TOTAL = REAL_TOTAL;
+window.renderAt = tr => { window.__rt = tr; renderDesign(toDesign(tr)); };
+window.SCENES = SCENES;
+
+window.ready = (async () => {
+  await document.fonts.load(`900 100px ${FONT}`); await document.fonts.load(`500 30px ${FONT}`); await document.fonts.load(`800 60px ${FONT}`);
+  LOGO = new Image(); LOGO.src = 'logo.png'; await LOGO.decode().catch(() => { LOGO = null; violation('logo missing'); });
+  resetSim(); renderDesign(0);
+})();
+
+// live preview when opened directly in a browser
+if (!qs.has('render')) {
+  window.ready.then(() => { const t0 = performance.now(); (function loop() { const t = ((performance.now() - t0) / 1000) % REAL_TOTAL; window.renderAt(t); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>
