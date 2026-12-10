@@ -136,10 +136,19 @@ class Router:
         return await pipeline_status()
 
     async def _leads_handler(self):
+        # Today's new-shop picks come first; the stored pipeline is the fallback.
+        from app.skills.new_shop_finder import today_list
+        picks = await today_list()
+        if picks:
+            return picks
         from app.core.nova_chat import lead_contact_cards
         return await lead_contact_cards()
 
     async def _contact_handler(self, lead_id):
+        from app.skills.new_shop_finder import card, lead_by_id
+        shop = await lead_by_id(int(lead_id))
+        if shop:
+            return card(shop)
         from app.core.nova_chat import lead_contact_cards
         return await lead_contact_cards(int(lead_id))
 
@@ -227,7 +236,8 @@ class Router:
                 "/kill: stop every send and call now · /resume: turn the kill switch off\n"
                 "/focus or /next — Nova picks and prepares the next safe move\n"
                 "/status — actual pipeline counts and blockers\n"
-                "/leads — five uncontacted prospects\n"
+                "/leads — today's new-shop leads (or five uncontacted prospects)\n"
+                "/sent 12, /replied 12 — mark a new-shop lead after you message it\n"
                 "/contact ID — recorded contact details and a manual first-message draft\n"
                 "/forget — clear recent chat context only\n"
                 "Nova advances safe preparation autonomously. Sending, calling, spending, "

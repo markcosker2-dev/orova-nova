@@ -1451,6 +1451,15 @@ def ceo_brain_job():
     brain = CEOBrain()
     _run_async(brain.morning_brief())
 
+def new_shop_job():
+    """07:30 (Mark's time): find up to 5 new-shop leads for the 08:00 brief.
+    Research only: reads public licence data and the shops' own websites,
+    stores them as 'DM Ready'. Nothing is sent; Mark DMs by hand."""
+    logger.info("[LANE 2b] New-shop lead pick...")
+    from app.skills.new_shop_finder import run_daily_pick
+    _run_async(run_daily_pick())
+
+
 def engagement_reminder_job():
     """7:47 PM (Mark's time) nudge for the daily comment/DM-reply check. Sends
     only to Mark's own Telegram; never to a prospect."""
@@ -1567,6 +1576,7 @@ schedule.every(3).hours.do(_safe_job, cloud_backup_job)                         
 # The zone comes from the one canonical owner, not a fixed offset.
 from app.core.nova_chat import operator_zone as _operator_zone
 _OPERATOR_TZ = getattr(_operator_zone(), "key", "UTC")
+schedule.every().day.at("07:30", _OPERATOR_TZ).do(_safe_job, new_shop_job)         # Lane 2b: new-shop leads for the brief
 schedule.every().day.at("08:00", _OPERATOR_TZ).do(_safe_job, ceo_brain_job)        # Lane 6: Morning brief
 schedule.every().day.at("19:47", _OPERATOR_TZ).do(_safe_job, engagement_reminder_job)  # Lane 6b: engagement check reminder
 schedule.every().sunday.at("19:00", _OPERATOR_TZ).do(_safe_job, weekly_scorecard_job)   # Lane 6c: weekly DM scorecard

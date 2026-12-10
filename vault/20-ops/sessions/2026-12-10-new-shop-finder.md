@@ -1,0 +1,43 @@
+---
+name: 2026-12-10-new-shop-finder
+description: Nova learns the 10 Dec new-licence lead method (daily 5 new-shop leads with drafts on Telegram)
+type: session
+created: 2026-12-10
+status: active
+---
+
+# New-shop lead finder for Nova (10 Dec 2026)
+
+**Ask (Mark, 10 Dec):** have the Telegram Nova agent find leads the way a
+Claude thread did by hand that day, with improvements. Plan approved by Mark
+in the project thread before building.
+
+**What shipped (PR, not yet merged):** `app/skills/new_shop_finder.py`.
+- WA L&I licences (`m8qx-ubtq`), Seattle metro, roofing / HVAC / remodel,
+  two windows: licensed in the last ~3 months, and 6-18 months ago.
+- Drops apartment addresses (solo operators) and firms with more than 4
+  principals (`NEW_SHOP_MAX_PRINCIPALS`).
+- Website via `website_resolver` (licence phone must be on the page), then
+  IG/FB and a self-published email (own domain or a free mailbox printed on
+  the site). No contact → dropped, not re-checked for 30 days.
+- Dedupe against stored leads (name, phone, stored IG) and the DM log.
+- Max 5 a day, stored as status `DM Ready` (never `New`, so no call lane can
+  pick them up). Notes carry the L&I verify link, IG/FB, pitch and window.
+- Lane 2b `new_shop_job` at 07:30 Mark's time; the 08:00 brief counts them.
+- Telegram: `/leads` lists today's picks, `/contact <id>` shows the card with
+  fixed DM + email drafts, `/sent <id>` and `/replied <id>` log events and set
+  status; `/dm @handle` also marks a matching lead Sent.
+- Email drafts include sender identity, opt-out and `OROVA_POSTAL_ADDRESS`
+  (env; a loud placeholder until Mark sets it).
+- Kill switch: `NEW_SHOP_FINDER_ENABLED=0`.
+
+**Known limits:** no web search at $0, so website discovery is domain
+guessing (+ SerpAPI only if its key is set). Expect 1-3 usable a day, not 5.
+Meta Ad Library stays a manual check. BBB/Yelp/Angi not used. The coordinator
+moved the 10 Dec manual leads to "Outreach" tabs in the OROVA CRM sheet; the
+finder does not write those tabs yet (follow-up if Mark wants it).
+
+**Verified:** 16 new tests; full suite 1951 passed (the one failure, a
+hard-coded semaphore, was fixed and re-run); knowledge + secrets gates OK;
+`run_dry.sh` PASS (new lane runs, blocked from data.wa.gov in the dry run, and
+skips under the kill switch). Not live-verified.
