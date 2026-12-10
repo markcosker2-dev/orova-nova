@@ -4,6 +4,27 @@ services:
     runtime: docker
     plan: free
     region: ohio
+    # Deploys wipe the free plan's disk, so only a change that reaches the
+    # running app should redeploy it (2026-12-10). The Docker image already
+    # excludes *.md, tests/ and .github/ (.dockerignore); social/ media is not
+    # served, EXCEPT social/lead_magnet/ (the /get/<keyword> PDFs), so it is
+    # listed by folder pattern rather than ignored wholesale. Keep this list in
+    # step with paths-ignore in .github/workflows/render-deploy.yml.
+    buildFilter:
+      ignoredPaths:
+        - "**/*.md"
+        - "vault/**"
+        - "tests/**"
+        - ".github/**"
+        - ".claude/**"
+        - "social/reel_*/**"
+        - "social/carousel_*/**"
+        - "social/static_*/**"
+        - "social/drafts_*/**"
+        - "social/linkedin/**"
+        - "social/_test/**"
+        - "social/proof_template*/**"
+        - "social/*.txt"
     envVars:
       - key: DASHBOARD_API_KEY
         sync: false

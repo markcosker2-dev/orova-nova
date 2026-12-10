@@ -20,6 +20,16 @@ def funded_workflow_test_mode(monkeypatch):
     monkeypatch.setenv("CEO_AUTO_EXECUTE", "1")
 
 
+@pytest.fixture(autouse=True)
+def fresh_backup_state(monkeypatch):
+    # vault_skill keeps process-wide backup state (last uploaded hash, degraded
+    # flag). Without a reset, one test's upload makes the next test's identical
+    # snapshot look "unchanged" and skip its upload.
+    from app.skills import vault_skill
+    for key in list(vault_skill._state):
+        monkeypatch.setitem(vault_skill._state, key, None)
+
+
 def pytest_unconfigure(config):
     """Stop idle test workers left by legacy sync/async fixture combinations.
 

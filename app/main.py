@@ -285,10 +285,31 @@ async def lifespan(app: FastAPI):
             # shout about is the Sheets path below, not this one.
             logger.info(f"ℹ️ No Drive snapshot ({restore_res.get('error') or 'unusable'}) — "
                         f"optional tier. Restoring leads from Google Sheets...")
+            # Protect the good backup (2026-12-10). If Drive holds (or may
+            # hold) a snapshot we could not adopt, this boot's thin database
+            # must never be uploaded as the newest nova_backup_*: the next
+            # deploy would restore it and the loss would become permanent.
+            if restore_res.get("protect", True):
+                from app.skills.vault_skill import set_degraded
+                set_degraded(str(restore_res.get("error") or "restore failed")[:200])
+                logger.critical(
+                    "🚨 DRIVE RESTORE FAILED while backups may exist "
+                    f"({restore_res.get('error')}). Running on a Sheets-only database. "
+                    "Backups from this boot go to nova_degraded_* so the last good "
+                    "snapshot stays the one that gets restored.")
             leads = await restore_leads_from_sheets()
-            globals()["_boot_restore_note"] = (
-                "WARNING: no usable Drive backup, so leads came back from Sheets but "
-                "the DM log and other history started EMPTY")
+            if restore_res.get("protect", True):
+                globals()["_boot_restore_note"] = (
+                    "FAILED to restore the Drive backup "
+                    f"({str(restore_res.get('error') or 'unknown error')[:120]}). "
+                    "Leads came back from Sheets, but the DM log and other history are "
+                    "MISSING. The good Drive backup is protected: new backups are saved "
+                    "as nova_degraded_* and are not restored. Send /restore to retry, "
+                    "and do not merge anything until this is fixed")
+            else:
+                globals()["_boot_restore_note"] = (
+                    "WARNING: no usable Drive backup, so leads came back from Sheets but "
+                    "the DM log and other history started EMPTY")
             # The consent ledger lives in DatabaseManager state, which this
             # ephemeral disk has just destroyed. Rebuild it from the Consent
             # tab, or every lawfully-consented number is refused until someone
@@ -596,8 +617,14 @@ async def global_exception_handler(request: Request, exc: Exception):
 async def cmd_backup(update, context):
     """/backup — Manual vault upload."""
     await update.message.reply_text("🔐 *Vault:* Initiating backup...")
-    res = await backup_database()
-    msg = f"✅ *Backup Complete*: `{res['filename']}`" if res["ok"] else f"❌ *Failed*: `{res['error']}`"
+    # Forced: Mark taps /backup right before approving a merge, so it must
+    # always produce a brand-new snapshot, even if nothing changed.
+    res = await backup_database(force=True)
+    if res.get("ok") and res.get("degraded"):
+        msg = (f"⚠️ *Saved as degraded*: `{res['filename']}`. This boot did not restore "
+               "the Drive backup, so the good snapshot is protected. Do not merge yet.")
+    else:
+        msg = f"✅ *Backup Complete*: `{res['filename']}`" if res["ok"] else f"❌ *Failed*: `{res['error']}`"
     await update.message.reply_text(msg, parse_mode="Markdown")
 
 async def cmd_restore(update, context):
@@ -645,6 +672,16 @@ async def health_check():
         logger.warning("health db check failed: %s", e)
         checks["db"] = "error"
         checks["status"] = "Degraded"
+    # Backup freshness (public: timestamps and booleans only). Lets a
+    # pre-merge check confirm a fresh Drive backup without the dashboard key
+    # (scripts/predeploy_check.py). A degraded boot is reported, not hidden.
+    try:
+        from app.skills.vault_skill import backup_status
+        checks["backup"] = backup_status()
+        if checks["backup"].get("degraded") and checks["status"] == "Operational":
+            checks["status"] = "Degraded"
+    except Exception:
+        checks["backup"] = "unknown"
     # Check memory
     try:
         from app.core.hardening import memory_monitor

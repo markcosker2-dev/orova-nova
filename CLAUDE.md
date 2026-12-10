@@ -222,7 +222,9 @@ Your auto-memory directory is for your own recall. Anything Mark should be able 
 - `ZERO_BUDGET_MODE=1` and `CALLS_AUTOPILOT=0` stay on. Don't disable them for a
   test or demo.
 - Mark merges and approves deploys. Render's free disk is ephemeral, so verify
-  a full backup before any deploy. Release gate: `operating-brief.md` §9.
+  a full backup before any deploy: `python scripts/predeploy_check.py` (public
+  `/health`; exit 0 = fresh backup and healthy boot). Docs/vault/social-only
+  commits don't redeploy (render.yaml build filter). Release gate: `operating-brief.md` §9.
 - Chat history lives in bounded `nova_chat:<chat_id>` entries in `state_store`.
 - Report every item as *local/tested → committed → merged → deployed →
   live-verified*, with the date.

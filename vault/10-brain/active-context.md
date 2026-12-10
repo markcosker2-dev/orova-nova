@@ -9,7 +9,9 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-10
 
-**10 Dec (see [[2026-12-10-new-shop-finder]]):** Nova learns the new-licence lead method. PR #267 (draft, CI green, **not merged**): up to 5 new WA roofing/HVAC/remodel shops a day as `DM Ready`, with `/leads`, `/contact <id>` drafts, `/sent` and `/replied`. Needs `OROVA_POSTAL_ADDRESS` in Render before any email draft is sent. **Rule (Mark, 10 Dec): log every change in this vault.**
+**10 Dec (see [[2026-12-10-new-shop-finder]]):** Nova learns the new-licence lead method. PR #267 merged 10 Dec with Mark's OK (Drive backup 14:26 UTC checked first): up to 5 new WA roofing/HVAC/remodel shops a day as `DM Ready`, with `/leads`, `/contact <id>` drafts, `/sent` and `/replied`. Needs `OROVA_POSTAL_ADDRESS` in Render before any email draft is sent. **Rule (Mark, 10 Dec): log every change in this vault.**
+
+**10 Dec, deploy safety (PR open, not merged):** docs/vault/social-only merges stop redeploying; a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
 
 **10 Dec, later:** alert sweep done; PR #268 (AgentMail inbox-create loop fix) merged and deployed, see [[2026-12-10-alert-sweep-agentmail-inbox-fix]]. Mark's rule: log every change in the vault.
 
@@ -52,7 +54,7 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 | Social | 6 upgraded Reels Pending in Metricool (IG + FB), first one 2 Dec 23:00 UTC+8; LinkedIn: 3 posts live (3rd on 2 Dec), headline fixed, photo still missing; Reels not on LinkedIn (not connected in Metricool) | **2 Dec 2026** |
 | Nova Telegram | Truthfulness/`/status`/`/focus` fixes merged in #201/#202 | code only |
 | Telegram bot identity | Bio spam replaced (owner-reported); name/botpic and token rotation pending | 26 Nov 2026 |
-| Drive backup | 3h cadence + after each lead save + **on shutdown (proven live 28 Nov 06:17:54 UTC)** | **28 Nov 2026** |
+| Drive backup | 3h cadence + after each lead save + **on shutdown (proven live 28 Nov 06:17:54 UTC)**. PR (10 Dec, unmerged): hourly, degraded-boot protection, `/health` freshness + `scripts/predeploy_check.py` | **28 Nov 2026** |
 | Web stack | fastapi 0.165 / starlette 1.10 / anyio 4.16 pinned (17 vulns → 0); boot-hang pool deadlock fixed. Merged and deployed | **28 Nov 2026** (live) |
 | GitHub | 0 open PRs/issues, CI green. 63 stale pre-rewrite branches checked as safe to delete; **Mark deletes them** (session can't) | **28 Nov 2026** |
 | Retell inbound demo | HOLD — unpublished, legacy Cal tools, unfunded | 30 Sep 2026 |

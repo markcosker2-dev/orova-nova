@@ -1570,7 +1570,7 @@ schedule.every(HUNT_INTERVAL_MINUTES).minutes.do(_safe_job, slow_lane_job)      
 schedule.every(REPLY_CHECK_MINUTES).minutes.do(_safe_job, reply_and_drip_check_job) # Lane 3: Reply + Drip monitoring
 schedule.every(COLD_CALL_CHECK_MINUTES).minutes.do(_safe_job, cold_escalation_job)  # Lane 4: Cold lead → call
 schedule.every(PHONE_FIRST_CHECK_MINUTES).minutes.do(_safe_job, phone_first_job)   # Lane 4b: Never-contacted → call (phone-first; Lane 4 only sees already-emailed leads)
-schedule.every(3).hours.do(_safe_job, cloud_backup_job)                           # Lane 5: Google Drive Backup (3h: caps learning-data loss on Render restarts)
+schedule.every(1).hours.do(_safe_job, cloud_backup_job)                           # Lane 5: Google Drive Backup (1h; an unchanged DB is not re-uploaded)
 # Lane 6: Morning brief at 08:00 in Mark's own zone (business_context.json).
 # It was 17:00 UTC, i.e. US morning and 1 AM for Mark.
 # The zone comes from the one canonical owner, not a fixed offset.

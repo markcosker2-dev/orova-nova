@@ -6,12 +6,14 @@ Restore command pulls latest snapshot back to disk post-redeploy.
 
 import asyncio
 import base64
+import hashlib
 import io
 import json
 import logging
 import os
 import shutil
 import sqlite3
+import threading
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,8 +35,66 @@ logger = logging.getLogger(__name__)
 # ── Settings & Paths ──
 DRIVE_FOLDER = "OROVA_BACKUPS"
 BACKUP_PREFIX = "nova_backup_"
+# Snapshots taken while this boot is DEGRADED (see set_degraded) are uploaded
+# under this prefix instead. restore_latest() only reads BACKUP_PREFIX, so a
+# thin or empty database can never become "the newest backup" and overwrite
+# the good one on the next deploy. The degraded copies are kept, not dropped.
+DEGRADED_PREFIX = "nova_degraded_"
 KEEP_N = 5
-BACKUP_INTERVAL_SECONDS = 12 * 3600 # 12 hours
+# Hourly (was 12h, 2026-12-10). An unchanged database is not re-uploaded (see
+# _backup_database_sync), so the cost of a short interval is one local hash.
+BACKUP_INTERVAL_SECONDS = 3600
+# Attempts at reaching Drive during a boot restore before giving up. One
+# network blip used to send every deploy straight to the leads-only Sheets
+# fallback.
+RESTORE_ATTEMPTS = 3
+RESTORE_RETRY_DELAY_S = 2.0
+
+# ── Backup state (process-wide; the worker thread and the API loop share it) ──
+# Public through /health as timestamps and booleans only, never error text, so
+# a pre-merge check can confirm a fresh backup without the dashboard key.
+_state_lock = threading.Lock()
+_state = {
+    "last_ok_at": None,        # last upload that succeeded (ISO UTC)
+    "last_verified_at": None,  # last time Drive was confirmed to hold the current DB
+    "last_filename": None,
+    "last_attempt_ok": None,
+    "last_sha256": None,
+    "degraded": None,          # reason string when this boot must not overwrite backups
+}
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def set_degraded(reason: str | None) -> None:
+    """Mark this boot as one whose database must not replace the good backup.
+
+    Set when the boot could NOT adopt a Drive snapshot although Drive holds
+    (or may hold) one: the database is then empty or Sheets-only, and the old
+    behaviour uploaded it as the newest nova_backup_*, which the next deploy
+    restored. That turned one failed restore into permanent loss of the DM log
+    and learning data. Cleared by a later successful restore."""
+    with _state_lock:
+        _state["degraded"] = reason
+
+
+def is_degraded() -> bool:
+    with _state_lock:
+        return bool(_state["degraded"])
+
+
+def backup_status() -> dict:
+    """Snapshot of backup state that is safe to expose publicly."""
+    with _state_lock:
+        return {
+            "last_ok_at": _state["last_ok_at"],
+            "last_verified_at": _state["last_verified_at"],
+            "last_attempt_ok": _state["last_attempt_ok"],
+            "degraded": bool(_state["degraded"]),
+            "interval_s": BACKUP_INTERVAL_SECONDS,
+        }
 
 def _get_drive_service():
     """Build a Google Drive v3 service client.
@@ -117,16 +177,19 @@ def _get_or_create_folder(service) -> str:
     logger.info(f"[Vault] Created Drive folder '{DRIVE_FOLDER}' → {folder['id']}")
     return folder["id"]
 
-async def backup_database() -> dict:
+async def backup_database(force: bool = False) -> dict:
     """Hot-copy/upload in one worker that owns its scratch file until done.
 
     API and scheduler event loops can overlap. Cancellation of an awaiting
     coroutine must not remove a snapshot that its upload worker still reads.
+    An unchanged database is not uploaded again unless `force` is set.
     """
+    if force:
+        return await asyncio.to_thread(_backup_database_sync, True)
     return await asyncio.to_thread(_backup_database_sync)
 
 
-def _backup_database_sync() -> dict:
+def _backup_database_sync(force: bool = False) -> dict:
     try:
         source = Path(DB_PATH).resolve()
         if not source.is_file():
@@ -141,8 +204,22 @@ def _backup_database_sync() -> dict:
                     with dst_con:
                         src_con.backup(dst_con)
 
+            digest = hashlib.sha256(snapshot.read_bytes()).hexdigest()
+            degraded = is_degraded()
+            with _state_lock:
+                unchanged = (digest == _state["last_sha256"] and not degraded)
+            if unchanged and not force:
+                # Drive already holds exactly this database. Record that the
+                # backup is current so a pre-deploy check sees it as fresh.
+                with _state_lock:
+                    _state["last_verified_at"] = _now_iso()
+                    _state["last_attempt_ok"] = True
+                    filename = _state["last_filename"]
+                return {"ok": True, "filename": filename, "unchanged": True}
+
             ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-            filename = f"{BACKUP_PREFIX}{ts}.db"
+            prefix = DEGRADED_PREFIX if degraded else BACKUP_PREFIX
+            filename = f"{prefix}{ts}.db"
             service = _get_drive_service()
             folder_id = _get_or_create_folder(service)
             file_meta = {"name": filename, "parents": [folder_id]}
@@ -151,11 +228,28 @@ def _backup_database_sync() -> dict:
             with snapshot.open("rb") as snapshot_stream:
                 media = MediaIoBaseUpload(snapshot_stream, mimetype="application/octet-stream")
                 service.files().create(body=file_meta, media_body=media, fields="id, name").execute()
-            logger.info(f"[Vault] Uploaded → {filename}")
+            if degraded:
+                logger.error(
+                    f"[Vault] 🚨 Boot is DEGRADED, so this snapshot was saved as "
+                    f"{filename} and will NOT be restored automatically. The last "
+                    f"good {BACKUP_PREFIX}* backup is protected. Fix the restore, "
+                    f"then /restore or redeploy.")
+            else:
+                logger.info(f"[Vault] Uploaded → {filename}")
             _prune_old_backups(service, folder_id)
-        return {"ok": True, "filename": filename}
+        with _state_lock:
+            _state["last_attempt_ok"] = True
+            if not degraded:
+                now = _now_iso()
+                _state["last_ok_at"] = now
+                _state["last_verified_at"] = now
+                _state["last_sha256"] = digest
+                _state["last_filename"] = filename
+        return {"ok": True, "filename": filename, "degraded": degraded}
     except Exception as e:
         logger.error(f"[Vault] Backup failed: {e}")
+        with _state_lock:
+            _state["last_attempt_ok"] = False
         return {"ok": False, "error": str(e)}
 
 def _prune_old_backups(service, folder_id: str):
@@ -224,15 +318,34 @@ async def restore_latest() -> dict:
     it is skipped in favour of an older good one. Returns ok=False only when NO
     snapshot is valid, so the caller falls back to Sheets."""
     try:
-        service = await asyncio.to_thread(_get_drive_service)
-        folder_id = await asyncio.to_thread(_get_or_create_folder, service)
+        try:
+            service = await asyncio.to_thread(_get_drive_service)
+        except ValueError as e:
+            # Drive is not configured at all: nothing exists to protect.
+            return {"ok": False, "error": str(e), "protect": False}
 
-        query = f"'{folder_id}' in parents and name contains '{BACKUP_PREFIX}' and trashed=false"
-        results = await asyncio.to_thread(
-            lambda: service.files().list(q=query, orderBy="createdTime desc", pageSize=10, fields="files(id, name)").execute()
-        )
-        files = results.get("files", [])
-        if not files: return {"ok": False, "error": "No backups found."}
+        # Retry the listing: a single network blip at boot used to send the
+        # deploy to the leads-only Sheets fallback with backups sitting intact.
+        files = None
+        last_err = None
+        for attempt in range(1, RESTORE_ATTEMPTS + 1):
+            try:
+                folder_id = await asyncio.to_thread(_get_or_create_folder, service)
+                query = f"'{folder_id}' in parents and name contains '{BACKUP_PREFIX}' and trashed=false"
+                results = await asyncio.to_thread(
+                    lambda: service.files().list(q=query, orderBy="createdTime desc", pageSize=10, fields="files(id, name)").execute()
+                )
+                files = results.get("files", [])
+                break
+            except Exception as e:
+                last_err = e
+                logger.warning(f"[Vault] Listing backups failed (attempt {attempt}/{RESTORE_ATTEMPTS}): {e}")
+                if attempt < RESTORE_ATTEMPTS:
+                    await asyncio.sleep(RESTORE_RETRY_DELAY_S * attempt)
+        if files is None:
+            # Drive is configured but unreachable: backups may well exist.
+            return {"ok": False, "error": f"Drive unreachable: {last_err}", "protect": True}
+        if not files: return {"ok": False, "error": "No backups found.", "protect": False}
 
         db_path = Path(DB_PATH)  # DB_PATH is a str — pathlib calls on it crash the restore
         incoming = db_path.with_name("nova_restore_incoming.db")
@@ -258,6 +371,13 @@ async def restore_latest() -> dict:
                 # snapshot as a clean standalone DB. Caller re-inits the pool.
                 _prepare_db_for_swap(db_path)
                 db_path.write_bytes(data)
+                # This database IS the newest backup: no need to re-upload it,
+                # and the boot is healthy again.
+                with _state_lock:
+                    _state["degraded"] = None
+                    _state["last_sha256"] = hashlib.sha256(data).hexdigest()
+                    _state["last_filename"] = latest["name"]
+                    _state["last_verified_at"] = _now_iso()
                 msg = f"[Vault] Restored from {latest['name']}"
                 if corrupt:
                     msg += f" (skipped {corrupt} corrupt)"
@@ -272,10 +392,11 @@ async def restore_latest() -> dict:
                 except FileNotFoundError:
                     pass
 
-        return {"ok": False, "error": f"no valid snapshot ({corrupt} corrupt of {len(files)})"}
+        return {"ok": False, "error": f"no valid snapshot ({corrupt} corrupt of {len(files)})",
+                "protect": True}
     except Exception as e:
         logger.error(f"[Vault] Restore failed: {e}")
-        return {"ok": False, "error": str(e)}
+        return {"ok": False, "error": str(e), "protect": True}
 
 async def vault_scheduler_loop():
     """Background task for automatic backups."""
