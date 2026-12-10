@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>OROVA: the quote you never chased</title>
+<style>
+  html,body{margin:0;background:#000}
+  canvas{display:block;width:540px;height:960px}
+  body.render canvas{width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Cold quotes: the follow-up that never went out. Plain HTML + Canvas 2D, no libraries.
+   Contract: window.ready (Promise), window.renderAt(seconds), window.TOTAL,
+   window.__events (physics impacts for the sound mix), window.__violations. */
+
+const W = 1080, H = 1920, FPS = 30, DT = 1 / 240;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const qs = new URLSearchParams(location.search);
+if (qs.has('render')) document.body.classList.add('render');
+const SEED = parseInt(qs.get('seed') || '7', 10);
+
+/* ---------- strict layout rules ---------- */
+// Instagram covers ~230px at the top and ~380px at the bottom, plus the right rail.
+const SAFE = { x: 96, y: 230, w: 888, h: 1310 };          // nothing typographic outside this
+const TEXT = { x: 96, y: 230, w: 888, h: 430 };           // ends 660: 64px clear of the HUD line           // all overlay type lives here
+const HUD_Y = 724;                                         // one mono line between type and picture
+const VIEW = { x: 0, y: 750, w: 1080, h: 1170 };           // all graphics live here (clipped); key content stays above 1540
+const VC = { x: 540, y: 1145 };
+
+/* ---------- palette: logo colours only (black / off-white / greys) ---------- */
+const PALETTES = [
+  { name: 'ink',      bg: '#0a0a0b', ink: '#f1efea', mid: '#2c2c31', soft: '#9b9994', acc: '#c9a86a', sil: '#a7a9ad' },
+  { name: 'paper',    bg: '#efede8', ink: '#0a0a0b', mid: '#d3d0c9', soft: '#5f5c57', acc: '#8a6a2f', sil: '#8d8f93' },
+  { name: 'graphite', bg: '#1d1d21', ink: '#f1efea', mid: '#3b3b42', soft: '#a3a19c', acc: '#c9a86a', sil: '#a7a9ad' },
+  { name: 'concrete', bg: '#cfccc6', ink: '#0a0a0b', mid: '#b2aea7', soft: '#45433f', acc: '#7a5c24', sil: '#7d7f83' },
+  { name: 'white',    bg: '#ffffff', ink: '#0a0a0b', mid: '#e3e1dc', soft: '#5f5c57', acc: '#8a6a2f', sil: '#8d8f93' },
+];
+function lum(hex) {
+  const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255)
+    .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrast(a, b) { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+window.__violations = [];
+function violation(msg) { if (window.__violations.length < 50 && !window.__violations.includes(msg)) window.__violations.push(msg); }
+
+// Only palettes that pass the contrast rules are allowed in the draw.
+const OK_PALETTES = PALETTES.filter(p => {
+  const ok = contrast(p.ink, p.bg) >= 7 && contrast(p.soft, p.bg) >= 4.5;
+  if (!ok) violation('palette rejected for contrast: ' + p.name);
+  return ok;
+});
+
+/* ---------- scenes ---------- */
+// group = scenes that share one world and one palette (continuous camera, no cut)
+const SCENES = [
+  { id: 1, group: 0, t0: 0.0,  t1: 3.4,  shot: 'STATIC',
+    head: [{ w: 'Drove.', at: -0.6 }, { w: 'Measured.', at: 0.85 }, { w: 'Quoted.', at: 1.45 }, { w: '*Then *nothing.', at: 2.15, step: 0.12 }] },
+  { id: 2, group: 1, t0: 3.4,  t1: 7.4,  shot: 'TRACK →',
+    head: [{ w: '4 quotes a month go *cold.', at: 3.4, step: 0.1 }],
+    read: { text: '= 48 a year', at: 5.6 } },
+  { id: 3, group: 2, t0: 7.4,  t1: 12.3, shot: 'PUSH-IN',
+    head: [{ w: '48 quotes x $9,000 a roof.', at: 7.4, step: 0.1 }],
+    read: { text: '$432,000', at: 8.0, countBlocks: true, per: 9000, n: 48, suffix: ' quoted' },
+    foot: { text: '$9,000 = low end of a 2026 Seattle roof guide ($9K–$22K). 4 a month is an assumption.', at: 8.4 } },
+  { id: 4, group: 3, t0: 12.3, t1: 18.1, shot: 'STATIC',
+    head: [{ w: '1 follow-up wins back *1 *in *10.', at: 12.3, step: 0.1 }],
+    read: { text: '$43,200', at: 13.9, countBlocks: true, suffix: ' revenue' },
+    foot: { text: '1 in 10 is an assumption. 4.8 jobs x $9,000 = $43,200.', at: 14.6 } },
+  { id: 5, group: 4, t0: 18.1, t1: 21.6, shot: 'PUSH-IN',
+    head: [{ w: "Quiet doesn't mean *no.", at: 18.1, step: 0.1 }, { w: 'They book whoever checked in.', at: 19.4, step: 0.09 }] },
+  { id: 6, group: 5, t0: 21.6, t1: 26.0, shot: 'STATIC',
+    head: [{ w: 'Comment *TEXTS for 3 follow-ups.', at: 21.6, step: 0.1 }],
+    foot: { text: 'Example maths. Revenue, not profit.', at: 22.6 } },
+];
+const END_STICKER_AT = 21.62, END_LOGO_AT = 22.9;
+const TOTAL = SCENES[SCENES.length - 1].t1;
+
+function sceneAt(t) { for (const s of SCENES) if (t < s.t1) return s; return SCENES[SCENES.length - 1]; }
+// ---- time warp: real scene lengths come from the voiceover (?dur=a,b,c...), design times stay as written
+const REAL_DUR = (qs.get('dur') || '').split(',').filter(Boolean).map(Number);
+const SEG = []; { let r = 0; SCENES.forEach((s, i) => { const d = REAL_DUR[i] || (s.t1 - s.t0); SEG.push({ d0: s.t0, d1: s.t1, r0: r, r1: r + d }); r += d; }); }
+const REAL_TOTAL = SEG[SEG.length - 1].r1;
+function toDesign(tr) { for (const g of SEG) if (tr < g.r1) return g.d0 + (Math.max(tr, g.r0) - g.r0) * (g.d1 - g.d0) / (g.r1 - g.r0); return TOTAL - 1e-6; }
+window.__seg = SEG;
+
+
+
+// Seeded palette per group: adjacent groups must differ clearly in brightness so every cut reads.
+function pickPalettes(seed) {
+  const r = mulberry32(seed), out = [];
+  for (let g = 0; g < 6; g++) {
+    for (let tries = 0; tries < 200; tries++) {
+      const p = OK_PALETTES[Math.floor(r() * OK_PALETTES.length)];
+      const prev = out[g - 1];
+      if (prev && (p === prev || Math.abs(lum(p.bg) - lum(prev.bg)) < 0.3)) continue;
+      out.push(p); break;
+    }
+    if (!out[g]) out.push(OK_PALETTES[g % OK_PALETTES.length]);
+  }
+  return out;
+}
+const PAL = pickPalettes(SEED);
+window.__palettes = PAL.map(p => p.name);
+
+/* ---------- easing + springs (closed form, so stills match the video) ---------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeInOutSine = p => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+const easeInOutCubic = p => { p = clamp(p, 0, 1); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+// damped spring from x0 to 1. zeta < 1 gives a small, honest overshoot.
+function spring(t, x0, omega = 20, zeta = 0.62) {
+  if (t <= 0) return x0;
+  const wd = omega * Math.sqrt(1 - zeta * zeta);
+  return 1 + (x0 - 1) * Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
+}
+
+/* ---------- camera ---------- */
+const GP = 150, GR = 165, SW = 110, SH = 140, GY0 = -300;     // scene 2 grid: 12 months x 4 quotes
+const gx = c => c * GP + SW / 2, gy = r => GY0 + r * GR + SH / 2;
+const PICKS = [5, 14, 27, 33, 44], PICK_W = [1, 1, 1, 1, 0.8];
+const MP = 74, MR = 96, MW = 60, MH = 80;                     // scene 4 mini grid
+const mx = i => (i % 12 - 5.5) * MP, my = i => (Math.floor(i / 12) - 1.5) * MR + 40;
+function camAt(t) {
+  const s = sceneAt(t);
+  if (s.id === 2) { const p = easeInOutSine((t - s.t0 - 0.3) / (s.t1 - s.t0 - 0.6)); return { x: lerp(470, 1190, p), y: 0, z: 1.0 }; }
+  if (s.id === 3) { const p = easeInOutSine((t - s.t0) / (s.t1 - s.t0)); return { x: 0, y: lerp(0, 40, p), z: lerp(0.96, 1.16, p) }; }
+  if (s.id === 5) { const p = easeInOutCubic((t - s.t0) / (s.t1 - s.t0)); return { x: lerp(0, 70, p), y: 0, z: lerp(1.0, 1.12, p) }; }
+  return { x: 0, y: 0, z: 1 };
+}
+/* ---------- physics world ---------- */
+const G = 2900;
+let S = null;
+window.__events = [];
+function ev(t, type, amp) { window.__events.push({ t: +t.toFixed(4), type, amp: +clamp(amp, 0, 1).toFixed(3) }); }
+const STACK = { x: 0, y: 110 };
+function resetSim() {
+  const r = mulberry32(SEED * 13 + 9);
+  window.__events = [];
+  S = {
+    t: 0,
+    sheet: { x: -520, vx: 1880, rot: -0.1, stopped: false, sent: false },
+    cold: Array(12).fill(-1),
+    fly: Array.from({ length: 48 }, (_, i) => ({ i, at: 7.9 + 1.9 * Math.pow(i / 48, 0.8), jx: (r() - 0.5) * 14, jr: (r() - 0.5) * 0.12, landed: false })),
+    lift: PICKS.map((i, k) => ({ i, w: PICK_W[k], at: 13.95 + k * 0.5, fired: false })),
+    landed: 0, readVal: null, readDone: false,
+    stamp: { y: -700, vy: 0, live: false, landed: false, squashT: -1 },
+    stk: { y: -560, vy: 700, live: false, landed: false, squashT: -1 },
+  };
+}
+function stepSim(dt) {
+  const t = S.t + dt;
+  // scene 1: the quote sheet slides onto the desk and stops on friction
+  if (t < 3.4) {
+    const s = S.sheet;
+    if (!s.sent) { s.sent = true; ev(0.02, 'drop', 0.6); }
+    if (!s.stopped) { s.x += s.vx * dt; s.vx -= 3400 * dt; if (s.vx <= 0) { s.vx = 0; s.stopped = true; s.stopT = t; ev(t, 'thud', 0.5); } }
+  }
+  // scene 2: each month goes cold as the camera passes it
+  if (t >= 3.4 && t < 7.4) { const cam = camAt(t); for (let c = 0; c < 12; c++) if (S.cold[c] < 0 && gx(c) < cam.x - 80) { S.cold[c] = t; ev(t, 'tick', 0.7); } }
+  // scene 3: 48 quotes fly into one stack, $9,000 each
+  if (t >= 7.4 && t < 12.3) for (const f of S.fly) if (!f.landed && t >= f.at + 0.32) { f.landed = true; S.landed++; ev(t, 'tick', 0.5); }
+  // scene 4: one follow-up in ten wins the job back (4.8 of 48)
+  if (t >= 12.3 && t < 18.1) {
+    if (S.landed === 48) S.landed = 0;
+    let v = 0, all = true;
+    for (const l of S.lift) { if (!l.fired && t >= l.at) { l.fired = true; ev(t, 'snap', 0.8); } const p = clamp((t - l.at) / 0.45, 0, 1); v += 9000 * l.w * p; if (p < 1) all = false; }
+    S.readVal = Math.round(v / 100) * 100; S.readDone = all;
+  }
+  // scene 5: a BOOKED stamp falls on the quote that got a check-in
+  if (t >= 18.1 && t < 21.6) {
+    const k = S.stamp; if (!k.live && t >= 20.0) k.live = true;
+    if (k.live && !k.landed) { k.vy += G * 1.2 * dt; k.y += k.vy * dt; if (k.y > 40) { k.y = 40; k.landed = true; k.squashT = t; ev(t, 'slam', 1); } }
+  }
+  // scene 6: sticker
+  if (t >= 21.6) {
+    S.readVal = null;
+    const k = S.stk; if (!k.live && t >= END_STICKER_AT) k.live = true;
+    if (k.live && !k.landed) { k.vy += G * dt; k.y += k.vy * dt; if (k.y > 120) { k.y = 120; k.landed = true; k.squashT = t; ev(t, 'slam', 1); } }
+  }
+  S.t = t;
+}
+function advanceTo(t) { if (!S || t < S.t - 1e-9) resetSim(); while (S.t + DT <= t + 1e-9) stepSim(DT); }
+
+/* ---------- drawing helpers ---------- */
+const FONT = '"Inter Display", Inter, system-ui, sans-serif';
+const MONO = '"DejaVu Sans Mono", monospace';
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function toScreen(cam, wx, wy) { return [VC.x + (wx - cam.x) * cam.z, VC.y + (wy - cam.y) * cam.z]; }
+function withCam(cam, fn) {
+  ctx.save(); ctx.translate(VC.x, VC.y); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, -cam.y); fn(); ctx.restore();
+}
+
+let LOGO = null, LOGO_TINT = {};
+function tintedLogo(color) {
+  if (LOGO_TINT[color]) return LOGO_TINT[color];
+  const c = document.createElement('canvas'); c.width = LOGO.width; c.height = LOGO.height;
+  const x = c.getContext('2d'); x.drawImage(LOGO, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return (LOGO_TINT[color] = c);
+}
+
+/* ---------- type: fit inside TEXT, never outside SAFE ---------- */
+function parseWords(str) { return str.split(' ').filter(Boolean).map(w => ({ text: w.replace(/^\*/, ''), hi: w.startsWith('*') })); }
+function layoutType(s, P) {
+  // items top-down: headline words, readout, then footnote anchored to the bottom of TEXT
+  const words = [];
+  for (const h of (s.head || [])) parseWords(h.w).forEach((w, i) => words.push({ ...w, at: h.at + i * (h.step || 0) }));
+  const HEAD_MAX = 112, READ_MAX = 150, FOOT = 30, GAP = 26;
+  for (let sc = 1; sc > 0.3; sc -= 0.03) {
+    const hs = Math.round(HEAD_MAX * sc), rs = Math.round(READ_MAX * sc);
+    ctx.font = `900 ${hs}px ${FONT}`;
+    const pad = hs * 0.14, space = ctx.measureText(' ').width, lh = hs * 1.04;
+    const lines = [[]]; let lw = 0, fits = true;
+    for (const w of words) {
+      const ww = ctx.measureText(w.text).width + (w.hi ? pad * 2 : 0);
+      if (ww > TEXT.w) { fits = false; break; }
+      const add = (lines[lines.length - 1].length ? space : 0) + ww;
+      if (lw + add > TEXT.w && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
+      const L = lines[lines.length - 1];
+      L.push({ ...w, x: lw + (L.length ? space : 0), w: ww }); lw += (L.length > 1 ? space : 0) + ww;
+    }
+    if (!fits) continue;
+    let h = lines.length * lh;
+    let readW = 0;
+    if (s.read) { ctx.font = `900 ${rs}px ${FONT}`; readW = ctx.measureText(s.read.text.replace('*', '') + (s.read.suffix || '')).width + rs * 0.3; h += GAP + rs * 1.05; if (readW > TEXT.w) continue; }
+    const footH = s.foot ? FOOT * 1.3 * 2 + GAP : 0;
+    if (s.foot) { ctx.font = `500 ${FOOT}px ${FONT}`; if (ctx.measureText(s.foot.text).width > TEXT.w * 2) continue; }
+    if (h + footH > TEXT.h) continue;
+    return { hs, rs, lh, pad, lines, readY: TEXT.y + lines.length * lh + GAP, readW };
+  }
+  violation('type did not fit in scene ' + s.id);
+  return null;
+}
+function checkBox(x, y, w, h, what) {
+  if (x < SAFE.x - 0.5 || y < SAFE.y - 0.5 || x + w > SAFE.x + SAFE.w + 0.5 || y + h > SAFE.y + SAFE.h + 0.5) violation('outside safe area: ' + what);
+  if (x < TEXT.x - 0.5 || y < TEXT.y - 0.5 || x + w > TEXT.x + TEXT.w + 0.5 || y + h > TEXT.y + TEXT.h + 0.5) violation('outside text zone: ' + what);
+}
+function drawType(s, P, t) {
+  const L = layoutType(s, P); if (!L) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(TEXT.x - 20, TEXT.y - 10, TEXT.w + 40, TEXT.h + 20); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  L.lines.forEach((line, li) => {
+    const base = TEXT.y + li * L.lh + L.hs * 0.86;
+    for (const w of line) {
+      checkBox(TEXT.x + w.x, TEXT.y + li * L.lh, w.w, L.lh, 'word ' + w.text);
+      const lt = t - w.at; if (lt < 0) continue;
+      const k = spring(lt, 0, 24, 0.6), sc = 1 + 0.16 * (1 - k), a = clamp(lt / 0.08, 0, 1);
+      const cx = TEXT.x + w.x + w.w / 2, cy = base - L.hs * 0.36;
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy + 26 * (1 - k)); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+      ctx.font = `900 ${L.hs}px ${FONT}`;
+      if (w.hi) {
+        ctx.fillStyle = P.ink; rrect(TEXT.x + w.x, base - L.hs * 0.84, w.w, L.hs * 1.0, 6); ctx.fill();
+        ctx.fillStyle = P.bg; ctx.fillText(w.text, TEXT.x + w.x + L.pad, base);
+      } else { ctx.fillStyle = P.ink; ctx.fillText(w.text, TEXT.x + w.x, base); }
+      ctx.restore();
+    }
+  });
+  if (s.read && t >= s.read.at) {
+    const lt = t - s.read.at, k = spring(lt, 0, 22, 0.58);
+    let txt = s.read.text.replace('*', '');
+    if (s.read.count) { const p = easeInOutCubic(lt / s.read.dur); txt = (s.read.prefix ?? '= $') + Math.round(lerp(s.read.count[0], s.read.count[1], p) / 10 * 10).toLocaleString('en-US'); }
+    if (s.read.countBlocks) txt = '$' + (S.readVal != null ? S.readVal : S.landed * s.read.per).toLocaleString('en-US');
+    const hi = s.read.text.startsWith('*') || (s.read.countBlocks && (S.readVal != null ? S.readDone : S.landed === s.read.n));
+    ctx.font = `900 ${L.rs}px ${FONT}`;
+    const y = L.readY, x = TEXT.x;
+    checkBox(x, y, L.readW, L.rs * 1.05, 'readout');
+    ctx.save(); ctx.globalAlpha = clamp(lt / 0.08, 0, 1); ctx.translate(0, 30 * (1 - k));
+    if (hi) { const bw = ctx.measureText(txt).width + L.rs * 0.3; ctx.fillStyle = P.ink; rrect(x, y, bw, L.rs * 1.05, 8); ctx.fill(); ctx.fillStyle = P.bg; ctx.fillText(txt, x + L.rs * 0.15, y + L.rs * 0.86);
+      if (s.read.suffix) { ctx.font = `700 ${Math.round(L.rs * 0.4)}px ${FONT}`; ctx.fillStyle = P.soft; ctx.fillText(s.read.suffix, x + bw + 16, y + L.rs * 0.86); } }
+    else {
+      ctx.fillStyle = P.ink; ctx.fillText(txt, x, y + L.rs * 0.86);
+      if (s.read.suffix) { const tw = ctx.measureText(txt).width; ctx.font = `700 ${Math.round(L.rs * 0.4)}px ${FONT}`; ctx.fillStyle = P.soft; ctx.fillText(s.read.suffix, x + tw + 16, y + L.rs * 0.86); }
+    }
+    ctx.restore();
+  }
+  if (s.foot && t >= s.foot.at) {
+    ctx.font = `500 30px ${FONT}`; ctx.fillStyle = P.soft; ctx.globalAlpha = clamp((t - s.foot.at) / 0.25, 0, 1);
+    const fl = [''];  // wrap to the text width, at most two lines, bottom-anchored
+    for (const w of s.foot.text.split(' ')) { const tryL = fl[fl.length - 1] ? fl[fl.length - 1] + ' ' + w : w; if (ctx.measureText(tryL).width > TEXT.w && fl[fl.length - 1]) fl.push(w); else fl[fl.length - 1] = tryL; }
+    if (fl.length > 2) violation('footnote longer than 2 lines in scene ' + s.id);
+    fl.forEach((ln, i) => { const y = TEXT.y + TEXT.h - 8 - (fl.length - 1 - i) * 39; ctx.fillText(ln, TEXT.x, y); checkBox(TEXT.x, y - 30, ctx.measureText(ln).width, 38, 'footnote'); });
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* ---------- HUD (shot label, timecode, crop marks) ---------- */
+function drawHud(s, P, t) {
+  ctx.save(); ctx.font = `500 24px ${MONO}`; ctx.fillStyle = P.soft; ctx.textBaseline = 'middle';
+  const label = `SHOT ${String(s.id).padStart(2, '0')}/06  ${s.shot}`;
+  ctx.fillText(label, SAFE.x, HUD_Y);
+  const rt = window.__rt ?? t, f = Math.floor(rt * FPS), tc = `00:00:${String(Math.floor(rt)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`;
+  const tw = ctx.measureText(tc).width; ctx.fillText(tc, SAFE.x + SAFE.w - tw, HUD_Y);
+  ctx.strokeStyle = P.soft; ctx.lineWidth = 3; const m = 34, L = 40;
+  const x0 = SAFE.x - 40, x1 = SAFE.x + SAFE.w + 40, y0 = VIEW.y + 24, y1 = SAFE.y + SAFE.h - 24;
+  for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+    ctx.beginPath(); ctx.moveTo(x, y + sy * L); ctx.lineTo(x, y); ctx.lineTo(x + sx * L, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* ---------- scene graphics (world space, clipped to VIEW) ---------- */
+// a quote sheet: paper with lines; cold (0..1) greys it out
+function sheet(x, y, w, h, P, cold, rot = 0, big = false, total = null) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  const r = Math.max(4, w * 0.05);
+  ctx.fillStyle = cold > 0.5 ? P.mid : P.bg; rrect(-w / 2, -h / 2, w, h, r); ctx.fill();
+  ctx.strokeStyle = cold > 0.5 ? P.soft : P.ink; ctx.lineWidth = Math.max(2, w * 0.012); ctx.stroke();
+  const ink = cold > 0.5 ? P.soft : P.ink;
+  ctx.fillStyle = ink;
+  if (big) {
+    ctx.font = `900 ${w * 0.12}px ${FONT}`; ctx.fillText('QUOTE', -w / 2 + w * 0.09, -h / 2 + w * 0.2);
+    ctx.font = `600 ${w * 0.06}px ${FONT}`; ctx.fillText('Roof replacement', -w / 2 + w * 0.09, -h / 2 + w * 0.32);
+  } else ctx.fillRect(-w / 2 + w * 0.12, -h / 2 + h * 0.12, w * 0.4, h * 0.07);
+  ctx.globalAlpha = 0.5;
+  for (let i = 0; i < 4; i++) ctx.fillRect(-w / 2 + w * 0.12, -h / 2 + h * (big ? 0.42 : 0.32) + i * h * 0.1, w * (i % 2 ? 0.55 : 0.76), Math.max(2, h * 0.022));
+  ctx.globalAlpha = 1;
+  if (total) { ctx.font = `900 ${w * 0.11}px ${FONT}`; ctx.textAlign = 'right'; ctx.fillText(total, w / 2 - w * 0.09, h / 2 - w * 0.1); ctx.textAlign = 'left'; ctx.fillRect(-w / 2 + w * 0.09, h / 2 - w * 0.22, w * 0.82, 3); }
+  ctx.restore();
+}
+function drawDesk(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, 260, 2000, 900); ctx.fillStyle = P.ink; ctx.fillRect(-1000, 260, 2000, 6);
+    const s = S.sheet, settle = s.stopped ? spring(t - s.stopT, 0, 16, 0.5) : 0;
+    const rot = lerp(-0.1, -0.025, settle), cold = t >= 2.6 ? clamp((t - 2.6) / 0.35, 0, 1) : 0;
+    sheet(s.x, -20, 400, 520, P, cold, rot, true, '$9,000');
+    if (t >= 2.25) {
+      const k = spring(t - 2.25, 0, 18, 0.5);
+      ctx.save(); ctx.translate(s.x + 60, 60); ctx.rotate(-0.12); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); ctx.globalAlpha = clamp((t - 2.25) / 0.08, 0, 1);
+      ctx.strokeStyle = P.acc; ctx.lineWidth = 6; rrect(-150, -38, 300, 76, 12); ctx.stroke();
+      ctx.fillStyle = P.acc; ctx.font = `900 38px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('NO REPLY', 0, 13); ctx.textAlign = 'left'; ctx.restore();
+    }
+  });
+}
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function drawRow(P, t) {
+  withCam(camAt(t), () => {
+    ctx.font = `700 28px ${FONT}`; ctx.fillStyle = P.soft;
+    for (let c = 0; c < 12; c++) {
+      ctx.fillText(MONTHS[c], c * GP, GY0 - 26);
+      const ct = S.cold[c], cold = ct >= 0 && t >= ct ? clamp((t - ct) / 0.3, 0, 1) : 0;
+      for (let r = 0; r < 4; r++) { const sink = 14 * spring(Math.max(0, t - ct - r * 0.04), 0, 14, 0.5) * (ct >= 0 && t >= ct ? 1 : 0); sheet(gx(c), gy(r) + sink, SW, SH, P, cold > 0.5 ? 1 : 0, 0); }
+    }
+  });
+}
+function drawStack(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, 360, 2000, 900); ctx.fillStyle = P.ink; ctx.fillRect(-1000, 360, 2000, 6);
+    // where they start: a compact 12 x 4 grid at the top
+    const order = S.fly.slice().sort((a, b) => b.at - a.at);
+    for (const f of order) {
+      const sx = (f.i % 12 - 5.5) * 72, sy = -300 + Math.floor(f.i / 12) * 62;
+      const p = clamp(spring(t - f.at, 0, 13, 0.75), 0, 1.05), q = clamp((t - f.at) / 0.32, 0, 1);
+      if (t < f.at) { sheet(sx, sy, 52, 66, P, 1); continue; }
+      const k = f.i, tx = STACK.x + f.jx, ty = STACK.y - k * 3.2;
+      const x = lerp(sx, tx, p), y = lerp(sy, ty, p) - 120 * Math.sin(Math.PI * q), w = lerp(52, 300, p), h = lerp(66, 390, p);
+      sheet(x, y, w, h, P, 1, f.jr * p);
+    }
+    // the top sheet of the stack carries the price
+    const top = S.fly.filter(f => f.landed).length;
+  });
+}
+function drawWinBack(P, t) {
+  withCam(camAt(t), () => {
+    for (let i = 0; i < 48; i++) {
+      const l = S.lift.find(o => o.i === i);
+      if (!l) { sheet(mx(i), my(i), MW, MH, P, 1); continue; }
+      const p = clamp(spring(t - l.at, 0, 15, 0.55), 0, 1.2), fill = clamp((t - l.at) / 0.45, 0, 1) * l.w;
+      const y = my(i) - 46 * p, sc = 1 + 0.25 * p;
+      ctx.save(); ctx.translate(mx(i), y); ctx.scale(sc, sc);
+      sheet(0, 0, MW, MH, P, 1);
+      if (fill > 0) { ctx.save(); rrect(-MW / 2, -MH / 2, MW, MH, 4); ctx.clip(); ctx.fillStyle = P.acc; ctx.fillRect(-MW / 2, MH / 2 - MH * fill / l.w * l.w, MW, MH * fill); ctx.restore(); }
+      ctx.restore();
+    }
+    if (t >= 16.4) { const a = clamp((t - 16.4) / 0.25, 0, 1); ctx.globalAlpha = a; ctx.fillStyle = P.acc; ctx.font = `900 54px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('4.8 jobs won back', 0, my(47) + 150); ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+  });
+}
+function drawTwoQuotes(P, t) {
+  withCam(camAt(t), () => {
+    ctx.fillStyle = P.mid; ctx.fillRect(-1000, 300, 2000, 900); ctx.fillStyle = P.ink; ctx.fillRect(-1000, 300, 2000, 6);
+    sheet(-215, 20, 330, 430, P, 1, -0.02, true, '$9,000');
+    sheet(215, 20, 330, 430, P, 0, 0.02, true, '$9,000');
+    ctx.font = `700 30px ${FONT}`; ctx.fillStyle = P.soft; ctx.textAlign = 'center';
+    ctx.fillText('No follow-up', -215, 350); ctx.fillStyle = P.ink; ctx.fillText('Checked in on day 3', 215, 350); ctx.textAlign = 'left';
+    if (t >= 18.8) { // the check-in text, popping in on a spring
+      const k = spring(t - 18.8, 0, 16, 0.55);
+      ctx.save(); ctx.translate(215, -260); ctx.scale(k, k);
+      ctx.fillStyle = P.ink; rrect(-210, -62, 420, 124, 30); ctx.fill(); ctx.beginPath(); ctx.moveTo(-40, 60); ctx.lineTo(0, 100); ctx.lineTo(10, 60); ctx.fill();
+      ctx.fillStyle = P.bg; ctx.font = `700 32px ${FONT}`; ctx.fillText('Just checking in on', -180, -10); ctx.fillText('your roof quote.', -180, 32);
+      ctx.restore();
+    }
+    const k = S.stamp;
+    if (k.live) {
+      let sx = 1, sy = 1; if (k.landed) { const lt = t - k.squashT, sq = 0.2 * Math.exp(-8 * lt) * Math.cos(28 * lt); sy = 1 - sq; sx = 1 + sq * 0.7; }
+      ctx.save(); ctx.translate(215, k.y); ctx.rotate(-0.14); ctx.scale(sx, sy);
+      ctx.fillStyle = P.acc; rrect(-150, -50, 300, 100, 14); ctx.fill();
+      ctx.fillStyle = P.bg; ctx.font = `900 58px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('BOOKED', 0, 20); ctx.textAlign = 'left'; ctx.restore();
+    }
+  });
+}
+function drawEnd(P, t) {
+  const cam = camAt(t), k = S.stk;
+  withCam(cam, () => {
+    if (k.live) {
+      let sx = 1, sy = 1;
+      if (k.landed) { const lt = t - k.squashT; const sq = 0.16 * Math.exp(-7 * lt) * Math.cos(26 * lt); sy = 1 - sq; sx = 1 + sq * 0.7; }
+      const rot = k.landed ? -0.06 * Math.exp(-6 * (t - k.squashT)) * Math.cos(18 * (t - k.squashT)) : -0.06;
+      ctx.save(); ctx.translate(0, k.y); ctx.rotate(rot); ctx.scale(sx, sy);
+      ctx.font = `900 210px ${FONT}`; const tw = ctx.measureText('TEXTS').width + 120;
+      ctx.fillStyle = P.ink; rrect(-tw / 2, -270, tw, 270, 26); ctx.fill();
+      ctx.fillStyle = P.bg; ctx.textAlign = 'center'; ctx.fillText('TEXTS', 0, -58); ctx.textAlign = 'left';
+      ctx.restore();
+    }
+    if (LOGO && t >= END_LOGO_AT) {
+      const a = clamp((t - END_LOGO_AT) / 0.3, 0, 1), img = tintedLogo(P.ink), lw = 300, lh = lw * LOGO.height / LOGO.width;
+      ctx.globalAlpha = a; ctx.drawImage(img, -lw / 2, 230 + 20 * (1 - a), lw, lh); ctx.globalAlpha = 1;
+    }
+  });
+}
+
+
+/* ---------- frame ---------- */
+function renderDesign(t) {
+  t = clamp(t, 0, TOTAL - 1e-6);
+  advanceTo(t);
+  const s = sceneAt(t), P = PAL[s.group];
+  ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.beginPath(); ctx.rect(VIEW.x, VIEW.y, VIEW.w, VIEW.h); ctx.clip();
+  if (s.id === 1) drawDesk(P, t);
+  else if (s.id === 2) drawRow(P, t);
+  else if (s.id === 3) drawStack(P, t);
+  else if (s.id === 4) drawWinBack(P, t);
+  else if (s.id === 5) drawTwoQuotes(P, t);
+  else drawEnd(P, t);
+  ctx.restore();
+  drawHud(s, P, t);
+  drawType(s, P, t);
+}
+window.TOTAL = REAL_TOTAL;
+window.renderAt = tr => { window.__rt = tr; renderDesign(toDesign(tr)); };
+window.SCENES = SCENES;
+
+window.ready = (async () => {
+  await document.fonts.load(`900 100px ${FONT}`); await document.fonts.load(`500 30px ${FONT}`); await document.fonts.load(`800 60px ${FONT}`);
+  LOGO = new Image(); LOGO.src = 'logo.png'; await LOGO.decode().catch(() => { LOGO = null; violation('logo missing'); });
+  resetSim(); renderDesign(0);
+})();
+
+// live preview when opened directly in a browser
+if (!qs.has('render')) {
+  window.ready.then(() => { const t0 = performance.now(); (function loop() { const t = ((performance.now() - t0) / 1000) % REAL_TOTAL; window.renderAt(t); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>
