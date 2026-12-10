@@ -86,9 +86,12 @@ def _get_nova_inbox():
             logger.info(f"[+] Using existing inbox: {_nova_inbox_id}")
             return _nova_inbox_id
     except Exception as e:
-        logger.warning(f"Could not list inboxes: {e}")
+        # Never create blind: if we cannot see existing inboxes, a create
+        # would POST /v0/inboxes on every pass and could duplicate or fail.
+        logger.warning(f"Could not list inboxes, not creating one: {e}")
+        return None
 
-    # Create a new Nova inbox
+    # Listing worked and found nothing: create a new Nova inbox
     try:
         from agentmail.inboxes.types.create_inbox_request import CreateInboxRequest
         inbox = client.inboxes.create(
