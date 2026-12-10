@@ -1,0 +1,123 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.02
+ },
+ "music": {
+  "style": "soft"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 1.8,
+ "caption_words": 4,
+ "name": "reel_18",
+ "beats": [
+  {
+   "lines": [
+    "Motion design, built entirely in _code_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "BUILT IN",
+      "CODE"
+     ],
+     "red": true
+    }
+   ]
+  },
+  {
+   "lines": [
+    "_Depth._ _Type._ _Camera._"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:box",
+     "title": "Depth",
+     "w": 600
+    },
+    {
+     "type": "card",
+     "icon": "lucide:type",
+     "title": "Type",
+     "w": 600,
+     "at": "word:Type."
+    },
+    {
+     "type": "card",
+     "icon": "lucide:camera",
+     "title": "Camera",
+     "w": 600,
+     "at": "word:Camera."
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Numbers that _count_ up."
+   ],
+   "shots": [
+    {
+     "type": "num",
+     "value": 450,
+     "label": "frames, all rendered in code",
+     "count": 1.2
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Flat slides, then _real_ depth."
+   ],
+   "shots": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Flat slides",
+      "text": "static"
+     },
+     "right": {
+      "title": "3D motion",
+      "text": "depth and camera"
+     },
+     "rightAt": "word:then"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Every move timed to the _voice_."
+   ],
+   "shots": [
+    {
+     "type": "list",
+     "title": "Built in",
+     "items": [
+      "Kinetic type",
+      "Live camera",
+      "Shape morphs"
+     ],
+     "w": 620
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Thanks for _watching_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "SHOWREEL",
+     "rot": -4
+    }
+   ]
+  }
+ ]
+}

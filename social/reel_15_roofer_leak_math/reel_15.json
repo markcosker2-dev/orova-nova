@@ -1,0 +1,123 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.14
+ },
+ "music": {
+  "style": "soft"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#1f8f5a"
+ },
+ "max_hold": 2.6,
+ "caption_words": 4,
+ "name": "reel_15",
+ "beats": [
+  {
+   "lines": [
+    "Roofers, slow replies can cost over _$40,000_ a year."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:house",
+     "title": "A roofer's slow replies",
+     "w": 700
+    },
+    {
+     "type": "sticker",
+     "lines": [
+      "$40,000+",
+      "A YEAR"
+     ],
+     "red": true,
+     "at": "word:over"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Say 30 _leads_ come in. 1 in 4 gets answered too _late_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:inbox",
+     "title": "30 leads a month",
+     "w": 700
+    },
+    {
+     "type": "card",
+     "icon": "lucide:clock",
+     "title": "1 in 4 answered too late",
+     "w": 740,
+     "at": "word:1"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "That's 7 or 8 homeowners who may call someone _else_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "7 OR 8 LEADS"
+     ],
+     "red": true
+    },
+    {
+     "type": "clock",
+     "text": "9:00 AM",
+     "sub": "lead goes cold",
+     "at": "word:call"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Close 3 in 10 at $1,500 a _job_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:calculator",
+     "title": "3 in 10 close, $1,500 a job",
+     "text": "Example numbers. Run yours.",
+     "w": 760
+    }
+   ]
+  },
+  {
+   "lines": [
+    "That's $40,500 a _year_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "$40,500 A YEAR",
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment _LEAK_ for the free calculator."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "LEAK"
+     ],
+     "red": true
+    }
+   ]
+  }
+ ]
+}
