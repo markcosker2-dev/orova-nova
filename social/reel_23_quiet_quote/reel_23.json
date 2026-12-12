@@ -1,0 +1,106 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.92,
+  "say": {
+   "OROVA": "/\u02ccO\u0279\u02c8Ov\u0259/",
+   "CHECKLIST": "check list"
+  },
+  "gap_beat": 0.45,
+  "gap_line": 0.2
+ },
+ "music": {
+  "style": "beat"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 3.0,
+ "caption_words": 4,
+ "name": "reel_23",
+ "beats": [
+  {
+   "lines": [
+    "Quiet doesn't mean _no_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Quote Monday. Thursday, _silence_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Day three. One short _text_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Day seven. One more _nudge_. Then stop."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Comment _TEXTS_ for all three."
+   ],
+   "shots": []
+  }
+ ],
+ "motion": {
+  "hud": false,
+  "beats": [
+   {
+    "bg": "#ece6dc",
+    "scene": "kin",
+    "serif": true
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "timeline",
+    "days": [
+     "MON",
+     "TUE",
+     "WED",
+     "THU"
+    ],
+    "at": 3
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "bubble",
+    "msg": "Hi Dana, any questions on the furnace quote?"
+   },
+   {
+    "bg": "#17171a",
+    "scene": "timeline",
+    "days": [
+     "D1",
+     "D3",
+     "D5",
+     "D7"
+    ],
+    "at": 3,
+    "ink": "#fff",
+    "hi": "#ff5a36"
+   },
+   {
+    "bg": "#ff5a36",
+    "scene": "cta",
+    "kw": "TEXTS"
+   }
+  ],
+  "trans": [
+   "slide",
+   "slide",
+   "wipe",
+   "circle"
+  ]
+ }
+}

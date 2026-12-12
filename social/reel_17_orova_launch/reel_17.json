@@ -1,0 +1,102 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.98,
+  "say": {
+   "OROVA": "/ˌOɹˈOvə/"
+  }
+ },
+ "music": {
+  "style": "soft"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 2.2,
+ "caption_words": 4,
+ "name": "reel_17",
+ "beats": [
+  {
+   "lines": [
+    "Introducing _OROVA_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "OROVA",
+     "rot": -3
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Every lead answered, _fast_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:zap",
+     "title": "Every lead answered",
+     "w": 700
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Built for _contractors_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:hammer",
+     "title": "Built for contractors",
+     "w": 700
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Never miss a _job_ again."
+   ],
+   "shots": [
+    {
+     "type": "clock",
+     "text": "9:00 AM",
+     "sub": "new lead answered"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "OROVA. Now _live_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "NOW LIVE"
+     ],
+     "red": true
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment _LEAK_ to see what slow replies cost."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "LEAK"
+     ],
+     "red": true
+    }
+   ]
+  }
+ ]
+}
