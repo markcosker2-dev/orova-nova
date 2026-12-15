@@ -238,21 +238,29 @@ _ENQUIRY = {"roofing": "a roof quote request", "hvac": "a service call",
             "pool": "a pool quote request"}
 
 
+_SHOPS = {"roofing": "roofing shops", "hvac": "HVAC shops", "remodel": "remodelers",
+          "builder": "home builders", "pool": "pool builders"}
+
+
 def dm_draft(lead: dict) -> str:
-    """Fixed cold DM. No link, no price, no demo number (ADR-0018)."""
-    from app.core.dm_templates import SIGN_OFF
+    """Cold DM from the DM playbook (app/core/dm_templates.py): the licence or
+    where Mark found them as the real detail, one question for the trade, the
+    sign-off. The licence number picks the wording, so a batch doesn't repeat.
+    No link, no price, no demo number (ADR-0018)."""
+    from app.core.dm_templates import opener
     name = display_name(lead["business"])
-    enquiry = _ENQUIRY.get(lead.get("trade") or "", "a quote request")
+    trade = lead.get("trade") or "general"
+    key = str(lead.get("licence") or lead["business"])
     if lead.get("window") == ENTRANT_WINDOW[0]:
-        return (f"hey, saw {name} just got licensed in Washington, congrats. when {enquiry} "
-                f"comes in from up here while your crew is out on a job, who gets back to "
-                f"them? {SIGN_OFF}")
+        return opener(trade, f"{name} just got licensed in Washington, congrats", key,
+                      lead_in="hey, saw", keep_case=True)
     if lead.get("window") == "new":
-        return (f"hey, saw the new {name} licence, congrats. when {enquiry} comes in "
-                f"while you're out on a job, who gets back to them? {SIGN_OFF}")
-    return (f"hey, came across {name} while looking at {lead.get('trade') or 'contractor'} "
-            f"shops around {(lead.get('city') or 'Seattle').title()}. when {enquiry} comes in "
-            f"while you're out on a job, who usually gets back to them? {SIGN_OFF}")
+        return opener(trade, f"the new {name} licence, congrats", key, lead_in="hey, saw",
+                      keep_case=True)
+    shops = _SHOPS.get(trade, "contractors")
+    return opener(trade, f"{name} while looking at {shops} around "
+                         f"{(lead.get('city') or 'Seattle').title()}", key,
+                  lead_in="hey, came across", keep_case=True)
 
 
 def email_draft(lead: dict) -> str:

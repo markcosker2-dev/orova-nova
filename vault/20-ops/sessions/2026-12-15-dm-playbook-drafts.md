@@ -36,7 +36,7 @@ drafts. Mark sends every DM by hand. No automatic sending was built.
 - `DM_FOLLOWUP_AFTER_DAYS` 3 → 4 (the voice skill says 4-5 days).
 - `/comment`: three shapes, no exclamation mark.
 
-## Not done here
-- The finder's "DM Ready" draft (`new_shop_finder.dm_draft`) wasn't changed:
-  PR 280 rewrites that function. Once 280 is merged, the finder can reuse
-  `dm_templates.opener` and `review_draft` in a small follow-up.
+## Finder drafts
+- After PR 280 merged, `new_shop_finder.dm_draft` (the "DM Ready" drafts)
+  now uses `dm_templates.opener`: the licence or where Mark found them is the
+  detail, the licence number picks the wording, and tests run `review_draft` on every shape.

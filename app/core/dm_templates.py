@@ -134,9 +134,9 @@ def _pick(key: str, n: int, salt: int = 0) -> int:
     return (zlib.crc32((key or "").lower().encode()) // (1 + salt * 7)) % n if n else 0
 
 
-def _clean_detail(noticed: str) -> str:
+def _clean_detail(noticed: str, keep_case: bool = False) -> str:
     noticed = (noticed or "").strip().rstrip(".!")
-    return noticed[:1].lower() + noticed[1:]
+    return noticed if keep_case else noticed[:1].lower() + noticed[1:]
 
 
 def detail_problems(noticed: str) -> list[str]:
@@ -186,17 +186,20 @@ def review_draft(text: str, allow_link: bool = False) -> list[str]:
     return problems
 
 
-def opener(trade: str, noticed: str, key: str = "", shift: int = 0) -> str:
+def opener(trade: str, noticed: str, key: str = "", shift: int = 0,
+           lead_in: str | None = None, keep_case: bool = False) -> str:
     """One opener: a lead-in with what Mark noticed, one question for the
     trade, and the sign-off. `key` (the handle) picks the wording; `shift`
-    gives the next shape for an alternative."""
-    questions = TRADE_QUESTIONS[TRADE_ALIASES.get(trade, trade)]
+    gives the next shape for an alternative; `lead_in` fixes the opening
+    words when the detail only reads one way (the finder's licence drafts);
+    `keep_case` keeps a business name at the start of the detail capitalised."""
+    questions = TRADE_QUESTIONS[TRADE_ALIASES.get(trade, "general")]
     i = (_pick(key, len(questions)) + shift) % len(questions)
     q = questions[i]
-    lead = _LEADS[(_pick(key, len(_LEADS), 1) + shift) % len(_LEADS)]
+    lead = lead_in or _LEADS[(_pick(key, len(_LEADS), 1) + shift) % len(_LEADS)]
     if not any(w in q for w in _HAS_TAKEAWAY) and _pick(key, 3, 2) == 0:
         q = f"{q} {_TAKEAWAYS[_pick(key, len(_TAKEAWAYS), 3)]}"
-    return f"{lead} {_clean_detail(noticed)}. {q} {SIGN_OFF}"
+    return f"{lead} {_clean_detail(noticed, keep_case)}. {q} {SIGN_OFF}"
 
 
 def followup(key: str = "") -> str:
