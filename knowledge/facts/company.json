@@ -23,6 +23,8 @@
       "target": "residential HVAC replacement shops (Seattle first), then roofers already running Meta ads"
     },
     "never_miss_a_job": {
+      "active": false,
+      "paused": "Owner decision 2026-12-15 (Mark: 'remove the Never-Miss-A-Job for now and just focus on the lead gen part till we are able to grow more income'). Line 2 is paused, not deleted: while active is false Nova pitches Line 1 only and the dashboard hides Line 2. Set active to true to bring it back; the prices below are kept unchanged.",
       "_doc": "Owner-set 2026-12-02 (ADR-0026): Line 2, sold separately from the Meta lead offer. Delivered with Anthropic's Small Business plugin running in the client's own Claude account; it drafts, and the owner approves every send. No guarantee. Phone answering and missed-call texting are NOT included until a phone tool is approved and funded. Mark quotes it; Nova never does.",
       "starter": {
         "setup_usd": 497,

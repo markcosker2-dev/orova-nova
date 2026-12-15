@@ -207,24 +207,37 @@ def site_contacts(html: str, business: str, website: str) -> dict:
 def _prices() -> dict:
     try:
         p = json.loads(_FACTS_PATH.read_text(encoding="utf-8"))["pricing"]
+        n = p["never_miss_a_job"]
         return {"meta": p["founding_client_offer"]["fee_monthly_usd"],
-                "nmaj": p["never_miss_a_job"]["starter"]["monthly_usd"]}
-    except (OSError, KeyError, TypeError, ValueError):
+                "nmaj": n["starter"]["monthly_usd"],
+                # Line 2 is pitched only while the owner has it switched on
+                # (paused 2026-12-15, Mark). Missing or unreadable means off.
+                "nmaj_on": n.get("active") is True}
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
         return {}
 
 
 def pitch_for(days_old: int, window: str = "", permits: int = 0) -> str:
-    """Suggested offer, for Mark only (prices never go in a draft)."""
+    """Suggested offer, for Mark only (prices never go in a draft).
+
+    Never-Miss-A-Job (Line 2) is suggested only while
+    `pricing.never_miss_a_job.active` is true in the knowledge facts. While it
+    is paused, every shop gets the Line 1 (Meta leads) pitch."""
     p = _prices()
     meta = f"Meta leads (${p['meta']:,}/mo founding)" if p else "Meta leads (founding offer)"
     nmaj = f"Never-Miss-A-Job (${p['nmaj']:,}/mo Starter)" if p else "Never-Miss-A-Job Starter"
+    nmaj_on = bool(p.get("nmaj_on"))
     if window == ENTRANT_WINDOW[0]:
         return f"{meta}: established firm entering WA, needs local jobs."
     if permits >= PERMIT_FOUNDING_MIN:
         return f"{meta}: new but already pulling permits ({permits} in 90 days)."
     if days_old <= WINDOWS[0][2]:
-        return f"{nmaj}: very new shop, fix replies before buying ads."
-    return f"{meta}. If the Ad Library shows ads running, pitch {nmaj} instead."
+        if nmaj_on:
+            return f"{nmaj}: very new shop, fix replies before buying ads."
+        return f"{meta}: very new shop, check it wants more work and can fund the ad spend."
+    if nmaj_on:
+        return f"{meta}. If the Ad Library shows ads running, pitch {nmaj} instead."
+    return f"{meta}."
 
 
 def display_name(business: str) -> str:

@@ -77,9 +77,26 @@ def test_unreadable_parts_are_none_not_zero(monkeypatch):
 def test_offers_come_from_knowledge_facts():
     facts = json.loads(dashboard_today._FACTS_PATH.read_text(encoding="utf-8"))["pricing"]
     offers = dashboard_today.offers()
-    assert len(offers) == 2
     assert f"${facts['founding_client_offer']['fee_monthly_usd']:,}" in offers[0]["price"]
-    nmaj = facts["never_miss_a_job"]
+
+
+def test_never_miss_a_job_is_hidden_while_paused():
+    # Paused 2026-12-15 (Mark): the dashboard shows Line 1 only.
+    facts = json.loads(dashboard_today._FACTS_PATH.read_text(encoding="utf-8"))["pricing"]
+    assert facts["never_miss_a_job"]["active"] is False
+    offers = dashboard_today.offers()
+    assert len(offers) == 1
+    assert all("Never-Miss-A-Job" not in o["name"] for o in offers)
+
+
+def test_never_miss_a_job_shows_when_switched_back_on(tmp_path):
+    facts = json.loads(dashboard_today._FACTS_PATH.read_text(encoding="utf-8"))
+    facts["pricing"]["never_miss_a_job"]["active"] = True
+    path = tmp_path / "company.json"
+    path.write_text(json.dumps(facts), encoding="utf-8")
+    offers = dashboard_today.offers(path)
+    assert len(offers) == 2
+    nmaj = facts["pricing"]["never_miss_a_job"]
     for plan in ("starter", "growth", "pro"):
         assert f"${nmaj[plan]['monthly_usd']:,}" in offers[1]["price"]
     assert f"${nmaj['founding_offer']['monthly_usd']:,}" in offers[1]["detail"]

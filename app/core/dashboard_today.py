@@ -42,23 +42,29 @@ def safety() -> dict:
 
 
 def offers(path: Path = _FACTS_PATH) -> list | None:
-    """The two service lines as plain lines, straight from the knowledge facts."""
+    """The service lines on sale, as plain lines, straight from the knowledge facts.
+
+    Never-Miss-A-Job (Line 2) is listed only while
+    `pricing.never_miss_a_job.active` is true (paused 2026-12-15, Mark)."""
     try:
         pricing = json.loads(path.read_text(encoding="utf-8"))["pricing"]
         f = pricing["founding_client_offer"]
         n = pricing["never_miss_a_job"]
-        fo = n["founding_offer"]
-        return [
+        lines = [
             {"name": "Meta leads + fast follow-up (founding)",
              "price": f"${f['fee_monthly_usd']:,}/mo for {f['term_days']} days, {f['slots']} slots",
              "detail": f"Ad spend is paid by the client straight to Meta: ${f['ad_spend_usd']}."},
-            {"name": "Never-Miss-A-Job",
-             "price": " / ".join(f"${n[k]['monthly_usd']:,}" for k in ("starter", "growth", "pro"))
-                      + "/mo (Starter / Growth / Pro) plus setup",
-             "detail": f"Founding: {fo['plan'].title()} at ${fo['monthly_usd']:,}/mo for "
-                       f"{fo['months']} months, {fo['slots']} slots, no setup fee. No guarantee."},
         ]
-    except (OSError, KeyError, TypeError, ValueError) as e:
+        if n.get("active") is True:
+            fo = n["founding_offer"]
+            lines.append(
+                {"name": "Never-Miss-A-Job",
+                 "price": " / ".join(f"${n[k]['monthly_usd']:,}" for k in ("starter", "growth", "pro"))
+                          + "/mo (Starter / Growth / Pro) plus setup",
+                 "detail": f"Founding: {fo['plan'].title()} at ${fo['monthly_usd']:,}/mo for "
+                           f"{fo['months']} months, {fo['slots']} slots, no setup fee. No guarantee."})
+        return lines
+    except (OSError, KeyError, TypeError, ValueError, AttributeError) as e:
         logger.warning(f"[TODAY] offers unreadable: {e}")
         return None
 

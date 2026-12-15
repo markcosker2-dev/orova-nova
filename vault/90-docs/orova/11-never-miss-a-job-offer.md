@@ -1,12 +1,15 @@
 ---
 name: 11-never-miss-a-job-offer
-description: One-page offer for Line 2, Never-Miss-A-Job (ADR-0026). Mark sends it only after a prospect shows interest. Prices stay on the call
+description: PAUSED 15 Dec 2026, don't send. One-page offer for Line 2, Never-Miss-A-Job (ADR-0026). Mark sends it only after a prospect shows interest. Prices stay on the call
 type: doc
 created: 2026-12-02
 status: active
 ---
 
 # Never-Miss-A-Job: one-page offer (draft, Mark sends)
+
+> [!warning] Paused on 2026-12-15 (Mark's decision)
+> Don't send this page while Line 2 is paused. OROVA sells Line 1 only until income grows ([[0026-second-service-line-never-miss-a-job]]). The page is kept so Line 2 can come back.
 
 **Rules:**
 - Placeholders in `[BRACKETS]` are filled by Mark; nothing invented goes out.
