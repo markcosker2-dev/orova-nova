@@ -12,7 +12,8 @@ def test_persona_is_decisive_but_truthful_about_external_actions():
     assert "OPERATING PARTNER" in NOVA_PERSONA
     assert "Make the decision" in NOVA_PERSONA
     assert "Ask at most one question" in NOVA_PERSONA
-    assert "I stopped at the [name] gate" in NOVA_PERSONA
+    # Still names where it stopped (ADR-0020), now in plain words, not "gate".
+    assert "say exactly where you stopped and why" in NOVA_PERSONA
     assert "unless the system returned direct evidence" in NOVA_PERSONA
     assert "two workflows distinct" in NOVA_PERSONA
     assert "Retell executes an authorized call" in NOVA_PERSONA
@@ -52,7 +53,8 @@ def test_operator_focus_does_not_fake_progress_when_queue_is_empty():
     with patch.object(nova_chat, "_contact_candidates", candidates), \
          patch("app.core.database.DatabaseManager.fetchone", AsyncMock(return_value={"held": 0})):
         result = asyncio.run(nova_chat.operator_focus())
-    assert "do not manufacture activity" in result
+    assert "no fresh lead" in result
+    assert "invent busywork" in result
     assert "did not send or call anyone" in result
 
 

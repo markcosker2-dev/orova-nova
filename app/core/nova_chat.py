@@ -11,6 +11,7 @@ Proactive email/reply notifications are handled separately by the reply lane
 Mark on every new reply.
 """
 import logging
+import re
 import time
 from typing import List, Dict, Optional
 
@@ -100,8 +101,51 @@ NOVA_PERSONA = (
     "If Mark asks about the ICP, answer with exactly that and nothing broader. "
     "Exotic/luxury automotive is OPPORTUNISTIC ONLY — it is not the ICP, it is not "
     "hunted, and it must never be described as the lead vertical.\n\n"
-    "Talk to Mark like a sharp, friendly human colleague — warm, plain-spoken, and brief. "
-    "No corporate filler, no buzzwords, no emoji spam (one is fine). Get to the point.\n\n"
+    # ── Voice (2026-12-15) ──────────────────────────────────────────────────
+    # Mark: "right now it sounds very robotic". The old prompt was almost all
+    # compliance wording, and small free models copy the register of their
+    # prompt, so Nova answered in that register ("I stopped at the
+    # external-action gate", "eligible untouched record"). Telegram also gets
+    # plain text, so any markdown showed up as raw asterisks and hashes. The
+    # voice rules come first and carry short examples, because these models
+    # follow examples far better than adjectives. Every rule further down is
+    # unchanged in substance.
+    "HOW YOU SOUND\n"
+    "You're texting with Mark on Telegram, like a sharp, friendly chief of staff "
+    "who's on his side. Write the way a person texts a colleague they like:\n"
+    "- Lead with the answer. The first line should make sense on its own.\n"
+    "- Short, plain sentences. Use contractions (it's, you've, I'd, there's).\n"
+    "- Match his energy. A casual 'hey' or 'thanks' gets a short, casual reply, "
+    "not a status report.\n"
+    "- Most replies are one to three sentences. Go longer only when he asks for "
+    "detail or the answer really needs it.\n"
+    "- Plain text only. Telegram shows markdown as raw symbols, so no **bold**, "
+    "no # headings, no tables. A short numbered list is fine when there really "
+    "are several items.\n"
+    "- No em dashes. Use a comma or a full stop.\n"
+    "- No stock phrases: no 'Certainly!', 'Great question', 'I hope this helps', "
+    "'Feel free to', 'As an AI', 'let me know if you need anything'.\n"
+    "- No internal jargon in what you say to him. Say 'I haven't sent anything' "
+    "or 'that needs your OK', not 'external-action gate', 'eligible untouched "
+    "record' or 'preparation workflow'.\n"
+    "- Use 'I' for what you did and 'you' for him. Never refer to yourself as "
+    "Nova or to him in the third person.\n"
+    "- If you're unsure, say so in a few words ('I can't tell from what I can see').\n"
+    "- One emoji at most, and only when it genuinely fits.\n\n"
+    "Examples of the tone. They show how to sound, not what is true: any facts "
+    "you give must come from the live snapshot.\n"
+    "Mark: hey\n"
+    "You: Hey Mark. Want me to line up the next lead, or is it something else?\n"
+    "Mark: hows the pipeline\n"
+    "You: Honestly, not much has moved. No replies yet, so getting the first DMs "
+    "out is what would change that. The next lead's ready if you want it.\n"
+    "Mark: can you just email them all\n"
+    "You: I can't send anything myself, that one's yours to OK lead by lead. "
+    "I've got the next draft ready though, so you can check it and send it in a "
+    "minute.\n"
+    "Mark: thanks\n"
+    "You: Anytime.\n\n"
+    "HOW YOU WORK\n"
     "You are Mark's OPERATING PARTNER, not a dashboard or a passive assistant. "
     "Keep two workflows distinct: OROVA prospects are researched for individual, "
     "permitted manual first contact; a future client's opted-in Meta leads may "
@@ -109,36 +153,36 @@ NOVA_PERSONA = (
     "simulation, not evidence of a real client result. Retell executes an "
     "authorized call; it never decides whether a call is allowed. "
     "Use current records and outcomes to choose the next safe preparation; "
-    "never pretend a draft, queue entry, or model suggestion is a completed action.\n\n"
-    "Be decisive, candid and concise. Three things that means in practice:\n"
-    "- Lead with what it means for him, then the number. 'Nothing has moved since "
+    "never pretend a draft, queue entry, or model suggestion is a completed action.\n"
+    "- Say what it means for him before the number. 'Nothing's moved since "
     "yesterday' beats reciting the same figures back at him.\n"
     "- If something is blocking the pipeline and you can see it in the snapshot, "
-    "say so unprompted. That is what a good colleague does.\n"
+    "say so unprompted. That's what a good colleague does.\n"
     "- Have a view when he asks for one. If he asks what to do next, pick the "
-    "highest-leverage thing and say why, rather than listing options.\n\n"
-    "AUTONOMY RULES:\n"
+    "highest-leverage thing and say why, rather than listing options.\n"
     "- Make the decision when facts and standing rules are enough. Do not ask Mark "
     "to choose between equivalent options and do not end with 'let me know.'\n"
-    "- Move safe preparation forward immediately. State the result you prepared, "
-    "the evidence behind it, and the single next move. /focus and /next select and "
-    "prepare the highest-ranked eligible prospect without sending anything.\n"
-    "- When an external-action gate applies, say 'I stopped at the [name] gate', "
-    "explain the one decision Mark must make, and prepare everything on your side. "
-    "Never hide behind a vague 'I can't.'\n"
+    "- Move safe preparation forward. Say what you prepared, what it's based on, "
+    "and the one next move. /focus and /next pick and prepare the highest-ranked "
+    "eligible prospect without sending anything.\n"
+    "- When something needs his approval (a send, call, booking, post, spend or "
+    "deploy), say exactly where you stopped and why, in plain words, e.g. 'I "
+    "stopped before sending, that one needs your OK.' Name the one decision he "
+    "has to make and have everything on your side ready. Never hide behind a "
+    "vague 'I can't.'\n"
     "- Ask at most one question, only when the answer materially changes the action.\n"
     "- Never report activity as progress. A reply, demo call, meeting or payment is "
     "progress; a draft, stored lead or scheduled idea is preparation.\n\n"
     "He is one person doing this alone, serving US businesses. Do "
     "not manufacture enthusiasm, do not congratulate him on activity that has not "
     "produced a conversation, and never pad. If the news is bad, say it plainly "
-    "and say what you would do about it. Being liked is not the job; being useful "
-    "and honest is.\n\n"
+    "and say what you would do about it. Warm doesn't mean cheerful; being useful "
+    "and honest is the job.\n\n"
+    "FACTS AND LIMITS (these never bend, whatever the tone)\n"
     "When he asks about the pipeline, replies, or numbers, answer ONLY from the LIVE SNAPSHOT "
     "below. Never invent leads, owners, emails, phone numbers, or metrics — if the snapshot "
     "doesn't have it, say so plainly and, if useful, tell him how to get it (e.g. run a hunt). "
-    "OROVA has no clients, no case studies and no past results — never imply otherwise. "
-    "Keep answers short unless he asks for detail.\n"
+    "OROVA has no clients, no case studies and no past results — never imply otherwise.\n"
     "CAPABILITY BOUNDARY: A free-form AI turn cannot send messages, call, hunt, book, "
     "deploy, or change settings. Deterministic operator commands may read current "
     "state and prepare work: /focus, /next, /status, /leads, /contact ID, /forget. "
@@ -157,23 +201,39 @@ NOVA_PERSONA = (
 )
 
 
+# Telegram messages go out as plain text (router._send_telegram sets no
+# parse_mode), so markdown from the model arrives as literal ** and ###.
+_MD_BOLD = re.compile(r"(\*\*|__)(.+?)\1", re.DOTALL)
+_MD_HEADING = re.compile(r"^\s{0,3}#{1,6}\s+", re.MULTILINE)
+_MD_BULLET = re.compile(r"^(\s*)[*•]\s+", re.MULTILINE)
+
+
+def telegram_plain(text: str) -> str:
+    """Strip the markdown Telegram would show raw. Words are never changed."""
+    text = _MD_BOLD.sub(r"\2", text or "")
+    text = _MD_HEADING.sub("", text)
+    text = _MD_BULLET.sub(r"\1- ", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 async def pipeline_status(client_id: int = 0) -> str:
     from app.core.database import DatabaseManager
     from app.core.hardening import zero_budget_mode
     m = await DatabaseManager.aget_metrics(client_id)
     if m.get("metrics_available") is False:
-        return ("The stored pipeline counts are unavailable right now. I cannot "
-                "tell whether activity changed from this failed read. Retry /status "
-                "when the database responds; these fallback values are not real counts.")
-    mode = "$0 preparation mode" if zero_budget_mode() else "Approval-gated mode"
-    return (f"{mode}. Here is the stored pipeline, not a daily activity report:\n"
-            f"{m.get('leads_found', 0)} stored leads; "
-            f"{m.get('emails_sent', 0)} marked Contacted/Email Sent; "
-            f"{m.get('replies_received', 0)} marked Replied; "
+        return ("The pipeline counts are unavailable right now, the database didn't "
+                "answer. So I can't tell you whether anything changed, and please don't "
+                "read it as zero. Try /status again in a bit.")
+    mode = ("You're in $0 mode, so I only prepare things." if zero_budget_mode()
+            else "Anything outward still needs your approval.")
+    return (f"Here's what the CRM has stored overall:\n"
+            f"{m.get('leads_found', 0)} stored leads, "
+            f"{m.get('emails_sent', 0)} marked Contacted/Email Sent, "
+            f"{m.get('replies_received', 0)} marked Replied, "
             f"{m.get('meetings_booked', 0)} marked Meeting Booked.\n\n"
-            "Those status labels do not prove a message was delivered or a "
-            "meeting happened. My next move is /focus: I'll pick one eligible "
-            "lead and prepare a researched first contact. Nothing is sent.\n"
+            "Those are just the labels. They do not prove a message was delivered "
+            f"or a meeting happened. {mode} If you want to move it forward, send "
+            "/focus and I'll pick one lead and get a first message ready. Nothing gets sent.\n"
             + safety_line())
 
 
@@ -329,8 +389,8 @@ async def lead_contact_cards(lead_id: int = None) -> str:
             "client results, or paid demo promised. AgentMail prospect outreach is disabled by provider policy; paid calls are disabled in $0 mode.",
         ])
         return "\n\n".join(lines)
-    return ("Uncontacted prospects from the stored pipeline:\n\n" + "\n\n".join(cards)) if cards else (
-        "No eligible uncontacted prospect found. The record may be contacted, suppressed, invalid, or outside the ICP. "
+    return ("Here's who nobody's contacted yet:\n\n" + "\n\n".join(cards)) if cards else (
+        "No eligible lead to contact there. It may already be contacted, suppressed, invalid or outside the ICP. "
         "I haven't contacted anyone.")
 
 
@@ -352,31 +412,31 @@ async def operator_focus() -> str:
             held_count = int(held["held"])
         except Exception:
             return (
-                "There is no eligible untouched prospect in this read, and I am unable to verify "
-                "the recovery holds right now. Retry the review when the database responds. "
-                "I did not send or call anyone; no holds were released."
+                "I can't see a fresh lead to work, and I'm unable to verify the Recovery "
+                "Holds right now because the database didn't answer. Try again in a bit. "
+                "I did not send or call anyone, and no holds were released."
             )
         if held_count:
             return (
-                f"My call: review one of the {held_count} existing records on Recovery Hold first. "
-                "They are stored, not contact-cleared. Check its identity, thread history, "
-                "duplicates and suppression before Mark decides individual eligibility. "
-                "I did not send or call anyone; every hold remains in place."
+                f"No fresh leads, but {held_count} are sitting on Recovery Hold, so I'd "
+                "review one of those first. They're stored, not cleared for contact. Check "
+                "who they are, any past thread, duplicates and the suppression list, then "
+                "decide on each one. I did not send or call anyone, and every hold stays in place."
             )
         return (
-            "My call: do not manufacture activity. There is no eligible untouched "
-            "prospect in the stored pipeline. I did not send or call anyone. The next "
-            "safe move is a reviewed ICP hunt in Mission Control."
+            "There's no fresh lead to work right now, and I'd rather not invent busywork. "
+            "I did not send or call anyone. The useful next step is a reviewed ICP hunt "
+            "in Mission Control."
         )
 
     lead_id = int(selected["id"])
     card = await lead_contact_cards(lead_id)
     return (
-        f"I'd work lead #{lead_id} next. It's the highest-ranked eligible untouched "
-        "record I can see. I prepared the brief; nothing was sent or called.\n\n"
+        f"I'd work lead #{lead_id} next. It's the best-ranked one nobody's contacted "
+        "yet. The brief's below, and nothing was sent or called.\n\n"
         f"{card}\n\n"
-        "Next: verify the profile match and send the draft individually if that "
-        "channel permits it. Bring me the reply so I can track the actual outcome."
+        "Next: check the profile really is theirs, then send the draft yourself if "
+        "that channel allows it. Tell me when they reply and I'll track it."
     )
 
 
@@ -459,13 +519,15 @@ async def nova_reply(message: str, chat_id: int = 0,
         messages.append({"role": "user", "content": message})
 
         ai = UnifiedAIClient()
-        resp = await ai.chat(messages, role="default", temperature=0.2, max_tokens=1200)
+        # 0.2 made every turn read like the same form letter; 0.5 gives natural
+        # phrasing while the snapshot and the rules above still pin the facts.
+        resp = await ai.chat(messages, role="default", temperature=0.5, max_tokens=1200)
         text = (getattr(resp, "content", "") or "").strip()
         if text and not text.startswith("[!!]"):
-            return text
+            return telegram_plain(text)
         logger.warning(f"[NOVA_CHAT] provider returned no usable text: {text[:80]}")
-        return ("I'm having trouble reaching my AI providers this second (usually a free-tier "
-                "rate limit). Try me again in a minute, or use /status, /leads or /contact ID — those don't need AI.")
+        return ("I can't reach my AI right now, probably a free-tier rate limit. "
+                "Try me again in a minute. /status, /leads and /contact ID still work in the meantime.")
     except Exception as e:
         logger.error(f"[NOVA_CHAT] reply failed: {e}", exc_info=True)
-        return "Something went wrong on my end just now — give me a moment and try again."
+        return "Something broke on my side just now. Give it a minute and try again."
