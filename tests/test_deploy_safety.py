@@ -264,3 +264,48 @@ def test_failed_restore_branch_marks_boot_degraded_before_sheets():
     body = ast.unparse(failed[0])
     assert "set_degraded(" in body and 'restore_res.get(\'protect\', True)' in body
     assert body.index("set_degraded(") < body.index("restore_leads_from_sheets()")
+
+
+# ── One backup per hour (2026-12-15) ──────────────────────────────────────
+# From the 10 Dec deploy, both app.main's vault_scheduler_loop and the
+# worker's Lane 5 ran the Drive backup hourly, so Drive got two copies an
+# hour. Lane 5 is now the only timer, and overlapping calls are serialised.
+
+def test_only_the_worker_lane_schedules_backups():
+    import schedule
+    import app.main as main
+    from app import worker
+
+    assert not hasattr(vault_skill, "vault_scheduler_loop")
+    assert not hasattr(main, "vault_scheduler_loop")
+    backup_jobs = [j for j in schedule.jobs
+                   if getattr(j.job_func, "args", ())
+                   and getattr(j.job_func.args[0], "__name__", "") == "cloud_backup_job"]
+    assert len(backup_jobs) == 1
+    assert worker.cloud_backup_job.__name__ == "cloud_backup_job"
+
+
+def test_overlapping_backups_of_the_same_db_upload_once(monkeypatch, tmp_path):
+    import threading
+    import time
+
+    db = _make_db(tmp_path / "nova.db")
+    monkeypatch.setattr(vault_skill, "DB_PATH", str(db))
+    service = MagicMock()
+    # A slow upload widens the window in which a second caller could hash the
+    # same database before the first one records it.
+    service.files.return_value.create.return_value.execute.side_effect = (
+        lambda: time.sleep(0.3) or {"id": "x"})
+    results = []
+    with patch.object(vault_skill, "_get_drive_service", return_value=service), \
+         patch.object(vault_skill, "_get_or_create_folder", return_value="f"), \
+         patch.object(vault_skill, "MediaIoBaseUpload", MagicMock(), create=True):
+        threads = [threading.Thread(target=lambda: results.append(
+            vault_skill._backup_database_sync())) for _ in range(2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    assert all(r["ok"] for r in results)
+    assert service.files.return_value.create.call_count == 1
+    assert sum(1 for r in results if r.get("unchanged")) == 1

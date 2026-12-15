@@ -54,6 +54,10 @@ RESTORE_RETRY_DELAY_S = 2.0
 # Public through /health as timestamps and booleans only, never error text, so
 # a pre-merge check can confirm a fresh backup without the dashboard key.
 _state_lock = threading.Lock()
+# One backup at a time across the worker lane, /backup, the dashboard and the
+# shutdown flush. Without it two overlapping calls could both hash the same
+# database before either recorded it, and both upload a copy.
+_backup_lock = threading.Lock()
 _state = {
     "last_ok_at": None,        # last upload that succeeded (ISO UTC)
     "last_verified_at": None,  # last time Drive was confirmed to hold the current DB
@@ -190,6 +194,11 @@ async def backup_database(force: bool = False) -> dict:
 
 
 def _backup_database_sync(force: bool = False) -> dict:
+    with _backup_lock:
+        return _backup_database_locked(force)
+
+
+def _backup_database_locked(force: bool = False) -> dict:
     try:
         source = Path(DB_PATH).resolve()
         if not source.is_file():
@@ -398,9 +407,3 @@ async def restore_latest() -> dict:
         logger.error(f"[Vault] Restore failed: {e}")
         return {"ok": False, "error": str(e), "protect": True}
 
-async def vault_scheduler_loop():
-    """Background task for automatic backups."""
-    logger.info(f"[Vault] Scheduler active (Interval: {BACKUP_INTERVAL_SECONDS}s)")
-    while True:
-        await asyncio.sleep(BACKUP_INTERVAL_SECONDS)
-        await backup_database()
