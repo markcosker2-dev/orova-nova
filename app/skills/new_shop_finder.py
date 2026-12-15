@@ -1,4 +1,4 @@
-"""New-shop leads: young WA roofing/HVAC/remodel contractors Mark DMs by hand.
+"""New-shop leads: young WA home-improvement contractors Mark DMs by hand.
 
 Owner request, 10 Dec 2026: "get the telegram nova agent to find these
 businesses the same way you found them". This is that method, made
@@ -17,6 +17,12 @@ deterministic so it runs at $0 with no AI:
 4. Dedupe against stored leads and the hand-sent DM log, then keep at most
    5 a day as status 'DM Ready', with the licence link, the suggested pitch
    and fixed drafts in the notes.
+
+Widened 15 Dec 2026 (Mark: "spec it", then "do whats best"): home builders
+and pool builders join roofing/HVAC/remodel (NEW_SHOP_TRADES switches any off);
+out-of-state firms that just took a WA licence form an "entrant" window (max 2
+a day, NEW_SHOP_ENTRANTS_ENABLED); and shops already pulling Seattle permits in
+the last 90 days rank first. Permits are only ever a boost, never a filter.
 
 What this never does: send anything, log into anything, read Meta's Ad
 Library (Mark checks it by hand), or use Google Maps. Status 'DM Ready' is
@@ -52,6 +58,18 @@ from app.skills.lead_gen_v3 import _WA_METRO_CITIES  # noqa: E402
 
 # Age windows in days: (label, newest, oldest).
 WINDOWS = (("new", 0, 92), ("growing", 182, 548))
+# Out-of-state firms newly licensed in WA: established elsewhere, new here.
+ENTRANT_WINDOW = ("entrant", 0, 92)
+ENTRANT_DAILY_CAP = 2
+_ENTRANTS_FLAG = "NEW_SHOP_ENTRANTS_ENABLED"
+_TRADES_FLAG = "NEW_SHOP_TRADES"
+ALL_TRADES = ("roofing", "hvac", "remodel", "builder", "pool")
+# Seattle permits in 90 days at which a young shop is pitched the founding offer.
+PERMIT_FOUNDING_MIN = 5
+SEATTLE_PERMIT_DATASETS = (
+    "https://data.seattle.gov/resource/c87v-5hwh.json",   # trade permits
+    "https://data.seattle.gov/resource/76t5-zqzr.json",   # building permits
+)
 
 _ROOF_RE = re.compile(r"ROOF", re.I)
 _HVAC_RE = re.compile(r"HVAC|HEATING|REFRIG|AIR\s*COND|MECHANICAL", re.I)
@@ -59,6 +77,9 @@ _REMODEL_RE = re.compile(
     r"(?i)\b(remodel\w*|renovat\w*|kitchen|bath\w*|design[\s/+-]*build|home\s*improve\w*)\b")
 _ROOF_NAME_RE = re.compile(r"(?i)\broof\w*")
 _HVAC_NAME_RE = re.compile(r"(?i)\b(hvac|heating|cooling|air|mechanical|furnace|heat\s*pump)\b")
+_POOL_SPEC_RE = re.compile(r"SWIMMING\s*POOL|POOLS?\s*,?\s*SPA", re.I)
+_POOL_NAME_RE = re.compile(r"(?i)\bpools?\b")
+_BUILDER_NAME_RE = re.compile(r"(?i)\b(homes|builders?|custom\s+homes?)\b")
 _APARTMENT_RE = re.compile(r"(?i)\b(apt|apartment|unit|trlr|space|spc)\b|#\s*\w+")
 _FREEMAIL = {"gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com",
              "aol.com", "live.com", "msn.com", "comcast.net", "proton.me", "protonmail.com"}
@@ -70,18 +91,23 @@ _EMAIL_JUNK_LOCAL = re.compile(r"(?i)^(no-?reply|donotreply|example|test|privacy
 def soql_where(window: tuple, today: date, cities: tuple = _WA_METRO_CITIES) -> str:
     """Socrata $where for one age window. Trade is filtered in Python because
     L&I spells specialties inconsistently; the substring LIKEs keep the page
-    small."""
-    _label, newest, oldest = window
+    small. The entrant window drops the city filter and keeps only firms
+    whose own address is outside WA."""
+    label, newest, oldest = window
     hi = (today - timedelta(days=newest)).isoformat()
     lo = (today - timedelta(days=oldest)).isoformat()
-    city_list = ",".join(f"'{c}'" for c in cities)
+    if label == ENTRANT_WINDOW[0]:
+        place = " AND state IS NOT NULL AND upper(state) != 'WA'"
+    else:
+        city_list = ",".join(f"'{c}'" for c in cities)
+        place = f" AND upper(city) in({city_list})"
     trade = " OR ".join(
         f"upper(specialtycode1desc) like '%{k}%'"
-        for k in ("ROOF", "HVAC", "HEATING", "REFRIG", "GENERAL", "RESIDENTIAL"))
+        for k in ("ROOF", "HVAC", "HEATING", "REFRIG", "GENERAL", "RESIDENTIAL", "POOL"))
     return (
         "contractorlicensestatus='ACTIVE'"
         " AND contractorlicensetypecodedesc='CONSTRUCTION CONTRACTOR'"
-        f" AND upper(city) in({city_list})"
+        f"{place}"
         " AND phonenumber IS NOT NULL"
         f" AND licenseeffectivedate >= '{lo}' AND licenseeffectivedate <= '{hi}T23:59:59'"
         f" AND ({trade})"
@@ -89,29 +115,53 @@ def soql_where(window: tuple, today: date, cities: tuple = _WA_METRO_CITIES) -> 
 
 
 def trade_of(row: dict) -> str:
-    """'roofing', 'hvac', 'remodel' or '' (not a target trade)."""
+    """'roofing', 'hvac', 'pool', 'builder', 'remodel' or '' (not a target).
+
+    Order matters: a licence specialty beats the name, and a builder name
+    beats a remodel word ("X Builders & Remodeling" is a builder)."""
     spec = " ".join(str(row.get(k) or "") for k in ("specialtycode1desc", "specialtycode2desc"))
     name = str(row.get("businessname") or "")
     if _ROOF_RE.search(spec):
         return "roofing"
     if _HVAC_RE.search(spec):
         return "hvac"
+    if _POOL_SPEC_RE.search(spec):
+        return "pool"
     # GENERAL / RESIDENTIAL licences: only the name says what they do.
     if _ROOF_NAME_RE.search(name):
         return "roofing"
     if _HVAC_NAME_RE.search(name):
         return "hvac"
+    if _POOL_NAME_RE.search(name):
+        return "pool"
+    if _BUILDER_NAME_RE.search(name):
+        return "builder"
     if _REMODEL_RE.search(name):
         return "remodel"
     return ""
+
+
+def enabled_trades() -> set:
+    """Trades kept, from NEW_SHOP_TRADES (comma list); all by default."""
+    raw = (os.getenv(_TRADES_FLAG) or "").strip()
+    if not raw:
+        return set(ALL_TRADES)
+    return {t.strip().lower() for t in raw.split(",") if t.strip().lower() in ALL_TRADES}
+
+
+def entrants_enabled() -> bool:
+    return os.getenv(_ENTRANTS_FLAG, "1") == "1"
 
 
 def skip_reason(row: dict) -> str:
     """'' when a licence row is worth a contact lookup, else why not."""
     if not (row.get("businessname") or "").strip():
         return "no business name"
-    if not trade_of(row):
-        return "not roofing, HVAC or remodel"
+    trade = trade_of(row)
+    if not trade:
+        return "not a target trade"
+    if trade not in enabled_trades():
+        return f"{trade} switched off"
     addr = " ".join(str(row.get(k) or "") for k in ("address1", "address2"))
     if _APARTMENT_RE.search(addr):
         return "apartment address (solo operator)"
@@ -163,11 +213,15 @@ def _prices() -> dict:
         return {}
 
 
-def pitch_for(days_old: int) -> str:
+def pitch_for(days_old: int, window: str = "", permits: int = 0) -> str:
     """Suggested offer, for Mark only (prices never go in a draft)."""
     p = _prices()
     meta = f"Meta leads (${p['meta']:,}/mo founding)" if p else "Meta leads (founding offer)"
     nmaj = f"Never-Miss-A-Job (${p['nmaj']:,}/mo Starter)" if p else "Never-Miss-A-Job Starter"
+    if window == ENTRANT_WINDOW[0]:
+        return f"{meta}: established firm entering WA, needs local jobs."
+    if permits >= PERMIT_FOUNDING_MIN:
+        return f"{meta}: new but already pulling permits ({permits} in 90 days)."
     if days_old <= WINDOWS[0][2]:
         return f"{nmaj}: very new shop, fix replies before buying ads."
     return f"{meta}. If the Ad Library shows ads running, pitch {nmaj} instead."
@@ -180,7 +234,8 @@ def display_name(business: str) -> str:
 
 
 _ENQUIRY = {"roofing": "a roof quote request", "hvac": "a service call",
-            "remodel": "a quote request"}
+            "remodel": "a quote request", "builder": "a new build or addition enquiry",
+            "pool": "a pool quote request"}
 
 
 def dm_draft(lead: dict) -> str:
@@ -188,6 +243,10 @@ def dm_draft(lead: dict) -> str:
     from app.core.dm_templates import SIGN_OFF
     name = display_name(lead["business"])
     enquiry = _ENQUIRY.get(lead.get("trade") or "", "a quote request")
+    if lead.get("window") == ENTRANT_WINDOW[0]:
+        return (f"hey, saw {name} just got licensed in Washington, congrats. when {enquiry} "
+                f"comes in from up here while your crew is out on a job, who gets back to "
+                f"them? {SIGN_OFF}")
     if lead.get("window") == "new":
         return (f"hey, saw the new {name} licence, congrats. when {enquiry} comes in "
                 f"while you're out on a job, who gets back to them? {SIGN_OFF}")
@@ -213,17 +272,22 @@ def build_notes(lead: dict) -> str:
     lines = [f"{NOTES_MARKER} · {lead['trade'].title()} · {(lead.get('city') or '').title()}"
              f" · licensed {lead['licensed']} ({lead['days_old']} days ago)",
              f"L&I: {LNI_VERIFY.format(lic=lead['licence'])}"]
+    if lead.get("home_base"):
+        lines.append(f"Home base: {lead['home_base']}")
+    if lead.get("permits"):
+        lines.append(f"Seattle permits (90 days): {lead['permits']}")
     if lead.get("instagram"):
         lines.append(f"IG: @{lead['instagram']}")
     if lead.get("facebook"):
         lines.append(f"FB: {lead['facebook']}")
-    lines.append(f"Pitch: {pitch_for(lead['days_old'])}")
+    lines.append(f"Pitch: {pitch_for(lead['days_old'], lead.get('window') or '', lead.get('permits') or 0)}")
     lines.append("Ad Library: check by hand before sending.")
     lines.append(f"Window: {lead['window']}")
     return "\n".join(lines)
 
 
-_TRADE_LABEL = {"roofing": "Roofing", "hvac": "HVAC", "remodel": "Remodel"}
+_TRADE_LABEL = {"roofing": "Roofing", "hvac": "HVAC", "remodel": "Remodel",
+                "builder": "Builder", "pool": "Pool"}
 
 
 def outreach_values(lead: dict) -> dict:
@@ -232,8 +296,15 @@ def outreach_values(lead: dict) -> dict:
     socials = " · ".join(x for x in (f"IG @{ig}" if ig else "", f"FB {fb}" if fb else "") if x)
     channel = "IG DM" if ig else ("FB DM" if fb else "Email")
     days = lead.get("days_old") or 0
-    saw = (f"New WA L&I licence ({days} days old)" if lead.get("window") == "new"
-           else f"WA L&I licence about {max(1, days // 30)} months old")
+    if lead.get("window") == ENTRANT_WINDOW[0]:
+        saw = (f"New WA L&I licence ({days} days old), out-of-state firm"
+               f" ({lead.get('home_base') or 'outside WA'})")
+    elif lead.get("window") == "new":
+        saw = f"New WA L&I licence ({days} days old)"
+    else:
+        saw = f"WA L&I licence about {max(1, days // 30)} months old"
+    if lead.get("permits"):
+        saw += f"; {lead['permits']} Seattle permits in 90 days"
     draft = dm_draft(lead) if (ig or fb) else email_draft(lead)
     owner = (lead.get("owner") or "").split()
     return {
@@ -248,13 +319,15 @@ def outreach_values(lead: dict) -> dict:
         "Email (business-published)": f"{email} (site)" if email else "",
         "Best channel": channel,
         "What we saw": f"{saw}; found by Nova",
-        "Recommended pitch": pitch_for(days),
+        "Recommended pitch": pitch_for(days, lead.get("window") or "", lead.get("permits") or 0),
         "Meta Ad Library (Mark checks)": "Check by hand",
         "Draft first message": draft,
         "If they reply": "Offer the LEAK calculator only after they reply; Mark quotes price live",
         "Status": "Not sent",
         "L&I source": LNI_VERIFY.format(lic=lead.get("licence") or ""),
         "Instagram": f"@{ig}" if ig else "",
+        # Written only if Mark adds this header; the sheet code never adds one.
+        "Permits (90 days)": str(lead.get("permits") or ""),
     }
 
 
@@ -286,12 +359,13 @@ async def fetch_candidates(today: date, limit: int = 200) -> list:
     from app.skills.owner_finder import _WA_LNI_DATASET
     rows: list = []
     client = await _get_http_client()
-    for window in WINDOWS:
+    windows = WINDOWS + ((ENTRANT_WINDOW,) if entrants_enabled() else ())
+    for window in windows:
         try:
             resp = await client.get(_WA_LNI_DATASET, params={
                 "$where": soql_where(window, today),
                 "$select": ("businessname,primaryprincipalname,phonenumber,address1,address2,"
-                            "city,contractorlicensenumber,licenseeffectivedate,"
+                            "city,state,contractorlicensenumber,licenseeffectivedate,"
                             "specialtycode1desc,specialtycode2desc,ubi"),
                 "$order": "licenseeffectivedate DESC",
                 "$limit": str(limit),
@@ -307,13 +381,60 @@ async def fetch_candidates(today: date, limit: int = 200) -> list:
     return rows
 
 
+def permit_counts_from_rows(rows: list) -> dict:
+    """{company key: permits} from Socrata group-by rows. Pure, unit-tested."""
+    from app.skills.sheets_sync import outreach_company_key
+    out: dict = {}
+    for r in rows or []:
+        key = outreach_company_key(str(r.get("contractorcompanyname") or ""))
+        try:
+            n = int(r.get("permits") or 0)
+        except (TypeError, ValueError):
+            n = 0
+        if key and n:
+            out[key] = out.get(key, 0) + n
+    return out
+
+
+async def fetch_permit_counts(today: date, days: int = 90) -> dict:
+    """Seattle trade + building permits per contractor, last `days`. {} on failure.
+
+    Matched by company name (trade permits carry no licence number), and
+    building permits name a contractor on only about one in six, so a zero
+    means nothing: this is a ranking boost, never a filter."""
+    from app.skills.lead_gen_v3 import _get_http_client
+    since = (today - timedelta(days=days)).isoformat()
+    rows: list = []
+    try:
+        client = await _get_http_client()
+    except Exception as e:
+        logger.warning(f"[NEW_SHOPS] permit client failed: {e}")
+        return {}
+    for url in SEATTLE_PERMIT_DATASETS:
+        try:
+            resp = await client.get(url, params={
+                "$select": "contractorcompanyname, count(*) AS permits",
+                "$where": f"contractorcompanyname IS NOT NULL AND issueddate >= '{since}'",
+                "$group": "contractorcompanyname",
+                "$limit": "50000",
+            }, headers={"Accept": "application/json"})
+            if resp.status_code != 200:
+                logger.warning(f"[NEW_SHOPS] permits status {resp.status_code} for {url}")
+                continue
+            rows.extend(resp.json() or [])
+        except Exception as e:
+            logger.warning(f"[NEW_SHOPS] permit fetch failed for {url}: {e}")
+    return permit_counts_from_rows(rows)
+
+
 async def find_contact(row: dict) -> dict:
     """Website, socials and published email for one licence row."""
     from app.skills.website_resolver import _fetch, resolve_website
     import httpx
     business = row["businessname"].strip()
     site = await resolve_website(business, phone=row.get("phonenumber") or "",
-                                 city=row.get("city") or "", state="WA")
+                                 city=row.get("city") or "",
+                                 state=(row.get("state") or "WA").strip().upper() or "WA")
     website = site.get("website") or ""
     if not website:
         return {"website": ""}
@@ -381,7 +502,7 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
     from app.skills.owner_finder import _is_plausible_name, _person_from_principal
 
     report = {"stored": 0, "checked": 0, "no_contact": 0, "skipped": {}, "candidates": 0,
-              "sheet_rows": 0}
+              "sheet_rows": 0, "entrants": 0, "permit_matches": 0}
     if os.getenv(_ENV_FLAG, "1") != "1":
         report["disabled"] = True
         return report
@@ -429,16 +550,28 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
         r["_phone"], r["_ubi"] = phone, (r.get("ubi") or "").strip()
         pool.append(r)
 
-    # Big partner groups are established firms, not the shops we want.
+    # Big partner groups are established firms, not the shops we want --
+    # except entrants, where an established firm entering WA is the point.
     shells = [{"_ubi": r["_ubi"]} for r in pool]
     await _attach_wa_principal_counts(shells)
     max_p = int(os.getenv("NEW_SHOP_MAX_PRINCIPALS", "4") or 4)
     kept = []
     for r, s in zip(pool, shells):
-        if int(s.get("principal_count") or 0) > max_p:
+        if r.get("_window") != ENTRANT_WINDOW[0] and int(s.get("principal_count") or 0) > max_p:
             _skip("established firm (many principals)")
         else:
             kept.append(r)
+
+    # Shops already pulling Seattle permits go first (stable sort keeps the
+    # newest-licence order within equal counts). Fail-soft: {} means no boost.
+    permits = await fetch_permit_counts(today) if kept else {}
+    if permits:
+        from app.skills.sheets_sync import outreach_company_key
+        for r in kept:
+            r["_permits"] = permits.get(outreach_company_key(r["businessname"]), 0)
+            if r["_permits"]:
+                report["permit_matches"] += 1
+        kept.sort(key=lambda r: -(r.get("_permits") or 0))
 
     from app.core.hardening import concurrency_limit
     sem = asyncio.Semaphore(concurrency_limit("page_crawl"))
@@ -461,13 +594,19 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
             if c.get("instagram") and c["instagram"].lower() in handles:
                 _skip("already DMed")
                 continue
+            is_entrant = r.get("_window") == ENTRANT_WINDOW[0]
+            if is_entrant and report["entrants"] >= ENTRANT_DAILY_CAP:
+                _skip("entrant cap reached today")
+                continue
             days = age_days(r, today) or 0
             owner = _person_from_principal(r.get("primaryprincipalname") or "")
             lead = {
                 "business": r["businessname"].strip(), "trade": trade_of(r),
                 "city": r.get("city") or "", "licence": r.get("contractorlicensenumber"),
                 "licensed": str(r.get("licenseeffectivedate") or "")[:10], "days_old": days,
-                "window": r["_window"], **c,
+                "window": r["_window"], "permits": r.get("_permits") or 0,
+                "home_base": (f"{(r.get('city') or '').title()}, {(r.get('state') or '').upper()}"
+                              if is_entrant else ""), **c,
             }
             row = {
                 "business": lead["business"],
@@ -479,12 +618,15 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
                 "email": c.get("email") or "",
                 "email_status": "scraped" if c.get("email") else "",
                 "email_source": "website" if c.get("email") else "",
-                "vertical": lead["trade"].title(), "state": "WA",
+                "vertical": _TRADE_LABEL.get(lead["trade"], lead["trade"].title()),
+                "state": (r.get("state") or "WA").strip().upper() or "WA",
                 "status": STATUS_READY, "notes": build_notes(lead),
             }
             lead_id = await DatabaseManager.asave_lead(row)
             if lead_id and lead_id > 0:
                 report["stored"] += 1
+                if is_entrant:
+                    report["entrants"] += 1
                 if _sheet_enabled():
                     from app.skills.sheets_sync import append_outreach_ready
                     lead["owner"] = row["owner"]
@@ -523,7 +665,7 @@ def card(r: dict) -> str:
     lead = _lead_from_row(r)
     lines = [f"#{r['id']} {r['business']} [{r.get('status')}]",
              notes.splitlines()[0] if notes else ""]
-    for label in ("L&I", "IG", "FB"):
+    for label in ("L&I", "Home base", "Seattle permits (90 days)", "IG", "FB"):
         v = notes_field(notes, label)
         if v:
             lines.append(f"{label}: {v}")
