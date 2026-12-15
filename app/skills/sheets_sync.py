@@ -914,6 +914,42 @@ async def sync_lead_outcome_to_sheets(lead_id: int, action: str, result: str, de
 OUTREACH_READY = "Outreach Ready"
 OUTREACH_TABS = (OUTREACH_READY, "Outreach Needs contact", "Outreach Dropped")
 
+# Mark's own lead sheet (15 Dec 2026). When OUTREACH_SHEET_ID is set, the finder
+# writes to that separate spreadsheet instead, on its "Ready", "Needs contact"
+# and "Dropped" tabs, which use the same headers as the Outreach tabs above.
+# The ID lives only in the environment (the repo is public). This path opens
+# the sheet by key and never adds tabs or rewrites headers, unlike
+# _open_workbook, which sets up the CRM's own tabs on whatever it opens.
+OUTREACH_SHEET_TABS = ("Ready", "Needs contact", "Dropped")
+_outreach_sheet_cache: dict = {"sheet": None, "ts": 0.0, "key": None}
+
+
+def _outreach_sheet_id() -> str:
+    return (os.getenv("OUTREACH_SHEET_ID") or "").strip()
+
+
+def outreach_tabs() -> tuple:
+    """(Ready, Needs contact, Dropped) tab names for the sheet in use."""
+    return OUTREACH_SHEET_TABS if _outreach_sheet_id() else OUTREACH_TABS
+
+
+async def _open_outreach_sheet_ws(sheet_id: str, tab: str):
+    """A tab of Mark's own lead sheet, opened by key. Read and append only."""
+    global _outreach_sheet_cache
+    now = time.monotonic()
+    sheet = _outreach_sheet_cache.get("sheet")
+    if (sheet is None or _outreach_sheet_cache.get("key") != sheet_id
+            or now - _outreach_sheet_cache["ts"] >= WORKBOOK_CACHE_TTL):
+        client = await get_sheets_client()
+        if not client:
+            raise RuntimeError("Google Sheets client unavailable")
+        sheet = await asyncio.to_thread(client.open_by_key, sheet_id)
+        _outreach_sheet_cache = {"sheet": sheet, "ts": now, "key": sheet_id}
+    try:
+        return await asyncio.to_thread(sheet.worksheet, tab)
+    except WorksheetNotFound:
+        raise RuntimeError(f"Worksheet '{tab}' not found on the outreach sheet")
+
 
 def outreach_company_key(name: str) -> str:
     """Case/punctuation/legal-suffix-insensitive company key for dedupe."""
@@ -922,7 +958,8 @@ def outreach_company_key(name: str) -> str:
 
 
 async def _outreach_ws(tab: str):
-    ws = await _get_worksheet(tab)
+    sheet_id = _outreach_sheet_id()
+    ws = await (_open_outreach_sheet_ws(sheet_id, tab) if sheet_id else _get_worksheet(tab))
     headers = await asyncio.wait_for(asyncio.to_thread(ws.row_values, 1),
                                      timeout=SHEETS_READ_TIMEOUT_S)
     return ws, [str(h).strip() for h in (headers or [])]
@@ -932,7 +969,7 @@ async def outreach_known_companies() -> Optional[set]:
     """Company keys already on any Outreach tab. None when unreadable."""
     keys: set = set()
     try:
-        for tab in OUTREACH_TABS:
+        for tab in outreach_tabs():
             ws, headers = await _outreach_ws(tab)
             if "Company" not in headers:
                 continue
@@ -951,21 +988,23 @@ def outreach_row(headers: list, values: dict) -> list:
 
 
 async def append_outreach_ready(values: dict) -> dict:
-    """Append one lead to "Outreach Ready", matched to its live header row."""
+    """Append one lead to the Ready tab, matched to its live header row."""
+    tab = outreach_tabs()[0]
     try:
-        ws, headers = await _outreach_ws(OUTREACH_READY)
+        ws, headers = await _outreach_ws(tab)
         if "Company" not in headers:
-            return {"ok": False, "error": "Outreach Ready has no Company column"}
+            return {"ok": False, "error": f"{tab} has no Company column"}
         return await _append_with_backoff(ws, outreach_row(headers, values))
     except Exception as exc:
-        logger.warning(f"[SheetsSync] Outreach Ready append failed: {exc}")
+        logger.warning(f"[SheetsSync] {tab} append failed: {exc}")
         return {"ok": False, "error": str(exc)[:200]}
 
 
 async def update_outreach_status(company: str, status: str) -> dict:
-    """Set Status for `company` on "Outreach Ready". ok=False if not found."""
+    """Set Status for `company` on the Ready tab. ok=False if not found."""
+    tab = outreach_tabs()[0]
     try:
-        ws, headers = await _outreach_ws(OUTREACH_READY)
+        ws, headers = await _outreach_ws(tab)
         if "Company" not in headers or "Status" not in headers:
             return {"ok": False, "error": "missing Company or Status column"}
         col = await asyncio.wait_for(
@@ -976,7 +1015,7 @@ async def update_outreach_status(company: str, status: str) -> dict:
             if i > 1 and outreach_company_key(v) == key:
                 await asyncio.to_thread(ws.update_cell, i, headers.index("Status") + 1, status)
                 return {"ok": True, "row": i}
-        return {"ok": False, "error": "company not on Outreach Ready"}
+        return {"ok": False, "error": f"company not on {tab}"}
     except Exception as exc:
         logger.warning(f"[SheetsSync] Outreach status update failed: {exc}")
         return {"ok": False, "error": str(exc)[:200]}

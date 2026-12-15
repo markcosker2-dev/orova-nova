@@ -313,6 +313,53 @@ def test_sent_and_replied_update_sheet_status(db, sheet, monkeypatch):
     assert sheet["Outreach Ready"].rows[1][status_col] == "Replied"
 
 
+@pytest.fixture
+def own_sheet(monkeypatch):
+    """Mark's own lead sheet: Ready / Needs contact / Dropped tabs, opened by ID."""
+    tabs = {
+        "Ready": FakeWS([READY_HEADERS]),
+        "Needs contact": FakeWS([["Company", "Trade"], ["Sample2 Roofing", "Roofing"]]),
+        "Dropped": FakeWS([["Company", "Reason"]]),
+    }
+    opened = []
+
+    async def open_ws(sheet_id, tab):
+        opened.append(sheet_id)
+        if tab not in tabs:
+            raise AssertionError(f"wrote to an unexpected tab: {tab}")
+        return tabs[tab]
+
+    async def crm_ws(tab, workbook_name=None):
+        raise AssertionError(f"touched the CRM workbook tab {tab} while a lead sheet is set")
+
+    monkeypatch.setenv("OUTREACH_SHEET_ID", "test-sheet-id")
+    monkeypatch.setattr(sheets_sync, "_open_outreach_sheet_ws", open_ws)
+    monkeypatch.setattr(sheets_sync, "_get_worksheet", crm_ws)
+    tabs["_opened"] = opened
+    return tabs
+
+
+def test_outreach_tabs_follow_the_sheet_setting(monkeypatch):
+    monkeypatch.delenv("OUTREACH_SHEET_ID", raising=False)
+    assert sheets_sync.outreach_tabs() == sheets_sync.OUTREACH_TABS
+    monkeypatch.setenv("OUTREACH_SHEET_ID", "  test-sheet-id ")
+    assert sheets_sync.outreach_tabs() == ("Ready", "Needs contact", "Dropped")
+
+
+def test_pick_writes_to_own_lead_sheet_when_set(db, own_sheet, monkeypatch):
+    monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
+    rep = _pick(_rows(4))
+    ready = own_sheet["Ready"].rows
+    assert [r[2] for r in ready[1:]] == ["Sample1 Roofing", "Sample3 Roofing"]
+    assert rep["skipped"].get("already on an Outreach tab") == 1   # on Needs contact
+    row = dict(zip(READY_HEADERS, ready[1]))
+    assert row["Status"] == "Not sent" and row["Best channel"] == "IG DM"
+    assert set(own_sheet["_opened"]) == {"test-sheet-id"}
+    lead_id = db.execute("SELECT id FROM leads LIMIT 1").fetchone()["id"]
+    assert "Sheet updated" in asyncio.run(nsf.handle_status_command(f"/sent {lead_id}"))
+    assert own_sheet["Ready"].rows[1][READY_HEADERS.index("Status")] == "Sent"
+
+
 def test_sheet_failure_never_blocks_the_pick(db, monkeypatch):
     monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
 
