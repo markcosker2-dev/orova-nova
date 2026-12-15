@@ -157,9 +157,10 @@ def _contact(row):
             "facebook": "", "email": ""}
 
 
-def _pick(rows):
+def _pick(rows, permits=None):
     with patch.object(nsf, "fetch_candidates", AsyncMock(return_value=rows)), \
          patch.object(nsf, "find_contact", AsyncMock(side_effect=_contact)), \
+         patch.object(nsf, "fetch_permit_counts", AsyncMock(return_value=permits or {})), \
          patch("app.skills.lead_gen_v3._attach_wa_principal_counts", AsyncMock()):
         return asyncio.run(nsf.run_daily_pick())
 
@@ -321,3 +322,80 @@ def test_sheet_failure_never_blocks_the_pick(db, monkeypatch):
     monkeypatch.setattr(sheets_sync, "_get_worksheet", broken)
     rep = _pick(_rows(3))
     assert rep["stored"] == 2 and rep["sheet_rows"] == 0
+
+
+# ── widened 15 Dec 2026: builders, pools, out-of-state entrants, permits ──
+
+def test_builders_and_pools_are_target_trades():
+    g = dict(specialtycode1desc="GENERAL")
+    assert nsf.trade_of(_row(businessname="EXAMPLE CUSTOM HOMES LLC", **g)) == "builder"
+    assert nsf.trade_of(_row(businessname="EXAMPLE BUILDERS INC", **g)) == "builder"
+    assert nsf.trade_of(_row(businessname="EXAMPLE BUILDERS & REMODELING", **g)) == "builder"
+    assert nsf.trade_of(_row(businessname="EXAMPLE POOLS LLC", **g)) == "pool"
+    assert nsf.trade_of(_row(businessname="X LLC", specialtycode1desc="SWIMMING POOL")) == "pool"
+    assert nsf.trade_of(_row(businessname="EXAMPLE HOMES HEATING", **g)) == "hvac"
+
+
+def test_trade_switch(monkeypatch):
+    monkeypatch.setenv("NEW_SHOP_TRADES", "roofing,hvac,remodel")
+    r = _row(businessname="EXAMPLE CUSTOM HOMES LLC", specialtycode1desc="GENERAL")
+    assert "switched off" in nsf.skip_reason(r)
+    monkeypatch.delenv("NEW_SHOP_TRADES")
+    assert nsf.skip_reason(r) == ""
+    assert "target trade" in nsf.skip_reason(_row(businessname="X LANDSCAPE", specialtycode1desc="GENERAL"))
+
+
+def test_entrant_query_is_out_of_state_with_no_city_filter():
+    q = nsf.soql_where(nsf.ENTRANT_WINDOW, TODAY)
+    assert "upper(state) != 'WA'" in q and "'SEATTLE'" not in q and "ACTIVE" in q
+    assert "licenseeffectivedate >= '2026-09-09'" in q
+
+
+def test_pitch_for_entrants_and_busy_permit_holders():
+    assert "founding" in nsf.pitch_for(30, "entrant")
+    assert "founding" in nsf.pitch_for(30, "new", permits=nsf.PERMIT_FOUNDING_MIN)
+    assert nsf.pitch_for(30, "new", permits=1).startswith("Never-Miss-A-Job")
+
+
+def test_new_drafts_have_no_link_price_or_number():
+    for trade, window in (("builder", "new"), ("pool", "growing"), ("roofing", "entrant")):
+        d = nsf.dm_draft({"business": "EXAMPLE CO LLC", "trade": trade, "window": window, "city": "BOISE"})
+        assert "http" not in d and "$" not in d and not any(ch.isdigit() for ch in d), d
+    assert "Washington" in nsf.dm_draft({"business": "EXAMPLE CO LLC", "trade": "roofing",
+                                         "window": "entrant", "city": "BOISE"})
+
+
+def test_permit_counts_from_rows():
+    rows = [{"contractorcompanyname": "Sample1 Roofing LLC", "permits": "7"},
+            {"contractorcompanyname": "SAMPLE1 ROOFING", "permits": "2"},
+            {"contractorcompanyname": "", "permits": "9"},
+            {"contractorcompanyname": "Other Co", "permits": "x"}]
+    c = nsf.permit_counts_from_rows(rows)
+    assert c[sheets_sync.outreach_company_key("SAMPLE1 ROOFING LLC")] == 9
+    assert len(c) == 1
+
+
+def test_entrants_skip_principal_cap_and_cap_at_two(db, monkeypatch):
+    rows = [dict(r, _window="entrant", state="ID", city="BOISE") for r in _rows(8)]
+    rep = _pick(rows)
+    assert rep["stored"] == 2 and rep["entrants"] == 2
+    assert rep["skipped"].get("entrant cap reached today", 0) >= 1
+
+
+def test_entrants_switch_off(monkeypatch):
+    monkeypatch.setenv("NEW_SHOP_ENTRANTS_ENABLED", "0")
+    assert not nsf.entrants_enabled()
+
+
+def test_permit_holders_rank_first(db):
+    rows = _rows(12)
+    busy = sheets_sync.outreach_company_key("SAMPLE11 ROOFING LLC")
+    rep = _pick(rows, permits={busy: 12})
+    assert rep["permit_matches"] >= 1
+    names = [r["business"] for r in db.execute("SELECT business FROM leads").fetchall()]
+    assert any("SAMPLE11" in n.upper() for n in names)
+
+
+def test_failed_permit_pull_leaves_pick_unchanged(db):
+    rep = _pick(_rows(12), permits={})
+    assert rep["stored"] == 5 and rep["permit_matches"] == 0
