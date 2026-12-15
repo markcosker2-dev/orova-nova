@@ -12,8 +12,10 @@ deterministic so it runs at $0 with no AI:
 2. Drop apartment-address operators and firms with a big partner group.
 3. Find the shop's own website (`website_resolver`: the licence phone must be
    on the page), then the IG/FB it links and any email it publishes itself.
-   No website, socials or email means the row is dropped and not re-checked
-   for 30 days.
+   No website, socials or email means the row is not a pick and is not
+   re-checked for 30 days. Since 15 Dec up to NEW_SHOP_NEEDS_CONTACT_CAP (5)
+   of those a run go on the "Outreach Needs contact" tab instead, so Mark can
+   find their IG/FB by hand: most brand-new shops have no guessable website.
 4. Dedupe against stored leads and the hand-sent DM log, then keep at most
    5 a day as status 'DM Ready', with the licence link, the suggested pitch
    and fixed drafts in the notes.
@@ -258,6 +260,32 @@ def outreach_values(lead: dict) -> dict:
     }
 
 
+def needs_contact_values(row: dict, contact: dict, days_old: int) -> dict:
+    """One "Outreach Needs contact" row, keyed by the tab's own header names.
+    Source and Service area use the wording Mark already uses on that tab."""
+    city = (row.get("city") or "").title()
+    site = (contact.get("website") or "").split("//")[-1].rstrip("/")
+    note = (f"Found by Nova; site {site} shows no IG, FB or email" if site
+            else "Found by Nova; no website found, look for IG/FB by hand")
+    return {
+        "Company": display_name(row["businessname"]),
+        "Trade": _TRADE_LABEL.get(trade_of(row), trade_of(row).title()),
+        "City": city,
+        "Source": "New licence" if row.get("_window") == "new" else "6-18 months",
+        "Note": f"{note} (licensed {days_old} days ago)",
+        "L&I source": LNI_VERIFY.format(lic=(row.get("contractorlicensenumber") or "").strip()),
+        "Status": "Not sent",
+        "Service area": f"{city} (L&I city); not checked" if city else "",
+    }
+
+
+def _needs_contact_cap() -> int:
+    try:
+        return max(0, int(os.getenv("NEW_SHOP_NEEDS_CONTACT_CAP", "5") or 5))
+    except ValueError:
+        return 5
+
+
 def _sheet_enabled() -> bool:
     return os.getenv("OUTREACH_SHEET_SYNC_ENABLED", "1") == "1"
 
@@ -381,7 +409,7 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
     from app.skills.owner_finder import _is_plausible_name, _person_from_principal
 
     report = {"stored": 0, "checked": 0, "no_contact": 0, "skipped": {}, "candidates": 0,
-              "sheet_rows": 0}
+              "sheet_rows": 0, "needs_contact_rows": 0}
     if os.getenv(_ENV_FLAG, "1") != "1":
         report["disabled"] = True
         return report
@@ -457,6 +485,11 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
                 continue
             if not (c.get("instagram") or c.get("facebook") or c.get("email")):
                 report["no_contact"] += 1
+                if _sheet_enabled() and report["needs_contact_rows"] < _needs_contact_cap():
+                    from app.skills.sheets_sync import append_outreach_needs_contact
+                    res = await append_outreach_needs_contact(
+                        needs_contact_values(r, c, age_days(r, today) or 0))
+                    report["needs_contact_rows"] += 1 if res.get("ok") else 0
                 continue
             if c.get("instagram") and c["instagram"].lower() in handles:
                 _skip("already DMed")

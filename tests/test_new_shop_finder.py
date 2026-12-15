@@ -328,6 +328,40 @@ def test_outreach_ready_rows_never_overwrite_each_other(sheet):
         "Hand Worked Roofing", "First New Roofing", "Second New Roofing"]
 
 
+NEEDS_HEADERS = ["Company", "Trade", "City", "Source", "Note", "L&I source", "Status",
+                 "Instagram", "LinkedIn (public)", "Service area"]
+
+
+def test_no_contact_shops_go_to_needs_contact_tab_with_a_cap(db, sheet, monkeypatch):
+    """15 Dec 2026: runs since 11 Dec checked new shops but none had a website,
+    so nothing reached the sheet. Those shops now go to "Outreach Needs
+    contact" for Mark to finish by hand, at most NEW_SHOP_NEEDS_CONTACT_CAP a run."""
+    monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
+    monkeypatch.setenv("NEW_SHOP_NEEDS_CONTACT_CAP", "2")
+    sheet["Outreach Needs contact"].rows = [list(NEEDS_HEADERS)]
+    rows = _rows(4)
+    with patch.object(nsf, "fetch_candidates", AsyncMock(return_value=rows)), \
+         patch.object(nsf, "find_contact", AsyncMock(return_value={"website": ""})), \
+         patch("app.skills.lead_gen_v3._attach_wa_principal_counts", AsyncMock()):
+        rep = asyncio.run(nsf.run_daily_pick())
+    assert rep["stored"] == 0 and rep["no_contact"] == 4
+    assert rep["needs_contact_rows"] == 2
+    needs = sheet["Outreach Needs contact"].rows
+    assert len(needs) == 3                                  # header + the cap
+    row = dict(zip(NEEDS_HEADERS, needs[1]))
+    assert row["Company"] == "Sample0 Roofing" and row["Trade"] == "Roofing"
+    assert row["Status"] == "Not sent" and row["Source"] in ("New licence", "6-18 months")
+    assert row["L&I source"] == nsf.LNI_VERIFY.format(lic="SAMPL000")
+    assert "no website found" in row["Note"]
+    assert len(sheet["Outreach Ready"].rows) == 1           # nothing on Ready
+
+
+def test_no_contact_shops_skip_the_sheet_when_sync_is_off(db, sheet):
+    rep = _pick(_rows(4))                                   # db fixture turns sync off
+    assert rep["no_contact"] >= 1 and rep["needs_contact_rows"] == 0
+    assert sheet["Outreach Needs contact"].rows[1:] == [["Sample2 Roofing", "Roofing"]]
+
+
 def test_sent_and_replied_update_sheet_status(db, sheet, monkeypatch):
     monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
     _pick(_rows(2))
