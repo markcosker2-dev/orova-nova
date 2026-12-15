@@ -738,6 +738,12 @@ async def require_dashboard_api_key(request: Request):
         raise HTTPException(status_code=403, detail="Unauthorized: missing API key header")
     raise HTTPException(status_code=403, detail="Unauthorized: invalid API key")
 
+# Client Engine (ADR-0029): a client's inbound Meta leads -> rating, reply
+# draft, booking and report. Mounted here because it needs the dashboard auth
+# dependency above. Sends nothing to leads.
+from app.client_engine.routes import build_router as _client_engine_router
+app.include_router(_client_engine_router(require_dashboard_api_key))
+
 @app.post('/api/keys/new')
 async def issue_dashboard_token(request: Request, authorized: bool = Depends(require_dashboard_api_key)):
     """Issue a short-lived dashboard session token. Requires existing dashboard API key in header.
