@@ -951,12 +951,23 @@ def outreach_row(headers: list, values: dict) -> list:
 
 
 async def append_outreach_ready(values: dict) -> dict:
-    """Append one lead to "Outreach Ready", matched to its live header row."""
+    """Add one lead to "Outreach Ready", matched to its live header row.
+
+    Writes to an EXPLICIT row, never append_row: append_row's table detection
+    returned row 2 on the Leads tab and every lead overwrote the one before it
+    (see sync_lead_to_sheets, fixed 2026-08-09). Every row here has a Company,
+    so that column's length is the last used row; the next row is one below.
+    """
     try:
         ws, headers = await _outreach_ws(OUTREACH_READY)
         if "Company" not in headers:
             return {"ok": False, "error": "Outreach Ready has no Company column"}
-        return await _append_with_backoff(ws, outreach_row(headers, values))
+        company_col = await asyncio.wait_for(
+            asyncio.to_thread(ws.col_values, headers.index("Company") + 1),
+            timeout=SHEETS_READ_TIMEOUT_S)
+        next_row = max(len(company_col or []), 1) + 1   # never row 1 (the header)
+        logger.info(f"[SheetsSync] Outreach Ready: writing row {next_row}")
+        return await _update_with_backoff(ws, next_row, outreach_row(headers, values))
     except Exception as exc:
         logger.warning(f"[SheetsSync] Outreach Ready append failed: {exc}")
         return {"ok": False, "error": str(exc)[:200]}
