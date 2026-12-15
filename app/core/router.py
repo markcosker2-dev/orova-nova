@@ -53,6 +53,7 @@ class Router:
             r"/resume\s+yes": self._resume_confirmed_handler,
             r"/brief": self._brief_handler,
             r"/selftest": self._selftest_handler,
+            r"/backup": self._backup_handler,
         }
 
     async def route(self, message: str, chat_id: int, history: list = None, agent_id: str = "nova") -> Union[str, dict]:
@@ -160,6 +161,26 @@ class Router:
         from app.core.selftest import run_selftest
         return await run_selftest()
 
+    async def _backup_handler(self):
+        """/backup: a fresh Drive snapshot, forced even if nothing changed.
+
+        Mark sends this right before approving a merge (merging deploys), and
+        scripts/predeploy_check.py wants a backup from the last 90 minutes.
+        Same wording as cmd_backup in main.py, in plain text because router
+        replies go out without Markdown."""
+        from app.skills.vault_skill import backup_database
+        try:
+            res = await backup_database(force=True)
+        except Exception as e:  # noqa: BLE001 - report it, never crash the chat
+            logger.error(f"[Router] /backup raised: {e}")
+            res = {"ok": False, "error": type(e).__name__}
+        if res.get("ok") and res.get("degraded"):
+            return (f"⚠️ Saved as degraded: {res.get('filename')}. This boot did not restore "
+                    "the Drive backup, so the good snapshot is protected. Do not merge yet.")
+        if res.get("ok"):
+            return f"✅ Backup Complete: {res.get('filename')}"
+        return f"❌ Failed: {res.get('error')}"
+
     async def _brief_handler(self):
         from app.core.nova_chat import operator_brief
         return await operator_brief()
@@ -233,6 +254,7 @@ class Router:
                 "/opener @handle hvac what-you-noticed · /followup @handle · "
                 "/comment @handle CHECKLIST|TEXTS|LEAK: DM drafts for you to send by hand\n"
                 "/selftest: check every command (sends and logs nothing)\n"
+                "/backup: save a fresh database backup now (send it before a merge)\n"
                 "/kill: stop every send and call now · /resume: turn the kill switch off\n"
                 "/focus or /next — Nova picks and prepares the next safe move\n"
                 "/status — actual pipeline counts and blockers\n"
