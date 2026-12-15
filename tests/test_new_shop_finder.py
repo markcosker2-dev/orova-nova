@@ -399,3 +399,25 @@ def test_permit_holders_rank_first(db):
 def test_failed_permit_pull_leaves_pick_unchanged(db):
     rep = _pick(_rows(12), permits={})
     assert rep["stored"] == 5 and rep["permit_matches"] == 0
+
+
+def test_dm_ready_drafts_follow_the_playbook():
+    from app.core.dm_templates import review_draft
+    drafts = []
+    for trade in ("roofing", "hvac", "remodel", "builder", "pool"):
+        for window in ("new", "growing", "entrant"):
+            for lic in ("LIC0001", "LIC0002", "LIC0003", "LIC0004"):
+                d = nsf.dm_draft({"business": "EXAMPLE HOMES LLC", "trade": trade, "window": window,
+                                  "city": "KENT", "licence": lic})
+                assert review_draft(d) == [], d
+                assert "Example Homes" in d, d
+                drafts.append(d)
+    # A batch of the same trade and window doesn't read word for word the same.
+    same = [nsf.dm_draft({"business": "EXAMPLE CO LLC", "trade": "hvac", "window": "new",
+                          "licence": f"LIC{i}"}) for i in range(6)]
+    assert len(set(same)) >= 3
+
+
+def test_dm_ready_draft_is_stable_for_one_licence():
+    lead = {"business": "EXAMPLE CO LLC", "trade": "pool", "window": "new", "licence": "LIC9"}
+    assert nsf.dm_draft(lead) == nsf.dm_draft(lead)

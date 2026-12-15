@@ -71,7 +71,7 @@ def test_usage_without_handle(db):
     assert "/dm @handle" in _run("/dm")
 
 
-def test_followup_due_after_three_days_and_cleared_by_reply(db):
+def test_followup_due_after_four_days_and_cleared_by_reply(db):
     _insert(db, "dm_sent", "oldshop", 4)
     _insert(db, "dm_sent", "freshshop", 1)
     st = asyncio.run(event_log.dm_status())
