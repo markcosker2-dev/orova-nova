@@ -245,7 +245,7 @@ async def handle_outcome_command(text: str) -> str | None:
 # RECORDS what Mark did by hand. It sends nothing.
 
 DM_DAILY_CAP = 5
-DM_FOLLOWUP_AFTER_DAYS = 3
+DM_FOLLOWUP_AFTER_DAYS = 4  # playbook: one follow-up 4-5 days after the opener
 _DM_TYPES = ("dm_sent", "dm_reply", "dm_declined")
 _DM_HANDLE_RE = re.compile(r"^@?([A-Za-z0-9._-]{1,60})$")
 # A decline is final: no follow-up is suggested and a later /dm warns.
