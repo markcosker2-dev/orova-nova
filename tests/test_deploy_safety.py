@@ -269,7 +269,9 @@ def test_failed_restore_branch_marks_boot_degraded_before_sheets():
 # ── One backup per hour (2026-12-15) ──────────────────────────────────────
 # From the 10 Dec deploy, both app.main's vault_scheduler_loop and the
 # worker's Lane 5 ran the Drive backup hourly, so Drive got two copies an
-# hour. Lane 5 is now the only timer, and overlapping calls are serialised.
+# hour. Lane 5 is now the only timer. Overlapping manual calls (/backup, the
+# shutdown flush) still run concurrently on purpose: see
+# tests/test_reliability_concurrency.py.
 
 def test_only_the_worker_lane_schedules_backups():
     import schedule
@@ -284,28 +286,3 @@ def test_only_the_worker_lane_schedules_backups():
     assert len(backup_jobs) == 1
     assert worker.cloud_backup_job.__name__ == "cloud_backup_job"
 
-
-def test_overlapping_backups_of_the_same_db_upload_once(monkeypatch, tmp_path):
-    import threading
-    import time
-
-    db = _make_db(tmp_path / "nova.db")
-    monkeypatch.setattr(vault_skill, "DB_PATH", str(db))
-    service = MagicMock()
-    # A slow upload widens the window in which a second caller could hash the
-    # same database before the first one records it.
-    service.files.return_value.create.return_value.execute.side_effect = (
-        lambda: time.sleep(0.3) or {"id": "x"})
-    results = []
-    with patch.object(vault_skill, "_get_drive_service", return_value=service), \
-         patch.object(vault_skill, "_get_or_create_folder", return_value="f"), \
-         patch.object(vault_skill, "MediaIoBaseUpload", MagicMock(), create=True):
-        threads = [threading.Thread(target=lambda: results.append(
-            vault_skill._backup_database_sync())) for _ in range(2)]
-        for t in threads:
-            t.start()
-        for t in threads:
-            t.join()
-    assert all(r["ok"] for r in results)
-    assert service.files.return_value.create.call_count == 1
-    assert sum(1 for r in results if r.get("unchanged")) == 1

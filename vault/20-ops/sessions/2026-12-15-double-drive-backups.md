@@ -18,13 +18,13 @@ fresh backup check (`scripts/predeploy_check.py`).
   from `app/skills/vault_skill.py`. The worker's Lane 5 (`cloud_backup_job`,
   hourly) is the only backup timer. The shutdown flush, `/backup` and the
   dashboard still call `backup_database()` directly.
-- `_backup_database_sync` now holds a process-wide lock, so overlapping calls
-  run one after the other and the second sees the first one's hash.
+- No lock around backups: a first version added one, but CI showed the
+  existing concurrency tests rely on overlapping backups running side by side
+  (and a lock could make the 20 s shutdown flush wait on a lane upload).
 - `scripts/find_duplicate_backups.py`: lists the earlier file of each pair of
   `nova_backup_*` files saved under 90 s apart (dry run). `--trash` moves them
   to the Drive bin (restorable for 30 days). Needs Nova's Drive OAuth env vars.
-- Tests: one backup job scheduled, overlapping backups upload once, the
-  duplicate finder keeps the later copy and never the newest.
+- Tests: one backup job scheduled; the duplicate finder keeps the later copy and never the newest.
 
 ## Why
 
