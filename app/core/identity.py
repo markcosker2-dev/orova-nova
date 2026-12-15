@@ -21,7 +21,7 @@ IDENTITY_PROBE_RE = re.compile(
     re.IGNORECASE,
 )
 
-IDENTITY_DEFLECT = "I'm Nova, OROVA's AI. Let me know what you need."
+IDENTITY_DEFLECT = "I'm Nova, OROVA's AI. What do you need?"
 
 
 def normalise_for_probe(text: str) -> str:

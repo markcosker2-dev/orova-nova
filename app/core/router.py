@@ -76,7 +76,7 @@ class Router:
         message = Guardrails.sanitize_input(message)[:5000]
         if not message:
             logger.warning(f"[Router] Empty/invalid message from {chat_id}")
-            return "Your message appears to be empty or was rejected by safety guardrails. Please try again."
+            return "That came through empty, or my safety filter caught it. Can you send it again?"
         
         tracer.trace(request_id, "route_start", {"client_id": chat_id, "agent_id": agent_id, "msg_len": len(message)})
         
@@ -113,9 +113,9 @@ class Router:
             return "Unknown command or missing argument. " + await self._show_help()
         if re.match(r"(?:please\s+)?(?:find|hunt|send|email|call|contact|message|book)\b", lower_msg):
             return (
-                "I stopped at the external-action gate—nothing was sent, called or booked. "
-                "Send /next and I will choose and prepare the highest-ranked eligible "
-                "prospect now. New hunts run from Mission Control."
+                "I stopped before doing that. I can't send, call or book from chat, so "
+                "nothing went out. Send /next and I'll pick the best lead and get a first "
+                "message ready for you. New hunts run from Mission Control."
             )
 
         # Free-form message → lean conversational Nova (human tone, grounded

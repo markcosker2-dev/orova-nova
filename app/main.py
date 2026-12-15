@@ -1313,7 +1313,7 @@ async def process_telegram_message(data: dict):
         else:
             # Handler returned falsy — send an acknowledgement instead of silent drop
             logger.warning(f"[Telegram] Empty result from handler for chat_id={chat_id}, sending fallback")
-            await tg_queue.add_message(chat_id, "🤖 I processed your message but didn't generate a response. Try asking again?")
+            await tg_queue.add_message(chat_id, "I got your message but came up empty on a reply. Mind sending it again?")
     except Exception as e:
         logger.error(f"[Swarm] Worker failed: {e}", exc_info=True)
 
