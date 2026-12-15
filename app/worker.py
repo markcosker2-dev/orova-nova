@@ -1475,6 +1475,14 @@ def weekly_scorecard_job():
         await send_telegram_report(await weekly_scorecard(), parse_mode=None)
     _run_async(send())
 
+def weekly_plan_job():
+    """Monday 9 AM (Mark's time): the weekly growth plan. Owner chat only.
+    Free web search + free AI; the numbers part works without either."""
+    from app.core.weekly_report import growth_plan
+    async def send():
+        await send_telegram_report(await growth_plan(), parse_mode=None)
+    _run_async(send())
+
 def health_check_job():
     logger.info("[LANE 7] Triggering Pipeline Health Check...")
     from app.core.ceo_brain import CEOBrain
@@ -1580,6 +1588,7 @@ schedule.every().day.at("07:30", _OPERATOR_TZ).do(_safe_job, new_shop_job)      
 schedule.every().day.at("08:00", _OPERATOR_TZ).do(_safe_job, ceo_brain_job)        # Lane 6: Morning brief
 schedule.every().day.at("19:47", _OPERATOR_TZ).do(_safe_job, engagement_reminder_job)  # Lane 6b: engagement check reminder
 schedule.every().sunday.at("19:00", _OPERATOR_TZ).do(_safe_job, weekly_scorecard_job)   # Lane 6c: weekly DM scorecard
+schedule.every().monday.at("09:00", _OPERATOR_TZ).do(_safe_job, weekly_plan_job)        # Lane 6d: weekly growth plan
 schedule.every(2).hours.do(_safe_job, health_check_job)                           # Lane 7: Pipeline Health Check
 schedule.every(6).hours.do(_safe_job, self_improvement_job)                       # Lane 8: Strategy Self-Improvement
 schedule.every(1).hours.do(_safe_job, sequence_drip_job)                          # Lane 9: Drip Sequence Sender

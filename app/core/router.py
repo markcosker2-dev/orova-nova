@@ -54,6 +54,8 @@ class Router:
             r"/brief": self._brief_handler,
             r"/selftest": self._selftest_handler,
             r"/backup": self._backup_handler,
+            r"/report": self._report_handler,
+            r"/plan": self._plan_handler,
         }
 
     async def route(self, message: str, chat_id: int, history: list = None, agent_id: str = "nova") -> Union[str, dict]:
@@ -181,6 +183,16 @@ class Router:
             return f"✅ Backup Complete: {res.get('filename')}"
         return f"❌ Failed: {res.get('error')}"
 
+    async def _report_handler(self):
+        """/report: Mark's 8-section report from Nova's own records. No AI."""
+        from app.core.weekly_report import weekly_report
+        return await weekly_report()
+
+    async def _plan_handler(self):
+        """/plan: the weekly growth plan (records + free web search + free AI)."""
+        from app.core.weekly_report import growth_plan
+        return await growth_plan()
+
     async def _brief_handler(self):
         from app.core.nova_chat import operator_brief
         return await operator_brief()
@@ -249,6 +261,8 @@ class Router:
 
     async def _show_help(self):
         return ("/brief: today's to-do list\n"
+                "/report: this week's report in your format (no AI) · "
+                "/plan: weekly growth plan with web sources (free AI, Monday 9 AM too)\n"
                 "/dm @handle: log a DM you sent by hand · /reply @handle: log their reply "
                 "(add 'stop' if they said no) · /dms: today's count and follow-ups\n"
                 "/opener @handle hvac what-you-noticed · /followup @handle · "
