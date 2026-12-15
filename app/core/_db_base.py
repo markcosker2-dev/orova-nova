@@ -75,8 +75,44 @@ CANONICAL_SCHEMA_SQL = """
         niche TEXT,
         target_location TEXT,
         is_active INTEGER DEFAULT 1,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        engine_config TEXT DEFAULT ''
     );
+    -- Client Engine (ADR-0029): a CLIENT's inbound Meta leads. Deliberately
+    -- not the `leads` table, which holds OROVA's own prospects: the two lanes
+    -- stay separate (CLAUDE.md engineering rules) and Meta's Lead Ads Terms
+    -- forbid pooling one client's leads with anyone else's data.
+    CREATE TABLE IF NOT EXISTS client_leads (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        client_id INTEGER NOT NULL,
+        intake_key TEXT UNIQUE,
+        source TEXT DEFAULT 'meta',
+        is_demo INTEGER DEFAULT 0,
+        page_id TEXT DEFAULT '',
+        form_id TEXT DEFAULT '',
+        ad_id TEXT DEFAULT '',
+        submitted_at TEXT DEFAULT '',
+        received_at TEXT DEFAULT '',
+        full_name TEXT DEFAULT '',
+        phone TEXT DEFAULT '',
+        email TEXT DEFAULT '',
+        zip TEXT DEFAULT '',
+        answers_json TEXT DEFAULT '{}',
+        consent_json TEXT DEFAULT '{}',
+        rating TEXT DEFAULT '',
+        rating_reasons TEXT DEFAULT '[]',
+        reply_draft TEXT DEFAULT '',
+        reply_decision TEXT DEFAULT '',
+        reply_ready_at TEXT DEFAULT '',
+        first_reply_at TEXT DEFAULT '',
+        booked_at TEXT DEFAULT '',
+        booking_slot TEXT DEFAULT '',
+        outcome TEXT DEFAULT '',
+        outcome_at TEXT DEFAULT '',
+        opted_out_at TEXT DEFAULT '',
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE INDEX IF NOT EXISTS idx_client_leads_client ON client_leads(client_id, received_at);
     CREATE TABLE IF NOT EXISTS memories (
         id TEXT PRIMARY KEY,
         category TEXT,

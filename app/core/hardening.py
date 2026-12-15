@@ -508,6 +508,9 @@ ENV_CAPABILITIES = {
     "email verification": ("VERIFALIA_USERNAME", "VERIFALIA_PASSWORD"),
     "email finders": ("TOMBA_API_KEY", "PROSPEO_API_KEY", "HUNTER_API_KEY"),
     "national DNC scrub": ("DNC_SCRUB_URL", "DNC_SCRUB_API_KEY"),
+    # Client Engine (ADR-0029). Per-Page tokens (META_PAGE_TOKEN_<page id>)
+    # are per client, so they are not listed here.
+    "client Meta lead intake": ("META_APP_SECRET", "META_WEBHOOK_VERIFY_TOKEN"),
 }
 
 # A capability needing ANY ONE of its vars rather than all of them (alternative
