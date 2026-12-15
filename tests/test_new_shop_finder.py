@@ -3,6 +3,7 @@ network. Pins the filters, the drafts' compliance lines, dedupe, the daily
 cap, and that the Telegram commands only record."""
 import asyncio
 import json
+import re
 import sqlite3
 from datetime import date, datetime, timezone
 from unittest.mock import AsyncMock, patch
@@ -261,6 +262,13 @@ class FakeWS:
     def update_cell(self, r, c, v):
         self.rows[r - 1][c - 1] = v
 
+    def update(self, values=None, range_name=None):
+        # Only the shape _update_with_backoff sends: "A{r}:{col}{r}", one row.
+        r = int(re.match(r"A(\d+):", range_name).group(1))
+        while len(self.rows) < r:
+            self.rows.append([])
+        self.rows[r - 1] = list(values[0])
+
 
 @pytest.fixture
 def sheet(monkeypatch):
@@ -299,6 +307,25 @@ def test_pick_appends_to_outreach_ready_and_dedupes_sheet(db, sheet, monkeypatch
     assert row["Meta Ad Library (Mark checks)"] == "Check by hand"
     assert "http" not in row["Draft first message"]
     assert row["Send day (5/day)"] == "" and row["LinkedIn (public)"] == ""
+
+
+def test_outreach_ready_rows_never_overwrite_each_other(sheet):
+    """Kilo review on PR #273: append_row returned row 2 on the Leads tab, so
+    each new row overwrote the last. Outreach Ready must write explicit rows."""
+    ws = sheet["Outreach Ready"]
+    hand = ["1", "1", "Hand Worked Roofing"] + [""] * (len(READY_HEADERS) - 3)
+    ws.rows.append(hand)
+
+    def broken_append(row, value_input_option=None):   # how Sheets misbehaved
+        ws.rows[1] = list(row)
+        return {"updates": {"updatedRange": "Outreach Ready!A2"}}
+
+    ws.append_row = broken_append
+    for name in ("First New Roofing", "Second New Roofing"):
+        res = asyncio.run(sheets_sync.append_outreach_ready({"Company": name}))
+        assert res["ok"]
+    assert [r[2] for r in ws.rows[1:]] == [
+        "Hand Worked Roofing", "First New Roofing", "Second New Roofing"]
 
 
 def test_sent_and_replied_update_sheet_status(db, sheet, monkeypatch):
