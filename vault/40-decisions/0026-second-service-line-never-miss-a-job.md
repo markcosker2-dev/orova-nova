@@ -1,15 +1,18 @@
 ---
 name: 0026-second-service-line-never-miss-a-job
-description: Owner decision 2 Dec 2026. OROVA runs a second, separate service line (working name "Never-Miss-A-Job") for missed calls, quote follow-up and reviews, with its own offer, list and pipeline
+description: PAUSED 15 Dec 2026 (Mark), OROVA sells Line 1 only for now. Owner decision 2 Dec 2026. OROVA runs a second, separate service line (working name "Never-Miss-A-Job") for missed calls, quote follow-up and reviews, with its own offer, list and pipeline
 type: decision
 created: 2026-12-02
 status: active
-tags: [offer, service-line, adr, owner-mandate]
+tags: [offer, service-line, adr, owner-mandate, paused]
 ---
 
 # ADR-0026: A second service line, "Never-Miss-A-Job"
 
-**Status:** Accepted · **Date:** 2026-12-02 · **Decided by:** Mark ("it's going to be a separate service from OROVA", "OROVA is not just a lead gen agency... do what's best", then "keep the prices, do what's best for this line, I want it to use Anthropic's Small Business plugin"). Where Mark said "do what's best", Claude made the call, marked *(Claude)* below.
+> [!warning] Paused on 2026-12-15 (Mark's decision)
+> Mark, 15 Dec: "remove the Never-Miss-A-Job for now and just focus on the lead gen part till we are able to grow more income". Line 2 is **paused, not dropped**. OROVA sells Line 1 (Meta leads + fast follow-up, [[0025-founding-client-offer]]) only until income grows. The prices, this ADR and the offer page are kept. The switch is `pricing.never_miss_a_job.active` in `knowledge/facts/company.json` (now `false`): while it is off, Nova's new-shop finder pitches Line 1 only and the dashboard hides Line 2. The Line 2 reels (16, 18 and 21 Dec on IG/FB in Metricool; 18, 21 and 23 Dec on LinkedIn in Buffer) were moved back to drafts. To restart Line 2: Mark's OK, set `active` to `true`, then reschedule those drafts. See [[2026-12-15-pause-never-miss-a-job]].
+
+**Status:** Accepted, paused 2026-12-15 · **Date:** 2026-12-02 · **Decided by:** Mark ("it's going to be a separate service from OROVA", "OROVA is not just a lead gen agency... do what's best", then "keep the prices, do what's best for this line, I want it to use Anthropic's Small Business plugin"). Where Mark said "do what's best", Claude made the call, marked *(Claude)* below.
 
 ## Context
 

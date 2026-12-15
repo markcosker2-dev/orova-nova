@@ -70,9 +70,35 @@ def test_site_contacts_accepts_published_gmail():
 
 # ── pitch and drafts ───────────────────────────────────────────────────────
 
-def test_pitch_by_age():
+def _facts_with_line2(tmp_path, active):
+    facts = json.loads(nsf._FACTS_PATH.read_text(encoding="utf-8"))
+    facts["pricing"]["never_miss_a_job"]["active"] = active
+    path = tmp_path / "company.json"
+    path.write_text(json.dumps(facts), encoding="utf-8")
+    return path
+
+
+def test_pitch_is_line1_only_while_never_miss_a_job_is_paused():
+    # Paused 2026-12-15 (Mark): every shop gets the Meta leads pitch.
+    for days in (30, 300):
+        assert nsf.pitch_for(days).startswith("Meta leads")
+        assert "Never-Miss-A-Job" not in nsf.pitch_for(days)
+    assert "Never-Miss-A-Job" not in nsf.pitch_for(30, "new", permits=1)
+
+
+def test_pitch_by_age_when_never_miss_a_job_is_switched_on(tmp_path, monkeypatch):
+    monkeypatch.setattr(nsf, "_FACTS_PATH", _facts_with_line2(tmp_path, True))
     assert nsf.pitch_for(30).startswith("Never-Miss-A-Job")
     assert nsf.pitch_for(300).startswith("Meta leads") and "Ad Library" in nsf.pitch_for(300)
+
+
+def test_pitch_treats_a_missing_switch_as_paused(tmp_path, monkeypatch):
+    path = _facts_with_line2(tmp_path, True)
+    facts = json.loads(path.read_text(encoding="utf-8"))
+    del facts["pricing"]["never_miss_a_job"]["active"]
+    path.write_text(json.dumps(facts), encoding="utf-8")
+    monkeypatch.setattr(nsf, "_FACTS_PATH", path)
+    assert "Never-Miss-A-Job" not in nsf.pitch_for(30)
 
 
 def test_dm_draft_has_no_link_price_or_number():
@@ -354,7 +380,7 @@ def test_entrant_query_is_out_of_state_with_no_city_filter():
 def test_pitch_for_entrants_and_busy_permit_holders():
     assert "founding" in nsf.pitch_for(30, "entrant")
     assert "founding" in nsf.pitch_for(30, "new", permits=nsf.PERMIT_FOUNDING_MIN)
-    assert nsf.pitch_for(30, "new", permits=1).startswith("Never-Miss-A-Job")
+    assert nsf.pitch_for(30, "new", permits=1).startswith("Meta leads")
 
 
 def test_new_drafts_have_no_link_price_or_number():
