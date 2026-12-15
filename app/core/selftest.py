@@ -25,7 +25,7 @@ async def _check(name, coro_or_fn):
 
 
 async def run_selftest() -> str:
-    from app.core import dm_templates, nova_chat
+    from app.core import dm_templates, nova_chat, weekly_report
     from app.core.event_log import dm_status
     from app.core.hardening import kill_switch_engaged, telegram_webhook_secret, zero_budget_mode
 
@@ -52,9 +52,10 @@ async def run_selftest() -> str:
         import schedule
         names = {getattr(j.job_func.args[0], "__name__", "") for j in schedule.get_jobs()
                  if getattr(j.job_func, "args", None)}
-        need = {"ceo_brain_job", "engagement_reminder_job", "weekly_scorecard_job", "cloud_backup_job"}
+        need = {"ceo_brain_job", "engagement_reminder_job", "weekly_scorecard_job",
+                "weekly_plan_job", "cloud_backup_job"}
         gone = need - names
-        return (not gone, "brief, 7:47 reminder, Sunday scorecard, backup" if not gone
+        return (not gone, "brief, 7:47 reminder, Sunday scorecard, Monday plan, backup" if not gone
                 else "missing: " + ", ".join(sorted(gone)))
 
     def switches():
@@ -74,6 +75,7 @@ async def run_selftest() -> str:
         _check("/brief", lambda: text_has(nova_chat.operator_brief, "To do today")),
         _check("7:47 PM reminder", lambda: text_has(nova_chat.engagement_reminder, "engagement check")),
         _check("Sunday scorecard", lambda: text_has(nova_chat.weekly_scorecard, "scorecard")),
+        _check("/report", lambda: text_has(weekly_report.weekly_report, "RECOMMENDED NEXT ACTIONS")),
         _check("/opener /followup /comment drafts", drafts),
         _check("Short links (/get)", magnets),
         _check("Schedule", schedule_ok),
