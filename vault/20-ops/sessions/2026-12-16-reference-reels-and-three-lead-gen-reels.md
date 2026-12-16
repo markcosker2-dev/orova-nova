@@ -27,9 +27,16 @@ Topic on screen in second 1 with a persistent topic label; name the audience in 
 | reel_36 FORM (remodelers) | 18.1s | FORM | Tue 22 Dec 23:00 | -6039117745768480000 |
 | reel_38 PLAN (HVAC) | 16.3s | PLAN | Tue 29 Dec 23:00 | 1135102718586343174 |
 
-All three were saved as drafts, then **scheduled live after Mark approved them in the thread (16 Dec, 12:42 PM SGT)** (IG + FB Reel, AI-generated label on). Files: `social/reel_36_form/`, `reel_37_numbers/`, `reel_38_plan/` (mp4, script.json, caption.md); engine in `social/_engine/`. Style: Mark's orova-motion-reels skill (orange/charcoal/cream/yellow flat scenes, black type, no green), Kokoro am_michael voice.
+All three were saved as drafts, scheduled after Mark approved them in the thread (16 Dec, 12:42 PM SGT), then put back to **draft** at Mark's request (via Duet, 1:01 PM) for a v2 pass. Each needs his yes again before it posts. Files: `social/reel_36_form/`, `reel_37_numbers/`, `reel_38_plan/` (mp4, script.json, caption.md); engine in `social/_engine/`. Style: Mark's orova-motion-reels skill (orange/charcoal/cream/yellow flat scenes, black type, no green), Kokoro am_michael voice.
 
 ## Open
 - FORM needs Mark's 5-second Ads Manager screen recording (no client data) to replace the drawn form-type choice.
 - The NUMBERS five-number sheet and the PLAN slow-month plan don't exist yet; the DM replies have a [link] gap until they do.
 - Watch the 7 reels once Mark uploads recordings, then update the playbook.
+
+## v2 (16 Dec afternoon), after the Duet channel watched the 7 reels
+Mark asked (via Duet) for: STEP 1/2/3 tags on screen; an ending that shows the keyword comment and a reply "Sent! Check your DMs"; the keyword in line 2 of the caption; under 20s. Per reel: FORM ends on the 3-question form card; NUMBERS labels every number "example"; PLAN to use a real Ads Manager location screen recording only if one exists.
+- Done: all of the above, as `*_v2.mp4` (FORM 18.9s, NUMBERS 20.0s, PLAN 16.3s), swapped into the same Metricool drafts (same dates, still drafts).
+- FORM order: form card, then the comment/reply as the very last shot.
+- PLAN keeps the drawn service-area shape: no real Ads Manager recording exists (none faked).
+- Engine: `formcard`, `comment` scenes and `step`/`tag` pills in `social/_engine/motion.html`.
