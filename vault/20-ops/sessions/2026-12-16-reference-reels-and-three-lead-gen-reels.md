@@ -27,7 +27,7 @@ Topic on screen in second 1 with a persistent topic label; name the audience in 
 | reel_36 FORM (remodelers) | 18.1s | FORM | Tue 22 Dec 23:00 | -6039117745768480000 |
 | reel_38 PLAN (HVAC) | 16.3s | PLAN | Tue 29 Dec 23:00 | 1135102718586343174 |
 
-All three are **drafts** (IG + FB Reel, AI-generated label on). Nothing posts until Mark says yes to each. Files: `social/reel_36_form/`, `reel_37_numbers/`, `reel_38_plan/` (mp4, script.json, caption.md); engine in `social/_engine/`. Style: Mark's orova-motion-reels skill (orange/charcoal/cream/yellow flat scenes, black type, no green), Kokoro am_michael voice.
+All three were saved as drafts, then **scheduled live after Mark approved them in the thread (16 Dec, 12:42 PM SGT)** (IG + FB Reel, AI-generated label on). Files: `social/reel_36_form/`, `reel_37_numbers/`, `reel_38_plan/` (mp4, script.json, caption.md); engine in `social/_engine/`. Style: Mark's orova-motion-reels skill (orange/charcoal/cream/yellow flat scenes, black type, no green), Kokoro am_michael voice.
 
 ## Open
 - FORM needs Mark's 5-second Ads Manager screen recording (no client data) to replace the drawn form-type choice.
