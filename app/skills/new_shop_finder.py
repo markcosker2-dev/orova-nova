@@ -431,21 +431,58 @@ async def fetch_permit_counts(today: date, days: int = 90) -> dict:
     except Exception as e:
         logger.warning(f"[NEW_SHOPS] permit client failed: {e}")
         return {}
+    page_size = permit_page_size()
     for url in SEATTLE_PERMIT_DATASETS:
-        try:
-            resp = await client.get(url, params={
-                "$select": "contractorcompanyname, count(*) AS permits",
-                "$where": f"contractorcompanyname IS NOT NULL AND issueddate >= '{since}'",
-                "$group": "contractorcompanyname",
-                "$limit": "50000",
-            }, headers={"Accept": "application/json"})
-            if resp.status_code != 200:
-                logger.warning(f"[NEW_SHOPS] permits status {resp.status_code} for {url}")
-                continue
-            rows.extend(resp.json() or [])
-        except Exception as e:
-            logger.warning(f"[NEW_SHOPS] permit fetch failed for {url}: {e}")
+        # Paged (one bounded response at a time) instead of one $limit=50000
+        # pull, so a big dataset can never land as a single huge JSON body on
+        # the 512 MB instance. Ordered so pages don't overlap; same rows.
+        for page in range(PERMIT_MAX_PAGES):
+            try:
+                resp = await client.get(url, params={
+                    "$select": "contractorcompanyname, count(*) AS permits",
+                    "$where": f"contractorcompanyname IS NOT NULL AND issueddate >= '{since}'",
+                    "$group": "contractorcompanyname",
+                    "$order": "contractorcompanyname",
+                    "$limit": str(page_size),
+                    "$offset": str(page * page_size),
+                }, headers={"Accept": "application/json"})
+                if resp.status_code != 200:
+                    logger.warning(f"[NEW_SHOPS] permits status {resp.status_code} for {url}")
+                    break
+                batch = resp.json() or []
+                del resp
+            except Exception as e:
+                logger.warning(f"[NEW_SHOPS] permit fetch failed for {url}: {e}")
+                break
+            rows.extend(batch)
+            if len(batch) < page_size:
+                break
     return permit_counts_from_rows(rows)
+
+
+# Seattle permit group-by paging. 50,000 rows in all, as before, but fetched
+# 5,000 at a time.
+PERMIT_MAX_PAGES = 10
+
+
+def permit_page_size() -> int:
+    try:
+        n = int(os.getenv("NEW_SHOP_PERMIT_PAGE_SIZE", "5000") or 5000)
+    except ValueError:
+        n = 5000
+    return max(100, min(n, 50000))
+
+
+def site_check_concurrency() -> int:
+    """How many new-shop website checks run at once. Env-tunable, default 3.
+
+    Each check resolves a domain and reads up to three pages, so this is the
+    main memory lever of the daily pick on the 512 MB instance."""
+    try:
+        n = int(os.getenv("NEW_SHOP_SITE_CHECK_CONCURRENCY", "3") or 3)
+    except ValueError:
+        n = 3
+    return max(1, min(n, 8))
 
 
 async def find_contact(row: dict) -> dict:
@@ -594,8 +631,7 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
                 report["permit_matches"] += 1
         kept.sort(key=lambda r: -(r.get("_permits") or 0))
 
-    from app.core.hardening import concurrency_limit
-    sem = asyncio.Semaphore(concurrency_limit("page_crawl"))
+    sem = asyncio.Semaphore(site_check_concurrency())
 
     async def _look(r):
         async with sem:
