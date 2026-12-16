@@ -1,0 +1,126 @@
+{
+ "slug": "reel_36_form",
+ "label": "LEAD FORM FIX",
+ "kw": "FORM",
+ "beats": [
+  {
+   "show": "Remodelers: your Facebook form is costing you jobs.",
+   "say": "Remodelers. Your Facebook form is costing you jobs.",
+   "hi": [
+    "FORM",
+    "JOBS."
+   ],
+   "cfg": {
+    "scene": "kin",
+    "bg": "#ff5a36"
+   },
+   "split": {
+    "at": 0.5,
+    "show": "Costing you jobs.",
+    "hi": [
+     "JOBS."
+    ],
+    "cfg": {
+     "scene": "wave",
+     "bg": "#17171a"
+    }
+   }
+  },
+  {
+   "show": "Meta's default form fills in name and phone.",
+   "say": "Meta's default form fills in their name and phone.",
+   "hi": [
+    "FILLS"
+   ],
+   "cfg": {
+    "scene": "check",
+    "bg": "#17171a",
+    "items": [
+     "Name: auto-filled",
+     "Phone: auto-filled"
+    ]
+   }
+  },
+  {
+   "show": "One tap sends it. So people tap.",
+   "say": "One tap sends it. So people tap.",
+   "hi": [
+    "TAP"
+   ],
+   "cfg": {
+    "scene": "button",
+    "bg": "#ece6dc",
+    "btn": "Submit"
+   }
+  },
+  {
+   "show": "Switch to higher intent.",
+   "say": "Switch the form type to higher intent.",
+   "hi": [
+    "HIGHER",
+    "INTENT."
+   ],
+   "cfg": {
+    "scene": "check",
+    "bg": "#ffc83d",
+    "items": [
+     "More volume",
+     "Higher intent"
+    ],
+    "tick": [
+     1
+    ]
+   }
+  },
+  {
+   "show": "Then add three short questions.",
+   "say": "Then add three short questions.",
+   "hi": [
+    "THREE"
+   ],
+   "cfg": {
+    "scene": "check",
+    "bg": "#17171a",
+    "items": [
+     "Project",
+     "Budget",
+     "Start date"
+    ]
+   }
+  },
+  {
+   "show": "Fewer leads. Real ones.",
+   "say": "Fewer leads. Every one of them meant it.",
+   "hi": [
+    "REAL"
+   ],
+   "cfg": {
+    "scene": "num",
+    "bg": "#ff5a36",
+    "from": 40,
+    "to": 12,
+    "sub": "ILLUSTRATION, NOT A RESULT"
+   }
+  },
+  {
+   "show": "Comment FORM for my 3 questions.",
+   "say": "Comment form for my three questions.",
+   "hi": [
+    "FORM"
+   ],
+   "cfg": {
+    "scene": "cta",
+    "bg": "#ece6dc",
+    "kw": "FORM"
+   }
+  }
+ ],
+ "trans": [
+  "circle",
+  "wipe",
+  "zoom",
+  "slide",
+  "circle",
+  "wipe"
+ ]
+}

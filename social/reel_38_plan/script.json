@@ -1,0 +1,148 @@
+{
+ "slug": "reel_38_plan",
+ "label": "SLOW MONTHS / HVAC",
+ "kw": "PLAN",
+ "beats": [
+  {
+   "show": "HVAC owners: heat waves fill July.",
+   "say": "HVAC owners. Heat waves fill July. What fills April?",
+   "hi": [
+    "JULY."
+   ],
+   "cfg": {
+    "scene": "cal",
+    "bg": "#ece6dc",
+    "month": "JULY",
+    "full": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   },
+   "split": {
+    "at": 0.62,
+    "show": "What fills April?",
+    "hi": [
+     "APRIL?"
+    ],
+    "cfg": {
+     "scene": "cal",
+     "bg": "#17171a",
+     "month": "APRIL",
+     "full": [
+      1,
+      8,
+      15,
+      22
+     ]
+    }
+   }
+  },
+  {
+   "show": "You can't book the weather.",
+   "say": "You can't book the weather.",
+   "hi": [
+    "WEATHER."
+   ],
+   "cfg": {
+    "scene": "sun",
+    "bg": "#ff5a36",
+    "sub": "FORECAST: NOT YOURS"
+   }
+  },
+  {
+   "show": "Ads in your service area.",
+   "say": "Run ads to homeowners in your service area.",
+   "hi": [
+    "SERVICE",
+    "AREA."
+   ],
+   "cfg": {
+    "scene": "shape",
+    "bg": "#ece6dc",
+    "label": "SERVICE AREA"
+   }
+  },
+  {
+   "show": "Ask: system age. When.",
+   "say": "Ask how old their system is, and when.",
+   "hi": [
+    "AGE.",
+    "WHEN."
+   ],
+   "cfg": {
+    "scene": "check",
+    "bg": "#ffc83d",
+    "items": [
+     "How old is the system?",
+     "When do you want it?"
+    ]
+   }
+  },
+  {
+   "show": "Old system + soon = call first.",
+   "say": "Old system, and soon? Call that one first.",
+   "hi": [
+    "CALL",
+    "FIRST."
+   ],
+   "cfg": {
+    "scene": "timeline",
+    "bg": "#17171a",
+    "days": [
+     "NEW",
+     "5 YR",
+     "10 YR",
+     "15+ YR"
+    ],
+    "at": 3
+   }
+  },
+  {
+   "show": "Comment PLAN for my slow-month plan.",
+   "say": "Comment plan for my slow month plan.",
+   "hi": [
+    "PLAN"
+   ],
+   "cfg": {
+    "scene": "cta",
+    "bg": "#ff5a36",
+    "kw": "PLAN"
+   }
+  }
+ ],
+ "trans": [
+  "circle",
+  "wipe",
+  "zoom",
+  "slide",
+  "circle"
+ ]
+}
