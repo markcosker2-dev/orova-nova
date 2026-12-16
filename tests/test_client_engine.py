@@ -116,9 +116,51 @@ def test_budget_under_floor_is_cold():
     assert _rate(**{"what_is_your_budget?": "Under $10k"})[0] == qualify.COLD
 
 
-def test_later_start_is_warm_and_far_start_is_cold():
-    assert _rate(**{"when_do_you_want_to_start?": "1-3 months"})[0] == qualify.WARM
+def test_start_within_3_months_is_hot_and_far_start_is_cold():
+    # Owner decision 2026-12-16: the hot window is 3 months, matching the form.
+    assert _rate(**{"when_do_you_want_to_start?": "1-3 months"})[0] == qualify.HOT
+    assert _rate(**{"when_do_you_want_to_start?": "3-6 months"})[0] == qualify.COLD
     assert _rate(**{"when_do_you_want_to_start?": "More than 6 months"})[0] == qualify.COLD
+
+
+def test_owner_alert_goes_out_as_plain_text():
+    from unittest.mock import AsyncMock, patch
+    send = AsyncMock()
+    with patch("app.worker.send_telegram_report", send):
+        run(pipeline._prod_notify("New HOT lead: jo_smith@example.com"))
+    send.assert_awaited_once()
+    assert send.await_args.kwargs.get("parse_mode") is None
+
+
+def test_rejected_markdown_report_is_resent_as_plain_text():
+    from unittest.mock import patch
+    from app import worker
+    sent = []
+
+    class _Resp:
+        def __init__(self, code):
+            self.status_code, self.text = code, ""
+
+    class _Client:
+        def __init__(self, *a, **k):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def post(self, url, data):
+            sent.append(dict(data))
+            return _Resp(400 if "parse_mode" in data else 200)
+
+    with patch.object(worker, "_TG_TOKEN", "t"), patch.object(worker, "_TG_CHAT_ID", "1"), \
+         patch.object(worker.httpx, "AsyncClient", _Client):
+        run(worker.send_telegram_report("lead from jo_smith"))
+    assert len(sent) == 2
+    assert sent[0]["parse_mode"] == "Markdown" and "parse_mode" not in sent[1]
+    assert sent[1]["text"] == "lead from jo_smith"
 
 
 def test_unknown_budget_blocks_hot_unless_client_allows_it():
@@ -443,7 +485,8 @@ def test_demo_runs_offline_and_is_labelled():
     out = demo.run_demo_sync()
     r = out["report"]
     assert r["is_demo"] and r["leads"] == 6
-    assert r["by_rating"] == {"hot": 2, "warm": 2, "cold": 2}
+    # "1-3 months" + $50k budget (demo:6) is hot under the 3-month window.
+    assert r["by_rating"] == {"hot": 3, "warm": 1, "cold": 2}
     assert r["booked"] == 2 and r["attended"] == 1 and r["opted_out"] == 1
     assert report.to_text(r).startswith("DEMO REPORT")
     assert "DEMO: sample data" in report.to_html(r)

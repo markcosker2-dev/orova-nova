@@ -243,7 +243,11 @@ def test_reenrich_upgrades_low_confidence_lead():
 
     dm = DecisionMakerResult(name="Blake", confidence=35, source="email_localpart",
                              evidence=[Evidence("Blake", 35, "email_localpart", "inference", TODAY)])
-    with patch("app.core.database.DatabaseManager.query", side_effect=fake_query), \
+    # The lane stops when the process is over its memory cap. The test runner
+    # itself can pass 400 MB late in a full run, so pin the reading here.
+    with patch("app.core.hardening.memory_monitor.check_memory",
+               new_callable=AsyncMock, return_value={"critical": False}), \
+         patch("app.core.database.DatabaseManager.query", side_effect=fake_query), \
          patch("app.skills.contact_waterfall.resolve_decision_maker",
                new_callable=AsyncMock, return_value=dm):
         summary = asyncio.run(reenrich_stored_leads(limit=10))

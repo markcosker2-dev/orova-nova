@@ -2,18 +2,24 @@
 
 Deterministic and explainable on purpose: every rating carries the reasons a
 client owner can read ("in your area · wants a kitchen remodel · starting
-within 30 days · budget $40,000+"). No LLM decides who gets a call.
+in 1–3 months · budget $40,000+"). No LLM decides who gets a call.
 
 The rubric is 04-speed-to-lead-flow.md's handoff rule:
-  HOT  = in the service area, a job the client does, starting within 30 days,
-         budget at or above the client's floor
-  WARM = in area and a wanted job, but later, or budget not given
+  HOT  = in the service area, a job the client does, starting within 3 months
+         (HOT_WINDOW_DAYS), budget at or above the client's floor
+  WARM = in area and a wanted job, but start date or budget not given, or
+         not the homeowner
+Owner decision 2026-12-16: the hot window is 3 months, not 30 days, to match
+the lead form's "1-3 months" answer.
   COLD = outside the area, not a job they do, under the floor, or opted out
 """
 from __future__ import annotations
 
 import re
 from typing import Optional
+
+# A lead counts as hot when the job starts within this many days.
+HOT_WINDOW_DAYS = 90
 
 # Our field -> common Instant Form keys. A client's `field_map` wins over these.
 FIELD_ALIASES = {
@@ -173,7 +179,7 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
         reasons.append("not the homeowner")
 
     budget_good_enough = budget_ok or (budget is None and not cfg.require_budget_for_hot)
-    if (in_area is True and job_ok is True and days is not None and days <= 30
+    if (in_area is True and job_ok is True and days is not None and days <= HOT_WINDOW_DAYS
             and budget_good_enough and not not_owner):
         return HOT, reasons
     if in_area is not False and job_ok is not False and (days is None or days <= 90):

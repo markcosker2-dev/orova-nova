@@ -31,7 +31,9 @@ async def _prod_add_suppression(phone: str, reason: str) -> bool:
 async def _prod_notify(text: str) -> None:
     try:
         from app.worker import send_telegram_report
-        await send_telegram_report(text)
+        # Plain text: lead names, emails and reply drafts often hold "_" or "*",
+        # which break Telegram Markdown and get the whole alert rejected.
+        await send_telegram_report(text, parse_mode=None)
     except Exception as e:
         logger.warning(f"[CLIENT ENGINE] Owner alert failed: {type(e).__name__}")
 
