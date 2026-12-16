@@ -1,0 +1,111 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.92,
+  "say": {
+   "OROVA": "/\u02ccO\u0279\u02c8Ov\u0259/",
+   "CHECKLIST": "check list",
+   "9:12pm": "nine twelve P M"
+  },
+  "gap_beat": 0.45,
+  "gap_line": 0.2
+ },
+ "music": {
+  "style": "beat"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 3.0,
+ "caption_words": 4,
+ "name": "reel_25",
+ "beats": [
+  {
+   "lines": [
+    "You're replying from the truck _wrong_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Nine twelve at night. A _quote_ request."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "A reply is _drafted_. Your words. Real times."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Read it. Tap _send_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Nothing goes out without _you_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Comment _SETUP_."
+   ],
+   "shots": []
+  }
+ ],
+ "motion": {
+  "hud": true,
+  "ink": "#0d0d0f",
+  "hi": "#0d0d0f",
+  "beats": [
+   {
+    "bg": "#ece6dc",
+    "scene": "kin"
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "clock",
+    "time": "9:12 PM"
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "bubble",
+    "msg": "Yes, we can look at it Tuesday at 8 or Wednesday at 2."
+   },
+   {
+    "bg": "#17171a",
+    "scene": "button",
+    "ink": "#fff",
+    "hi": "#ff5a36"
+   },
+   {
+    "bg": "#17171a",
+    "scene": "marquee",
+    "txt": "NOTHING GOES OUT WITHOUT YOU",
+    "ink": "#fff",
+    "hi": "#ff5a36"
+   },
+   {
+    "bg": "#ff5a36",
+    "scene": "cta",
+    "kw": "SETUP",
+    "ink": "#0d0d0f",
+    "hi": "#fff"
+   }
+  ],
+  "trans": [
+   "wipe",
+   "slide",
+   "circle",
+   "zoom",
+   "circle"
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.92,
+  "say": {
+   "OROVA": "/\u02ccO\u0279\u02c8Ov\u0259/",
+   "CHECKLIST": "check list"
+  },
+  "gap_beat": 0.45,
+  "gap_line": 0.2
+ },
+ "music": {
+  "style": "beat"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 3.0,
+ "caption_words": 4,
+ "name": "reel_22",
+ "beats": [
+  {
+   "lines": [
+    "Your Facebook leads aren't _bad_. They're dying."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "_One._ The _form_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "_Two._ A slow first _reply_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "_Three._ Vague _questions_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "_Four._ No booked _visit_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_. Find yours."
+   ],
+   "shots": []
+  }
+ ],
+ "motion": {
+  "hud": true,
+  "ink": "#fff",
+  "hi": "#ff5a36",
+  "beats": [
+   {
+    "bg": "#17171a",
+    "scene": "wave",
+    "dark": true
+   },
+   {
+    "bg": "#17171a",
+    "scene": "num",
+    "n": "1"
+   },
+   {
+    "bg": "#17171a",
+    "scene": "shape"
+   },
+   {
+    "bg": "#17171a",
+    "scene": "arcs",
+    "arc": [
+     "FORM",
+     "REPLY",
+     "QUESTIONS",
+     "VISIT"
+    ]
+   },
+   {
+    "bg": "#17171a",
+    "scene": "tube",
+    "dark": true
+   },
+   {
+    "bg": "#ff5a36",
+    "scene": "cta",
+    "kw": "CHECKLIST",
+    "ink": "#0d0d0f",
+    "hi": "#fff"
+   }
+  ],
+  "trans": [
+   "wipe",
+   "circle",
+   "zoom",
+   "slide",
+   "circle"
+  ]
+ }
+}

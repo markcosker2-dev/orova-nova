@@ -1,0 +1,115 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.18
+ },
+ "music": {
+  "style": "soft"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#1f8f5a"
+ },
+ "max_hold": 2.0,
+ "caption_words": 4,
+ "name": "reel_16",
+ "beats": [
+  {
+   "lines": [
+    "Roofers, stop answering leads with _call us_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:message-circle",
+     "title": "Call us for a quote",
+     "label": "BAD REPLY",
+     "w": 700
+    }
+   ]
+  },
+  {
+   "lines": [
+    "A homeowner wants two things. Is my job _doable_, and when can you _come_?"
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:wrench",
+     "title": "Is my job doable?",
+     "w": 700
+    },
+    {
+     "type": "card",
+     "icon": "lucide:calendar",
+     "title": "When can you come?",
+     "w": 700,
+     "at": "word:when"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "So answer both, in _two lines_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "2 LINES"
+     ],
+     "red": true
+    }
+   ]
+  },
+  {
+   "lines": [
+    "First line, what you _do_. Second line, two times you can _visit_."
+   ],
+   "shots": [
+    {
+     "type": "card",
+     "icon": "lucide:hammer",
+     "title": "1. What you do",
+     "w": 700
+    },
+    {
+     "type": "card",
+     "icon": "lucide:clock",
+     "title": "2. Two visit times",
+     "w": 700,
+     "at": "word:Second"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Same reply, every lead, _fast_."
+   ],
+   "shots": [
+    {
+     "type": "stamp",
+     "text": "EVERY LEAD",
+     "rot": -3
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_ for the free reply checklist."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "CHECKLIST"
+     ],
+     "red": true
+    }
+   ]
+  }
+ ]
+}

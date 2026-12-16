@@ -1,0 +1,111 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.92,
+  "say": {
+   "OROVA": "/\u02ccO\u0279\u02c8Ov\u0259/",
+   "CHECKLIST": "check list"
+  },
+  "gap_beat": 0.45,
+  "gap_line": 0.2
+ },
+ "music": {
+  "style": "beat"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 3.0,
+ "caption_words": 4,
+ "name": "reel_21",
+ "beats": [
+  {
+   "lines": [
+    "Skip these _3_ questions and you waste the drive."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "_One._ Do they own it?"
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "_Two._ When do they want it?"
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "_Three._ Got a budget?"
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Ask all three by text. Then _drive_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Comment _CHECKLIST_. It's free."
+   ],
+   "shots": []
+  }
+ ],
+ "motion": {
+  "hud": true,
+  "beats": [
+   {
+    "bg": "#ff5a36",
+    "scene": "kin"
+   },
+   {
+    "bg": "#17171a",
+    "scene": "num",
+    "n": "1",
+    "ink": "#fff",
+    "hi": "#ff5a36"
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "num",
+    "n": "2"
+   },
+   {
+    "bg": "#ffc83d",
+    "scene": "num",
+    "n": "3"
+   },
+   {
+    "bg": "#17171a",
+    "scene": "check",
+    "items": [
+     "Owns the home",
+     "Wants it this month",
+     "Has a budget"
+    ],
+    "ink": "#fff",
+    "hi": "#ff5a36"
+   },
+   {
+    "bg": "#ff5a36",
+    "scene": "cta",
+    "kw": "CHECKLIST"
+   }
+  ],
+  "trans": [
+   "circle",
+   "wipe",
+   "slide",
+   "zoom",
+   "circle"
+  ]
+ }
+}

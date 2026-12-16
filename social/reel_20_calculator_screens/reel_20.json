@@ -1,0 +1,101 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.08,
+  "say": {
+   "OROVA": "/ˌOɹˈOvə/"
+  }
+ },
+ "music": {
+  "style": "soft"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#0a0a0b"
+ },
+ "max_hold": 2.6,
+ "caption_words": 4,
+ "name": "reel_20",
+ "beats": [
+  {
+   "lines": [
+    "Slow replies can cost a roofer _jobs_."
+   ],
+   "shots": [
+    {
+     "type": "shot",
+     "img": "shot_inputs.png",
+     "w": 900
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Put in your leads, your close rate and your _job size_."
+   ],
+   "shots": [
+    {
+     "type": "shot",
+     "img": "shot_inputs.png",
+     "w": 940
+    }
+   ]
+  },
+  {
+   "lines": [
+    "See the work you lost in a _year_."
+   ],
+   "shots": [
+    {
+     "type": "shot",
+     "img": "shot_total.png",
+     "w": 960
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Those are example numbers. Run _yours_."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "EXAMPLE",
+      "NUMBERS"
+     ],
+     "red": true
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Comment _LEAK_ for the free calculator."
+   ],
+   "shots": [
+    {
+     "type": "sticker",
+     "lines": [
+      "COMMENT",
+      "LEAK"
+     ],
+     "red": true
+    }
+   ]
+  },
+  {
+   "lines": [
+    "This is _OROVA_."
+   ],
+   "shots": [
+    {
+     "type": "shot",
+     "img": "orova_logo.png",
+     "w": 700
+    }
+   ]
+  }
+ ]
+}

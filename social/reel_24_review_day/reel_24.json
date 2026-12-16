@@ -1,0 +1,110 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.92,
+  "say": {
+   "OROVA": "/\u02ccO\u0279\u02c8Ov\u0259/",
+   "CHECKLIST": "check list"
+  },
+  "gap_beat": 0.45,
+  "gap_line": 0.2
+ },
+ "music": {
+  "style": "beat"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 3.0,
+ "caption_words": 4,
+ "name": "reel_24",
+ "beats": [
+  {
+   "lines": [
+    "The review you never got? You never _asked_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "They're _smiling_. Ask now."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Wait a week and they've _moved on_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Text them tonight. Link _inside_."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "One text. _Two_ taps."
+   ],
+   "shots": []
+  },
+  {
+   "lines": [
+    "Comment _TEXTS_. It's free."
+   ],
+   "shots": []
+  }
+ ],
+ "motion": {
+  "hud": true,
+  "beats": [
+   {
+    "bg": "#ffc83d",
+    "scene": "kin"
+   },
+   {
+    "bg": "#ffc83d",
+    "scene": "stars"
+   },
+   {
+    "bg": "#17171a",
+    "scene": "timeline",
+    "days": [
+     "TODAY",
+     "D2",
+     "D4",
+     "D7"
+    ],
+    "at": 0,
+    "ink": "#fff",
+    "hi": "#ffc83d"
+   },
+   {
+    "bg": "#ffc83d",
+    "scene": "bubble",
+    "msg": "Thanks for today, Dana. A quick Google review would mean a lot."
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "num",
+    "n": "2"
+   },
+   {
+    "bg": "#ffc83d",
+    "scene": "cta",
+    "kw": "TEXTS"
+   }
+  ],
+  "trans": [
+   "zoom",
+   "circle",
+   "wipe",
+   "slide",
+   "circle"
+  ]
+ }
+}

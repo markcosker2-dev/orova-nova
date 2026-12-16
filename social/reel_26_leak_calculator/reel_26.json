@@ -1,0 +1,92 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.92,
+  "say": {
+   "OROVA": "/\u02ccO\u0279\u02c8Ov\u0259/",
+   "CHECKLIST": "check list"
+  },
+  "gap_beat": 0.45,
+  "gap_line": 0.2
+ },
+ "music": {
+  "style": "beat"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 3.0,
+ "caption_words": 4,
+ "name": "reel_26",
+ "beats": [
+  {
+   "lines": [
+    "Slow replies are costing you _jobs_."
+   ]
+  },
+  {
+   "lines": [
+    "Enter your leads. Your close rate. Your job size."
+   ]
+  },
+  {
+   "lines": [
+    "See the work you lost in a _year_."
+   ]
+  },
+  {
+   "lines": [
+    "Example numbers. Run _yours_."
+   ]
+  },
+  {
+   "lines": [
+    "Comment _LEAK_. It's free."
+   ]
+  }
+ ],
+ "motion": {
+  "hud": true,
+  "beats": [
+   {
+    "bg": "#ece6dc",
+    "scene": "phone"
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "shot",
+    "img": "shot_inputs.png",
+    "w": 1000,
+    "y": 1220
+   },
+   {
+    "bg": "#17171a",
+    "scene": "money",
+    "val": 40500,
+    "ink": "#fff",
+    "hi": "#ff5a36"
+   },
+   {
+    "bg": "#ffc83d",
+    "scene": "shot",
+    "img": "shot_total.png",
+    "w": 1000,
+    "y": 1300
+   },
+   {
+    "bg": "#ff5a36",
+    "scene": "cta",
+    "kw": "LEAK"
+   }
+  ],
+  "trans": [
+   "slide",
+   "wipe",
+   "zoom",
+   "circle"
+  ]
+ }
+}

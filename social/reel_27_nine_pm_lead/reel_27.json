@@ -1,0 +1,161 @@
+{
+ "format": "9:16",
+ "voice": {
+  "name": "am_michael",
+  "speed": 0.92,
+  "say": {
+   "OROVA": "/\u02ccO\u0279\u02c8Ov\u0259/"
+  },
+  "gap_beat": 0.45,
+  "gap_line": 0.2
+ },
+ "music": {
+  "style": "beat"
+ },
+ "character": "none",
+ "theme": "studio",
+ "colors": {
+  "accent": "#ffffff"
+ },
+ "max_hold": 3.0,
+ "caption_words": 4,
+ "name": "reel_27",
+ "beats": [
+  {
+   "lines": [
+    "It's 9 P M. A homeowner needs a _roof_ quote."
+   ]
+  },
+  {
+   "lines": [
+    "You're up a ladder. You can't _answer_."
+   ]
+  },
+  {
+   "lines": [
+    "By morning they've called _someone else_."
+   ]
+  },
+  {
+   "lines": [
+    "_OROVA_ texts them back in 60 seconds. _Automatically._"
+   ]
+  },
+  {
+   "lines": [
+    "Say you get 30 leads a month. You miss a _quarter_."
+   ]
+  },
+  {
+   "lines": [
+    "Three in ten would book. Each job is _$1,500_."
+   ]
+  },
+  {
+   "lines": [
+    "That's _$40,500_ a year, gone."
+   ]
+  },
+  {
+   "lines": [
+    "Comment _LEAK_. See your own number."
+   ]
+  }
+ ],
+ "motion": {
+  "hud": true,
+  "beats": [
+   {
+    "bg": "#17171a",
+    "scene": "phone",
+    "ink": "#fff",
+    "hi": "#ff5a36",
+    "items": [
+     [
+      "New lead: roof quote",
+      "9:12 PM"
+     ]
+    ],
+    "tag": "NEW LEAD"
+   },
+   {
+    "bg": "#ff5a36",
+    "scene": "phone",
+    "items": [
+     [
+      "New lead: roof quote",
+      "9:12 PM"
+     ],
+     [
+      "Missed call: Dana R.",
+      "9:13 PM"
+     ],
+     [
+      "Missed call: Dana R.",
+      "9:20 PM"
+     ]
+    ],
+    "tag": "NO REPLY"
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "phone",
+    "items": [
+     [
+      "New lead: roof quote",
+      "9 hrs ago"
+     ],
+     [
+      "Missed call: Dana R.",
+      "9 hrs ago"
+     ],
+     [
+      "Dana called another roofer",
+      "7:40 AM"
+     ]
+    ],
+    "tag": "LOST"
+   },
+   {
+    "bg": "#ffc83d",
+    "scene": "bubble",
+    "msg": "Hi Dana, this is OROVA for Mike's Roofing. Can we look at the roof Tuesday?"
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "shot",
+    "img": "shot_inputs.png",
+    "w": 1000,
+    "y": 1250
+   },
+   {
+    "bg": "#ece6dc",
+    "scene": "shot",
+    "img": "shot_inputs.png",
+    "w": 1000,
+    "y": 1250
+   },
+   {
+    "bg": "#17171a",
+    "scene": "money",
+    "val": 40500,
+    "ink": "#fff",
+    "hi": "#ff5a36"
+   },
+   {
+    "bg": "#ff5a36",
+    "scene": "cta",
+    "kw": "LEAK"
+   }
+  ],
+  "trans": [
+   "wipe",
+   "slide",
+   "circle",
+   "zoom",
+   "slide",
+   "circle",
+   "zoom"
+  ]
+ }
+}
