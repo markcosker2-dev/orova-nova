@@ -447,3 +447,54 @@ def test_dm_ready_drafts_follow_the_playbook():
 def test_dm_ready_draft_is_stable_for_one_licence():
     lead = {"business": "EXAMPLE CO LLC", "trade": "pool", "window": "new", "licence": "LIC9"}
     assert nsf.dm_draft(lead) == nsf.dm_draft(lead)
+
+
+# ── memory guards (2026-12-15 OOM) ──────────────────────────────────────────
+
+def test_permit_counts_are_fetched_in_pages(monkeypatch):
+    """Same totals as one big pull, but no response larger than a page."""
+    import asyncio
+    from app.skills import lead_gen_v3, new_shop_finder as nsf
+
+    monkeypatch.setenv("NEW_SHOP_PERMIT_PAGE_SIZE", "100")
+    all_rows = [{"contractorcompanyname": f"Shop {i:03d} LLC", "permits": "2"}
+                for i in range(250)]
+    calls = []
+
+    class _Resp:
+        status_code = 200
+
+        def __init__(self, rows):
+            self._rows = rows
+
+        def json(self):
+            return self._rows
+
+    class _Client:
+        async def get(self, url, params=None, headers=None):
+            limit, offset = int(params["$limit"]), int(params["$offset"])
+            calls.append((url, limit, offset))
+            rows = all_rows if url == nsf.SEATTLE_PERMIT_DATASETS[0] else []
+            return _Resp(rows[offset:offset + limit])
+
+    async def _client():
+        return _Client()
+
+    monkeypatch.setattr(lead_gen_v3, "_get_http_client", _client)
+    counts = asyncio.run(nsf.fetch_permit_counts(date(2026, 12, 16)))
+    assert len(counts) == 250 and set(counts.values()) == {2}
+    assert all(limit == 100 for _u, limit, _o in calls)
+    first = [o for u, _l, o in calls if u == nsf.SEATTLE_PERMIT_DATASETS[0]]
+    assert first == [0, 100, 200]
+
+
+def test_site_check_concurrency_is_bounded(monkeypatch):
+    from app.skills.new_shop_finder import site_check_concurrency
+    monkeypatch.delenv("NEW_SHOP_SITE_CHECK_CONCURRENCY", raising=False)
+    assert site_check_concurrency() == 3
+    monkeypatch.setenv("NEW_SHOP_SITE_CHECK_CONCURRENCY", "50")
+    assert site_check_concurrency() == 8
+    monkeypatch.setenv("NEW_SHOP_SITE_CHECK_CONCURRENCY", "0")
+    assert site_check_concurrency() == 1
+    monkeypatch.setenv("NEW_SHOP_SITE_CHECK_CONCURRENCY", "x")
+    assert site_check_concurrency() == 3

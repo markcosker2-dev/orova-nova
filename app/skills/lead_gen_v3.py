@@ -15,27 +15,56 @@ from app.skills.light_enrich import ad_signals_json
 
 logger = logging.getLogger(__name__)
 
-# Shared httpx client — reuse across all enrichment calls instead of creating per-call
-_shared_http_client: Optional[httpx.AsyncClient] = None
+# Shared httpx client — one per event loop, reused across enrichment calls.
+#
+# An httpx.AsyncClient's connection pool belongs to the event loop it was first
+# used on. Worker lanes run each job in a fresh `asyncio.run()` loop, so a
+# single module-wide client created by one job was handed to the next job on a
+# dead loop: "Event loop is closed" on the first request, and its pooled
+# sockets were never released. Observed live 2026-12-15 on every new-shop run
+# before the OOM kills. Keying the client by loop gives each loop its own pool;
+# clients left behind by closed loops are dropped.
+_shared_http_client: Optional[httpx.AsyncClient] = None  # current loop's client (back-compat)
+_loop_clients: dict = {}  # id(loop) -> (loop, client)
+
+
+def _prune_dead_loop_clients() -> None:
+    for key, (loop, _client) in list(_loop_clients.items()):
+        if loop.is_closed():
+            # Its loop is gone, so it cannot be awaited closed; drop the
+            # reference so the pool and its sockets can be collected.
+            _loop_clients.pop(key, None)
 
 
 async def _get_http_client() -> httpx.AsyncClient:
-    """Return a shared AsyncClient, creating it lazily on first use."""
+    """Return this event loop's shared AsyncClient, creating it lazily."""
     global _shared_http_client
-    if _shared_http_client is None or _shared_http_client.is_closed:
-        _shared_http_client = httpx.AsyncClient(timeout=15.0, follow_redirects=True)
-    return _shared_http_client
+    loop = asyncio.get_running_loop()
+    _prune_dead_loop_clients()
+    entry = _loop_clients.get(id(loop))
+    client = entry[1] if entry and entry[0] is loop else None
+    if client is None or client.is_closed:
+        client = httpx.AsyncClient(timeout=15.0, follow_redirects=True)
+        _loop_clients[id(loop)] = (loop, client)
+    _shared_http_client = client
+    return client
 
 
 async def _close_http_client() -> None:
-    """Close the shared httpx client and clear the module reference.
+    """Close this event loop's shared httpx client and forget it.
 
-    Call from app shutdown (lifespan) so the underlying connection pool is released.
+    Called from app shutdown (lifespan) and at the end of every worker job run
+    in its own loop, so the connection pool is released instead of leaking.
     """
     global _shared_http_client
-    if _shared_http_client is not None and not _shared_http_client.is_closed:
-        await _shared_http_client.aclose()
-    _shared_http_client = None
+    loop = asyncio.get_running_loop()
+    entry = _loop_clients.pop(id(loop), None)
+    client = entry[1] if entry and entry[0] is loop else None
+    if client is not None and not client.is_closed:
+        await client.aclose()
+    if _shared_http_client is client:
+        _shared_http_client = None
+    _prune_dead_loop_clients()
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # LEAD GEN V3 — Advanced Lead Generation with 4-Strategy Enrichment Chain

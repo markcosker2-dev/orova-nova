@@ -5,7 +5,7 @@ import re
 import sys
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import pytz
 import schedule
 import httpx
@@ -46,7 +46,20 @@ def _run_async(coro):
         import concurrent.futures
         future = asyncio.run_coroutine_threadsafe(coro, loop)
         return future.result(timeout=120)
-    return asyncio.run(coro)
+    return asyncio.run(_run_then_release(coro))
+
+
+async def _run_then_release(coro):
+    """Await a job's coroutine, then close the shared HTTP client of this
+    one-off loop so its connection pool is freed before the loop ends."""
+    try:
+        return await coro
+    finally:
+        try:
+            from app.skills.lead_gen_v3 import _close_http_client
+            await _close_http_client()
+        except Exception as e:
+            logger.debug(f"[SCHED] closing job HTTP client failed: {e}")
 
 
 # ─── SHEETS COLUMNS CONFIGURATION ─────────────────────────────
@@ -1573,6 +1586,53 @@ def _safe_job(job_fn):
         logger.error(f"[SCHED] {job_fn.__name__} failed (contained; lane stays on cadence): {e}")
 
 
+# ── Daily-slot guard ─────────────────────────────────────────
+# schedule 1.2.1 computed next_run in the PAST for `.at("HH:MM", tz)` when the
+# zone is ahead of UTC (Mark's Asia/Manila): the job fired at boot, and on its
+# real slot it re-fired on every 1-second tick for the whole minute. Observed
+# live 2026-12-15: the 07:30 new-shop pick ran at boot and then dozens of times
+# back to back, each run pulling L&I/permit data and crawling sites, until the
+# 512 MB instance was OOM-killed. requirements.txt now pins schedule 1.2.2
+# (which fixes the maths); this guard keeps a daily/weekly slot to one run per
+# day in Mark's zone, inside its own hour, even if the library regresses.
+DAILY_SLOT_WINDOW_MINUTES = 60
+_daily_last_run: dict = {}
+_daily_skip_logged: dict = {}
+
+
+def _daily_slot_allows(name: str, slot: str, now_local: datetime) -> bool:
+    """True when a daily job may run now: inside its slot's hour, once a day.
+
+    Pure apart from the module dict it records into; unit-tested."""
+    hh, mm = (int(x) for x in slot.split(":"))
+    start = now_local.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    in_window = start <= now_local < start + timedelta(minutes=DAILY_SLOT_WINDOW_MINUTES)
+    day = now_local.date().isoformat()
+    if not in_window or _daily_last_run.get(name) == day:
+        return False
+    _daily_last_run[name] = day
+    return True
+
+
+def _safe_daily_job(job_fn, slot: str):
+    """`_safe_job` for an `.at()` lane, behind the daily-slot guard."""
+    try:
+        now_local = datetime.now(_operator_zone())
+        if not _daily_slot_allows(job_fn.__name__, slot, now_local):
+            key = (job_fn.__name__, now_local.strftime("%Y-%m-%d %H"))
+            if key not in _daily_skip_logged:
+                if len(_daily_skip_logged) > 50:
+                    _daily_skip_logged.clear()
+                _daily_skip_logged[key] = True
+                logger.warning(f"[SCHED] {job_fn.__name__} skipped at {now_local:%H:%M} "
+                               f"(slot {slot}: already ran today or outside its hour)")
+            return
+    except Exception as e:
+        logger.error(f"[SCHED] daily guard failed for {job_fn.__name__}; skipping this tick: {e}")
+        return
+    _safe_job(job_fn)
+
+
 schedule.every(APPROVAL_CHECK_MINUTES).minutes.do(_safe_job, fast_lane_job)      # Lane 1: Approvals + calls
 schedule.every(HUNT_INTERVAL_MINUTES).minutes.do(_safe_job, slow_lane_job)        # Lane 2: Lead hunting
 schedule.every(REPLY_CHECK_MINUTES).minutes.do(_safe_job, reply_and_drip_check_job) # Lane 3: Reply + Drip monitoring
@@ -1584,11 +1644,11 @@ schedule.every(1).hours.do(_safe_job, cloud_backup_job)                         
 # The zone comes from the one canonical owner, not a fixed offset.
 from app.core.nova_chat import operator_zone as _operator_zone
 _OPERATOR_TZ = getattr(_operator_zone(), "key", "UTC")
-schedule.every().day.at("07:30", _OPERATOR_TZ).do(_safe_job, new_shop_job)         # Lane 2b: new-shop leads for the brief
-schedule.every().day.at("08:00", _OPERATOR_TZ).do(_safe_job, ceo_brain_job)        # Lane 6: Morning brief
-schedule.every().day.at("19:47", _OPERATOR_TZ).do(_safe_job, engagement_reminder_job)  # Lane 6b: engagement check reminder
-schedule.every().sunday.at("19:00", _OPERATOR_TZ).do(_safe_job, weekly_scorecard_job)   # Lane 6c: weekly DM scorecard
-schedule.every().monday.at("09:00", _OPERATOR_TZ).do(_safe_job, weekly_plan_job)        # Lane 6d: weekly growth plan
+schedule.every().day.at("07:30", _OPERATOR_TZ).do(_safe_daily_job, new_shop_job, "07:30")         # Lane 2b: new-shop leads for the brief
+schedule.every().day.at("08:00", _OPERATOR_TZ).do(_safe_daily_job, ceo_brain_job, "08:00")        # Lane 6: Morning brief
+schedule.every().day.at("19:47", _OPERATOR_TZ).do(_safe_daily_job, engagement_reminder_job, "19:47")  # Lane 6b: engagement check reminder
+schedule.every().sunday.at("19:00", _OPERATOR_TZ).do(_safe_daily_job, weekly_scorecard_job, "19:00")   # Lane 6c: weekly DM scorecard
+schedule.every().monday.at("09:00", _OPERATOR_TZ).do(_safe_daily_job, weekly_plan_job, "09:00")        # Lane 6d: weekly growth plan
 schedule.every(2).hours.do(_safe_job, health_check_job)                           # Lane 7: Pipeline Health Check
 schedule.every(6).hours.do(_safe_job, self_improvement_job)                       # Lane 8: Strategy Self-Improvement
 schedule.every(1).hours.do(_safe_job, sequence_drip_job)                          # Lane 9: Drip Sequence Sender

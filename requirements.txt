@@ -49,7 +49,8 @@ python-dateutil==2.9.0.post0
 # reportlab==4.2.0  # REMOVED: not used anywhere in app/ — saves ~15MB RAM
 requests==2.33.0
 retell-sdk==4.1.0
-schedule==1.2.1
+# 1.2.2: .at(time, tz) no longer fires every second for zones ahead of UTC (OOM, Dec 2026)
+schedule==1.2.2
 tenacity==8.3.0
 apscheduler==3.10.4
 
