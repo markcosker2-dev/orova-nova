@@ -40,3 +40,4 @@ Mark asked (via Duet) for: STEP 1/2/3 tags on screen; an ending that shows the k
 - FORM order: form card, then the comment/reply as the very last shot.
 - PLAN keeps the drawn service-area shape: no real Ads Manager recording exists (none faked).
 - Engine: `formcard`, `comment` scenes and `step`/`tag` pills in `social/_engine/motion.html`.
+- Mark approved v2 in the thread (16 Dec, 1:08 PM SGT); all three now scheduled live.
