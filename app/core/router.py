@@ -265,6 +265,8 @@ class Router:
                 "/plan: weekly growth plan with web sources (free AI, Monday 9 AM too)\n"
                 "/dm @handle: log a DM you sent by hand · /reply @handle: log their reply "
                 "(add 'stop' if they said no) · /dms: today's count and follow-ups\n"
+                "/sort @handle their reply: tag it (interested, question, not now, no) and "
+                "draft your answer (free AI, sends nothing, logs the reply)\n"
                 "/opener @handle hvac what-you-noticed · /followup @handle · "
                 "/comment @handle CHECKLIST|TEXTS|LEAK: DM drafts for you to send by hand\n"
                 "/selftest: check every command (sends and logs nothing)\n"

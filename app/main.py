@@ -1287,6 +1287,17 @@ async def process_telegram_message(data: dict):
         except Exception as e:
             logger.warning(f"[Telegram] DM-log intercept failed (continuing to brain): {e}")
 
+        # Reply sorting ('/sort @handle their reply'): tags the reply, drafts
+        # Mark's answer on free models and logs it. Sends nothing.
+        try:
+            from app.core.reply_sort import handle_sort_command
+            sort_reply = await handle_sort_command(text)
+            if sort_reply:
+                await tg_queue.add_message(chat_id, sort_reply)
+                return
+        except Exception as e:
+            logger.warning(f"[Telegram] Reply-sort intercept failed (continuing to brain): {e}")
+
         # New-shop lead status ('/sent 12', '/replied 12'); records only.
         try:
             from app.skills.new_shop_finder import handle_status_command
