@@ -29,7 +29,7 @@ Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS
 
 **3. Fee**
 - $1,500 a month for the first 90 days, invoiced monthly in advance, due within [7] days.
-- After 90 days, it continues month to month at the same fee unless either side gives [14] days' written notice.
+- After 90 days, it continues month to month at $2,000 a month unless either side gives [14] days' written notice.
 
 **4. Ad spend**
 - You pay Meta directly, on your own card, in your own ad account. It is never paid through OROVA.

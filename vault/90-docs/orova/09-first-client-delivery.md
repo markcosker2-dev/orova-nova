@@ -105,7 +105,7 @@ So texting costs money and takes approval time. **Client #1 starts without autom
   - booked and **attended visits, as separate stages, never inferred**;
   - cost per booked visit.
 - **Wed:** creative check. If frequency is over about 3 or cost per lead is rising, Claude drafts 2 new ad variations and Mark approves them.
-- **Day 30 / 60 / 90 review:** keep, change or stop. Day 90: month-to-month at the same fee, or end. Ask permission before using any result publicly.
+- **Day 30 / 60 / 90 review:** keep, change or stop. Day 90: month-to-month at $2,000 a month, or end. Ask permission before using any result publicly.
 - **OROVA's own numbers, tracked monthly:**
   - founder hours per client (target: under 10 a month by month 6);
   - cost per client served (AI + tools + calls);

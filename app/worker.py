@@ -219,7 +219,8 @@ async def send_telegram_report(message, parse_mode="Markdown"):
 
     parse_mode=None sends plain text. Use it for anything carrying user data
     such as @handles: an underscore in a handle breaks Telegram Markdown and
-    the whole message is rejected (400), silently losing the report."""
+    the whole message is rejected (400). A rejected Markdown message is sent
+    again once as plain text, so the report still arrives."""
     if not _TG_TOKEN or not _TG_CHAT_ID:
         logger.warning("Telegram report skipped: TOKEN or CHAT_ID missing.")
         return
@@ -230,6 +231,11 @@ async def send_telegram_report(message, parse_mode="Markdown"):
             if parse_mode:
                 data["parse_mode"] = parse_mode
             resp = await client.post(url, data=data)
+            if resp.status_code == 400 and parse_mode:
+                # Formatting Telegram can't parse (often an "_" in a name or
+                # handle). Send the same words as plain text, not nothing.
+                data.pop("parse_mode", None)
+                resp = await client.post(url, data=data)
             if resp.status_code != 200:
                 logger.error(f"Telegram report rejected: {resp.status_code} {resp.text[:200]}")
     except Exception as e:
