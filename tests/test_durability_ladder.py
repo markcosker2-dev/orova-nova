@@ -131,7 +131,11 @@ def test_reenrich_persists_per_upgrade_crash_safe():
          patch("app.skills.contact_waterfall.resolve_decision_maker",
                new_callable=AsyncMock, return_value=dm), \
          patch("app.core.durability.persist_leads_durably",
-               new_callable=AsyncMock, return_value={"drive": False, "sheets_synced": 1}) as m_persist:
+               new_callable=AsyncMock, return_value={"drive": False, "sheets_synced": 1}) as m_persist, \
+         patch("app.core.hardening.memory_monitor.check_memory",
+               new_callable=AsyncMock, return_value={"critical": False}):
+        # Pin the memory reading: late in a full run the test process itself
+        # can pass the 400 MB cap and stop the lane early.
         summary = asyncio.run(reenrich_stored_leads(limit=5))
     assert summary["upgraded"] == 2
     assert m_persist.await_count == 2  # one durable write per upgrade
