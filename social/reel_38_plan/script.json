@@ -87,7 +87,8 @@
    "cfg": {
     "scene": "shape",
     "bg": "#ece6dc",
-    "label": "SERVICE AREA"
+    "label": "SERVICE AREA",
+    "step": 1
    }
   },
   {
@@ -103,7 +104,8 @@
     "items": [
      "How old is the system?",
      "When do you want it?"
-    ]
+    ],
+    "step": 2
    }
   },
   {
@@ -122,7 +124,8 @@
      "10 YR",
      "15+ YR"
     ],
-    "at": 3
+    "at": 3,
+    "step": 3
    }
   },
   {
@@ -132,7 +135,7 @@
     "PLAN"
    ],
    "cfg": {
-    "scene": "cta",
+    "scene": "comment",
     "bg": "#ff5a36",
     "kw": "PLAN"
    }

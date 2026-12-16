@@ -69,7 +69,8 @@
     ],
     "tick": [
      1
-    ]
+    ],
+    "step": 1
    }
   },
   {
@@ -85,33 +86,76 @@
      "Project",
      "Budget",
      "Start date"
-    ]
+    ],
+    "step": 2
    }
   },
   {
-   "show": "Fewer leads. Real ones.",
-   "say": "Fewer leads. Every one of them meant it.",
+   "show": "Call full answers first.",
+   "say": "Call the ones who answered all three first.",
    "hi": [
-    "REAL"
+    "FIRST."
    ],
    "cfg": {
     "scene": "num",
     "bg": "#ff5a36",
     "from": 40,
     "to": 12,
-    "sub": "ILLUSTRATION, NOT A RESULT"
+    "sub": "EXAMPLE: 40 LEADS, 12 REAL",
+    "step": 3
    }
   },
   {
    "show": "Comment FORM for my 3 questions.",
-   "say": "Comment form for my three questions.",
+   "say": "Comment form, and I'll send you my three questions.",
    "hi": [
     "FORM"
    ],
    "cfg": {
-    "scene": "cta",
+    "scene": "formcard",
     "bg": "#ece6dc",
-    "kw": "FORM"
+    "qs": [
+     [
+      "What's the project?",
+      [
+       "Kitchen",
+       "Bath",
+       "Addition",
+       "Whole home"
+      ]
+     ],
+     [
+      "Rough budget?",
+      [
+       "Under $25k",
+       "$25-50k",
+       "$50-100k",
+       "$100k+"
+      ]
+     ],
+     [
+      "When do you want to start?",
+      [
+       "This month",
+       "1-3 mo",
+       "3-6 mo",
+       "Researching"
+      ]
+     ]
+    ],
+    "title": "Get a quote"
+   },
+   "split": {
+    "at": 0.62,
+    "show": "Comment FORM.",
+    "hi": [
+     "FORM."
+    ],
+    "cfg": {
+     "scene": "comment",
+     "bg": "#17171a",
+     "kw": "FORM"
+    }
    }
   }
  ],

@@ -11,7 +11,8 @@
    ],
    "cfg": {
     "scene": "kin",
-    "bg": "#ffc83d"
+    "bg": "#ffc83d",
+    "tag": "EXAMPLE NUMBERS"
    },
    "split": {
     "at": 0.55,
@@ -37,7 +38,8 @@
     "from": 0,
     "to": 2000,
     "pre": "$",
-    "sub": "AT $50 A LEAD"
+    "sub": "EXAMPLE: $50 A LEAD",
+    "step": 1
    },
    "split": {
     "at": 0.55,
@@ -49,7 +51,8 @@
      "scene": "dots",
      "bg": "#17171a",
      "n": 40,
-     "sub": "40 LEADS"
+     "sub": "EXAMPLE: 40 LEADS",
+     "tag": "EXAMPLE"
     }
    }
   },
@@ -64,7 +67,8 @@
     "bg": "#ffc83d",
     "n": 40,
     "keep": 10,
-    "sub": "10 ESTIMATES"
+    "sub": "EXAMPLE: 10 ESTIMATES",
+    "step": 2
    }
   },
   {
@@ -79,7 +83,8 @@
     "n": 40,
     "prev": 10,
     "keep": 2,
-    "sub": "2 JOBS"
+    "sub": "EXAMPLE: 2 JOBS",
+    "step": 3
    }
   },
   {
@@ -90,7 +95,8 @@
    ],
    "cfg": {
     "scene": "kin",
-    "bg": "#ece6dc"
+    "bg": "#ece6dc",
+    "tag": "EXAMPLE"
    },
    "split": {
     "at": 0.5,
@@ -104,7 +110,7 @@
      "from": 0,
      "to": 40000,
      "pre": "$",
-     "sub": "REVENUE, NOT PROFIT"
+     "sub": "EXAMPLE. REVENUE, NOT PROFIT"
     }
    }
   },
@@ -127,7 +133,7 @@
     "NUMBERS"
    ],
    "cfg": {
-    "scene": "cta",
+    "scene": "comment",
     "bg": "#ffc83d",
     "kw": "NUMBERS"
    }
