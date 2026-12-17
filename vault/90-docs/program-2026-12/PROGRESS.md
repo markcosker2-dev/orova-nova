@@ -49,3 +49,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 4 Dec (Mark): the account skill `orova-dm-outreach-voice` is rewritten so cold DMs never carry the demo number (ADR-0018); Mark saves the new version on claude.ai.
 
 - 10 Dec: content pivot to faceless, voiced physics reels (Kokoro voice, HTML/Canvas engine); schedule rebuilt (IG/FB to 21 Dec, LinkedIn via Buffer to 23 Dec); lead-magnet refresh open as #265; lead-finding lessons recorded. Details: [[2026-12-10-content-directive-voiced-reels-and-lead-finding]].
+- 17 Dec: ADS, QUESTIONS and HEADLINE reels built and saved as Metricool drafts for 2/6/9 Jan 2027 (awaiting Mark's OK). Details: [[2026-12-17-january-lead-gen-reels]].
