@@ -51,3 +51,5 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 10 Dec: content pivot to faceless, voiced physics reels (Kokoro voice, HTML/Canvas engine); schedule rebuilt (IG/FB to 21 Dec, LinkedIn via Buffer to 23 Dec); lead-magnet refresh open as #265; lead-finding lessons recorded. Details: [[2026-12-10-content-directive-voiced-reels-and-lead-finding]].
 
 - 17 Dec: vault tidy. `90-docs/` loose notes sorted into `runbooks/`, `handoffs/`, `audits/`, `plans-and-prompts/`; archive files renamed to plain kebab-case; no content changed, nothing deleted. Map: [[2026-12-17-vault-tidy-map]].
+
+- 17 Dec: current-state snapshot recorded (focus, pricing, Nova PRs #278-#292, first-client decisions, DM and content schedule). Docs only. See [[2026-12-17-orova-current-state]].
