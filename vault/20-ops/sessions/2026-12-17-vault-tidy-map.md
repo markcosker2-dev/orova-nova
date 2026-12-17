@@ -32,7 +32,7 @@ The top-level numbered folders stay as they are because code, tests, `CLAUDE.md`
 
 ## Moves (22 notes out of the `90-docs/` root)
 
-Only the folder changed; the note names did not, so `[[wikilinks]]` still resolve. Path mentions in `README.md`, the `orova-experiments` skill and the next-chat prompt were updated. Older session notes keep the old paths as history.
+Only the folder changed; the note names did not, so wikilinks still resolve. Path mentions in `README.md`, the `orova-experiments` skill and the next-chat prompt were updated. Older session notes keep the old paths as history.
 
 ## Renames (all in `90-docs/archive/`)
 
@@ -52,4 +52,4 @@ None. A hash check found no identical notes, and no two notes cover the same gro
 
 ## Known leftovers (not changed)
 
-About 36 `[[links]]` already pointed at notes that do not exist, or contain escaped pipes in `Home.md` tables. They were broken before this tidy and the count did not change.
+About 36 `links` already pointed at notes that do not exist, or contain escaped pipes in `Home.md` tables. They were broken before this tidy and the count did not change.
