@@ -27,3 +27,10 @@ status: active
 - Photos now lead every beat. The look uses torn-edge prints (one colour strip in the hook), halftone cut-outs with an orange offset outline, yellow hand-drawn circles, a glowing yellow route from the phone to the house, tape, yellow and white tags, and grid-paper, newsprint and dark sheets on a dark desk. There is no green, no Vox logo and none of Mark's example images.
 - Adds an 1893 public-domain house drawing with floor plans. Credits: `reels-vox-test/NUMBERS_vox_v3_photo_credits.md`. Source: `reels-vox-test/source/v3/`.
 - Metricool is still unchanged.
+
+## v4: scroll-stop + follow version (17 Dec, 10 PM SGT)
+
+Mark asked whether v3 was scroll-stopping and worth a follow. Our honest answer was "not yet": the first frame was static, the hook stated a fact instead of opening a gap, and there was no reason to follow. He then asked for the fix.
+- `reels-vox-test/NUMBERS_vox_v4.mp4`, 24.9s. Contrarian hook ("Stop judging Facebook ads by cost per lead", with the last part struck through), motion from frame 1, a "BUILDER AD MATH #1" series tag, and a "Follow for one number a week" line before the NUMBERS keyword.
+- Notes and a draft caption are in `reels-vox-test/NUMBERS_vox_v4_notes.md`. Plan: run it as a Trial Reel against the scheduled NUMBERS, judged on 3-second view rate, sends and follows.
+- Research basis: Instagram creator guidance (hook in the first 3s, track View Rate) and Mosseri's signals (watch time, likes per reach, sends per reach), plus `reel-research/OROVA-reel-quality-playbook.md`. Metricool unchanged.
