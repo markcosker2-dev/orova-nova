@@ -64,3 +64,5 @@ Also wrote a KERSIV version of the research + reel prompt for Mark (project file
 
 ## 18 Dec: all 5 scheduled reels rebuilt in the punch style
 Mark liked v2 ("looks better") and asked for all the other reels in that style, with **each niche and reel looking and sounding different**. FORM, PLAN, ADS, QUESTIONS and HEADLINE were rebuilt. Each has a contrarian hook, full-screen gBig words and numbers, and a cut every 1-2s. Each reel keeps its own v5 photos and its keyword. They differ by Kokoro voice (onyx, eric, michael, george, puck; pool = fenrir), beat (BPM, key, half-time, hats, bass wave via mix_beat.py env) and accent colour (plan "accent"). The table is in project files reel-research/niche-looks.md. Files and captions are in reel-research/punch-v6/. Metricool is unchanged; a swap card is waiting on Mark.
+
+Correction (18 Dec 3:08 AM SGT): Mark meant different *pictures*, not voices. He chose **am_onyx for every reel**. All 6 punch reels were re-voiced in onyx (punch-v6/*_punch.mp4, including worth_pool_punch.mp4). Beats and accent colours still vary per reel.
