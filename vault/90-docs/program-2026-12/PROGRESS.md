@@ -56,3 +56,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 
 - 17 Dec: NUMBERS paper-look test v2 with four public-domain/CC0 halftone photos rendered (project files `reels-vox-test/`). Metricool unchanged. [[2026-12-17-numbers-vox-photos]]
 - 17 Dec: NUMBERS paper-look v3, a full collage edit (torn prints, orange-offset cut-outs, route line, tags), rendered in project files. Metricool unchanged.
+- 17 Dec: NUMBERS v4 (collage, contrarian hook, series tag, follow line) swapped into the Dec 19 23:00 SGT Metricool post with Mark's OK.
