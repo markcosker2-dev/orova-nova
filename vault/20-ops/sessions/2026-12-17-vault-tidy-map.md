@@ -50,6 +50,13 @@ None. A hash check found no identical notes, and no two notes cover the same gro
 - `hermesclaw-orova/STATUS.md` and `progress.md`: marked historical; the same facts are in `active-context` and the session notes.
 - `90-docs/handoffs/next-chat-prompt-2026-08-28.md`: one-off prompt for a finished handoff.
 
+## Follow-up, 17 Dec (Mark: "Do what's best")
+
+- Removed `claude-system-prompt-dump.md` (not OROVA) and `full-code-export-2026-07.md` (the code is in git). Both stay in git history.
+- Kept the May-July reports: they already sit in `90-docs/archive/` with an archived banner, so they cause no confusion.
+- Kept `hermesclaw-orova/STATUS.md` and `progress.md`: `Home`, the HermesClaw README and the master reference link to them, and they are marked historical.
+- Kept the next-chat prompt: the tidy updated paths in it and it is filed under handoffs.
+
 ## Known leftovers (not changed)
 
 About 36 `links` already pointed at notes that do not exist, or contain escaped pipes in `Home.md` tables. They were broken before this tidy and the count did not change.
