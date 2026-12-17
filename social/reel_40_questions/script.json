@@ -1,0 +1,125 @@
+{
+ "slug": "reel_40_questions",
+ "label": "BEFORE YOU PAY / BUILDERS",
+ "kw": "QUESTIONS",
+ "speed": 1.05,
+ "beats": [
+  {
+   "show": "Builders: ask this before you pay anyone for leads.",
+   "say": "Builders. Ask this before you pay anyone for leads.",
+   "hi": [
+    "ASK",
+    "THIS"
+   ],
+   "cfg": {
+    "scene": "kin",
+    "bg": "#17171a"
+   },
+   "split": {
+    "at": 0.5,
+    "show": "Before you pay.",
+    "hi": [
+     "PAY."
+    ],
+    "cfg": {
+     "scene": "tube",
+     "bg": "#ece6dc"
+    }
+   }
+  },
+  {
+   "show": "Who owns the ad account?",
+   "say": "Step one. Who owns the ad account? You should.",
+   "hi": [
+    "OWNS"
+   ],
+   "cfg": {
+    "scene": "acct",
+    "bg": "#ece6dc",
+    "step": 1
+   },
+   "split": {
+    "at": 0.68,
+    "show": "You should.",
+    "hi": [
+     "YOU"
+    ],
+    "cfg": {
+     "scene": "kin",
+     "bg": "#ffc83d"
+    }
+   }
+  },
+  {
+   "show": "What counts as a lead?",
+   "say": "Step two. What counts as a lead?",
+   "hi": [
+    "LEAD?"
+   ],
+   "cfg": {
+    "scene": "check",
+    "bg": "#17171a",
+    "items": [
+     "A form fill?",
+     "A phone call?",
+     "A booked visit?"
+    ],
+    "tick": [],
+    "step": 2
+   }
+  },
+  {
+   "show": "Can I see every lead",
+   "say": "Step three. Can I see every lead the minute it lands?",
+   "hi": [
+    "EVERY"
+   ],
+   "cfg": {
+    "scene": "kin",
+    "bg": "#ff5a36",
+    "step": 3
+   },
+   "split": {
+    "at": 0.5,
+    "show": "the minute it lands?",
+    "hi": [
+     "MINUTE"
+    ],
+    "cfg": {
+     "scene": "notify",
+     "bg": "#17171a"
+    }
+   }
+  },
+  {
+   "show": "Comment QUESTIONS. I'll send all 3.",
+   "say": "Comment questions, and I'll send you all three.",
+   "hi": [
+    "QUESTIONS."
+   ],
+   "cfg": {
+    "scene": "cta",
+    "bg": "#ece6dc",
+    "kw": "QUESTIONS"
+   },
+   "split": {
+    "at": 0.5,
+    "show": "Comment QUESTIONS.",
+    "hi": [
+     "QUESTIONS."
+    ],
+    "cfg": {
+     "scene": "comment",
+     "bg": "#17171a",
+     "kw": "QUESTIONS"
+    }
+   }
+  }
+ ],
+ "trans": [
+  "wipe",
+  "circle",
+  "slide",
+  "zoom"
+ ]
+}
