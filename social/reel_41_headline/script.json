@@ -1,0 +1,124 @@
+{
+ "slug": "reel_41_headline",
+ "label": "AD HEADLINE / HVAC",
+ "kw": "HEADLINE",
+ "speed": 1.05,
+ "beats": [
+  {
+   "show": "HVAC owners: nobody reads 'family owned since 1998'.",
+   "say": "HVAC owners. Nobody reads, family owned since nineteen ninety eight.",
+   "hi": [
+    "NOBODY"
+   ],
+   "cfg": {
+    "scene": "kin",
+    "bg": "#ece6dc"
+   },
+   "split": {
+    "at": 0.4,
+    "show": "Nobody reads it.",
+    "hi": [
+     "NOBODY"
+    ],
+    "cfg": {
+     "scene": "admock",
+     "bg": "#17171a",
+     "img": "logo",
+     "head": "Family owned since 1998.",
+     "strike": 1.0,
+     "who": "Heating \u2022 Cooling \u2022 Service"
+    }
+   }
+  },
+  {
+   "show": "That line is about you.",
+   "say": "That line is about you.",
+   "hi": [
+    "YOU."
+   ],
+   "cfg": {
+    "scene": "arcs",
+    "bg": "#ece6dc",
+    "arc": [
+     "Family owned",
+     "Since 1998",
+     "Trusted",
+     "Quality"
+    ],
+    "r0": 470,
+    "r1": 230,
+    "cy": 1360
+   }
+  },
+  {
+   "show": "Open with their problem.",
+   "say": "Open with their problem.",
+   "hi": [
+    "THEIR"
+   ],
+   "cfg": {
+    "scene": "bubble",
+    "bg": "#ff5a36",
+    "msg": "No heat tonight?",
+    "step": 1
+   }
+  },
+  {
+   "show": "Then one clear offer.",
+   "say": "Then one clear offer.",
+   "hi": [
+    "ONE"
+   ],
+   "cfg": {
+    "scene": "button",
+    "bg": "#ece6dc",
+    "btn": "Book a same-day visit",
+    "step": 2
+   }
+  },
+  {
+   "show": "Then the towns you serve.",
+   "say": "Then the towns you serve.",
+   "hi": [
+    "TOWNS"
+   ],
+   "cfg": {
+    "scene": "marquee",
+    "bg": "#ffc83d",
+    "txt": "Plano \u2022 Frisco \u2022 Allen",
+    "step": 3
+   }
+  },
+  {
+   "show": "Comment HEADLINE for 5 first lines.",
+   "say": "Comment headline, and I'll send you five first lines.",
+   "hi": [
+    "HEADLINE"
+   ],
+   "cfg": {
+    "scene": "cta",
+    "bg": "#17171a",
+    "kw": "HEADLINE"
+   },
+   "split": {
+    "at": 0.5,
+    "show": "Comment HEADLINE.",
+    "hi": [
+     "HEADLINE."
+    ],
+    "cfg": {
+     "scene": "comment",
+     "bg": "#ece6dc",
+     "kw": "HEADLINE"
+    }
+   }
+  }
+ ],
+ "trans": [
+  "slide",
+  "circle",
+  "wipe",
+  "zoom",
+  "circle"
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "slug": "reel_39_ads",
+ "label": "FB AD / REMODELERS",
+ "kw": "ADS",
+ "speed": 1.05,
+ "beats": [
+  {
+   "show": "Remodelers: your Facebook ad loses them in second one.",
+   "say": "Remodelers. Your Facebook ad loses them in second one.",
+   "hi": [
+    "SECOND",
+    "ONE."
+   ],
+   "cfg": {
+    "scene": "kin",
+    "bg": "#ff5a36"
+   },
+   "split": {
+    "at": 0.52,
+    "show": "Second one.",
+    "hi": [
+     "ONE."
+    ],
+    "cfg": {
+     "scene": "num",
+     "bg": "#17171a",
+     "n": "1s",
+     "sub": "THE FIRST SECOND OF THE AD"
+    }
+   }
+  },
+  {
+   "show": "Open on your logo? They scroll.",
+   "say": "Open on your logo? They scroll.",
+   "hi": [
+    "SCROLL."
+   ],
+   "cfg": {
+    "scene": "admock",
+    "bg": "#17171a",
+    "swipe": true,
+    "img": "logo",
+    "head": "Quality you can trust.",
+    "who": "Kitchens \u2022 Baths \u2022 Additions"
+   }
+  },
+  {
+   "show": "Lead with the finished kitchen.",
+   "say": "Lead with the finished kitchen.",
+   "hi": [
+    "KITCHEN."
+   ],
+   "cfg": {
+    "scene": "admock",
+    "bg": "#ece6dc",
+    "img": "kitchen",
+    "step": 1,
+    "who": ""
+   }
+  },
+  {
+   "show": "Put your town on screen.",
+   "say": "Put your town name right on it.",
+   "hi": [
+    "TOWN"
+   ],
+   "cfg": {
+    "scene": "pin",
+    "bg": "#ffc83d",
+    "town": "PLANO, TX",
+    "step": 2
+   }
+  },
+  {
+   "show": "Then one line on who it's for.",
+   "say": "Then one line on who it's for.",
+   "hi": [
+    "WHO"
+   ],
+   "cfg": {
+    "scene": "admock",
+    "bg": "#17171a",
+    "img": "kitchen",
+    "town": "PLANO, TX",
+    "townAt": 0,
+    "who": "For Plano homeowners planning|a kitchen remodel this year.",
+    "whoAt": 0.3,
+    "step": 3
+   }
+  },
+  {
+   "show": "Comment ADS. I'll DM you 3 openers.",
+   "say": "Comment ads, and I'll DM you three openers.",
+   "hi": [
+    "ADS."
+   ],
+   "cfg": {
+    "scene": "cta",
+    "bg": "#ece6dc",
+    "kw": "ADS"
+   },
+   "split": {
+    "at": 0.5,
+    "show": "Comment ADS.",
+    "hi": [
+     "ADS."
+    ],
+    "cfg": {
+     "scene": "comment",
+     "bg": "#17171a",
+     "kw": "ADS"
+    }
+   }
+  }
+ ],
+ "trans": [
+  "circle",
+  "wipe",
+  "zoom",
+  "slide",
+  "circle"
+ ]
+}
