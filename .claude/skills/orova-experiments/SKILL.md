@@ -46,7 +46,7 @@ Stop at the first "no". Each "needs approval" is a fresh, specific yes from Mark
 
 | Exp | Do | Output | Kill threshold |
 |---|---|---|---|
-| D Presale | Use `vault/90-docs/presale-offer-2026-11-29.md`; Mark fills placeholders and asks ≤20 released leads | Forms signed / asks completed, per cell | <2 forms after 20 asks → rework offer |
+| D Presale | Use `vault/90-docs/plans-and-prompts/presale-offer-2026-11-29.md`; Mark fills placeholders and asks ≤20 released leads | Forms signed / asks completed, per cell | <2 forms after 20 asks → rework offer |
 | A Ad Library | Mark/VA browses by hand per cell; fill the CSV template incl. `ad_url`, `ad_start_date`, `ad_library_checked_on` | CSV → import → Research Hold | 0 booked after 30 reached |
 | B Signals | Pull permits from city open-data APIs (host must be allowed in the env); add as evidence, extend `score_lead_icp`, don't build a parallel scorer | Signal-scored cohort vs registry cohort | No reply-rate lift after 2 cohorts of 20 |
 | C Competitors | Use the `competitor-profiling` skill; Observed / Inferred / Implication; dated entries in `vault/20-ops/sessions/*-competitor-log.md` | Weekly dated entry | Nothing actionable after 3 entries |

@@ -4,7 +4,7 @@ Paste everything below the line into a fresh session.
 
 ---
 
-Read `vault/90-docs/handoff-2026-08-28.md` FIRST, before any other tool call.
+Read `vault/90-docs/handoffs/handoff-2026-08-28.md` FIRST, before any other tool call.
 Then run `python scripts/nova.py` and trust it over any document.
 
 I'm Mark, solo founder, OROVA — a one-person agency selling Meta ads and an AI

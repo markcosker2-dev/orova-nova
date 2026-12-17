@@ -82,7 +82,7 @@ worth *reading*, not a database mirror.
 
 ## 📚 Reference — `90-docs/`
 
-[[90-docs/README|Reference index]]: current runbooks and handoffs. Superseded dumps live in `90-docs/archive/`.
+[[90-docs/README|Reference index]]: current runbooks, handoffs, audits and plans (subfolders; map in [[2026-12-17-vault-tidy-map]]). Superseded dumps live in `90-docs/archive/`.
 
 ---
 

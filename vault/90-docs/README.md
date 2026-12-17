@@ -11,6 +11,10 @@ status: active
 Current state lives in [[active-context]], and rules in [[operating-brief]]. These
 notes are dated references. Read their date before trusting them.
 
+## Folders
+
+`runbooks/` operating guides and configs · `handoffs/` cold-start handoffs and the next-chat prompt · `audits/` audits and evaluations · `plans-and-prompts/` plans, offers and agent prompts · `program-2026-12/` the Dec program · `orova/` numbered OROVA specs · `archive/` superseded. Map: [[2026-12-17-vault-tidy-map]].
+
 ## Runbooks and operating notes (newest first)
 
 - [[partial-recovery-release-plan-2026-10-03]]: partial recovery and release plan
@@ -36,6 +40,6 @@ guides, the May 2026 "production ready" reports, a full-code export and an
 unrelated model system-prompt dump.
 
 - [[active-context-history-2026-07-to-10]]
-- [[DEPLOYMENT_GUIDE]] · [[SETUP]] · [[HERMESCLAW_GUIDE]] · [[ORACLE_CLOUD_DEPLOY]] · [[USER]]
-- [[AUDIT_REPORT_2026]] · [[FINAL_AUDIT_REPORT]] · [[SYSTEM_AUDIT]] · [[PRODUCTION_READY]] · [[DEPLOYMENT_COMPLETE]] · [[implementation_plan]]
-- [[FULL_CODE_EXPORT]] · [[fable5]] · [[claude-desktop-audit-prompt-2026-07]]
+- [[deployment-guide]] · [[setup-guide]] · [[hermesclaw-guide]] · [[oracle-cloud-deploy-guide]] · [[business-profile-old]]
+- [[audit-report-2026]] · [[final-audit-report]] · [[system-audit]] · [[production-ready-checklist]] · [[deployment-roadmap]] · [[implementation-plan]]
+- [[full-code-export-2026-07]] · [[claude-system-prompt-dump]] · [[claude-desktop-audit-prompt-2026-07]]
