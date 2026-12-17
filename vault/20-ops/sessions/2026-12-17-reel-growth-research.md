@@ -47,3 +47,9 @@ Mark chose **keep 2-3 reels a week, research only**. No extra posts. Two read-on
 scheduled runs: Monday 10:17 SGT research (Metricool numbers + niche outliers) and
 Friday 10:43 SGT dissection, both reporting in the project thread. They post, schedule
 and spend nothing.
+
+## Follow-up, 18 Dec 1:50 AM SGT ("find a way")
+A way that works: the cloud browser can read public YouTube channel Shorts pages, which show
+view counts with no login, so outliers can be ranked against each channel's usual views.
+TikTok search and Instagram need a login or are blocked. First swipe file:
+[[reel-swipe-2026-12-18]]. The weekly Monday run uses this method.
