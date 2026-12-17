@@ -57,3 +57,7 @@ TikTok search and Instagram need a login or are blocked. First swipe file:
 ## 18 Dec: example reel from the research
 Mark asked to see an example reel using what the research found. Built **"Is $150 a lead worth it?"** for pool builders (17.8s, grid look v6, am_fenrir 1.2 + beat, series pill OROVA AD FIX #7, follow card, loop). It combines the "is X worth it?" price format with a money number in line 1, and calls out the audience in the first word. All numbers are on screen as EXAMPLE (1 in 10 books, $1,500 to win a $70,000 pool). The photo is HABS public domain (Faraway Ranch pool), and the water strip is drawn in code. Nothing is shared with other reels.
 Files are in project files under reel-research/example-reel/ (MP4, notes with caption + credits, source). It is **not scheduled**. It needs Mark's yes and a "send the maths" DM reply before it can go anywhere.
+
+### v2 of the example reel (Mark: "could be better", chose all three fixes)
+Contrarian hook ("Paying $150 for a pool lead? Good."), full-screen counting numbers with a cut every 1-2s ($150 to $1,500 to $70,000, then a 2% stamp), and a bright top-down pool drawn in code in place of the gloomy HABS photo (Wikimedia was rate-limiting downloads). 16.2s. File: project files reel-research/example-reel/reel_43_worth_example_v2.mp4. Not scheduled.
+Also wrote a KERSIV version of the research + reel prompt for Mark (project files kersiv/kersiv-reel-research-prompt.md). KERSIV stays separate from OROVA.
