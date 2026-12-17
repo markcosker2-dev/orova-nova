@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-15
+# 🧭 Active Context — updated 2026-12-17
+
+**17 Dec current state (wins over older lines; see [[2026-12-17-orova-current-state]]):** Meta lead gen only, for US remodelers, home/custom builders, pool builders and HVAC (never automotive). Never-Miss-A-Job stays paused. Price $1,500/mo for 3 months, then $2,000/mo. About 11 hand-sent DMs are drafted; Mark sends them early January. Reels auto-post 19 Dec to 9 Jan; LinkedIn continues via Buffer. Open Nova PRs: #290 (needs Mark's OK), #287 (status unclear).
 
 **15 Dec, Line 2 paused (Mark, see [[2026-12-15-pause-never-miss-a-job]]):** "remove the Never-Miss-A-Job for now and just focus on the lead gen part till we are able to grow more income". **OROVA sells Line 1 only for now:** Meta leads + fast follow-up ([[0025-founding-client-offer]]). Never-Miss-A-Job is paused, not dropped: `pricing.never_miss_a_job.active` is `false` in `knowledge/facts/company.json`, so Nova's finder pitches Line 1 only and the dashboard hides Line 2. Its reels and LinkedIn posts are back in drafts (Metricool and Buffer). Don't pitch, post or send the Line 2 offer until Mark turns it back on.
 
