@@ -53,3 +53,11 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 17 Dec: vault tidy. `90-docs/` loose notes sorted into `runbooks/`, `handoffs/`, `audits/`, `plans-and-prompts/`; archive files renamed to plain kebab-case; no content changed, nothing deleted. Map: [[2026-12-17-vault-tidy-map]].
 
 - 17 Dec: current-state snapshot recorded (focus, pricing, Nova PRs #278-#292, first-client decisions, DM and content schedule). Docs only. See [[2026-12-17-orova-current-state]].
+
+- 17 Dec: NUMBERS paper-look test v2 with four public-domain/CC0 halftone photos rendered (project files `reels-vox-test/`). Metricool unchanged. [[2026-12-17-numbers-vox-photos]]
+- 17 Dec: NUMBERS paper-look v3, a full collage edit (torn prints, orange-offset cut-outs, route line, tags), rendered in project files. Metricool unchanged.
+- 17 Dec: NUMBERS v4 (collage, contrarian hook, series tag, follow line) swapped into the Dec 19 23:00 SGT Metricool post with Mark's OK.
+- 2026-12-17: TEST reel template v5 (collage look from Mark's references, ROAD/remodelers) delivered for review in project files reels-template-test/. Not posted.
+- 2026-12-17: FORM/PLAN/ADS/QUESTIONS/HEADLINE re-made in the grid template (not swapped in Metricool yet).
+- 2026-12-18: reels v5 (series pill, follow card, loop, am_fenrir voice, beat) for FORM/PLAN/ADS/QUESTIONS/HEADLINE in social/reel_*/; Metricool swap pending Mark's OK.
+- 2026-12-18: v5 reels re-rendered with no repeated photos across reels (7 new PD/CC0 photos, credits in social/reel_36_form/credits_grid.md).
