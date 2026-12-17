@@ -42,4 +42,4 @@ unrelated model system-prompt dump.
 - [[active-context-history-2026-07-to-10]]
 - [[deployment-guide]] · [[setup-guide]] · [[hermesclaw-guide]] · [[oracle-cloud-deploy-guide]] · [[business-profile-old]]
 - [[audit-report-2026]] · [[final-audit-report]] · [[system-audit]] · [[production-ready-checklist]] · [[deployment-roadmap]] · [[implementation-plan]]
-- [[full-code-export-2026-07]] · [[claude-system-prompt-dump]] · [[claude-desktop-audit-prompt-2026-07]]
+- [[claude-desktop-audit-prompt-2026-07]]
