@@ -1,0 +1,48 @@
+---
+name: 2026-12-17-reel-growth-research
+description: First pass at the "find viral niche reels + dissect ours" workstream; own IG numbers, research limits, proposed cadence
+type: session
+created: 2026-12-17
+status: active
+---
+
+# Reel growth research, first pass (17 Dec 2026)
+
+Mark asked for an ongoing loop: find viral reels in our niche (remodelers, builders,
+pool, HVAC, contractor marketing), post a few times a day, and dissect our own reels
+and analytics to make better ones. Nothing was posted, scheduled or spent.
+
+## Our own reels (Metricool, IG, 2-14 Dec, 7 reels, read 17 Dec)
+| Date | Hook (first line) | Reach | Views | Skip <3s | Avg watch |
+|---|---|---|---|---|---|
+| 2 Dec | Before you buy another Facebook lead, sort out who answers it | 11 | 18 | **38.5%** | **17.5s** |
+| 4 Dec | Seattle pulled 2,029 furnace permits... | 19 | 31 | 60.9% | 9.3s |
+| 7 Dec | Stop calling them bad leads until you've checked your reply time | 30 | 46 | 82.9% | 6.8s |
+| 9 Dec | Before an AI calls your leads, check this | 11 | 21 | 71.4% | 9.5s |
+| 10 Dec | One missed roof call = $2,250 | **93** | **120** | 67.0% | 7.7s |
+| 11 Dec | 98 degrees. The AC is dead... | 33 | 38 | 55.6% | 6.4s |
+| 14 Dec | A kitchen request came in at 9:14 PM... | 21 | 36 | 66.7% | 14.2s |
+
+Totals: 0 shares, 0 saves, 1 comment. Reads:
+- The hook that names the exact thing they're about to do ("Before you buy another
+  Facebook lead") held best by far. Accusing hooks ("Stop calling them bad leads") lost
+  83% in 3 seconds.
+- A money number in line one ("= $2,250") got the most reach.
+- Zero sends means nothing was worth forwarding to a partner or crew. That is the
+  metric IG uses to show reels to non-followers.
+- Sample is tiny (11-93 reach); treat as hints, not proof.
+
+## Research limits found (verified 17 Dec)
+- instagram.com, tiktok.com and youtube.com are blocked from the cloud container;
+  the cloud browser can read YouTube search (no login).
+- vidIQ IG/TikTok outlier search costs 5 credits; balance is 4 until 4 Jan 2027
+  (then 150 = about 30 searches).
+- Brika is off-limits (Mark). No scraping or logged-in IG automation (CLAUDE.md).
+- YouTube Shorts in "contractor marketing / Facebook ads for contractors" are small:
+  most under 500 views, one at 4.2K. The agency-talking-to-contractors niche does not
+  go viral on its own; trade content (costs, before/after, jobsite stories) does.
+
+## Proposed (waiting on Mark's card choice)
+Recommended: 1 reel a day, a Monday research + numbers run that writes the week's 7
+scripts, Mark OKs the week on one card with each post listed, and a Friday dissection.
+No recurring task is created until Mark picks.
