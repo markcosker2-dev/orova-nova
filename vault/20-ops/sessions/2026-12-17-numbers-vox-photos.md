@@ -45,3 +45,6 @@ Mark picked "Swap it into the Dec 19 slot" on a decision card.
 ## Template test v5 (17 Dec, late)
 - Mark sent two style references (dark newsprint title card with huge serif + torn photo strip; torn-print collage on a purple-blue gradient with map route and highlighter bars) and asked for a test reel showing what all future reels would look like. Style only: none of his images, no Vox logo.
 - Built TEST_template_v5.mp4 (27.6s, remodelers, "A lead isn't a job yet": four stops from Facebook lead to site visit, keyword ROAD). PD/CC0 photos only (1906 carpenters, Sanborn map, FSA prefab house, sky). Files in project files reels-template-test/. Not posted; Metricool untouched. The ROAD "map" lead magnet doesn't exist yet.
+
+## Grid template applied to the other reels (17 Dec, late)
+- Mark OK'd the grid version ("perfect") and asked to change the other reels. Re-made FORM, PLAN, ADS, QUESTIONS and HEADLINE in the grid template with their original voice lines (captions unchanged). MP4s in social/reel_*/reel_*_grid.mp4 for Metricool to copy. Not swapped yet; each swap waits for Mark's yes. NUMBERS v4 (Dec 19) left as is.
