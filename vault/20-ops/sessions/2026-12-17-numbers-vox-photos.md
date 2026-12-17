@@ -48,3 +48,8 @@ Mark picked "Swap it into the Dec 19 slot" on a decision card.
 
 ## Grid template applied to the other reels (17 Dec, late)
 - Mark OK'd the grid version ("perfect") and asked to change the other reels. Re-made FORM, PLAN, ADS, QUESTIONS and HEADLINE in the grid template with their original voice lines (captions unchanged). MP4s in social/reel_*/reel_*_grid.mp4 for Metricool to copy. Not swapped yet; each swap waits for Mark's yes. NUMBERS v4 (Dec 19) left as is.
+
+## 18 Dec (SGT): v5 reels, follow-worthy fixes
+- Research doc on scroll-stopping, follow-worthy reels (Claude Doc). Key signals: watch time, likes and sends per reach; first 3s; series earns follows.
+- FORM iterated v3 -> v5. Mark picked the deeper Kokoro voice am_fenrir (speed 1.2, tight gaps) and a driving beat. v5 adds series pill OROVA AD FIX #2-#6, zoom punch + shake in the first 3s, a full-screen follow card ("Follow for one ad fix a week"), and a loop tear back to the title.
+- All 5 (FORM, PLAN, ADS, QUESTIONS, HEADLINE) re-rendered as social/reel_*/reel_*_v5.mp4; captions in social/reel_36_form/captions_v5_all.md (send + follow lines). Not swapped into Metricool yet: needs Mark's yes.
