@@ -53,3 +53,5 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 17 Dec: vault tidy. `90-docs/` loose notes sorted into `runbooks/`, `handoffs/`, `audits/`, `plans-and-prompts/`; archive files renamed to plain kebab-case; no content changed, nothing deleted. Map: [[2026-12-17-vault-tidy-map]].
 
 - 17 Dec: current-state snapshot recorded (focus, pricing, Nova PRs #278-#292, first-client decisions, DM and content schedule). Docs only. See [[2026-12-17-orova-current-state]].
+
+- 17 Dec: NUMBERS paper-look test v2 with four public-domain/CC0 halftone photos rendered (project files `reels-vox-test/`). Metricool unchanged. [[2026-12-17-numbers-vox-photos]]
