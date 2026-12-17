@@ -57,3 +57,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 17 Dec: reel growth research started (own IG reel numbers dissected, research tool limits, Mark kept 2-3 reels/week; weekly read-only research Mon + dissection Fri). Nothing posted or scheduled. See [[2026-12-17-reel-growth-research]].
 - 18 Dec: example reel "Is $150 a lead worth it?" (pool builders) built from the research; in project files reel-research/example-reel/, not scheduled.
 - 18 Dec: example reel v2 (contrarian hook, counting numbers, drawn pool); KERSIV research prompt written for Mark.
+- 18 Dec: 5 scheduled reels rebuilt in punch style, each with its own voice/beat/accent (reel-research/punch-v6); Metricool swap awaits Mark.
