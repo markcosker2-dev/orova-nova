@@ -15,7 +15,7 @@ Page: source/vox_v7.html + reels_v7.js (scenes per reel), plans plan_<reel>.json
 Each reel now has its own title strip, cut-out and props. Added (all PD or CC0, licences read 17 Dec 2026):
 | Reel | Use | Image | Licence | Source |
 |---|---|---|---|---|
-| FORM | title strip | Framer setting a roof truss (NIOSH) | PD-USGov-HHS-NIOSH | https://commons.wikimedia.org/wiki/File:Framing_fall_prevention_(9253620797).jpg |
+| FORM | title strip | Framer setting a roof truss (NIOSH) | PD-USGov-HHS-NIOSH | https://commons.wikimedia.org/wiki/File:Framing_fall_prevention_(9253620797).jpg | # noqa: secret (Flickr photo id, not a phone)
 | FORM | title cut-out | Smartphone Use | CC0 | https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg |
 | PLAN | service-area map | Sanborn map, Flat Rock, Michigan | PD-USGov | https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Flat_Rock,_Wayne_County,_Michigan._LOC_sanborn04008_002-1.jpg |
 | ADS | title strip | 1950s house interior | CC0 | https://commons.wikimedia.org/wiki/File:1950s-house_interior.jpg |
