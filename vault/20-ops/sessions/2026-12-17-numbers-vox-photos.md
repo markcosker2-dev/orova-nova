@@ -41,3 +41,7 @@ Mark picked "Swap it into the Dec 19 slot" on a decision card.
 - The Metricool post (brand orova.co, IG + FB Reel, 19 Dec 23:00 SGT, same post uuid) now carries NUMBERS v4 and a new caption. Line 1 is the series hook, line 2 is the NUMBERS keyword, and it adds "Follow for one number a week."
 - Media source: `social/reel_37_numbers/reel_37_numbers_vox_v4.mp4` on branch `claude/project-thread-tba0zj` (Metricool copied it to its own storage).
 - After 48h, compare 3-second view rate, sends and follows with the earlier flat-look reels.
+
+## Template test v5 (17 Dec, late)
+- Mark sent two style references (dark newsprint title card with huge serif + torn photo strip; torn-print collage on a purple-blue gradient with map route and highlighter bars) and asked for a test reel showing what all future reels would look like. Style only: none of his images, no Vox logo.
+- Built TEST_template_v5.mp4 (27.6s, remodelers, "A lead isn't a job yet": four stops from Facebook lead to site visit, keyword ROAD). PD/CC0 photos only (1906 carpenters, Sanborn map, FSA prefab house, sky). Files in project files reels-template-test/. Not posted; Metricool untouched. The ROAD "map" lead magnet doesn't exist yet.
