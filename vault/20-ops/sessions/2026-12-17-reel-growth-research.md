@@ -53,3 +53,7 @@ A way that works: the cloud browser can read public YouTube channel Shorts pages
 view counts with no login, so outliers can be ranked against each channel's usual views.
 TikTok search and Instagram need a login or are blocked. First swipe file:
 [[reel-swipe-2026-12-18]]. The weekly Monday run uses this method.
+
+## 18 Dec: example reel from the research
+Mark asked to see an example reel using what the research found. Built **"Is $150 a lead worth it?"** for pool builders (17.8s, grid look v6, am_fenrir 1.2 + beat, series pill OROVA AD FIX #7, follow card, loop). It combines the "is X worth it?" price format with a money number in line 1, and calls out the audience in the first word. All numbers are on screen as EXAMPLE (1 in 10 books, $1,500 to win a $70,000 pool). The photo is HABS public domain (Faraway Ranch pool), and the water strip is drawn in code. Nothing is shared with other reels.
+Files are in project files under reel-research/example-reel/ (MP4, notes with caption + credits, source). It is **not scheduled**. It needs Mark's yes and a "send the maths" DM reply before it can go anywhere.
