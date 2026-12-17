@@ -60,3 +60,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 2026-12-17: TEST reel template v5 (collage look from Mark's references, ROAD/remodelers) delivered for review in project files reels-template-test/. Not posted.
 - 2026-12-17: FORM/PLAN/ADS/QUESTIONS/HEADLINE re-made in the grid template (not swapped in Metricool yet).
 - 2026-12-18: reels v5 (series pill, follow card, loop, am_fenrir voice, beat) for FORM/PLAN/ADS/QUESTIONS/HEADLINE in social/reel_*/; Metricool swap pending Mark's OK.
+- 2026-12-18: v5 reels re-rendered with no repeated photos across reels (7 new PD/CC0 photos, credits in social/reel_36_form/credits_grid.md).
