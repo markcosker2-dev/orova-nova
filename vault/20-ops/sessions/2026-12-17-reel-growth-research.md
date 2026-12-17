@@ -42,7 +42,8 @@ Totals: 0 shares, 0 saves, 1 comment. Reads:
   most under 500 views, one at 4.2K. The agency-talking-to-contractors niche does not
   go viral on its own; trade content (costs, before/after, jobsite stories) does.
 
-## Proposed (waiting on Mark's card choice)
-Recommended: 1 reel a day, a Monday research + numbers run that writes the week's 7
-scripts, Mark OKs the week on one card with each post listed, and a Friday dissection.
-No recurring task is created until Mark picks.
+## Decision (Mark, 17 Dec)
+Mark chose **keep 2-3 reels a week, research only**. No extra posts. Two read-only
+scheduled runs: Monday 10:17 SGT research (Metricool numbers + niche outliers) and
+Friday 10:43 SGT dissection, both reporting in the project thread. They post, schedule
+and spend nothing.
