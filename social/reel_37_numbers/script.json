@@ -1,0 +1,150 @@
+{
+ "slug": "reel_37_numbers",
+ "label": "LEAD MATH / BUILDERS",
+ "kw": "NUMBERS",
+ "beats": [
+  {
+   "show": "Builders: $50 lead. $20,000 job.",
+   "say": "Builders. A fifty dollar lead. A twenty grand job.",
+   "hi": [
+    "$20,000"
+   ],
+   "cfg": {
+    "scene": "kin",
+    "bg": "#ffc83d",
+    "tag": "EXAMPLE NUMBERS"
+   },
+   "split": {
+    "at": 0.55,
+    "show": "$50 in. $20,000 out.",
+    "hi": [
+     "$20,000"
+    ],
+    "cfg": {
+     "scene": "tube",
+     "bg": "#17171a"
+    }
+   }
+  },
+  {
+   "show": "$2,000 in ads",
+   "say": "Two grand in ads, at fifty a lead. Forty leads.",
+   "hi": [
+    "$2,000"
+   ],
+   "cfg": {
+    "scene": "num",
+    "bg": "#ece6dc",
+    "from": 0,
+    "to": 2000,
+    "pre": "$",
+    "sub": "EXAMPLE: $50 A LEAD",
+    "step": 1
+   },
+   "split": {
+    "at": 0.55,
+    "show": "= 40 leads",
+    "hi": [
+     "40"
+    ],
+    "cfg": {
+     "scene": "dots",
+     "bg": "#17171a",
+     "n": 40,
+     "sub": "EXAMPLE: 40 LEADS",
+     "tag": "EXAMPLE"
+    }
+   }
+  },
+  {
+   "show": "1 in 4 books = 10 estimates",
+   "say": "One in four books an estimate. That's ten.",
+   "hi": [
+    "10"
+   ],
+   "cfg": {
+    "scene": "dots",
+    "bg": "#ffc83d",
+    "n": 40,
+    "keep": 10,
+    "sub": "EXAMPLE: 10 ESTIMATES",
+    "step": 2
+   }
+  },
+  {
+   "show": "1 in 5 signs = 2 jobs",
+   "say": "One in five signs. Two jobs.",
+   "hi": [
+    "2"
+   ],
+   "cfg": {
+    "scene": "dots",
+    "bg": "#ff5a36",
+    "n": 40,
+    "prev": 10,
+    "keep": 2,
+    "sub": "EXAMPLE: 2 JOBS",
+    "step": 3
+   }
+  },
+  {
+   "show": "2 jobs x $20,000",
+   "say": "Two jobs at twenty grand. Forty thousand of work.",
+   "hi": [
+    "$20,000"
+   ],
+   "cfg": {
+    "scene": "kin",
+    "bg": "#ece6dc",
+    "tag": "EXAMPLE"
+   },
+   "split": {
+    "at": 0.5,
+    "show": "$40,000 of work",
+    "hi": [
+     "$40,000"
+    ],
+    "cfg": {
+     "scene": "num",
+     "bg": "#17171a",
+     "from": 0,
+     "to": 40000,
+     "pre": "$",
+     "sub": "EXAMPLE. REVENUE, NOT PROFIT"
+    }
+   }
+  },
+  {
+   "show": "Example numbers. Use yours.",
+   "say": "Example numbers. Use yours.",
+   "hi": [
+    "YOURS."
+   ],
+   "cfg": {
+    "scene": "bubble",
+    "bg": "#ece6dc",
+    "msg": "Your spend. Your cost per lead. Your close rate. Your average job."
+   }
+  },
+  {
+   "show": "Comment NUMBERS for the sheet.",
+   "say": "Comment numbers for the sheet.",
+   "hi": [
+    "NUMBERS"
+   ],
+   "cfg": {
+    "scene": "comment",
+    "bg": "#ffc83d",
+    "kw": "NUMBERS"
+   }
+  }
+ ],
+ "trans": [
+  "wipe",
+  "circle",
+  "slide",
+  "zoom",
+  "circle",
+  "wipe"
+ ]
+}

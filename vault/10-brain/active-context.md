@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-15
+# 🧭 Active Context — updated 2026-12-16
+
+**16 Dec, reels (see [[2026-12-16-reference-reels-and-three-lead-gen-reels]]):** FORM (remodelers), NUMBERS (builders) and PLAN (HVAC) lead-gen reels (v2) are **scheduled** in Metricool for 19, 22 and 29 Dec at 23:00 SGT (Mark approved v2 16 Dec, 1:08 PM). Mark's 7 reference reels couldn't be watched from the cloud (Instagram blocked); lessons so far are in the reel playbook (project files).
 
 **15 Dec, Line 2 paused (Mark, see [[2026-12-15-pause-never-miss-a-job]]):** "remove the Never-Miss-A-Job for now and just focus on the lead gen part till we are able to grow more income". **OROVA sells Line 1 only for now:** Meta leads + fast follow-up ([[0025-founding-client-offer]]). Never-Miss-A-Job is paused, not dropped: `pricing.never_miss_a_job.active` is `false` in `knowledge/facts/company.json`, so Nova's finder pitches Line 1 only and the dashboard hides Line 2. Its reels and LinkedIn posts are back in drafts (Metricool and Buffer). Don't pitch, post or send the Line 2 offer until Mark turns it back on.
 
