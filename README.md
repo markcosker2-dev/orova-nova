@@ -4,7 +4,7 @@ Nova is OROVA's sales assistant: a Python/FastAPI service, a Telegram interface,
 and the Mission Control web dashboard. The business is pre-revenue and the
 operating budget is $0.
 
-Start with [the current operating guide](vault/90-docs/zero-budget-operations-2026-09-21.md)
+Start with [the current operating guide](vault/90-docs/runbooks/zero-budget-operations-2026-09-21.md)
 and [Codex instructions](AGENTS.md). The Obsidian vault contains the business
 decisions and historical handoffs; old notes are not evidence of current service state.
 
