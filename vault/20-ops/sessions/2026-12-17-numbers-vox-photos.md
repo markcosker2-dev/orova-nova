@@ -19,3 +19,11 @@ status: active
 **Not changed:** Metricool. The scheduled NUMBERS (v2, flat look) still posts 19 Dec at 23:00 SGT. No other reels were touched. The flat-colour look stays the default until Mark decides.
 
 **How the photos were fetched (cloud):** `upload.wikimedia.org`, Pexels and Unsplash are blocked. `commons.wikimedia.org/w/thumb.php?f=<File>&w=1400` serves resized copies, and `index.php?title=File:<name>&action=raw` gives the licence wikitext. The Commons API answered 429 (rate limit), so files were found by web search instead. Cut-outs use `rembg` (u2net).
+
+## v3: full collage edit (17 Dec, later)
+
+**Ask (Mark):** "create a full vox edit". He sent four example images, for style only.
+- `reels-vox-test/NUMBERS_vox_v3.mp4`, 19.97s. Same script, voice and ending as v1 and v2.
+- Photos now lead every beat. The look uses torn-edge prints (one colour strip in the hook), halftone cut-outs with an orange offset outline, yellow hand-drawn circles, a glowing yellow route from the phone to the house, tape, yellow and white tags, and grid-paper, newsprint and dark sheets on a dark desk. There is no green, no Vox logo and none of Mark's example images.
+- Adds an 1893 public-domain house drawing with floor plans. Credits: `reels-vox-test/NUMBERS_vox_v3_photo_credits.md`. Source: `reels-vox-test/source/v3/`.
+- Metricool is still unchanged.

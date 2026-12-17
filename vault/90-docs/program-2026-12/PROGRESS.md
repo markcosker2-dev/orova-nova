@@ -55,3 +55,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 17 Dec: current-state snapshot recorded (focus, pricing, Nova PRs #278-#292, first-client decisions, DM and content schedule). Docs only. See [[2026-12-17-orova-current-state]].
 
 - 17 Dec: NUMBERS paper-look test v2 with four public-domain/CC0 halftone photos rendered (project files `reels-vox-test/`). Metricool unchanged. [[2026-12-17-numbers-vox-photos]]
+- 17 Dec: NUMBERS paper-look v3, a full collage edit (torn prints, orange-offset cut-outs, route line, tags), rendered in project files. Metricool unchanged.

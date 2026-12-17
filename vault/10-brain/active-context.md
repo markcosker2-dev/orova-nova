@@ -99,4 +99,4 @@ Individual, researched DM on a public business channel → the prospect *chooses
 - Never start the app locally with production `.env`: it re-registers the Telegram webhook and starts jobs.
 - Mark merges and approves deploys.
 
-- 17 Dec: NUMBERS paper-look test v2 adds four public-domain/CC0 halftone photos (`reels-vox-test/NUMBERS_vox_v2.mp4`, credits file beside it). Test only; the scheduled NUMBERS is unchanged. See [[2026-12-17-numbers-vox-photos]].
+- 17 Dec: NUMBERS paper-look test v2 adds four public-domain/CC0 halftone photos (`reels-vox-test/NUMBERS_vox_v2.mp4`, credits file beside it). Later the same day, v3 (`NUMBERS_vox_v3.mp4`) became a full photo collage edit after Mark sent style examples. Test only; the scheduled NUMBERS is unchanged. See [[2026-12-17-numbers-vox-photos]].
