@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-18
+# 🧭 Active Context — updated 2026-12-19
+
+**19 Dec, IG page system:** promise "one Facebook ad fix a week, with the math", 18-25s retention skeleton (re-hook ~8s, next-post teaser), 10-hook method, pre-post checklist. All 9 queued reels rebuilt to it (v3) and swapped in Metricool, Dec 19-27 daily 23:00 SGT. See [[2026-12-19-ig-page-system-v3-reels]].
 
 **18 Dec, IG keywords:** every reel now carries one search phrase (spoken line 1, frame-1 text, caption line 1, alt text; max 5 hashtags). Free keyword method + 12 draft scripts from 4 tutorials Mark shared; nothing rendered or scheduled. See [[2026-12-18-ig-keywords-and-tutorial-methods]].
 
