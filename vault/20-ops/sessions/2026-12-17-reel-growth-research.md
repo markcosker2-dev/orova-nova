@@ -68,3 +68,6 @@ Mark liked v2 ("looks better") and asked for all the other reels in that style, 
 Correction (18 Dec 3:08 AM SGT): Mark meant different *pictures*, not voices. He chose **am_onyx for every reel**. All 6 punch reels were re-voiced in onyx (punch-v6/*_punch.mp4, including worth_pool_punch.mp4). Beats and accent colours still vary per reel.
 
 Pronunciation fix (18 Dec 3:20 AM SGT): Mark said Kokoro onyx says "lead" badly, and he didn't like the slower or stretched test versions either. Voice lines now avoid "lead" ("inquiry", "Open with ..."). On-screen text still says lead. QUESTIONS, ADS and the pool reel were re-rendered.
+
+## Fri 18 Dec dissection (scheduled, read-only)
+No new IG reels since 14 Dec, so nothing new to dissect. The last two are already in the baseline: the kitchen 9:14 PM reel (reach 21, 66.7% skip, 14.2s watch) and the 98-degrees AC reel (reach 33, 55.6% skip, 6.4s watch), with 0 shares, saves and comments. Verdict: the long story-plus-maths openers lose most viewers in 3s, which supports the punch rebuild (contrarian hook, one big number per cut). NUMBERS v4 goes live 19 Dec 23:00 and gets the first post-review on 21 Dec.
