@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-17
+# 🧭 Active Context — updated 2026-12-18
+
+**18 Dec, IG keywords:** every reel now carries one search phrase (spoken line 1, frame-1 text, caption line 1, alt text; max 5 hashtags). Free keyword method + 12 draft scripts from 4 tutorials Mark shared; nothing rendered or scheduled. See [[2026-12-18-ig-keywords-and-tutorial-methods]].
 
 **17 Dec current state (wins over older lines; see [[2026-12-17-orova-current-state]]):** Meta lead gen only, for US remodelers, home/custom builders, pool builders and HVAC (never automotive). Never-Miss-A-Job stays paused. Price $1,500/mo for 3 months, then $2,000/mo. About 11 hand-sent DMs are drafted; Mark sends them early January. Reels auto-post 19 Dec to 9 Jan; LinkedIn continues via Buffer. Open Nova PRs: #290 (needs Mark's OK), #287 (status unclear).
 
