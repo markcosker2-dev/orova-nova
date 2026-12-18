@@ -1,0 +1,73 @@
+---
+name: 2026-12-17-reel-growth-research
+description: First pass at the "find viral niche reels + dissect ours" workstream; own IG numbers, research limits, proposed cadence
+type: session
+created: 2026-12-17
+status: active
+---
+
+# Reel growth research, first pass (17 Dec 2026)
+
+Mark asked for an ongoing loop: find viral reels in our niche (remodelers, builders,
+pool, HVAC, contractor marketing), post a few times a day, and dissect our own reels
+and analytics to make better ones. Nothing was posted, scheduled or spent.
+
+## Our own reels (Metricool, IG, 2-14 Dec, 7 reels, read 17 Dec)
+| Date | Hook (first line) | Reach | Views | Skip <3s | Avg watch |
+|---|---|---|---|---|---|
+| 2 Dec | Before you buy another Facebook lead, sort out who answers it | 11 | 18 | **38.5%** | **17.5s** |
+| 4 Dec | Seattle pulled 2,029 furnace permits... | 19 | 31 | 60.9% | 9.3s |
+| 7 Dec | Stop calling them bad leads until you've checked your reply time | 30 | 46 | 82.9% | 6.8s |
+| 9 Dec | Before an AI calls your leads, check this | 11 | 21 | 71.4% | 9.5s |
+| 10 Dec | One missed roof call = $2,250 | **93** | **120** | 67.0% | 7.7s |
+| 11 Dec | 98 degrees. The AC is dead... | 33 | 38 | 55.6% | 6.4s |
+| 14 Dec | A kitchen request came in at 9:14 PM... | 21 | 36 | 66.7% | 14.2s |
+
+Totals: 0 shares, 0 saves, 1 comment. Reads:
+- The hook that names the exact thing they're about to do ("Before you buy another
+  Facebook lead") held best by far. Accusing hooks ("Stop calling them bad leads") lost
+  83% in 3 seconds.
+- A money number in line one ("= $2,250") got the most reach.
+- Zero sends means nothing was worth forwarding to a partner or crew. That is the
+  metric IG uses to show reels to non-followers.
+- Sample is tiny (11-93 reach); treat as hints, not proof.
+
+## Research limits found (verified 17 Dec)
+- instagram.com, tiktok.com and youtube.com are blocked from the cloud container;
+  the cloud browser can read YouTube search (no login).
+- vidIQ IG/TikTok outlier search costs 5 credits; balance is 4 until 4 Jan 2027
+  (then 150 = about 30 searches).
+- Brika is off-limits (Mark). No scraping or logged-in IG automation (CLAUDE.md).
+- YouTube Shorts in "contractor marketing / Facebook ads for contractors" are small:
+  most under 500 views, one at 4.2K. The agency-talking-to-contractors niche does not
+  go viral on its own; trade content (costs, before/after, jobsite stories) does.
+
+## Decision (Mark, 17 Dec)
+Mark chose **keep 2-3 reels a week, research only**. No extra posts. Two read-only
+scheduled runs: Monday 10:17 SGT research (Metricool numbers + niche outliers) and
+Friday 10:43 SGT dissection, both reporting in the project thread. They post, schedule
+and spend nothing.
+
+## Follow-up, 18 Dec 1:50 AM SGT ("find a way")
+A way that works: the cloud browser can read public YouTube channel Shorts pages, which show
+view counts with no login, so outliers can be ranked against each channel's usual views.
+TikTok search and Instagram need a login or are blocked. First swipe file:
+[[reel-swipe-2026-12-18]]. The weekly Monday run uses this method.
+
+## 18 Dec: example reel from the research
+Mark asked to see an example reel using what the research found. Built **"Is $150 a lead worth it?"** for pool builders (17.8s, grid look v6, am_fenrir 1.2 + beat, series pill OROVA AD FIX #7, follow card, loop). It combines the "is X worth it?" price format with a money number in line 1, and calls out the audience in the first word. All numbers are on screen as EXAMPLE (1 in 10 books, $1,500 to win a $70,000 pool). The photo is HABS public domain (Faraway Ranch pool), and the water strip is drawn in code. Nothing is shared with other reels.
+Files are in project files under reel-research/example-reel/ (MP4, notes with caption + credits, source). It is **not scheduled**. It needs Mark's yes and a "send the maths" DM reply before it can go anywhere.
+
+### v2 of the example reel (Mark: "could be better", chose all three fixes)
+Contrarian hook ("Paying $150 for a pool lead? Good."), full-screen counting numbers with a cut every 1-2s ($150 to $1,500 to $70,000, then a 2% stamp), and a bright top-down pool drawn in code in place of the gloomy HABS photo (Wikimedia was rate-limiting downloads). 16.2s. File: project files reel-research/example-reel/reel_43_worth_example_v2.mp4. Not scheduled.
+Also wrote a KERSIV version of the research + reel prompt for Mark (project files kersiv/kersiv-reel-research-prompt.md). KERSIV stays separate from OROVA.
+
+## 18 Dec: all 5 scheduled reels rebuilt in the punch style
+Mark liked v2 ("looks better") and asked for all the other reels in that style, with **each niche and reel looking and sounding different**. FORM, PLAN, ADS, QUESTIONS and HEADLINE were rebuilt. Each has a contrarian hook, full-screen gBig words and numbers, and a cut every 1-2s. Each reel keeps its own v5 photos and its keyword. They differ by Kokoro voice (onyx, eric, michael, george, puck; pool = fenrir), beat (BPM, key, half-time, hats, bass wave via mix_beat.py env) and accent colour (plan "accent"). The table is in project files reel-research/niche-looks.md. Files and captions are in reel-research/punch-v6/. Metricool is unchanged; a swap card is waiting on Mark.
+
+Correction (18 Dec 3:08 AM SGT): Mark meant different *pictures*, not voices. He chose **am_onyx for every reel**. All 6 punch reels were re-voiced in onyx (punch-v6/*_punch.mp4, including worth_pool_punch.mp4). Beats and accent colours still vary per reel.
+
+Pronunciation fix (18 Dec 3:20 AM SGT): Mark said Kokoro onyx says "lead" badly, and he didn't like the slower or stretched test versions either. Voice lines now avoid "lead" ("inquiry", "Open with ..."). On-screen text still says lead. QUESTIONS, ADS and the pool reel were re-rendered.
+
+## Fri 18 Dec dissection (scheduled, read-only)
+No new IG reels since 14 Dec, so nothing new to dissect. The last two are already in the baseline: the kitchen 9:14 PM reel (reach 21, 66.7% skip, 14.2s watch) and the 98-degrees AC reel (reach 33, 55.6% skip, 6.4s watch), with 0 shares, saves and comments. Verdict: the long story-plus-maths openers lose most viewers in 3s, which supports the punch rebuild (contrarian hook, one big number per cut). NUMBERS v4 goes live 19 Dec 23:00 and gets the first post-review on 21 Dec.

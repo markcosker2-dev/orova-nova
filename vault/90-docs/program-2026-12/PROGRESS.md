@@ -53,3 +53,8 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 17 Dec: vault tidy. `90-docs/` loose notes sorted into `runbooks/`, `handoffs/`, `audits/`, `plans-and-prompts/`; archive files renamed to plain kebab-case; no content changed, nothing deleted. Map: [[2026-12-17-vault-tidy-map]].
 
 - 17 Dec: current-state snapshot recorded (focus, pricing, Nova PRs #278-#292, first-client decisions, DM and content schedule). Docs only. See [[2026-12-17-orova-current-state]].
+
+- 17 Dec: reel growth research started (own IG reel numbers dissected, research tool limits, Mark kept 2-3 reels/week; weekly read-only research Mon + dissection Fri). Nothing posted or scheduled. See [[2026-12-17-reel-growth-research]].
+- 18 Dec: example reel "Is $150 a lead worth it?" (pool builders) built from the research; in project files reel-research/example-reel/, not scheduled.
+- 18 Dec: example reel v2 (contrarian hook, counting numbers, drawn pool); KERSIV research prompt written for Mark.
+- 18 Dec: 5 scheduled reels rebuilt in punch style, each with its own voice/beat/accent (reel-research/punch-v6); Metricool swap awaits Mark.
