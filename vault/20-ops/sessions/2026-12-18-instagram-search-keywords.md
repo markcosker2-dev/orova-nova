@@ -1,6 +1,6 @@
 ---
 name: 2026-12-18-instagram-search-keywords
-description: Instagram search keyword seeds per niche and 5 reel hooks; live IG autocomplete not reachable, so terms are unverified
+description: Instagram desktop search results per niche (read-only, 18 Dec), caption keyword picks and 5 reel hooks
 type: session
 created: 2026-12-18
 status: active
@@ -8,10 +8,20 @@ status: active
 
 # Instagram search keywords for OROVA (18 Dec 2026)
 
-**What was tried.** Mark asked for what contractor owners search on Instagram. From the cloud container Instagram, Google Suggest and the keyword tools all fail: Instagram and Google Suggest are blocked by the network policy, and keywordtool.io/instagram is an interactive page that returned only its marketing text. A web search for niche hashtags returned only snippets (flick.social lists #remodeling, #kitchenremodel, #builder, #contractor, #homerenovation as neighbours). **So the terms below are seeds to test, not measured search data.** Nothing was posted or spent.
+**Method.** Mark approved a one-off, read-only exception to the no-logged-in-Meta-automation rule (18 Dec). Claude read only the desktop Instagram search dropdowns (typed seeds, looked, no clicks on results, no likes, follows, comments or DMs). Cloud-side tools (Instagram, Google Suggest, keywordtool.io) stayed blocked. Finding: desktop search returns accounts and hashtags with post counts, not phrase suggestions like "cost" or "ads that work". Homeowner phrase seeds ("kitchen remodel cost") returned a single account, so those phrases are better tested on TikTok or Google.
 
-## Seeds to type into desktop Instagram search (Mark, by hand)
-Type each seed, then seed + a space + a, b, c... and note the dropdown phrases. Check the Accounts, Reels and Tags tabs.
+## Hashtag post counts seen 18 Dec (Instagram search dropdown)
+- Remodel: #remodel 5.9M, #remodeling 3.8M, #kitchenremodel 4.1M, #kitchenremodeling 382K, #kitchenremodels 43.4K, #kitchenremodelingideas 19.3K, #kitchenremodeler 15.7K.
+- Builders: #homebuilder 2M, #homebuilders 652K, #custombuilder 628K, #custombuilders 93.5K, #homebuildersassociation 20.3K.
+- Pool: #poolbuilder 482K, #poolbuilders 124K, #poolbuildersofinstagram 18.9K, #poolbuilderslife 5K+.
+- HVAC: #hvac 4.8M, #hvaclife 1.3M, #hvactechnician 788K, #hvacservice 738K, #hvactech 656K.
+- B2B (small, so low competition): #hvacmarketing 58.4K, #contractorleads 5K+, #homebuildermarketing 5K+, #poolbuilderlife-type tags under 6K.
+- B2B account searches ("hvac leads", "pool builder marketing", "remodeling leads") return many small agency accounts with those words in their names and bios, so the B2B niche has competitors using the same phrases.
+
+## Caption keyword picks (one new keyword per reel)
+Remodelers: remodeling leads, kitchen remodeler, #kitchenremodeling. Builders: home builder leads, custom home builder, #custombuilder. Pool: pool builder marketing, #poolbuilders. HVAC: hvac leads, hvac marketing, #hvacmarketing. Use one big tag (reach) plus one small B2B tag (match) per reel.
+
+## Seeds tried and still worth testing (TikTok Creator Search Insights, Meta Inspiration Hub, kwrds.ai are not yet checked)
 
 | Niche | Seeds (owner side) | Seeds (homeowner side) |
 | --- | --- | --- |
@@ -29,4 +39,4 @@ Type each seed, then seed + a space + a, b, c... and note the dropdown phrases. 
 5. "HVAC owners: it's 95 degrees, who is answering the ones who searched at 2 AM?" (HVAC heat-wave angle)
 
 ## Next step
-Mark pastes the autocomplete results back (or a screenshot); a later session turns the real phrases into caption line 2 keywords and one new keyword per reel (rule from the Metricool read, 2-14 Dec).
+Optional: Mark checks TikTok Creator Search Insights (Content Gap filter) and Meta Business Suite Inspiration Hub by hand for homeowner question phrases. Use the picks above as caption line 2 keywords, one new keyword per reel (rule from the Metricool read, 2-14 Dec).

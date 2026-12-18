@@ -54,4 +54,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 
 - 17 Dec: current-state snapshot recorded (focus, pricing, Nova PRs #278-#292, first-client decisions, DM and content schedule). Docs only. See [[2026-12-17-orova-current-state]].
 
-- 18 Dec: Instagram search keyword research attempted; live autocomplete unreachable from cloud, so seed list + 5 hooks recorded for Mark to verify by hand. See [[2026-12-18-instagram-search-keywords]].
+- 18 Dec: Instagram search keyword research done read-only in Mark's browser (one-off exception he approved); hashtag counts and caption keyword picks recorded. See [[2026-12-18-instagram-search-keywords]].
