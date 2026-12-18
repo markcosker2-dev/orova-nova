@@ -17,6 +17,8 @@ tags: [brain, active, session-start]
 
 **15 Dec, Line 2 paused (Mark, see [[2026-12-15-pause-never-miss-a-job]]):** "remove the Never-Miss-A-Job for now and just focus on the lead gen part till we are able to grow more income". **OROVA sells Line 1 only for now:** Meta leads + fast follow-up ([[0025-founding-client-offer]]). Never-Miss-A-Job is paused, not dropped: `pricing.never_miss_a_job.active` is `false` in `knowledge/facts/company.json`, so Nova's finder pitches Line 1 only and the dashboard hides Line 2. Its reels and LinkedIn posts are back in drafts (Metricool and Buffer). Don't pitch, post or send the Line 2 offer until Mark turns it back on.
 
+**18 Dec (docs only):** Instagram search keyword research: read from Mark's signed-in desktop browser with his one-off read-only OK (18 Dec); hashtag counts, keyword picks and 5 hooks are in [[2026-12-18-instagram-search-keywords]].
+
 **10 Dec (see [[2026-12-10-new-shop-finder]]):** Nova learns the new-licence lead method. PR #267 merged 10 Dec with Mark's OK (Drive backup 14:26 UTC checked first): up to 5 new WA roofing/HVAC/remodel shops a day as `DM Ready`, with `/leads`, `/contact <id>` drafts, `/sent` and `/replied`. Needs `OROVA_POSTAL_ADDRESS` in Render before any email draft is sent. Since #273 (live 10 Dec): picks also go to the CRM "Outreach Ready" tab, with Status synced. **Rule (Mark, 10 Dec): log every change in this vault.**
 
 **10 Dec, deploy safety (PR 270 merged + deployed, live-verified 14:29 UTC):** docs/vault/social-only merges stop redeploying; a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
