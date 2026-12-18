@@ -7,7 +7,11 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-17
+# 🧭 Active Context — updated 2026-12-19
+
+**19 Dec, IG page system:** promise "one Facebook ad fix a week, with the math", 18-25s retention skeleton (re-hook ~8s, next-post teaser), 10-hook method, pre-post checklist. All 9 queued reels rebuilt to it (v3) and swapped in Metricool, Dec 19-27 daily 23:00 SGT. See [[2026-12-19-ig-page-system-v3-reels]].
+
+**18 Dec, IG keywords:** every reel now carries one search phrase (spoken line 1, frame-1 text, caption line 1, alt text; max 5 hashtags). Free keyword method + 12 draft scripts from 4 tutorials Mark shared; nothing rendered or scheduled. See [[2026-12-18-ig-keywords-and-tutorial-methods]].
 
 **17 Dec current state (wins over older lines; see [[2026-12-17-orova-current-state]]):** Meta lead gen only, for US remodelers, home/custom builders, pool builders and HVAC (never automotive). Never-Miss-A-Job stays paused. Price $1,500/mo for 3 months, then $2,000/mo. About 11 hand-sent DMs are drafted; Mark sends them early January. Reels auto-post 19 Dec to 9 Jan; LinkedIn continues via Buffer. Open Nova PRs: #290 (needs Mark's OK), #287 (status unclear).
 
@@ -100,3 +104,5 @@ Individual, researched DM on a public business channel → the prospect *chooses
 - Sheets is a projection and a partial recovery tier, not a full DB backup.
 - Never start the app locally with production `.env`: it re-registers the Telegram webhook and starts jobs.
 - Mark merges and approves deploys.
+
+- 18 Dec evening: 9 punch reels scheduled in Metricool with Mark's yes (Dec 22 to Jan 12, 23:00 SGT); text fits frame; HVAC said "H vac". See session note 2026-12-18-ig-keywords-and-tutorial-methods.
