@@ -55,3 +55,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 17 Dec: current-state snapshot recorded (focus, pricing, Nova PRs #278-#292, first-client decisions, DM and content schedule). Docs only. See [[2026-12-17-orova-current-state]].
 
 - 18 Dec: IG keyword method (free autocomplete + comments + transcripts) and the 4-tutorial script system (`social/reel-brain/`). 12 draft scripts in project files; nothing posted. See [[2026-12-18-ig-keywords-and-tutorial-methods]].
+- 2026-12-18: 9 punch reels (AD FIX #2-#6, #8-#11) re-rendered with in-frame text fix and scheduled in Metricool Dec 22 to Jan 12 (Mark's yes).

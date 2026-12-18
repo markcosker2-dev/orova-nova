@@ -100,3 +100,5 @@ Individual, researched DM on a public business channel → the prospect *chooses
 - Sheets is a projection and a partial recovery tier, not a full DB backup.
 - Never start the app locally with production `.env`: it re-registers the Telegram webhook and starts jobs.
 - Mark merges and approves deploys.
+
+- 18 Dec evening: 9 punch reels scheduled in Metricool with Mark's yes (Dec 22 to Jan 12, 23:00 SGT); text fits frame; HVAC said "H vac". See session note 2026-12-18-ig-keywords-and-tutorial-methods.

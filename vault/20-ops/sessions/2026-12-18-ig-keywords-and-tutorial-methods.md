@@ -24,3 +24,9 @@ Oleg's app scrapes TikTok/Instagram through Apify and needs paid Anthropic API c
 - [ ] Mark picks 1 script per idea; render in punch style with new photos per reel.
 - [ ] Trial Reels: 3 hook variants per picked reel (Mark's yes per post).
 - [ ] Refresh the keyword list monthly; Mark adds IG search suggestions by hand.
+
+## Update 18 Dec evening: 9 punch reels scheduled (Mark's yes, 7:19 PM SGT)
+- Engine fix: big words/numbers auto-shrink to stay in frame (gBig/gTitle). HVAC voice line now "H vac" (the hyphen made Kokoro spell V-A-C).
+- Re-rendered FORM, PLAN, ADS, QUESTIONS, HEADLINE (OROVA AD FIX #2-#6) and the 4 new reels KITCHEN #8, HOME #9, POOL #10, SWAP #11. MP4s in social/reels_2026-12-18/.
+- Metricool (orova.co, 23:00 SGT, IG + FB reels): FORM Dec 22, KITCHEN Dec 26, PLAN Dec 29, POOL Dec 31, ADS Jan 2, HOME Jan 4, QUESTIONS Jan 6, HEADLINE Jan 9, SWAP Jan 12. Captions: search phrase in line 1, keyword line 2, send line, follow line, max 4 hashtags.
+- NUMBERS v4 (Dec 19) left as it was. Old roofing drafts (Dec 18/21/23/26) are still drafts and won't publish.
