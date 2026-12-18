@@ -15,7 +15,7 @@ status: active
 - Builders: #homebuilder 2M, #homebuilders 652K, #custombuilder 628K, #custombuilders 93.5K, #homebuildersassociation 20.3K.
 - Pool: #poolbuilder 482K, #poolbuilders 124K, #poolbuildersofinstagram 18.9K, #poolbuilderslife 5K+.
 - HVAC: #hvac 4.8M, #hvaclife 1.3M, #hvactechnician 788K, #hvacservice 738K, #hvactech 656K.
-- B2B (small, so low competition): #hvacmarketing 58.4K, #contractorleads 5K+, #homebuildermarketing 5K+, #poolbuilderlife-type tags under 6K.
+- B2B (small, so low competition): #hvacmarketing 58.4K, #contractorleads 5K+, #homebuildermarketing 5K+.
 - B2B account searches ("hvac leads", "pool builder marketing", "remodeling leads") return many small agency accounts with those words in their names and bios, so the B2B niche has competitors using the same phrases.
 
 ## Caption keyword picks (one new keyword per reel)
