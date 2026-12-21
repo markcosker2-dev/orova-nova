@@ -59,19 +59,26 @@ async def _get_ai_client_async():
 
 
 _shared_client = None
-_shared_client_lock = asyncio.Lock()
+_shared_client_loop = None
+
 
 async def _get_shared_client() -> httpx.AsyncClient:
-    global _shared_client
-    if _shared_client is None:
-        async with _shared_client_lock:
-            if _shared_client is None:
-                _shared_client = httpx.AsyncClient(
-                    follow_redirects=True,
-                    timeout=8.0,
-                    verify=True,
-                    limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
-                )
+    """The shared client for the running event loop.
+
+    Worker lanes run each job in its own short-lived loop, and a client can't
+    outlive the loop it was used on ("Event loop is closed"). A new loop gets a
+    new client; same reason as lead_gen_v3._get_http_client (PR #288)."""
+    global _shared_client, _shared_client_loop
+    loop = asyncio.get_running_loop()
+    if _shared_client is None or _shared_client.is_closed or _shared_client_loop is not loop:
+        # No await between the check and the assignment, so no lock is needed.
+        _shared_client = httpx.AsyncClient(
+            follow_redirects=True,
+            timeout=8.0,
+            verify=True,
+            limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
+        )
+        _shared_client_loop = loop
     return _shared_client
 
 

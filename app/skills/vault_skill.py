@@ -398,9 +398,3 @@ async def restore_latest() -> dict:
         logger.error(f"[Vault] Restore failed: {e}")
         return {"ok": False, "error": str(e), "protect": True}
 
-async def vault_scheduler_loop():
-    """Background task for automatic backups."""
-    logger.info(f"[Vault] Scheduler active (Interval: {BACKUP_INTERVAL_SECONDS}s)")
-    while True:
-        await asyncio.sleep(BACKUP_INTERVAL_SECONDS)
-        await backup_database()

@@ -1,160 +1,104 @@
 # -*- coding: utf-8 -*-
 """
-Proposal Generator Skill for OROVA (Closer Agent)
-Creates Grand Slam Offer proposals from audit/research data.
+Proposal draft for OROVA. For Mark to check and send himself.
+
+There is one live offer, the founding-client offer (ADR-0025), and its figures
+are read from knowledge/facts/company.json so they can't drift. Rewritten
+22 Dec 2026: the old version quoted three tiers nobody approved, guaranteed
+appointment numbers and a money-back promise, and cited a reply rate OROVA has
+never measured. No guarantee, result or client may be claimed here.
 """
 
+import json
 import logging
 from datetime import datetime
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-# ── Pricing Tiers ────────────────────────────────────────────────
-PRICING_TIERS = {
-    "starter": {
-        "name": "Starter Sprint",
-        "price": "$1,500/mo",
-        "duration": "30-Day Sprint",
-        "includes": [
-            "Full SEO & Competitor Audit",
-            "5 Targeted Outreach Emails Per Week",
-            "1 AI-Generated Social Post Per Day",
-            "Weekly Performance Report",
-        ],
-        "guarantee": "If we don't deliver 5 qualified leads in 30 days, we work free until we do.",
-    },
-    "growth": {
-        "name": "Growth Accelerator",
-        "price": "$3,500/mo",
-        "duration": "90-Day Program",
-        "includes": [
-            "Everything in Starter Sprint",
-            "AI Voice Outreach (50 calls/week)",
-            "Custom Landing Page Build",
-            "Multi-Channel Sequences (Email + Voice + Social)",
-            "Bi-Weekly Strategy Calls with Mark",
-            "CRM Setup & Management",
-        ],
-        "guarantee": "15 qualified appointments in 90 days or your money back.",
-    },
-    "empire": {
-        "name": "Empire Builder",
-        "price": "$7,500/mo",
-        "duration": "6-Month Partnership",
-        "includes": [
-            "Everything in Growth Accelerator",
-            "Dedicated AI Agent Team (8 Agents)",
-            "Full Content Pipeline Management",
-            "Instagram Brand Build (B&W Luxury)",
-            "Competitive Intelligence Reports",
-            "Priority Response (< 2 hours)",
-            "Monthly In-Person Strategy Session",
-        ],
-        "guarantee": "50 qualified appointments in 6 months. If not, 7th month is free.",
-    },
-}
+_FACTS_PATH = Path(__file__).resolve().parents[2] / "knowledge" / "facts" / "company.json"
+
+INCLUDES = [
+    "Facebook and Instagram ads for the kind of job you want more of",
+    "The ad copy and creative, approved by you before anything runs",
+    "A short lead form that asks about the job, the area and the start date",
+    "An alert to you when a new lead comes in",
+    "Follow-up messages drafted for you to check and send",
+    "A weekly report: spend, leads and what changes next",
+]
+
+
+def _offer() -> dict:
+    facts = json.loads(_FACTS_PATH.read_text(encoding="utf-8"))
+    return facts["pricing"]["founding_client_offer"]
 
 
 async def generate_proposal(
     company: str,
     contact_name: str,
     industry: str,
-    tier: str = "growth",
+    tier: str = "founding",
     pain_points: list = None,
     audit_findings: str = None,
 ) -> str:
     """
-    Generate a professional Grand Slam Offer proposal.
+    Draft a proposal on the founding-client offer, for Mark to review.
 
     Args:
         company: Target company name
         contact_name: Contact person
         industry: Business vertical
-        tier: 'starter', 'growth', or 'empire'
-        pain_points: List of identified pain points
-        audit_findings: SEO/competitor audit results to include
+        tier: Kept for older callers. There is only one offer.
+        pain_points: Problems the prospect told Mark about
+        audit_findings: Findings to include, if any
     """
-    logger.info(f"[CLOSER] Generating {tier} proposal for {company}")
-
-    package = PRICING_TIERS.get(tier, PRICING_TIERS["growth"])
-    today = datetime.now().strftime("%B %d, %Y")
-    pain_points = pain_points or ["Low online visibility", "Inconsistent lead flow", "No structured follow-up system"]
-
-    proposal = f"""
-{'═' * 60}
-            OROVA — CLIENT PROPOSAL
-{'═' * 60}
-
-📋 **Prepared For:** {contact_name} at {company}
-📅 **Date:** {today}
-🏷️ **Package:** {package['name']}
-
-{'─' * 60}
-
-## THE PROBLEM
-
-After analyzing {company}'s current position in the {industry} space, we've identified these critical gaps:
-
-"""
-    for i, pain in enumerate(pain_points, 1):
-        proposal += f"  {i}. ❌ {pain}\n"
-
+    offer = _offer()
+    logger.info(f"[CLOSER] Drafting proposal for {company}")
+    out = [
+        "DRAFT FOR MARK. Check every line before you send it.",
+        "",
+        f"# Proposal for {company}",
+        f"Prepared for {contact_name} on {datetime.now().strftime('%B %d, %Y')}",
+        "",
+        "## What you told us",
+    ]
+    # Never fill this in with guesses: a made-up problem is worse than a gap.
+    out += [f"- {p}" for p in pain_points] if pain_points else \
+        ["- [Mark: add what they said on the call, in their words]"]
     if audit_findings:
-        proposal += f"\n### Audit Findings\n{audit_findings}\n"
-
-    proposal += f"""
-{'─' * 60}
-
-## THE SOLUTION: {package['name'].upper()}
-
-**Investment:** {package['price']} | **Duration:** {package['duration']}
-
-### What's Included:
-"""
-    for item in package["includes"]:
-        proposal += f"  ✅ {item}\n"
-
-    proposal += f"""
-{'─' * 60}
-
-## THE GUARANTEE (Our Skin in the Game)
-
-🛡️ **{package['guarantee']}**
-
-This isn't a retainer with vague promises. We put our money where our mouth is.
-
-{'─' * 60}
-
-## WHY OROVA?
-
-• **AI-Powered Agency**: 8 specialized AI agents working 24/7 for your business
-• **Hormozi-Grade Strategy**: Grand Slam Offers that make saying "no" harder than saying "yes"
-• **Proven System**: Our outreach-to-appointment pipeline has a 12% reply rate (industry avg: 2%)
-• **Zero Risk**: Every package comes with a performance guarantee
-
-{'─' * 60}
-
-## NEXT STEPS
-
-1. 📞 **Quick Call**: 15-min strategy call with Mark Cosker
-2. 📝 **Custom Plan**: We build your personalized growth roadmap
-3. 🚀 **Launch**: Your AI team starts working Day 1
-
-**Ready to start?** Reply to this email or book a call at your convenience.
-
-{'═' * 60}
-             Mark Cosker | Founder, OROVA
-             Building Empires with AI
-{'═' * 60}
-"""
-
-    logger.info(f"[CLOSER] Proposal generated for {company} ({tier} tier)")
-    return proposal.strip()
+        out += ["", "## What we found", str(audit_findings)]
+    out += ["", f"## What OROVA does for {company} ({industry})"]
+    out += [f"- {item}" for item in INCLUDES]
+    out += [
+        "",
+        "## What it costs",
+        f"- OROVA's fee: ${offer['fee_monthly_usd']:,} a month for the first "
+        f"{offer['term_days'] // 30} months, then {offer['after_term']}.",
+        f"- Ad spend: ${offer['ad_spend_usd']} a month, paid by the "
+        f"{offer['ad_spend_paid_by']}. It never goes through OROVA.",
+        f"- This is the founding-client price, for the first {offer['slots']} clients.",
+        "",
+        "## What we can't promise",
+        "OROVA is new, so there are no case studies to show you yet. We don't guarantee a "
+        "number of leads or jobs. You see the real numbers every week.",
+        "",
+        "## Next step",
+        "A short call with Mark to agree the job type, the area and a start date.",
+        "",
+        "Mark, OROVA",
+    ]
+    return "\n".join(out)
 
 
 async def list_pricing_tiers() -> dict:
-    """List available pricing tiers and their details."""
+    """The one live offer, read from the canonical facts."""
+    offer = _offer()
     return {
         "success": True,
-        "tiers": {k: {"name": v["name"], "price": v["price"], "duration": v["duration"], "items": len(v["includes"])} for k, v in PRICING_TIERS.items()}
+        "tiers": {"founding": {
+            "name": "Founding client",
+            "price": f"${offer['fee_monthly_usd']:,}/mo",
+            "duration": f"{offer['term_days']} days, then {offer['after_term']}",
+            "items": len(INCLUDES),
+        }},
     }

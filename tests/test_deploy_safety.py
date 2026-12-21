@@ -264,3 +264,25 @@ def test_failed_restore_branch_marks_boot_degraded_before_sheets():
     body = ast.unparse(failed[0])
     assert "set_degraded(" in body and 'restore_res.get(\'protect\', True)' in body
     assert body.index("set_degraded(") < body.index("restore_leads_from_sheets()")
+
+
+# ── One backup per hour (2026-12-15) ──────────────────────────────────────
+# From the 10 Dec deploy, both app.main's vault_scheduler_loop and the
+# worker's Lane 5 ran the Drive backup hourly, so Drive got two copies an
+# hour. Lane 5 is now the only timer. Overlapping manual calls (/backup, the
+# shutdown flush) still run concurrently on purpose: see
+# tests/test_reliability_concurrency.py.
+
+def test_only_the_worker_lane_schedules_backups():
+    import schedule
+    import app.main as main
+    from app import worker
+
+    assert not hasattr(vault_skill, "vault_scheduler_loop")
+    assert not hasattr(main, "vault_scheduler_loop")
+    backup_jobs = [j for j in schedule.jobs
+                   if getattr(j.job_func, "args", ())
+                   and getattr(j.job_func.args[0], "__name__", "") == "cloud_backup_job"]
+    assert len(backup_jobs) == 1
+    assert worker.cloud_backup_job.__name__ == "cloud_backup_job"
+
