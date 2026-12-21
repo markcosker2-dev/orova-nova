@@ -58,3 +58,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 18 Dec: example reel "Is $150 a lead worth it?" (pool builders) built from the research; in project files reel-research/example-reel/, not scheduled.
 - 18 Dec: example reel v2 (contrarian hook, counting numbers, drawn pool); KERSIV research prompt written for Mark.
 - 18 Dec: 5 scheduled reels rebuilt in punch style, each with its own voice/beat/accent (reel-research/punch-v6); Metricool swap awaits Mark.
+- 22 Dec: first punch reels reviewed (skip 77-85%, reach falling with daily posting); fixes proposed, schedule unchanged.

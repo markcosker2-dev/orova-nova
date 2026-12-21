@@ -71,3 +71,12 @@ Pronunciation fix (18 Dec 3:20 AM SGT): Mark said Kokoro onyx says "lead" badly,
 
 ## Fri 18 Dec dissection (scheduled, read-only)
 No new IG reels since 14 Dec, so nothing new to dissect. The last two are already in the baseline: the kitchen 9:14 PM reel (reach 21, 66.7% skip, 14.2s watch) and the 98-degrees AC reel (reach 33, 55.6% skip, 6.4s watch), with 0 shares, saves and comments. Verdict: the long story-plus-maths openers lose most viewers in 3s, which supports the punch rebuild (contrarian hook, one big number per cut). NUMBERS v4 goes live 19 Dec 23:00 and gets the first post-review on 21 Dec.
+
+## 21 Dec review: first punch reels live (Metricool, read on 22 Dec 5 AM SGT)
+| Reel (IG) | Live (SGT) | Reach | Views | Skip 3s | Avg watch | Likes | Shares/Saves/Comments |
+|---|---|---|---|---|---|---|---|
+| NUMBERS punch | 19 Dec 00:00 | 84 | 95 | 77.1% | 5.5s | 3 | 0/0/0 |
+| FORM punch | 19 Dec 23:00 | 32 | 44 | 85.3% | 8.1s | 3 | 0/0/0 |
+| KITCHEN punch | 20 Dec 23:00 | 14 | 24 | 76.5% | 5.9s | 0 | 0/0/0 |
+| PLAN punch | 21 Dec 23:00 | 2 | 6 | (6h old) | - | 1 | 0/1/0 |
+Verdict: the punch style has not fixed the first 3 seconds. Skip is 77-85%, against the baseline's best of 38.5% ("Before you buy another Facebook lead"). Reach fell as posting went daily (84, then 32, then 14). Proposed: (1) open on a voiced question to one niche within 1s with motion and a photo, not the dark title card; (2) put the payoff number in frame 1; (3) go back to 2-3 reels a week. Changes to the schedule need Mark's yes. The YouTube outlier pass was skipped this week because the cloud browser isn't available in this session.
