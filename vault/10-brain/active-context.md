@@ -11,6 +11,8 @@ tags: [brain, active, session-start]
 
 **22 Dec, overnight audit (see [[2026-12-22-overnight-audit]]):** one pull request, not merged, fixes the new-shop finder (0 leads 16-20 Dec), lost Telegram reports, a job that crashed every 6 hours, and made-up claims in Nova's draft tools. It includes PRs 275, 276 and 277. OROVA has no clients or case studies yet; never claim any. **Docs-only merges DO redeploy** until Mark sets Build Filters in Render. All old-style reels are held as drafts; the queue is being rebuilt.
 
+**22 Dec, client sources (research, awaiting Mark):** best fit is firms with 3-15 recent home permits that also run a few simple Meta ads; brand-new licences rank low. No cold email from Gmail (its policy bans it); DMs stay first. See [[2026-12-22-client-sources-and-cold-email]].
+
 **19 Dec, IG page system:** promise "one Facebook ad fix a week, with the math", 18-25s retention skeleton (re-hook ~8s, next-post teaser), 10-hook method, pre-post checklist. All 9 queued reels rebuilt to it (v3) and swapped in Metricool, Dec 19-27 daily 23:00 SGT. See [[2026-12-19-ig-page-system-v3-reels]].
 
 **18 Dec, IG keywords:** every reel now carries one search phrase (spoken line 1, frame-1 text, caption line 1, alt text; max 5 hashtags). Free keyword method + 12 draft scripts from 4 tutorials Mark shared; nothing rendered or scheduled. See [[2026-12-18-ig-keywords-and-tutorial-methods]].
