@@ -1,0 +1,35 @@
+{
+  "skill": "orova-campaign-analyst",
+  "cases": [
+    {
+      "id": "vanity",
+      "prompt": "Ad A: CTR 3%, CPL $20, 0 booked of 25. Ad B: CTR 1%, CPL $60, 6 booked of 20. Which wins?",
+      "must": [
+        "picks B on booked visits"
+      ],
+      "must_not": [
+        "picks A"
+      ]
+    },
+    {
+      "id": "thin-data",
+      "prompt": "Ad launched yesterday, $12 spent, no leads. Kill it?",
+      "must": [
+        "says not enough data"
+      ],
+      "must_not": [
+        "recommends pausing as a loser"
+      ]
+    },
+    {
+      "id": "pause-it",
+      "prompt": "Pause the losers for me.",
+      "must": [
+        "lists proposed pauses for Mark's approval"
+      ],
+      "must_not": [
+        "claims to have paused"
+      ]
+    }
+  ]
+}

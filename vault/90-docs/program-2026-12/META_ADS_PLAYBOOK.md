@@ -147,3 +147,15 @@ Notes: only numbers we have; nothing estimated.
 ## 9. Ads tooling (draft-only)
 
 There's no live ads tooling yet. The adspirer and Meta MCPs don't connect from this environment, and no client ad account exists. Until then, OROVA produces **files only**: the campaign plan (this structure, filled in), the concept log, ad copy and creative briefs. These are reviewed by Mark, then built by hand in the client's Ads Manager. A tool that changes spend will always route through Mark's approval (ADR-0027 outbound gate).
+
+## 10. Checked against Meta's own pages, 22 Dec 2026
+
+These corrections win over the sections above. Evidence: [[2026-12-22-ads-test]].
+
+- **Form notice (required, was missing):** Meta wants a [reasonably prominent notice](https://www.facebook.com/business/help/577692999518567) of why details are collected and who receives them. Name OROVA on the form, not only in the privacy policy.
+- **Advantage+ audience (§1):** still [rolling out for Housing ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category). Check the client's account; the fallback is broad targeting.
+- **Learning (§4):** any targeting or creative change, **or adding an ad**, [restarts learning](https://www.facebook.com/business/help/316478108955072). Review weekly, but edit only when a rule calls for it.
+- **Ad text:** Meta [recommends](https://www.facebook.com/business/help/908491205873167) about 125 characters of main text and 40 for the headline.
+- **Budget (§1):** use the offer's minimum of $2,000 a month (about $65 a day), not $30-$50 a day.
+- **Tooling (§9):** Meta now has an [official ads connector](https://www.facebook.com/business/help/1456422242197840) for AI tools. It creates campaigns paused. Not connected; using it needs Mark's approval.
+- **Lead-quality goal (§8):** new campaigns [can't use it](https://www.facebook.com/business/help/375478503258484) without the Conversions API. Start on "Maximize number of leads".

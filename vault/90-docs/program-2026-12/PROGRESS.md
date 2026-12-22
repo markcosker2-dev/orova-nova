@@ -11,6 +11,8 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
+- 2026-12-22: Claude Opus 5.6 check: only `diagnose_ai.py` calls Claude; migrated in a draft PR (not merged). [[2026-12-22-opus-5-6-migration]]
+- 2026-12-22: six held reels: storytelling look rejected by Mark; rebuilt in the 19 Dec punch look with stronger openings, saved as Metricool drafts. Awaiting Mark's review. [[2026-12-22-storytelling-reels]]
 - 3 Dec: plan written ([[PLAN]]).
 - 3 Dec: Phase 1, slice 1. Test baseline: **1,840 passed, 1 skipped**. [[ARCHITECTURE]] written from the code; the root-script inventory is in it (§8).
 - 3 Dec: Phase 1, slice 3. Idempotency audit done ([[AUDIT]]). Call lanes could re-dial after a crash (A2). That's mitigated by single-use approvals and the $0 mode, and it **must be fixed before `CALLS_AUTOPILOT=1`**. Email paths are OK.
@@ -29,6 +31,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 10 Dec: **deploy safety** (Mark: "make it safe"). Docs/vault/social-only commits no longer redeploy (Render build filter + workflow `paths-ignore`); a boot that fails its Drive restore is marked degraded and can't overwrite the good backup; restore retries Drive; backups hourly; public `/health` shows backup freshness and `scripts/predeploy_check.py` is the pre-merge check. Merged (#270) and deployed with Mark's OK; live /health verified (build 2f0bf2b, not degraded). [[2026-12-10-deploy-safety]]
 - 10 Dec: new-shop finder now also appends picks to the CRM "Outreach Ready" tab and syncs Status on /sent and /replied (follow-up PR; merging redeploys, so it needs Mark's OK + a fresh Drive backup).
 - 22 Dec: **overnight audit** fixes in one PR (includes #275, #276, #277), waiting for Mark's OK to merge. Correction: docs-only merges still redeploy, because the Render build filter is not applied. [[2026-12-22-overnight-audit]]
+- 22 Dec: **client sources and cold email** researched (docs only, nothing sent). Ranking waits for Mark. [[2026-12-22-client-sources-and-cold-email]]
 
 ## In progress
 - (none)
@@ -59,3 +62,14 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 2026-12-19: IG page system (promise, skeleton, hooks, checklist) and v3 rebuild of all 9 queued reels, swapped in Metricool Dec 19-27 (Mark's ask). See [[2026-12-19-ig-page-system-v3-reels]].
 - 2026-12-18: 9 punch reels (AD FIX #2-#6, #8-#11) re-rendered with in-frame text fix and scheduled in Metricool Dec 22 to Jan 12 (Mark's yes).
 - 18 Dec: Instagram search keyword research done read-only in Mark's browser (one-off exception he approved); hashtag counts and caption keyword picks recorded. See [[2026-12-18-instagram-search-keywords]].
+- 17 Dec: reel growth research started (own IG reel numbers dissected, research tool limits, Mark kept 2-3 reels/week; weekly read-only research Mon + dissection Fri). Nothing posted or scheduled. See [[2026-12-17-reel-growth-research]].
+- 18 Dec: example reel "Is $150 a lead worth it?" (pool builders) built from the research; in project files reel-research/example-reel/, not scheduled.
+- 18 Dec: example reel v2 (contrarian hook, counting numbers, drawn pool); KERSIV research prompt written for Mark.
+- 18 Dec: 5 scheduled reels rebuilt in punch style, each with its own voice/beat/accent (reel-research/punch-v6); Metricool swap awaits Mark.
+- 22 Dec: first punch reels reviewed (skip 77-85%, reach falling with daily posting); fixes proposed, schedule unchanged.
+- 2026-12-22: ads test done (docs only): signed client to live campaign mapped, sample campaign built for a made-up remodeler, scored against Meta's pages (8 of 14 right). Four lead-rating faults in Nova found, not fixed. See [[2026-12-22-ads-test]].
+- 22 Dec: 5 prospect firms picked from Austin permits and one DM drafted each (project files; nothing sent). See [[2026-12-22-five-firms-and-dms]].
+- 22 Dec: **pull request cleanup**: 5 outdated PRs closed, the rest combined into PR 306 (merge approved by Mark, after a backup check), 12 repo skills removed. [[2026-12-22-pr-backlog]]
+- 22 Dec: marketing-intelligence system stage 1 (PR #301, draft): resumable transcript pipeline with tests, register of 31 sources (all blocked from the cloud), architecture, Meta API + safeguards specs, roadmap, ADR-0030. See [[2026-12-22-marketing-intel-system]]. Later: 30 transcripts pulled, knowledge base from 17 videos and 5 skills added (draft PR 301).
+- 22 Dec: marketing intelligence, second pass: 30 of 31 sources covered (5 long courses gap search only), knowledge base extended.
+- 22 Dec: reviewed a third-party Meta ads plugin for Mark; not installed; four general ideas added to our skills and specs. See [[2026-12-22-external-meta-ads-pack-review]].
