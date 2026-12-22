@@ -16,4 +16,4 @@ The faults from [[2026-12-22-ads-test]], confirmed in `app/client_engine/` and f
 - **Form wording:** the questions in OROVA's sample form are read without a field map. A client's other custom questions still need one.
 - Meta Graph API default moved from v24.0 to v27.0. Not tested against Meta: no client Page is connected.
 
-Full suite: 2,243 passed, 1 skipped. Same PR carries the reel comment sheets (PR 309), so there is one redeploy.
+Full suite: 2,243 passed, 1 skipped. Same PR carries the reel comment sheets (PR 309) and the reel schedule note (PR 311), so there is one redeploy.
