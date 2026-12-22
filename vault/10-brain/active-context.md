@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-22
+# 🧭 Active Context — updated 2026-12-23
+
+**23 Dec, business audit (see [[2026-12-23-business-audit]]):** recommends keeping $1,500, letting clients leave after month one, and pool builders and remodelers first. Mark has not decided; the live offer is unchanged.
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 

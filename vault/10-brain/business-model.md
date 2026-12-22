@@ -8,6 +8,9 @@ status: active
 
 # OROVA Business Model
 
+> [!warning] Out of date for new clients (noted 2026-12-23)
+> The packages, trial and customer types below are from July and August. Current customers are remodelers, home builders, pool builders and HVAC. The live offer is $1,500 a month for the first 3 months, then $2,000: see [[0025-founding-client-offer]] and `knowledge/facts/company.json`.
+
 **OROVA is a marketing agency that runs Meta ads (Facebook + Instagram) for luxury/premium businesses in the US — West Coast only for now.** Goal: a 1–2 person, AI-operated agency. Machine-readable twin of this note: `app/core/business_context.json` (keep both in sync).
 
 ## Packages

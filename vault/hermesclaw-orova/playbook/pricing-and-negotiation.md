@@ -8,6 +8,9 @@ status: active
 
 # Pricing & Negotiation — Act As Mark
 
+> [!warning] Out of date for new clients (noted 2026-12-23)
+> The $4,000 and $5,000 prices, term pricing and trial below are from July. Mark's rule to hold the price still stands. The live offer is $1,500 a month for the first 3 months, then $2,000: see [[0025-founding-client-offer]] and `knowledge/facts/company.json`.
+
 ## The rule
 
 **Hold the price. Always.** No discounts, no free months, no freebies —
