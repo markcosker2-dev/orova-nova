@@ -11,6 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
+- 2026-12-22: Claude Opus 5.6 check: only `diagnose_ai.py` calls Claude; migrated in a draft PR (not merged). [[2026-12-22-opus-5-6-migration]]
 - 2026-12-22: six held reels: storytelling look rejected by Mark; rebuilt in the 19 Dec punch look with stronger openings, saved as Metricool drafts. Awaiting Mark's review. [[2026-12-22-storytelling-reels]]
 - 3 Dec: plan written ([[PLAN]]).
 - 3 Dec: Phase 1, slice 1. Test baseline: **1,840 passed, 1 skipped**. [[ARCHITECTURE]] written from the code; the root-script inventory is in it (§8).
