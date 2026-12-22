@@ -1,0 +1,829 @@
+{
+  "version": 1,
+  "brief": "Mark's marketing-intelligence brief, 19 Dec 2026 (thread: Build OROVA's marketing intelligence system)",
+  "sources": [
+    {
+      "id": "V01",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "h839wnSKZXs",
+      "url": "https://youtu.be/h839wnSKZXs",
+      "title": "Facebook Ads Tutorial - 2026 Full Guide for Beginners",
+      "duration": "33:02",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "en",
+        "segments": 255,
+        "covered_until": "32:59",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Davie Fogarty Mentors",
+      "sections": {
+        "total": 4,
+        "done": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V02",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "XLagiyzYYpE",
+      "url": "https://youtu.be/XLagiyzYYpE",
+      "title": "How to CRUSH Facebook Ads with a Small Budget in 2026",
+      "duration": "27:34",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 214,
+        "covered_until": "27:27",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Ben Heath",
+      "sections": {
+        "total": 3,
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V03",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "yRgPbqywUJ8",
+      "url": "https://youtu.be/yRgPbqywUJ8",
+      "title": "How I Build an Elite Creative Strategy for a Brand in One Sitting",
+      "duration": "21:57",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 169,
+        "covered_until": "21:54",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Dara Denney",
+      "sections": {
+        "total": 3,
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V04",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "fSbqaTlWaYI",
+      "url": "https://youtu.be/fSbqaTlWaYI",
+      "title": "Learn Paid Ads in 30 Minutes!",
+      "duration": "30:43",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 232,
+        "covered_until": "30:39",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Alex Hormozi",
+      "sections": {
+        "total": 4,
+        "done": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V05",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "p4yXXdnCgWg",
+      "url": "https://youtu.be/p4yXXdnCgWg",
+      "title": "The Easiest Way To Make Winning Meta Ads (in 2026)",
+      "duration": "15:37",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 119,
+        "covered_until": "15:21",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Dara Denney",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V06",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "NTmWqnPIb2s",
+      "url": "https://youtu.be/NTmWqnPIb2s",
+      "title": "Learn 97% of Meta Ads in Under 19 minutes",
+      "duration": "18:52",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 145,
+        "covered_until": "18:48",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Sabri Suby",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V07",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "mycqb92wJqk",
+      "url": "https://youtu.be/mycqb92wJqk",
+      "title": "How To Analyse Facebook Ads The RIGHT Way",
+      "duration": "28:55",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 216,
+        "covered_until": "28:50",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Ben Heath",
+      "sections": {
+        "total": 3,
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V08",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "JMw6SmRdYQY",
+      "url": "https://youtu.be/JMw6SmRdYQY",
+      "title": "the entire meta ads algorithm explained in 21 mins",
+      "duration": "21:19",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 165,
+        "covered_until": "21:15",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Mark Builds Brands",
+      "sections": {
+        "total": 3,
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V09",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "kuSq-pmNfnM",
+      "url": "https://youtu.be/kuSq-pmNfnM",
+      "title": "The Complete Playbook To Running Meta Ads in 2026",
+      "duration": "17:34",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 139,
+        "covered_until": "17:30",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Ben Heath",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V10",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "WV-iGdBEoU8",
+      "url": "https://youtu.be/WV-iGdBEoU8",
+      "title": "How To Write Meta Ads That Print In 2026 (Full Walkthrough)",
+      "duration": "19:39",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 157,
+        "covered_until": "19:33",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Sean Ferres",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V11",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "D-jpozVTfxQ",
+      "url": "https://youtu.be/D-jpozVTfxQ",
+      "title": "Alex Hormozi's Facebook Ads Strategy for 2026",
+      "duration": "9:13",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 73,
+        "covered_until": "9:07",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Sam Piliero",
+      "sections": {
+        "total": 1,
+        "done": [
+          1
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V12",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "ZydGeio1DGQ",
+      "url": "https://youtu.be/ZydGeio1DGQ",
+      "title": "The 5 Levels of Creative Diversity (most brands miss this)",
+      "duration": "11:21",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 88,
+        "covered_until": "11:17",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Dara Denney",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V13",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "hCV3kGmKpCA",
+      "url": "https://youtu.be/hCV3kGmKpCA",
+      "title": "Facebook Ads Full Course for Beginners 2026 (5 Hours)",
+      "duration": "5:18:50",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 2445,
+        "covered_until": "5:18:43",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Michael Diaz",
+      "sections": {
+        "total": 32,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V14",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "BiRlATLFEww",
+      "url": "https://youtu.be/BiRlATLFEww",
+      "title": "f*ck it, full facebook ads course for beginners (12 hours)",
+      "duration": "12:00:00",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 6079,
+        "covered_until": "11:59:51",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Brandon Willington",
+      "sections": {
+        "total": 72,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V15",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "LoL1w-k9Mgg",
+      "url": "https://youtu.be/LoL1w-k9Mgg",
+      "title": "How To Write Meta Ads That Scale: Copywriting Masterclass",
+      "duration": "3:00:53",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 1409,
+        "covered_until": "3:00:46",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Blue Sense Digital",
+      "sections": {
+        "total": 19,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V16",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "S7K_RybaTmw",
+      "url": "https://youtu.be/S7K_RybaTmw",
+      "title": "The REAL Secret to Winning with Meta Ads",
+      "duration": "22:33",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 174,
+        "covered_until": "22:28",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Ben Heath",
+      "sections": {
+        "total": 3,
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V17",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "hG5jJs2Ai0w",
+      "url": "https://youtu.be/hG5jJs2Ai0w",
+      "title": "Alex Hormozi's Best Advice on Ads & Marketing | 1 Hour Compilation",
+      "duration": "1:04:14",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 539,
+        "covered_until": "1:04:06",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "MoreMozi",
+      "sections": {
+        "total": 7,
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V18",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "u57s5wmdl5s",
+      "url": "https://youtu.be/u57s5wmdl5s",
+      "title": "How to Scale Meta Ads on a Low Budget (Post-Andromeda)",
+      "duration": "20:15",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 157,
+        "covered_until": "20:12",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Sabri Suby",
+      "sections": {
+        "total": 3,
+        "done": [
+          1,
+          2,
+          3
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V19",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "pz2OpRD6X8c",
+      "url": "https://youtu.be/pz2OpRD6X8c",
+      "title": "The New Era of Meta Has Just Begun (Andromeda 2.0)",
+      "duration": "12:09",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 94,
+        "covered_until": "11:59",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Chase Chappell",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V20",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "s6PyrJpBJwA",
+      "url": "https://youtu.be/s6PyrJpBJwA",
+      "title": "New BEST 2026 Meta Ads Course After Andromeda",
+      "duration": "1:22:21",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 616,
+        "covered_until": "1:22:03",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Professor Charley T",
+      "sections": {
+        "total": 9,
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V21",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "f1PGNuLWQHE",
+      "url": "https://youtu.be/f1PGNuLWQHE",
+      "title": "Do THIS and the Meta Andromeda Algorithm Will LOVE You!",
+      "duration": "11:09",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 88,
+        "covered_until": "11:04",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Sam Piliero",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V22",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "x1b4h42HTG8",
+      "url": "https://youtu.be/x1b4h42HTG8",
+      "title": "Meta's Andromeda & GEM: Clearly Explained",
+      "duration": "10:14",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 81,
+        "covered_until": "10:11",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Dara Denney",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V23",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "0Z6Rgo6iiUA",
+      "url": "https://youtu.be/0Z6Rgo6iiUA",
+      "title": "Claude + Facebook Ads (FULL COURSE)",
+      "duration": "52:24",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 409,
+        "covered_until": "52:20",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Sam Piliero",
+      "sections": {
+        "total": 6,
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "V24",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "ReYEYoLsppk",
+      "url": "https://youtu.be/ReYEYoLsppk",
+      "title": "Claude Has Officially Changed Facebook Ads  Forever (And Nobody's Talking About It)",
+      "duration": "14:22",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 110,
+        "covered_until": "14:16",
+        "first_ts": "0:00"
+      },
+      "extraction": "done",
+      "channel": "Chase Chappell",
+      "sections": {
+        "total": 2,
+        "done": [
+          1,
+          2
+        ],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "A01",
+      "group": "additional",
+      "platform": "instagram",
+      "video_id": "Der2siqRwef",
+      "url": "https://www.instagram.com/reel/Der2siqRwef/",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "instagram.com not on the cloud allowlist; Instagram terms rule out scraping. Needs Mark to paste the text or upload a recording"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A02",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "uJuxenfe-NU",
+      "url": "https://youtu.be/uJuxenfe-NU",
+      "title": "AI Agents are too good at marketing now",
+      "duration": "52:00",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 415,
+        "covered_until": "51:58",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Greg Isenberg",
+      "sections": {
+        "total": 6,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "A03",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "M4AEsP5EX4Y",
+      "url": "https://youtu.be/M4AEsP5EX4Y",
+      "title": "Claude Code for Beginners: Full Tutorial",
+      "duration": "40:49",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 315,
+        "covered_until": "40:46",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Luke Barousse",
+      "sections": {
+        "total": 5,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "A04",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "3TwbE7gv6qo",
+      "url": "https://youtu.be/3TwbE7gv6qo",
+      "title": "Learn 99% Of Claude Code in One Video",
+      "duration": "48:21",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 406,
+        "covered_until": "48:05",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Tech With Tim",
+      "sections": {
+        "total": 5,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "A05",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "yulWjh3rq28",
+      "url": "https://youtu.be/yulWjh3rq28",
+      "title": "Claude Code for Marketing FULL COURSE 2027 (100% FREE, 6hrs)",
+      "duration": "6:02:49",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 2841,
+        "covered_until": "6:02:42",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Nick Saraev",
+      "sections": {
+        "total": 37,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "A06",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "mKyaNr3jK-E",
+      "url": "https://youtu.be/mKyaNr3jK-E",
+      "title": "Start a 1-Person Business with Claude (4 HOUR COURSE 2026)",
+      "duration": "3:38:26",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 1694,
+        "covered_until": "3:38:19",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Albert Olgaard",
+      "sections": {
+        "total": 22,
+        "done": [],
+        "minutes": 10
+      }
+    },
+    {
+      "id": "A07",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "yCACmFTiCto",
+      "url": "https://youtu.be/yCACmFTiCto",
+      "title": "Turn Claude Into a One Person Marketing Team in 38 Mins",
+      "duration": "38:28",
+      "transcript": {
+        "status": "available",
+        "method": "YouTube transcript panel (desktop browser)",
+        "language": "",
+        "segments": 301,
+        "covered_until": "38:24",
+        "first_ts": "0:00"
+      },
+      "extraction": "not started",
+      "channel": "Nate Herk | AI Automation",
+      "sections": {
+        "total": 4,
+        "done": [],
+        "minutes": 10
+      }
+    }
+  ],
+  "updated": "2026-12-22T07:40:01Z"
+}
