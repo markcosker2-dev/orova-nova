@@ -17,7 +17,7 @@ tags: [brain, active, session-start]
 
 **22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR (306), so Nova redeploys once. 12 unused repo skills removed in it.
 
-**22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. The lead-rating faults it found are fixed in PR 310 (see above).
+**22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. The lead-rating faults it found are fixed in PR 310 (see above). Meta's ads connector is connected and the sample is staged as an unpublished draft (not published; do not publish it).
 
 **22 Dec, first DM batch from permits (see [[2026-12-22-five-firms-and-dms]]):** 5 Austin firms picked and one DM drafted each, for Mark to check ads and send by hand. Nothing sent.
 
