@@ -349,7 +349,7 @@
         "covered_until": "5:18:43",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "gap search only",
       "channel": "Michael Diaz",
       "sections": {
         "total": 32,
@@ -373,7 +373,7 @@
         "covered_until": "11:59:51",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "gap search only",
       "channel": "Brandon Willington",
       "sections": {
         "total": 72,
@@ -397,7 +397,7 @@
         "covered_until": "3:00:46",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "gap search only",
       "channel": "Blue Sense Digital",
       "sections": {
         "total": 19,
@@ -696,11 +696,18 @@
         "covered_until": "51:58",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Greg Isenberg",
       "sections": {
         "total": 6,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
         "minutes": 10
       }
     },
@@ -720,11 +727,17 @@
         "covered_until": "40:46",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Luke Barousse",
       "sections": {
         "total": 5,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "minutes": 10
       }
     },
@@ -744,11 +757,17 @@
         "covered_until": "48:05",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Tech With Tim",
       "sections": {
         "total": 5,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "minutes": 10
       }
     },
@@ -768,7 +787,7 @@
         "covered_until": "6:02:42",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "gap search only",
       "channel": "Nick Saraev",
       "sections": {
         "total": 37,
@@ -792,7 +811,7 @@
         "covered_until": "3:38:19",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "gap search only",
       "channel": "Albert Olgaard",
       "sections": {
         "total": 22,
@@ -816,14 +835,19 @@
         "covered_until": "38:24",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Nate Herk | AI Automation",
       "sections": {
         "total": 4,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4
+        ],
         "minutes": 10
       }
     }
   ],
-  "updated": "2026-12-22T07:40:01Z"
+  "updated": "2026-12-22T07:52:46Z"
 }
