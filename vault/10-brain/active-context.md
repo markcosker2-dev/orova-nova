@@ -9,10 +9,13 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-22
 
+**22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR, so Nova redeploys once. 12 unused repo skills removed in it.
+
 **22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. Nova's lead rating marks "No, I rent" as hot; not fixed yet.
+
 **22 Dec, first DM batch from permits (see [[2026-12-22-five-firms-and-dms]]):** 5 Austin firms picked and one DM drafted each, for Mark to check ads and send by hand. Nothing sent.
 
-**22 Dec, overnight audit (see [[2026-12-22-overnight-audit]]):** one pull request, not merged, fixes the new-shop finder (0 leads 16-20 Dec), lost Telegram reports, a job that crashed every 6 hours, and made-up claims in Nova's draft tools. It includes PRs 275, 276 and 277. OROVA has no clients or case studies yet; never claim any. **Docs-only merges DO redeploy** until Mark sets Build Filters in Render. All old-style reels are held as drafts; the queue is being rebuilt.
+**22 Dec, overnight audit (see [[2026-12-22-overnight-audit]]):** PR 299 (merged and live 22 Dec) fixes the new-shop finder (0 leads 16-20 Dec), lost Telegram reports, a job that crashed every 6 hours, and made-up claims in Nova's draft tools. It included PRs 275, 276 and 277. OROVA has no clients or case studies yet; never claim any. **Docs-only merges DO redeploy** until Mark sets Build Filters in Render. All old-style reels are held as drafts; the queue is being rebuilt.
 
 **22 Dec, client sources (research, awaiting Mark):** best fit is firms with 3-15 recent home permits that also run a few simple Meta ads; brand-new licences rank low. No cold email from Gmail (its policy bans it); DMs stay first. See [[2026-12-22-client-sources-and-cold-email]].
 

@@ -18,23 +18,13 @@ Mark's ask (20 Dec): read two articles, apply them to all Claude chats and proje
 - Project memory `MEMORY.md` rewritten from ~10 KB to ~4.7 KB: superseded lines compressed (the 17 Dec collage look, the 18 Dec "daily posting" schedule, the "schedule runs to 21 Dec" line, finished work-queue steps). Standing rules kept; topic files untouched. Reel look history now reads newest first: storytelling (22 Dec) > punch (18 Dec) > grid/Vox (17 Dec).
 - Not touched on purpose: `CLAUDE.md` and `vault/10-brain/active-context.md` are being edited by open PRs 299 and 300, so edits there would conflict. See "Follow-ups".
 
-## Proposed deletions (Mark must say yes; nothing removed yet)
-Why: every skill's name and description is loaded into context each session, and none of these is named in CLAUDE.md, the operating brief or settings. Several duplicate a plugin copy that is already available. Sizes are on disk.
+## Skill deletions (Mark said yes, 22 Dec)
+The first version of this list said none of these skills was referenced. That was wrong: `orova-reels` and `orova-experiments` call several by name, and three have no copy in Mark's Claude account. Corrected list:
 
-| Skill folder | Size | Reason |
-|---|---|---|
-| `slopbeth` | 492 KB | overlaps `humanizer` + `ig-human`, which CLAUDE.md names |
-| `reverse-engineer-marketing` | 512 KB | no reference; broad, unrelated to the current Meta lead-gen focus |
-| `marketing-plan` | 268 KB | duplicate of the plugin copy; no reference |
-| `ad-creative` | 172 KB | duplicate of the plugin copy; project has its own ad-creative-strategist agent |
-| `superdesign` | 112 KB | duplicate of the plugin copy; no UI design work planned |
-| `customer-research`, `competitor-profiling`, `copywriting` | 64/60/32 KB | no reference; plugin copies exist |
-| `sms` | 56 KB | SMS marketing; cold texts are banned until the lawyer clears TCPA |
-| `content-calendar-sms`, `content-pattern-analyzer-sms`, `content-strategy-sms`, `performance-analyzer-sms`, `social-media-context-sms` | 28-32 KB each | a BlackTwist-based set nothing uses; `orova-reels` + Metricool cover this |
-| `karpathy-guidelines`, `caption-animation`, `ig-viral` | 8/44/32 KB | no reference; plugin copy or covered by `beatreel` and `orova-reels` |
-
-Keep (named in CLAUDE.md or the reel pipeline): `orova-start`, `orova-reels`, `orova-experiments`, `sales-intelligence`, `beatreel`, `ig-reel`, `ig-human`, `humanizer`, `social`, `ads`, `cro`, `cold-email`, `prospecting`, `watch`. Unsure, ask Mark: `short-form-video`, `trial-reels`.
-Note: `.claude/agents/` (4 agents) all look relevant; keep.
+- **Removed (12):** `marketing-plan`, `ad-creative`, `superdesign`, `copywriting`, `sms`, `karpathy-guidelines` (account copies exist); `content-calendar-sms`, `content-pattern-analyzer-sms`, `content-strategy-sms`, `performance-analyzer-sms`, `social-media-context-sms` (generic posting tools; `orova-reels` no longer names them); `caption-animation` (its tips are already in `orova-reels`).
+- **Kept (5):** `slopbeth` and `ig-viral` (reel steps); `reverse-engineer-marketing`, `customer-research`, `competitor-profiling` (experiment steps).
+- Also kept: `short-form-video`, `trial-reels`.
+- Some kept vendored skills still mention removed ones as optional cross-references; left as shipped.
 
 ## Follow-ups (after PRs 299/300 merge, small docs PR)
 1. `CLAUDE.md` is 14 KB. Move the file map, extension-first/single-source/three-things rules and the "Corrected 2026-08-03" block into one `vault/90-docs/` reference and leave a short pointer; keep boundaries, approvals, session-start order at the top (static first). Remove dated clauses ("since 2026-11-26", version pins) that go stale.
@@ -42,6 +32,5 @@ Note: `.claude/agents/` (4 agents) all look relevant; keep.
 3. Add one line to `orova-start`: read the newest `reels-*` memory topic before any reel work.
 
 ## Needs Mark
-- Yes/no on the deletion table above.
 - Allow `claude.dev` (or paste the article) for the second article.
 - "All Claude chats and projects": this thread can only reach the OROVA project. The KERSIV project and Mark's other chats are separate; to apply the same tidy there, open a thread in each (or ask the KERSIV project's chat to run the same audit). Custom instructions in claude.ai settings are Mark's to edit by hand.

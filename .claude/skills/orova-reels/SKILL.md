@@ -8,7 +8,7 @@ description: OROVA's Reel pipeline: research, 10 hooks scored down to 1-3, a 9-p
 Run every Reel through these steps in order. Nothing is scheduled until Mark says yes.
 
 ## 0. Strategy
-- Plan topics and the posting mix with `/content-strategy-sms` and `/content-calendar-sms`. Once posts have data, use `/performance-analyzer-sms` and `/content-pattern-analyzer-sms` (feed them Metricool numbers).
+- Once posts have data, read the Metricool numbers and plan topics and the posting mix from what held viewers.
 
 ## 1. Research (what's working)
 - Read `reference-reels.md` in this folder: Reels we've studied, the format and hook lessons we kept, and what not to copy.
@@ -62,7 +62,7 @@ Run every Reel through these steps in order. Nothing is scheduled until Mark say
   - no price, results, demo number or invented stats.
 - Fix, re-board, re-check. Only then run `beatreel make`, and spot-check two frames of the final mp4.
 
-## 5b. Retention upgrades (from `short-form-video` + `caption-animation`, 30 Nov)
+## 5b. Retention upgrades (from `short-form-video`, 30 Nov)
 - **A visual change every 2-4s, with uneven gaps.** No beat holds one static card longer than about 3s. Split long lines into 2 shots (`shots` with `at: "word:..."`). Beatreel prints `! held Xs` warnings; fix every one over 3s.
 - **Captions in short pages:** `"caption_words": 4` (2-4 words per page). Keep the 64px bold size, high contrast, inside the safe zone.
 - **Loop the ending:** the last frame should echo the first (same sticker or stamp as the hook), and the last line should repeat a hook word.

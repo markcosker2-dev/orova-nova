@@ -67,3 +67,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: first punch reels reviewed (skip 77-85%, reach falling with daily posting); fixes proposed, schedule unchanged.
 - 2026-12-22: ads test done (docs only): signed client to live campaign mapped, sample campaign built for a made-up remodeler, scored against Meta's pages (8 of 14 right). Four lead-rating faults in Nova found, not fixed. See [[2026-12-22-ads-test]].
 - 22 Dec: 5 prospect firms picked from Austin permits and one DM drafted each (project files; nothing sent). See [[2026-12-22-five-firms-and-dms]].
+- 22 Dec: **pull request cleanup**: 5 outdated PRs closed, the rest combined into one PR (not merged until Mark's OK and a backup check), 12 repo skills removed. [[2026-12-22-pr-backlog]]
