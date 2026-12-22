@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-19
+# 🧭 Active Context — updated 2026-12-22
+
+**22 Dec, overnight audit (see [[2026-12-22-overnight-audit]]):** one pull request, not merged, fixes the new-shop finder (0 leads 16-20 Dec), lost Telegram reports, a job that crashed every 6 hours, and made-up claims in Nova's draft tools. It includes PRs 275, 276 and 277. OROVA has no clients or case studies yet; never claim any. **Docs-only merges DO redeploy** until Mark sets Build Filters in Render. All old-style reels are held as drafts; the queue is being rebuilt.
 
 **19 Dec, IG page system:** promise "one Facebook ad fix a week, with the math", 18-25s retention skeleton (re-hook ~8s, next-post teaser), 10-hook method, pre-post checklist. All 9 queued reels rebuilt to it (v3) and swapped in Metricool, Dec 19-27 daily 23:00 SGT. See [[2026-12-19-ig-page-system-v3-reels]].
 
@@ -21,7 +23,7 @@ tags: [brain, active, session-start]
 
 **10 Dec (see [[2026-12-10-new-shop-finder]]):** Nova learns the new-licence lead method. PR #267 merged 10 Dec with Mark's OK (Drive backup 14:26 UTC checked first): up to 5 new WA roofing/HVAC/remodel shops a day as `DM Ready`, with `/leads`, `/contact <id>` drafts, `/sent` and `/replied`. Needs `OROVA_POSTAL_ADDRESS` in Render before any email draft is sent. Since #273 (live 10 Dec): picks also go to the CRM "Outreach Ready" tab, with Status synced. **Rule (Mark, 10 Dec): log every change in this vault.**
 
-**10 Dec, deploy safety (PR 270 merged + deployed, live-verified 14:29 UTC):** docs/vault/social-only merges stop redeploying; a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
+**10 Dec, deploy safety (PR 270 merged + deployed, live-verified 14:29 UTC):** docs/vault/social-only merges were meant to stop redeploying (**not true in practice, see 22 Dec**); a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
 
 **10 Dec, later:** alert sweep done; PR #268 (AgentMail inbox-create loop fix) merged and deployed, see [[2026-12-10-alert-sweep-agentmail-inbox-fix]]. Mark's rule: log every change in the vault.
 

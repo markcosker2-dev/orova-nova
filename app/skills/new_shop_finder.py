@@ -12,8 +12,10 @@ deterministic so it runs at $0 with no AI:
 2. Drop apartment-address operators and firms with a big partner group.
 3. Find the shop's own website (`website_resolver`: the licence phone must be
    on the page), then the IG/FB it links and any email it publishes itself.
-   No website, socials or email means the row is dropped and not re-checked
-   for 30 days.
+   No website, socials or email means the row is not a pick and is not
+   re-checked for 30 days. Since 15 Dec up to NEW_SHOP_NEEDS_CONTACT_CAP (5)
+   of those a run go on the "Outreach Needs contact" tab instead, so Mark can
+   find their IG/FB by hand: most brand-new shops have no guessable website.
 4. Dedupe against stored leads and the hand-sent DM log, then keep at most
    5 a day as status 'DM Ready', with the licence link, the suggested pitch
    and fixed drafts in the notes.
@@ -23,6 +25,13 @@ and pool builders join roofing/HVAC/remodel (NEW_SHOP_TRADES switches any off);
 out-of-state firms that just took a WA licence form an "entrant" window (max 2
 a day, NEW_SHOP_ENTRANTS_ENABLED); and shops already pulling Seattle permits in
 the last 90 days rank first. Permits are only ever a boost, never a filter.
+
+Fixed 22 Dec 2026: every run 16-20 Dec stored nothing, because only the newest
+200 licences per window were read and those same rows had been used up. The
+query now asks L&I for target-trade names only and reads further back page by
+page, retries when L&I is briefly down, and takes the windows in turn. Roofing
+is off by default (dropped from OROVA's customer list 15 Dec);
+NEW_SHOP_TRADES can switch it back on.
 
 What this never does: send anything, log into anything, read Meta's Ad
 Library (Mark checks it by hand), or use Google Maps. Status 'DM Ready' is
@@ -36,6 +45,7 @@ import logging
 import os
 import re
 from datetime import date, datetime, timedelta
+from itertools import zip_longest
 from pathlib import Path
 from typing import Optional
 from urllib.parse import urlparse
@@ -64,6 +74,8 @@ ENTRANT_DAILY_CAP = 2
 _ENTRANTS_FLAG = "NEW_SHOP_ENTRANTS_ENABLED"
 _TRADES_FLAG = "NEW_SHOP_TRADES"
 ALL_TRADES = ("roofing", "hvac", "remodel", "builder", "pool")
+# Roofing left the ICP on 15 Dec 2026, so it needs an explicit NEW_SHOP_TRADES.
+DEFAULT_TRADES = ("hvac", "remodel", "builder", "pool")
 # Seattle permits in 90 days at which a young shop is pitched the founding offer.
 PERMIT_FOUNDING_MIN = 5
 SEATTLE_PERMIT_DATASETS = (
@@ -86,6 +98,13 @@ _FREEMAIL = {"gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com
 _EMAIL_JUNK_LOCAL = re.compile(r"(?i)^(no-?reply|donotreply|example|test|privacy|abuse|webmaster)")
 
 
+# Substrings L&I is asked for. Deliberately looser than the regexes above:
+# trade_of() still makes the final call on every row.
+_SPECIALTY_WORDS = ("ROOF", "HVAC", "HEATING", "REFRIG", "AIR COND", "MECHANICAL", "POOL")
+_NAME_WORDS = ("ROOF", "HVAC", "HEAT", "COOLING", "AIR", "MECHANICAL", "FURNACE", "POOL",
+               "HOME", "BUILD", "REMODEL", "RENOVAT", "KITCHEN", "BATH")
+
+
 # ── Pure helpers (unit-tested with fixtures) ────────────────────────────────
 
 def soql_where(window: tuple, today: date, cities: tuple = _WA_METRO_CITIES) -> str:
@@ -101,9 +120,12 @@ def soql_where(window: tuple, today: date, cities: tuple = _WA_METRO_CITIES) -> 
     else:
         city_list = ",".join(f"'{c}'" for c in cities)
         place = f" AND upper(city) in({city_list})"
+    # Most licences are plain GENERAL, where only the name says the trade. Ask
+    # for the name too, or landscapers and drywallers fill every page.
     trade = " OR ".join(
-        f"upper(specialtycode1desc) like '%{k}%'"
-        for k in ("ROOF", "HVAC", "HEATING", "REFRIG", "GENERAL", "RESIDENTIAL", "POOL"))
+        [f"upper(specialtycode1desc) like '%{k}%'" for k in _SPECIALTY_WORDS]
+        + [f"upper(specialtycode2desc) like '%{k}%'" for k in _SPECIALTY_WORDS]
+        + [f"upper(businessname) like '%{k}%'" for k in _NAME_WORDS])
     return (
         "contractorlicensestatus='ACTIVE'"
         " AND contractorlicensetypecodedesc='CONSTRUCTION CONTRACTOR'"
@@ -142,10 +164,10 @@ def trade_of(row: dict) -> str:
 
 
 def enabled_trades() -> set:
-    """Trades kept, from NEW_SHOP_TRADES (comma list); all by default."""
+    """Trades kept, from NEW_SHOP_TRADES (comma list); DEFAULT_TRADES if unset."""
     raw = (os.getenv(_TRADES_FLAG) or "").strip()
     if not raw:
-        return set(ALL_TRADES)
+        return set(DEFAULT_TRADES)
     return {t.strip().lower() for t in raw.split(",") if t.strip().lower() in ALL_TRADES}
 
 
@@ -343,13 +365,39 @@ def outreach_values(lead: dict) -> dict:
         "Recommended pitch": pitch_for(days, lead.get("window") or "", lead.get("permits") or 0),
         "Meta Ad Library (Mark checks)": "Check by hand",
         "Draft first message": draft,
-        "If they reply": "Offer the LEAK calculator only after they reply; Mark quotes price live",
+        "If they reply": "Answer plainly, then offer a short call with Mark; Mark quotes price live",
         "Status": "Not sent",
         "L&I source": LNI_VERIFY.format(lic=lead.get("licence") or ""),
         "Instagram": f"@{ig}" if ig else "",
         # Written only if Mark adds this header; the sheet code never adds one.
         "Permits (90 days)": str(lead.get("permits") or ""),
     }
+
+
+def needs_contact_values(row: dict, contact: dict, days_old: int) -> dict:
+    """One "Outreach Needs contact" row, keyed by the tab's own header names.
+    Source and Service area use the wording Mark already uses on that tab."""
+    city = (row.get("city") or "").title()
+    site = (contact.get("website") or "").split("//")[-1].rstrip("/")
+    note = (f"Found by Nova; site {site} shows no IG, FB or email" if site
+            else "Found by Nova; no website found, look for IG/FB by hand")
+    return {
+        "Company": display_name(row["businessname"]),
+        "Trade": _TRADE_LABEL.get(trade_of(row), trade_of(row).title()),
+        "City": city,
+        "Source": "New licence" if row.get("_window") == "new" else "6-18 months",
+        "Note": f"{note} (licensed {days_old} days ago)",
+        "L&I source": LNI_VERIFY.format(lic=(row.get("contractorlicensenumber") or "").strip()),
+        "Status": "Not sent",
+        "Service area": f"{city} (L&I city); not checked" if city else "",
+    }
+
+
+def _needs_contact_cap() -> int:
+    try:
+        return max(0, int(os.getenv("NEW_SHOP_NEEDS_CONTACT_CAP", "5") or 5))
+    except ValueError:
+        return 5
 
 
 def _sheet_enabled() -> bool:
@@ -374,32 +422,63 @@ def notes_field(notes: str, label: str) -> str:
 
 # ── Network steps (fail-soft; every miss is a skip, never a crash) ──────────
 
-async def fetch_candidates(today: date, limit: int = 200) -> list:
-    """Licence rows for both windows, newest first. [] on any failure."""
-    from app.skills.lead_gen_v3 import _get_http_client
+LNI_PAGE_SIZE = 200
+LNI_MAX_PAGES = 8                 # per window: at most 1,600 small rows
+LNI_RETRY_WAITS = (2, 5)          # seconds; L&I answers 503 now and then
+
+
+async def _lni_page(client, params: dict, label: str) -> Optional[list]:
+    """One page of licence rows, retried on a 5xx, 429 or network error.
+    None means the page could not be read; [] means there were no more rows."""
     from app.skills.owner_finder import _WA_LNI_DATASET
-    rows: list = []
+    for wait in LNI_RETRY_WAITS + (None,):
+        try:
+            resp = await client.get(_WA_LNI_DATASET, params=params,
+                                    headers={"Accept": "application/json"})
+            if resp.status_code == 200:
+                return resp.json() or []
+            problem = f"status {resp.status_code}"
+            retry = resp.status_code >= 500 or resp.status_code == 429
+        except Exception as e:
+            problem, retry = f"{type(e).__name__}: {e}", True
+        if not retry or wait is None:
+            break
+        await asyncio.sleep(wait)
+    logger.warning(f"[NEW_SHOPS] L&I fetch failed for {label}: {problem}")
+    return None
+
+
+async def fetch_candidates(today: date) -> list:
+    """Licence rows, newest first within a window, windows taken in turn.
+
+    The windows are interleaved so the brand-new shops, which rarely have a
+    website yet, can't use up the whole day's site checks. [] on failure."""
+    from app.skills.lead_gen_v3 import _get_http_client
     client = await _get_http_client()
     windows = WINDOWS + ((ENTRANT_WINDOW,) if entrants_enabled() else ())
+    by_window: list = []
     for window in windows:
-        try:
-            resp = await client.get(_WA_LNI_DATASET, params={
+        rows: list = []
+        for page in range(LNI_MAX_PAGES):
+            batch = await _lni_page(client, {
                 "$where": soql_where(window, today),
                 "$select": ("businessname,primaryprincipalname,phonenumber,address1,address2,"
                             "city,state,contractorlicensenumber,licenseeffectivedate,"
                             "specialtycode1desc,specialtycode2desc,ubi"),
-                "$order": "licenseeffectivedate DESC",
-                "$limit": str(limit),
-            }, headers={"Accept": "application/json"})
-            if resp.status_code != 200:
-                logger.warning(f"[NEW_SHOPS] L&I status {resp.status_code} for {window[0]}")
-                continue
-            for r in resp.json() or []:
+                # The licence number breaks ties, so pages never overlap.
+                "$order": "licenseeffectivedate DESC, contractorlicensenumber",
+                "$limit": str(LNI_PAGE_SIZE),
+                "$offset": str(page * LNI_PAGE_SIZE),
+            }, window[0])
+            if batch is None:
+                break
+            for r in batch:
                 r["_window"] = window[0]
-                rows.append(r)
-        except Exception as e:
-            logger.warning(f"[NEW_SHOPS] L&I fetch failed for {window[0]}: {e}")
-    return rows
+            rows.extend(batch)
+            if len(batch) < LNI_PAGE_SIZE:
+                break
+        by_window.append(rows)
+    return [r for group in zip_longest(*by_window) for r in group if r is not None]
 
 
 def permit_counts_from_rows(rows: list) -> dict:
@@ -560,7 +639,7 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
     from app.skills.owner_finder import _is_plausible_name, _person_from_principal
 
     report = {"stored": 0, "checked": 0, "no_contact": 0, "skipped": {}, "candidates": 0,
-              "sheet_rows": 0, "entrants": 0, "permit_matches": 0}
+              "sheet_rows": 0, "entrants": 0, "permit_matches": 0, "needs_contact_rows": 0}
     if os.getenv(_ENV_FLAG, "1") != "1":
         report["disabled"] = True
         return report
@@ -610,6 +689,8 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
 
     # Big partner groups are established firms, not the shops we want --
     # except entrants, where an established firm entering WA is the point.
+    # Only as many as could be checked today, with room for the ones dropped.
+    pool = pool[:max_checks * 5]
     shells = [{"_ubi": r["_ubi"]} for r in pool]
     await _attach_wa_principal_counts(shells)
     max_p = int(os.getenv("NEW_SHOP_MAX_PRINCIPALS", "4") or 4)
@@ -647,6 +728,11 @@ async def run_daily_pick(max_checks: int = 40) -> dict:
                 continue
             if not (c.get("instagram") or c.get("facebook") or c.get("email")):
                 report["no_contact"] += 1
+                if _sheet_enabled() and report["needs_contact_rows"] < _needs_contact_cap():
+                    from app.skills.sheets_sync import append_outreach_needs_contact
+                    res = await append_outreach_needs_contact(
+                        needs_contact_values(r, c, age_days(r, today) or 0))
+                    report["needs_contact_rows"] += 1 if res.get("ok") else 0
                 continue
             if c.get("instagram") and c["instagram"].lower() in handles:
                 _skip("already DMed")
@@ -791,7 +877,7 @@ async def handle_status_command(text: str) -> Optional[str]:
                                 "updated_at = CURRENT_TIMESTAMP WHERE id = ?", (lead_id,))
     note = await _sheet_status(display_name(r["business"]), "Replied")
     return (f"Marked #{lead_id} {r['business']} as Replied.{note} Answer them by hand; "
-            "now's the time to offer the LEAK calculator.")
+            "then offer a short call.")
 
 
 async def mark_contacted_by_handle(handle: str) -> Optional[int]:

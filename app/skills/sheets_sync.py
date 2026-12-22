@@ -907,12 +907,14 @@ async def sync_lead_outcome_to_sheets(lead_id: int, action: str, result: str, de
 
 # ── Outreach tabs (10 Dec 2026) ─────────────────────────────────────────────
 # Mark keeps hand-worked DM leads on three tabs of the same CRM workbook. Nova's
-# new-shop finder appends to "Outreach Ready" and syncs its Status column;
+# new-shop finder appends to "Outreach Ready" and syncs its Status column,
+# and (15 Dec) appends shops it found no contact for to "Outreach Needs contact";
 # it never writes "Leads" from here and never rewrites these tabs' headers.
 # Columns are found BY HEADER NAME on every call, so Mark can reorder or add
 # columns in the sheet without breaking the sync.
 OUTREACH_READY = "Outreach Ready"
-OUTREACH_TABS = (OUTREACH_READY, "Outreach Needs contact", "Outreach Dropped")
+OUTREACH_NEEDS_CONTACT = "Outreach Needs contact"
+OUTREACH_TABS = (OUTREACH_READY, OUTREACH_NEEDS_CONTACT, "Outreach Dropped")
 
 
 def outreach_company_key(name: str) -> str:
@@ -950,16 +952,38 @@ def outreach_row(headers: list, values: dict) -> list:
     return [str(values.get(h, "") or "") for h in headers]
 
 
-async def append_outreach_ready(values: dict) -> dict:
-    """Append one lead to "Outreach Ready", matched to its live header row."""
+async def _append_outreach_row(tab: str, values: dict) -> dict:
+    """Add one row to an Outreach tab, matched to its live header row.
+
+    Writes to an EXPLICIT row, never append_row: append_row's table detection
+    returned row 2 on the Leads tab and every lead overwrote the one before it
+    (see sync_lead_to_sheets, fixed 2026-08-09). Every row here has a Company,
+    so that column's length is the last used row; the next row is one below.
+    """
     try:
-        ws, headers = await _outreach_ws(OUTREACH_READY)
+        ws, headers = await _outreach_ws(tab)
         if "Company" not in headers:
-            return {"ok": False, "error": "Outreach Ready has no Company column"}
-        return await _append_with_backoff(ws, outreach_row(headers, values))
+            return {"ok": False, "error": f"{tab} has no Company column"}
+        company_col = await asyncio.wait_for(
+            asyncio.to_thread(ws.col_values, headers.index("Company") + 1),
+            timeout=SHEETS_READ_TIMEOUT_S)
+        next_row = max(len(company_col or []), 1) + 1   # never row 1 (the header)
+        logger.info(f"[SheetsSync] {tab}: writing row {next_row}")
+        return await _update_with_backoff(ws, next_row, outreach_row(headers, values))
     except Exception as exc:
-        logger.warning(f"[SheetsSync] Outreach Ready append failed: {exc}")
+        logger.warning(f"[SheetsSync] {tab} append failed: {exc}")
         return {"ok": False, "error": str(exc)[:200]}
+
+
+async def append_outreach_ready(values: dict) -> dict:
+    """Add one lead with a contact channel to "Outreach Ready"."""
+    return await _append_outreach_row(OUTREACH_READY, values)
+
+
+async def append_outreach_needs_contact(values: dict) -> dict:
+    """Add one new shop with no website, socials or email to "Outreach Needs
+    contact", for Mark to find its IG/FB by hand (15 Dec 2026)."""
+    return await _append_outreach_row(OUTREACH_NEEDS_CONTACT, values)
 
 
 async def update_outreach_status(company: str, status: str) -> dict:

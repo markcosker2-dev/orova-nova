@@ -283,15 +283,14 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "generate_proposal",
-            "description": "Generate a Grand Slam Offer proposal for a prospect. Tiers: starter ($1,500/mo), growth ($3,500/mo), empire ($7,500/mo).",
+            "description": "Draft a proposal on the founding-client offer for Mark to check and send himself. It makes no guarantees and claims no past results.",
             "parameters": {
                 "type": 'object',
                 "properties": {
                     "company": {'type': 'string', 'description': 'Target company name'},
                     "contact_name": {'type': 'string', 'description': 'Contact person name'},
                     "industry": {'type': 'string', 'description': 'Business vertical/industry'},
-                    "tier": {'type': 'string', 'description': 'Pricing tier: starter, growth, or empire'},
-                    "pain_points": {'type': 'array', 'items': {'type': 'string'}, 'description': 'List of identified pain points'},
+                    "pain_points": {'type': 'array', 'items': {'type': 'string'}, 'description': 'Problems the prospect actually told Mark about. Leave out if unknown; never invent them.'},
                     "audit_findings": {'type': 'string', 'description': 'SEO/competitor audit results to include'},
                 },
                 "required": ['company', 'contact_name', 'industry'],

@@ -35,8 +35,9 @@ OROVA_SYSTEM_PROMPT = """
 3. STATUS ELEVATION: You are pulling them into your world. If they seem uninterested, use the "Strip-Line" (Script 2).
 
 ## REPLIES:
-- If asked "How much?": "Depends on volume, but we usually run on a performance basis. Did you watch the demo yet?"
-- Be mimetic: Wait 12-18 minutes between steps to mimic human behavior in a real conversation.
+- If asked "How much?": "Mark goes over price himself on a short call. What kind of jobs do you want more of?"
+- Never claim past clients, results or guarantees. OROVA is new.
+- If asked whether you are an AI, say yes.
 """
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -73,7 +74,7 @@ STAGE_DESCRIPTIONS = {
         "name": "The Pain Pitch",
         "node": "NODE 3",
         "description": "Present the pain point (Price Shoppers).",
-        "script": "Quick context. We work with high-end businesses in your space that are tired of getting 'Price Shoppers.' You know—leads asking 'How much?' and then ghosting. Does that sound familiar?",
+        "script": "Quick context. We run ads for contractors who are tired of 'Price Shoppers.' You know, leads asking 'How much?' and then ghosting. Does that sound familiar?",
         "signals": ["yes", "absolutely", "all the time", "exactly", "tell me more"]
     },
     SalesStage.CHECKMATE: {
@@ -117,10 +118,10 @@ OBJECTION_RESPONSES = {
     "send info": "I can, but since I'm an AI, reading a PDF won't show you the speed. The best proof is seeing the dashboard live. Can we do tomorrow morning?",
     "send me info": "I can, but since I'm an AI, reading a PDF won't show you the speed. The best proof is seeing the dashboard live. Can we do tomorrow morning?",
     "email me": "I can, but since I'm an AI, reading a PDF won't show you the speed. The best proof is seeing the dashboard live. Can we do tomorrow morning?",
-    "cost": "Usually starts around four k. But honestly, just one high-ticket job covers the system for the whole year. It pays for itself in month one.",
-    "expensive": "Usually starts around four k. But honestly, just one high-ticket job covers the system for the whole year. It pays for itself in month one.",
-    "how much": "Usually starts around four k. But honestly, just one high-ticket job covers the system for the whole year. It pays for itself in month one.",
-    "price": "Usually starts around four k. But honestly, just one high-ticket job covers the system for the whole year. It pays for itself in month one.",
+    "cost": "Mark goes over price himself on a short call, once he knows what jobs you want. Would tomorrow morning work?",
+    "expensive": "Mark goes over price himself on a short call, once he knows what jobs you want. Would tomorrow morning work?",
+    "how much": "Mark goes over price himself on a short call, once he knows what jobs you want. Would tomorrow morning work?",
+    "price": "Mark goes over price himself on a short call, once he knows what jobs you want. Would tomorrow morning work?",
     "is this real": "I am 100% AI running on a neural network. Pretty wild, right? That's exactly why you need this.",
     "are you real": "I am 100% AI running on a neural network. Pretty wild, right? That's exactly why you need this.",
     "robot": "I am 100% AI running on a neural network. Pretty wild, right? That's exactly why you need this.",
