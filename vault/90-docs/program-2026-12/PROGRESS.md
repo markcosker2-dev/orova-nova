@@ -65,3 +65,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 18 Dec: example reel v2 (contrarian hook, counting numbers, drawn pool); KERSIV research prompt written for Mark.
 - 18 Dec: 5 scheduled reels rebuilt in punch style, each with its own voice/beat/accent (reel-research/punch-v6); Metricool swap awaits Mark.
 - 22 Dec: first punch reels reviewed (skip 77-85%, reach falling with daily posting); fixes proposed, schedule unchanged.
+- 2026-12-22: ads test done (docs only): signed client to live campaign mapped, sample campaign built for a made-up remodeler, scored against Meta's pages (8 of 14 right). Four lead-rating faults in Nova found, not fixed. See [[2026-12-22-ads-test]].
