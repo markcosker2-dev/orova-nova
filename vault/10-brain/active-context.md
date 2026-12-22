@@ -9,7 +9,25 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-22
 
+**22 Dec evening, reels scheduled:** six punch-look reels auto-post IG + FB at 23:00 SGT on Dec 24, 27, 30, Jan 2, 6, 9. This replaces the older 'held as drafts' line. See [[2026-12-22-storytelling-reels]].
+
+**22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR (306), so Nova redeploys once. 12 unused repo skills removed in it.
+
+**22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. Nova's lead rating marks "No, I rent" as hot; not fixed yet.
+
+**22 Dec, first DM batch from permits (see [[2026-12-22-five-firms-and-dms]]):** 5 Austin firms picked and one DM drafted each, for Mark to check ads and send by hand. Nothing sent.
+
+**22 Dec, overnight audit (see [[2026-12-22-overnight-audit]]):** PR 299 (merged and live 22 Dec) fixes the new-shop finder (0 leads 16-20 Dec), lost Telegram reports, a job that crashed every 6 hours, and made-up claims in Nova's draft tools. It included PRs 275, 276 and 277. OROVA has no clients or case studies yet; never claim any. **Docs-only merges DO redeploy** until Mark sets Build Filters in Render. All old-style reels are held as drafts; the queue is being rebuilt.
+
+**22 Dec, client sources (research, awaiting Mark):** best fit is firms with 3-15 recent home permits that also run a few simple Meta ads; brand-new licences rank low. No cold email from Gmail (its policy bans it); DMs stay first. See [[2026-12-22-client-sources-and-cold-email]].
+
+**22 Dec, marketing intelligence (PR 301, combined into PR 306):** 30 transcripts pulled; 17 core ad videos are now a knowledge base (`90-docs/marketing-intel/kb/`) and five `orova-*` skills. The playbook still wins where they differ. All 30 videos are now covered (long courses searched for gaps only); trade seasons and sales cycles are still missing. Nothing launched or spent.
+
+**22 Dec, third-party Meta ads pack:** reviewed, not installed; four general ideas written into the `orova-*` skills and specs. See [[2026-12-22-external-meta-ads-pack-review]].
+
 **22 Dec, reels:** Mark rejected the storytelling look. All six held reels are back in the 19 Dec punch look with stronger openings (v4), saved as Metricool drafts (Dec 24, 27, 30, Jan 2, 6, 9, 23:00 SGT) until Mark says yes. See [[2026-12-22-storytelling-reels]].
+
+**22 Dec, Claude Opus 5.6 (see [[2026-12-22-opus-5-6-migration]]):** only `diagnose_ai.py` calls Claude; migrated in a draft PR. Nova's live engine is unaffected.
 
 **19 Dec, IG page system:** promise "one Facebook ad fix a week, with the math", 18-25s retention skeleton (re-hook ~8s, next-post teaser), 10-hook method, pre-post checklist. All 9 queued reels rebuilt to it (v3) and swapped in Metricool, Dec 19-27 daily 23:00 SGT. See [[2026-12-19-ig-page-system-v3-reels]].
 
@@ -23,7 +41,7 @@ tags: [brain, active, session-start]
 
 **10 Dec (see [[2026-12-10-new-shop-finder]]):** Nova learns the new-licence lead method. PR #267 merged 10 Dec with Mark's OK (Drive backup 14:26 UTC checked first): up to 5 new WA roofing/HVAC/remodel shops a day as `DM Ready`, with `/leads`, `/contact <id>` drafts, `/sent` and `/replied`. Needs `OROVA_POSTAL_ADDRESS` in Render before any email draft is sent. Since #273 (live 10 Dec): picks also go to the CRM "Outreach Ready" tab, with Status synced. **Rule (Mark, 10 Dec): log every change in this vault.**
 
-**10 Dec, deploy safety (PR 270 merged + deployed, live-verified 14:29 UTC):** docs/vault/social-only merges stop redeploying; a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
+**10 Dec, deploy safety (PR 270 merged + deployed, live-verified 14:29 UTC):** docs/vault/social-only merges were meant to stop redeploying (**not true in practice, see 22 Dec**); a failed Drive restore can no longer overwrite the good backup (degraded boots save `nova_degraded_*`); backups hourly; before any merge run `python scripts/predeploy_check.py` (reads public `/health`). See [[2026-12-10-deploy-safety]].
 
 **10 Dec, later:** alert sweep done; PR #268 (AgentMail inbox-create loop fix) merged and deployed, see [[2026-12-10-alert-sweep-agentmail-inbox-fix]]. Mark's rule: log every change in the vault.
 

@@ -29,7 +29,11 @@ def test_icp_narrowed_to_owner_reachable_verticals():
     icp = _load_context()["icp"]
     primary = " | ".join(icp["primary_verticals"])
     secondary = " | ".join(icp["secondary_verticals"])
-    assert "Luxury real estate agents" in primary
+    # Owner decision 2026-12-15: remodelers, builders, pool builders and HVAC.
+    for wanted in ("remodelers", "home builders", "Pool builders", "HVAC"):
+        assert wanted in primary
+    for dropped in ("plumbing", "electrical", "roofing", "real estate"):
+        assert dropped not in primary.lower()
     assert "aviation" not in primary.lower()      # moved out of primary
     assert "yacht" not in primary.lower()
     assert "opportunistic only" in secondary       # kept, explicitly deprioritized

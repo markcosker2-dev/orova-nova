@@ -166,7 +166,7 @@ async def require_client(x_client_id: Optional[str] = Header(None), client_id: O
     return resolved
 
 from app.skills.agentmail_skill import check_replies
-from app.skills.vault_skill import backup_database, restore_latest, vault_scheduler_loop
+from app.skills.vault_skill import backup_database, restore_latest
 from app.skills.sheets_sync import (restore_leads_from_sheets,
                                     restore_consent_from_sheets,
                                     update_lead_status_sheets)
@@ -422,8 +422,10 @@ async def lifespan(app: FastAPI):
     else:
         logger.warning("⚠️ Telegram webhook not registered: TELEGRAM_BOT_TOKEN or RENDER_EXTERNAL_URL missing")
     
-    # [P6] Start Vault Scheduler (Auto-backup)
-    asyncio.create_task(vault_scheduler_loop())
+    # Hourly Drive backups run ONLY in the worker's Lane 5 (cloud_backup_job,
+    # app/worker.py). A second timer here (vault_scheduler_loop) ran the same
+    # backup every hour too, and from 2026-12-10 that saved two copies to Drive
+    # each hour. Do not start another backup timer here.
     
     # [P2] Start Bounded Telegram Queue
     await tg_queue.start(process_telegram_message)
@@ -434,10 +436,9 @@ async def lifespan(app: FastAPI):
     # [P2] Start Autonomous Learning Loop
     scheduler = AsyncIOScheduler()
     
-    def _run_reinforcer_cycle_sync():
-        asyncio.create_task(reinforcer.run_cycle())
-    
-    scheduler.add_job(_run_reinforcer_cycle_sync, "interval", hours=6, max_instances=1)
+    # Pass the coroutine itself: AsyncIOScheduler runs it on this loop. A sync
+    # wrapper runs in a thread with no loop, so every cycle used to crash.
+    scheduler.add_job(reinforcer.run_cycle, "interval", hours=6, max_instances=1)
     scheduler.start()
     # Keep-alive ping for Render free tier (reuse single client)
     keep_alive_url = os.getenv("RENDER_EXTERNAL_URL")
@@ -484,7 +485,7 @@ async def lifespan(app: FastAPI):
     yield
     # ── Graceful Shutdown ──
     # Flush a DB snapshot to Drive first: Render's disk is ephemeral, so
-    # anything since the last 3-hourly backup is lost unless we save now.
+    # anything since the last hourly backup is lost unless we save now.
     # Render allows ~30s after SIGTERM; cap well under that.
     try:
         backup_res = await asyncio.wait_for(backup_database(), timeout=20)

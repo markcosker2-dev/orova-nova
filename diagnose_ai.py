@@ -24,22 +24,27 @@ load_dotenv()
 
 async def test_claude():
     """Test Claude Opus via Vertex AI."""
-    print("\n🔵 Testing Claude Opus 4.6 (Vertex AI)...")
+    print("\n🔵 Testing Claude Opus 5.6 (Vertex AI)...")
     try:
         from anthropic import AnthropicVertex
         project_id = os.getenv("GCP_PROJECT_ID", "orova-484613")
-        region = os.getenv("CLAUDE_REGION", "us-east5")
+        region = os.getenv("CLAUDE_REGION", "global")
         
         client = AnthropicVertex(project_id=project_id, region=region)
         print(f"   Project: {project_id} | Region: {region}")
         
         response = client.messages.create(
-            model="claude-opus-4-20250514",
-            max_tokens=50,
+            model="claude-opus-5-6",
+            max_tokens=2048,  # thinking is always on and counts toward this limit
+            output_config={"effort": "low"},
             messages=[{"role": "user", "content": "Say 'Claude OK' and nothing else."}]
         )
         
-        text = response.content[0].text
+        # A thinking block can come before the text, so select by type.
+        text = next((b.text for b in response.content if b.type == "text"), "")
+        if not text:
+            print(f"   ❌ CLAUDE FAILED: no text returned (stop_reason={response.stop_reason})")
+            return False
         print(f"   ✅ CLAUDE OK: {text}")
         return True
     except Exception as e:
@@ -174,7 +179,7 @@ async def main():
     
     # Test each provider
     results = {}
-    results["Claude Opus 4.6"] = await test_claude()
+    results["Claude Opus 5.6"] = await test_claude()
     results["NVIDIA Llama 3.3"] = await test_nvidia()
     results["Groq Llama 3.3"] = await test_groq()
     results["OpenRouter"] = await test_openrouter()
