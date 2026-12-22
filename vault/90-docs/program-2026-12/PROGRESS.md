@@ -29,6 +29,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 10 Dec: **deploy safety** (Mark: "make it safe"). Docs/vault/social-only commits no longer redeploy (Render build filter + workflow `paths-ignore`); a boot that fails its Drive restore is marked degraded and can't overwrite the good backup; restore retries Drive; backups hourly; public `/health` shows backup freshness and `scripts/predeploy_check.py` is the pre-merge check. Merged (#270) and deployed with Mark's OK; live /health verified (build 2f0bf2b, not degraded). [[2026-12-10-deploy-safety]]
 - 10 Dec: new-shop finder now also appends picks to the CRM "Outreach Ready" tab and syncs Status on /sent and /replied (follow-up PR; merging redeploys, so it needs Mark's OK + a fresh Drive backup).
 - 22 Dec: **overnight audit** fixes in one PR (includes #275, #276, #277), waiting for Mark's OK to merge. Correction: docs-only merges still redeploy, because the Render build filter is not applied. [[2026-12-22-overnight-audit]]
+- 22 Dec: **client sources and cold email** researched (docs only, nothing sent). Ranking waits for Mark. [[2026-12-22-client-sources-and-cold-email]]
 
 ## In progress
 - (none)
