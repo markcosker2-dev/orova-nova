@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "brief": "Mark's marketing-intelligence brief, 19 Dec 2026 (thread: Build OROVA's marketing intelligence system)",
+  "sources": [
+    {
+      "id": "V01",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "h839wnSKZXs",
+      "url": "https://youtu.be/h839wnSKZXs",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=h839wnSKZXs (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V02",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "XLagiyzYYpE",
+      "url": "https://youtu.be/XLagiyzYYpE",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=XLagiyzYYpE (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V03",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "yRgPbqywUJ8",
+      "url": "https://youtu.be/yRgPbqywUJ8",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=yRgPbqywUJ8 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V04",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "fSbqaTlWaYI",
+      "url": "https://youtu.be/fSbqaTlWaYI",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=fSbqaTlWaYI (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V05",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "p4yXXdnCgWg",
+      "url": "https://youtu.be/p4yXXdnCgWg",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=p4yXXdnCgWg (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V06",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "NTmWqnPIb2s",
+      "url": "https://youtu.be/NTmWqnPIb2s",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=NTmWqnPIb2s (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V07",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "mycqb92wJqk",
+      "url": "https://youtu.be/mycqb92wJqk",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=mycqb92wJqk (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V08",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "JMw6SmRdYQY",
+      "url": "https://youtu.be/JMw6SmRdYQY",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=JMw6SmRdYQY (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V09",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "kuSq-pmNfnM",
+      "url": "https://youtu.be/kuSq-pmNfnM",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=kuSq-pmNfnM (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V10",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "WV-iGdBEoU8",
+      "url": "https://youtu.be/WV-iGdBEoU8",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=WV-iGdBEoU8 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V11",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "D-jpozVTfxQ",
+      "url": "https://youtu.be/D-jpozVTfxQ",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=D-jpozVTfxQ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V12",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "ZydGeio1DGQ",
+      "url": "https://youtu.be/ZydGeio1DGQ",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=ZydGeio1DGQ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V13",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "hCV3kGmKpCA",
+      "url": "https://youtu.be/hCV3kGmKpCA",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=hCV3kGmKpCA (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V14",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "BiRlATLFEww",
+      "url": "https://youtu.be/BiRlATLFEww",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=BiRlATLFEww (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V15",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "LoL1w-k9Mgg",
+      "url": "https://youtu.be/LoL1w-k9Mgg",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=LoL1w-k9Mgg (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V16",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "S7K_RybaTmw",
+      "url": "https://youtu.be/S7K_RybaTmw",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=S7K_RybaTmw (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V17",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "hG5jJs2Ai0w",
+      "url": "https://youtu.be/hG5jJs2Ai0w",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=hG5jJs2Ai0w (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V18",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "u57s5wmdl5s",
+      "url": "https://youtu.be/u57s5wmdl5s",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=u57s5wmdl5s (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V19",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "pz2OpRD6X8c",
+      "url": "https://youtu.be/pz2OpRD6X8c",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=pz2OpRD6X8c (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V20",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "s6PyrJpBJwA",
+      "url": "https://youtu.be/s6PyrJpBJwA",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=s6PyrJpBJwA (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V21",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "f1PGNuLWQHE",
+      "url": "https://youtu.be/f1PGNuLWQHE",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=f1PGNuLWQHE (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V22",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "x1b4h42HTG8",
+      "url": "https://youtu.be/x1b4h42HTG8",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=x1b4h42HTG8 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V23",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "0Z6Rgo6iiUA",
+      "url": "https://youtu.be/0Z6Rgo6iiUA",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=0Z6Rgo6iiUA (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "V24",
+      "group": "marketing video",
+      "platform": "youtube",
+      "video_id": "ReYEYoLsppk",
+      "url": "https://youtu.be/ReYEYoLsppk",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=ReYEYoLsppk (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A01",
+      "group": "additional",
+      "platform": "instagram",
+      "video_id": "Der2siqRwef",
+      "url": "https://www.instagram.com/reel/Der2siqRwef/",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "instagram.com not on the cloud allowlist; Instagram terms rule out scraping. Needs Mark to paste the text or upload a recording"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A02",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "uJuxenfe-NU",
+      "url": "https://youtu.be/uJuxenfe-NU",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=uJuxenfe-NU (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A03",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "M4AEsP5EX4Y",
+      "url": "https://youtu.be/M4AEsP5EX4Y",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=M4AEsP5EX4Y (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A04",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "3TwbE7gv6qo",
+      "url": "https://youtu.be/3TwbE7gv6qo",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=3TwbE7gv6qo (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A05",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "yulWjh3rq28",
+      "url": "https://youtu.be/yulWjh3rq28",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=yulWjh3rq28 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A06",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "mKyaNr3jK-E",
+      "url": "https://youtu.be/mKyaNr3jK-E",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=mKyaNr3jK-E (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    },
+    {
+      "id": "A07",
+      "group": "additional",
+      "platform": "youtube",
+      "video_id": "yCACmFTiCto",
+      "url": "https://youtu.be/yCACmFTiCto",
+      "title": null,
+      "duration": null,
+      "transcript": {
+        "status": "blocked",
+        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=yCACmFTiCto (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+      },
+      "extraction": "not started"
+    }
+  ],
+  "updated": "2026-12-22T02:20:32Z"
+}

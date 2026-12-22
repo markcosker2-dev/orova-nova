@@ -1,0 +1,49 @@
+---
+name: marketing-intel-readme
+description: Index and status report for OROVA's marketing-intelligence system (what's done, what's outstanding)
+type: doc
+created: 2026-12-22
+status: active
+---
+
+# OROVA marketing-intelligence system
+
+Mark's brief of 19 Dec 2026, started 22 Dec. This page is the status report
+(deliverable 14) and the index.
+
+## Status, 22 Dec 2026
+
+| # | Deliverable | Status | Where |
+|---|---|---|---|
+| 1 | Source inventory | done (31 sources, all metadata unverified) | [[SOURCES]], [[register]] |
+| 2 | Transcript coverage report | done: **0 of 31 reachable from the cloud**; reasons recorded | [[register]] |
+| 3 | Marketing knowledge base | **not started**: blocked on transcripts | `kb/` (empty) |
+| 4 | Expert comparison | method defined; no findings yet | [[ARCHITECTURE]] §4 |
+| 5 | Claude Code / AI research | first pass from official docs (11 findings) | [[CLAUDE-DEV-RESEARCH]] |
+| 6 | Skills | planned (5), none written: the brief forbids empty ones | [[ARCHITECTURE]] §5 |
+| 7 | Agent architecture | done (reuses 2 existing agents) | [[ARCHITECTURE]] §6 |
+| 8 | System architecture | done | [[ARCHITECTURE]] |
+| 9 | Meta Marketing API spec | design done; Meta facts to re-verify (their docs are blocked here) | [[INTEGRATION-SPECS]] §A |
+| 10 | Approval + financial safeguards spec | design done | [[INTEGRATION-SPECS]] §B |
+| 11 | Testing and evaluation framework | designed; pipeline tests built (10 pass) | [[ARCHITECTURE]] §7 |
+| 12 | Roadmap | done | [[ROADMAP]] |
+| 13 | Dependencies, risks, costs | done | [[ROADMAP]] |
+
+Built and tested: `scripts/marketing_intel.py` (ingest, chunk, resume,
+validate), `tests/test_marketing_intel.py`. Decision: [[0030-marketing-intel-pipeline-and-knowledge-base|ADR-0030]].
+Audit: [[AUDIT]].
+
+## How to resume
+
+```bash
+python scripts/marketing_intel.py status          # where things stand
+python scripts/marketing_intel.py fetch V01       # once youtube is reachable
+python scripts/marketing_intel.py ingest V01 file # or paste a transcript
+python scripts/marketing_intel.py chunk V01
+python scripts/marketing_intel.py next            # section to extract
+# write findings into sources/V01.md, then:
+python scripts/marketing_intel.py validate V01 && python scripts/marketing_intel.py done V01 1
+```
+
+Raw transcripts live in the project folder `marketing-intel/transcripts/`
+(never in git; the repo is public).

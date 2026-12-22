@@ -1,0 +1,33 @@
+---
+name: session-2026-12-22-marketing-intel-system
+description: Started the marketing-intelligence system - audit, source access check, transcript pipeline, architecture and specs
+type: session
+created: 2026-12-22
+status: active
+---
+
+# Session: marketing-intelligence system, stage 1 (2026-12-22)
+
+## What changed
+- New `vault/90-docs/marketing-intel/`: audit, source inventory + register,
+  architecture, Meta API and safeguards specs, Claude Code research, roadmap.
+- New `scripts/marketing_intel.py` (ingest/chunk/resume/validate) and
+  `tests/test_marketing_intel.py` (10 pass). `.gitignore` excludes
+  `data/mi-transcripts/`. ADR-0030 (proposed).
+- Nothing deployed, nothing sent, no spend. Docs + a standalone script only.
+
+## Why
+Mark's 19 Dec brief ("go" on 21 Dec). First step per the brief: audit and a
+proven ingestion pipeline before scaling.
+
+## Findings
+- All 31 sources are unreachable from the cloud: `www.youtube.com`,
+  `instagram.com`, `developers.facebook.com` are blocked; vidIQ transcripts
+  cost 5 credits and the balance is 4. Nothing has been watched.
+- The brief lists 31 sources, not five.
+
+## Follow-ups
+- [ ] Mark: allow www.youtube.com (card in thread) or link his computer.
+- [ ] Mark: send A01 (Instagram reel) text or a recording.
+- [ ] Pilot one section, then scale (ROADMAP steps 3-6).
+- [ ] Add PROGRESS / active-context lines after PR 299 merges (held to avoid a conflict).
