@@ -9,6 +9,8 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-22
 
+**22 Dec, sample ads version 2 (see [[2026-12-22-sample-ads-v2]]):** the three sample remodeling ads and form are rewritten from Mark's ad videos, with mockups. Fictional company, nothing published or spent, awaiting Mark's review.
+
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
 **22 Dec, reel comment sheets (see [[2026-12-22-reel-comment-sheets]]):** POOL, HOME, SWAP, NUMBERS, KITCHEN, FORM and PLAN sheets now exist in `social/lead_magnet/reel_sheets/`; Mark sends them by hand as DM photos. Make the sheet before any new "comment X" caption.
