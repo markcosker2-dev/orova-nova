@@ -18,6 +18,7 @@ description: Use when planning or reviewing a Meta lead campaign for a US HVAC, 
 3. Decide the Special Ad Category (declare Housing when in doubt, ADR-0028).
 4. Fill the playbook structure and naming; list concepts, form questions and the weekly review day.
 5. Apply the playbook compliance gates (§7).
+6. Before showing Mark, check the finished plan a second time as a reviewer who did not write it, starting from the client's facts and not from the plan: goal, service area and budget match; housing decision recorded; form asks for consent correctly; ads differ from each other; each claim can be backed up; names and currency amounts are right. List each problem as must-fix or minor, and fix the must-fix ones first.
 
 ## Output
 
