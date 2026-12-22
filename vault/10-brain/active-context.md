@@ -78,6 +78,8 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 
 ---
 
+> 23 Dec: new ranked prospect list and DMs are in project files (none sent). Ad library connector use awaits Mark's OK. See sessions/2026-12-23-prospect-sourcing.
+
 ## Status board
 
 | Area | State | Last verified |

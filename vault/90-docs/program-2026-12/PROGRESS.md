@@ -77,3 +77,5 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: marketing intelligence, second pass: 30 of 31 sources covered (5 long courses gap search only), knowledge base extended.
 - 22 Dec: reviewed a third-party Meta ads plugin for Mark; not installed; four general ideas added to our skills and specs. See [[2026-12-22-external-meta-ads-pack-review]].
 - 22 Dec: made the seven missing reel comment sheets and replies (`social/lead_magnet/reel_sheets/`); nothing posted or sent. See [[2026-12-22-reel-comment-sheets]].
+
+- 23 Dec: prospecting workstream (mission to 3 clients): ranked list and DMs in project files; nothing sent. See sessions/2026-12-23-prospect-sourcing.
