@@ -9,7 +9,7 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-22
 
-**22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR, so Nova redeploys once. 12 unused repo skills removed in it.
+**22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR (306), so Nova redeploys once. 12 unused repo skills removed in it.
 
 **22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. Nova's lead rating marks "No, I rent" as hot; not fixed yet.
 
@@ -19,7 +19,9 @@ tags: [brain, active, session-start]
 
 **22 Dec, client sources (research, awaiting Mark):** best fit is firms with 3-15 recent home permits that also run a few simple Meta ads; brand-new licences rank low. No cold email from Gmail (its policy bans it); DMs stay first. See [[2026-12-22-client-sources-and-cold-email]].
 
-**22 Dec, marketing intelligence (PR 301, draft, not merged):** 30 transcripts pulled; 17 core ad videos are now a knowledge base (`90-docs/marketing-intel/kb/`) and five `orova-*` skills. The playbook still wins where they differ. All 30 videos are now covered (long courses searched for gaps only); trade seasons and sales cycles are still missing. Nothing launched or spent.
+**22 Dec, marketing intelligence (PR 301, combined into PR 306):** 30 transcripts pulled; 17 core ad videos are now a knowledge base (`90-docs/marketing-intel/kb/`) and five `orova-*` skills. The playbook still wins where they differ. All 30 videos are now covered (long courses searched for gaps only); trade seasons and sales cycles are still missing. Nothing launched or spent.
+
+**22 Dec, reels:** Mark rejected the storytelling look. All six held reels are back in the 19 Dec punch look with stronger openings (v4), saved as Metricool drafts (Dec 24, 27, 30, Jan 2, 6, 9, 23:00 SGT) until Mark says yes. See [[2026-12-22-storytelling-reels]].
 
 **19 Dec, IG page system:** promise "one Facebook ad fix a week, with the math", 18-25s retention skeleton (re-hook ~8s, next-post teaser), 10-hook method, pre-post checklist. All 9 queued reels rebuilt to it (v3) and swapped in Metricool, Dec 19-27 daily 23:00 SGT. See [[2026-12-19-ig-page-system-v3-reels]].
 
