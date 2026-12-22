@@ -12,7 +12,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=h839wnSKZXs (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -26,7 +26,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=XLagiyzYYpE (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -40,7 +40,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=yRgPbqywUJ8 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -54,7 +54,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=fSbqaTlWaYI (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -68,7 +68,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=p4yXXdnCgWg (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -82,7 +82,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=NTmWqnPIb2s (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -96,7 +96,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=mycqb92wJqk (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -110,7 +110,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=JMw6SmRdYQY (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -124,7 +124,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=kuSq-pmNfnM (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -138,7 +138,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=WV-iGdBEoU8 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -152,7 +152,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=D-jpozVTfxQ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -166,7 +166,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=ZydGeio1DGQ (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -180,7 +180,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=hCV3kGmKpCA (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -194,7 +194,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=BiRlATLFEww (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -208,7 +208,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=LoL1w-k9Mgg (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -222,7 +222,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=S7K_RybaTmw (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -236,7 +236,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=hG5jJs2Ai0w (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -250,7 +250,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=u57s5wmdl5s (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -264,7 +264,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=pz2OpRD6X8c (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -278,7 +278,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=s6PyrJpBJwA (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -292,7 +292,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=f1PGNuLWQHE (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -306,7 +306,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=x1b4h42HTG8 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -320,7 +320,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=0Z6Rgo6iiUA (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -334,7 +334,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=ReYEYoLsppk (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -362,7 +362,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=uJuxenfe-NU (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -376,7 +376,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=M4AEsP5EX4Y (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -390,7 +390,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=3TwbE7gv6qo (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -404,7 +404,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=yulWjh3rq28 (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -418,7 +418,7 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=mKyaNr3jK-E (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     },
@@ -432,10 +432,10 @@
       "duration": null,
       "transcript": {
         "status": "blocked",
-        "reason": "ProxyError: HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /watch?v=yCACmFTiCto (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"
+        "reason": "22 Dec 02:24 UTC: www.youtube.com allowed, but YouTube redirects cloud requests to its google.com/sorry anti-bot (CAPTCHA) page. Not bypassed. Route left: Mark's computer browser"
       },
       "extraction": "not started"
     }
   ],
-  "updated": "2026-12-22T02:20:32Z"
+  "updated": "2026-12-22T04:02:17Z"
 }

@@ -25,7 +25,14 @@ This page explains what was checked and what is needed.
 **So nothing has been watched or analysed yet.** No titles, channels or
 durations are claimed. Every source is "unverified" in the register.
 
-## Two free ways to unblock (Mark picks; either works)
+## Update 22 Dec 02:24 UTC: cloud route tried and closed
+
+`www.youtube.com` was allowed on the environment card. YouTube then answers
+every cloud request with a redirect to its `google.com/sorry` anti-bot
+(CAPTCHA) page. That is an access control, so it is **not** worked around.
+The cloud route is closed; option 2 below is the one left.
+
+## Two free ways to unblock (as first planned)
 
 1. **Allow `www.youtube.com` in this cloud environment.** The pipeline then
    runs `fetch` for all 30 YouTube sources in one go. Risk: YouTube sometimes

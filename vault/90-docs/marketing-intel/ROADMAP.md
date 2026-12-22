@@ -14,7 +14,7 @@ or two of sessions), L (a week+). Cost is money; all $0 unless stated.
 | # | Step | Depends on | Size | Cost | Status |
 |---|---|---|---|---|---|
 | 1 | Pipeline + register + validation gate | none | S | $0 | **done** (this PR) |
-| 2 | Unblock transcripts: allow `www.youtube.com` in the cloud env **or** link Mark's computer | Mark | S | $0 | **waiting on Mark** |
+| 2 | Unblock transcripts: cloud allowlist tried 22 Dec, YouTube's anti-bot page blocks it; link Mark's computer and use its browser | Mark | S | $0 | **waiting on Mark** |
 | 3 | Pilot: fetch one source, extract one section, validate, review the note with Mark | 2 | S | $0 | next |
 | 4 | Fetch + chunk all 30 YouTube sources; record durations and coverage | 3 | S | $0 | |
 | 5 | Extract the 24 marketing videos, section by section (≈ 6-10 sessions at ~10 sections each, depending on real durations) | 4 | L | $0, Pro usage | |
@@ -29,8 +29,8 @@ or two of sessions), L (a week+). Cost is money; all $0 unless stated.
 
 ## Inputs and permissions needed from Mark
 
-1. **Pick one transcript route** (step 2). The cloud allowlist card is in the
-   thread; or link his computer.
+1. **Link his computer** (step 2). The cloud route failed on YouTube's
+   anti-bot page, so the browser on his machine is the free route left.
 2. **Instagram reel A01:** paste its caption/voiceover text, or upload a
    screen recording.
 3. **Check the list:** the brief says five videos; it lists 31. Confirm all 31
