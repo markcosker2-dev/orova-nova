@@ -18,11 +18,16 @@
         "covered_until": "32:59",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Davie Fogarty Mentors",
       "sections": {
         "total": 4,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4
+        ],
         "minutes": 10
       }
     },
@@ -42,11 +47,15 @@
         "covered_until": "27:27",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Ben Heath",
       "sections": {
         "total": 3,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3
+        ],
         "minutes": 10
       }
     },
@@ -66,11 +75,15 @@
         "covered_until": "21:54",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Dara Denney",
       "sections": {
         "total": 3,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3
+        ],
         "minutes": 10
       }
     },
@@ -90,11 +103,16 @@
         "covered_until": "30:39",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Alex Hormozi",
       "sections": {
         "total": 4,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4
+        ],
         "minutes": 10
       }
     },
@@ -114,11 +132,14 @@
         "covered_until": "15:21",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Dara Denney",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -138,11 +159,14 @@
         "covered_until": "18:48",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Sabri Suby",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -162,11 +186,15 @@
         "covered_until": "28:50",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Ben Heath",
       "sections": {
         "total": 3,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3
+        ],
         "minutes": 10
       }
     },
@@ -186,11 +214,15 @@
         "covered_until": "21:15",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Mark Builds Brands",
       "sections": {
         "total": 3,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3
+        ],
         "minutes": 10
       }
     },
@@ -210,11 +242,14 @@
         "covered_until": "17:30",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Ben Heath",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -234,11 +269,14 @@
         "covered_until": "19:33",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Sean Ferres",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -258,11 +296,13 @@
         "covered_until": "9:07",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Sam Piliero",
       "sections": {
         "total": 1,
-        "done": [],
+        "done": [
+          1
+        ],
         "minutes": 10
       }
     },
@@ -282,11 +322,14 @@
         "covered_until": "11:17",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Dara Denney",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -378,11 +421,15 @@
         "covered_until": "22:28",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Ben Heath",
       "sections": {
         "total": 3,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3
+        ],
         "minutes": 10
       }
     },
@@ -426,11 +473,15 @@
         "covered_until": "20:12",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Sabri Suby",
       "sections": {
         "total": 3,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3
+        ],
         "minutes": 10
       }
     },
@@ -450,11 +501,14 @@
         "covered_until": "11:59",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Chase Chappell",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -498,11 +552,14 @@
         "covered_until": "11:04",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Sam Piliero",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -522,11 +579,14 @@
         "covered_until": "10:11",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Dara Denney",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -737,5 +797,5 @@
       }
     }
   ],
-  "updated": "2026-12-22T07:34:43Z"
+  "updated": "2026-12-22T07:36:43Z"
 }

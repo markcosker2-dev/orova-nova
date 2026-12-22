@@ -16,8 +16,8 @@ Mark's brief of 19 Dec 2026, started 22 Dec. This page is the status report
 | # | Deliverable | Status | Where |
 |---|---|---|---|
 | 1 | Source inventory | done (31 sources, all metadata unverified) | [[SOURCES]], [[register]] |
-| 2 | Transcript coverage report | done: **0 of 31 reachable from the cloud**; reasons recorded | [[register]] |
-| 3 | Marketing knowledge base | **not started**: blocked on transcripts | `kb/` (empty) |
+| 2 | Transcript coverage report | done: all 30 YouTube transcripts pulled through Mark's computer (42 h); only the Instagram reel A01 missing | [[register]] |
+| 3 | Marketing knowledge base | 17 core videos extracted into `sources/`; cross-reference next; 13 videos (mostly long courses and Claude tutorials) still to extract | `sources/`, `kb/` |
 | 4 | Expert comparison | method defined; no findings yet | [[ARCHITECTURE]] §4 |
 | 5 | Claude Code / AI research | first pass from official docs (11 findings) | [[CLAUDE-DEV-RESEARCH]] |
 | 6 | Skills | planned (5), none written: the brief forbids empty ones | [[ARCHITECTURE]] §5 |
@@ -33,11 +33,13 @@ Built and tested: `scripts/marketing_intel.py` (ingest, chunk, resume,
 validate), `tests/test_marketing_intel.py`. Decision: [[0030-marketing-intel-pipeline-and-knowledge-base|ADR-0030]].
 Audit: [[AUDIT]].
 
+Timestamps in `sources/` are accurate to about 90 seconds (start of the passage).
+
 ## How to resume
 
 ```bash
 python scripts/marketing_intel.py status          # where things stand
-python scripts/marketing_intel.py fetch V01       # once youtube is reachable
+python scripts/marketing_intel.py fetch V01       # cloud fetch is blocked by YouTube; use a browser and ingest
 python scripts/marketing_intel.py ingest V01 file # or paste a transcript
 python scripts/marketing_intel.py chunk V01
 python scripts/marketing_intel.py next            # section to extract
