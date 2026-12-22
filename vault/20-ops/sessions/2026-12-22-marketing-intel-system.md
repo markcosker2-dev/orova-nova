@@ -32,3 +32,11 @@ proven ingestion pipeline before scaling.
 - [ ] Mark: send A01 (Instagram reel) text or a recording.
 - [ ] Pilot one section, then scale (ROADMAP steps 3-6).
 - [x] PROGRESS / active-context lines added after PR 299 merged.
+
+## Later on 22 Dec: transcripts, knowledge base, skills
+
+- All 30 YouTube transcripts pulled through Mark's computer (42 hours); only the Instagram reel is missing.
+- Extracted the 17 core ad videos into `90-docs/marketing-intel/sources/`, cross-referenced into `kb/`.
+- Added 5 `orova-*` marketing skills with eval cases, and `scripts/ad_economics.py` (break-even numbers).
+- Open for Mark: playbook rule K2 is disputed by one source (P-META-06).
+- Not done: the other 13 videos (about 35 hours, mostly three long ad courses and Claude tutorials); model runs of the eval cases.

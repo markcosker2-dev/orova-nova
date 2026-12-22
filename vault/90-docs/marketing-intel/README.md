@@ -17,15 +17,15 @@ Mark's brief of 19 Dec 2026, started 22 Dec. This page is the status report
 |---|---|---|---|
 | 1 | Source inventory | done (31 sources, all metadata unverified) | [[SOURCES]], [[register]] |
 | 2 | Transcript coverage report | done: all 30 YouTube transcripts pulled through Mark's computer (42 h); only the Instagram reel A01 missing | [[register]] |
-| 3 | Marketing knowledge base | 17 core videos extracted into `sources/`; cross-reference next; 13 videos (mostly long courses and Claude tutorials) still to extract | `sources/`, `kb/` |
-| 4 | Expert comparison | method defined; no findings yet | [[ARCHITECTURE]] §4 |
+| 3 | Marketing knowledge base | first version from the 17 core videos; 13 videos not yet extracted; almost nothing trade-specific (season, sales cycle) | `sources/`, `kb/` |
+| 4 | Expert comparison | done for the 17 core videos (consensus, context-dependent, conflicting) | `kb/` |
 | 5 | Claude Code / AI research | first pass from official docs (11 findings) | [[CLAUDE-DEV-RESEARCH]] |
-| 6 | Skills | planned (5), none written: the brief forbids empty ones | [[ARCHITECTURE]] §5 |
+| 6 | Skills | 5 written with eval cases; cases not yet run against a model | `.claude/skills/orova-*` |
 | 7 | Agent architecture | done (reuses 2 existing agents) | [[ARCHITECTURE]] §6 |
 | 8 | System architecture | done | [[ARCHITECTURE]] |
 | 9 | Meta Marketing API spec | design done; Meta facts to re-verify (their docs are blocked here) | [[INTEGRATION-SPECS]] §A |
 | 10 | Approval + financial safeguards spec | design done | [[INTEGRATION-SPECS]] §B |
-| 11 | Testing and evaluation framework | designed; pipeline tests built (10 pass) | [[ARCHITECTURE]] §7 |
+| 11 | Testing and evaluation framework | pipeline, skill-structure and break-even tests built; model evals not run | [[ARCHITECTURE]] §7 |
 | 12 | Roadmap | done | [[ROADMAP]] |
 | 13 | Dependencies, risks, costs | done | [[ROADMAP]] |
 
