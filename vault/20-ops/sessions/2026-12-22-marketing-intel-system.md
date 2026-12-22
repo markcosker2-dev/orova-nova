@@ -27,7 +27,8 @@ proven ingestion pipeline before scaling.
 - The brief lists 31 sources, not five.
 
 ## Follow-ups
-- [ ] Mark: allow www.youtube.com (card in thread) or link his computer.
+- [x] www.youtube.com allowed on the cloud env; YouTube then blocks with its anti-bot page, so the cloud route is closed.
+- [ ] Mark: link his computer (card in thread).
 - [ ] Mark: send A01 (Instagram reel) text or a recording.
 - [ ] Pilot one section, then scale (ROADMAP steps 3-6).
-- [ ] Add PROGRESS / active-context lines after PR 299 merges (held to avoid a conflict).
+- [x] PROGRESS / active-context lines added after PR 299 merged.
