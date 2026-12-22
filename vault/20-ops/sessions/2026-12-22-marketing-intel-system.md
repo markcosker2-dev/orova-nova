@@ -39,4 +39,5 @@ proven ingestion pipeline before scaling.
 - Extracted the 17 core ad videos into `90-docs/marketing-intel/sources/`, cross-referenced into `kb/`.
 - Added 5 `orova-*` marketing skills with eval cases, and `scripts/ad_economics.py` (break-even numbers).
 - Open for Mark: playbook rule K2 is disputed by one source (P-META-06).
-- Not done: the other 13 videos (about 35 hours, mostly three long ad courses and Claude tutorials); model runs of the eval cases.
+- Then extracted V17, V20, V23, V24 (not yet in `kb/`). Paused for the two-thread limit.
+- Not done: A02, A03, A04, A07; gap search of the 5 long courses; model runs of the eval cases.

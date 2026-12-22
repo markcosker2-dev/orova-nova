@@ -8,7 +8,7 @@ status: active
 
 # Source processing register
 
-Generated from `register.json` by `scripts/marketing_intel.py render`. Updated 2026-12-22T07:36:43Z.
+Generated from `register.json` by `scripts/marketing_intel.py render`. Updated 2026-12-22T07:40:01Z.
 
 | ID | Group | URL | Title | Duration | Transcript | Sections done | Extraction | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -28,14 +28,14 @@ Generated from `register.json` by `scripts/marketing_intel.py render`. Updated 2
 | V14 | marketing video | https://youtu.be/BiRlATLFEww | f*ck it, full facebook ads course for beginners (12 hours) | 12:00:00 | available (0:00-11:59:51, YouTube transcript panel (desktop browser)) | 0/72 | not started | - |
 | V15 | marketing video | https://youtu.be/LoL1w-k9Mgg | How To Write Meta Ads That Scale: Copywriting Masterclass | 3:00:53 | available (0:00-3:00:46, YouTube transcript panel (desktop browser)) | 0/19 | not started | - |
 | V16 | marketing video | https://youtu.be/S7K_RybaTmw | The REAL Secret to Winning with Meta Ads | 22:33 | available (0:00-22:28, YouTube transcript panel (desktop browser)) | 3/3 | done | [[sources/V16]] |
-| V17 | marketing video | https://youtu.be/hG5jJs2Ai0w | Alex Hormozi's Best Advice on Ads & Marketing | 1 Hour Compilation | 1:04:14 | available (0:00-1:04:06, YouTube transcript panel (desktop browser)) | 0/7 | not started | - |
+| V17 | marketing video | https://youtu.be/hG5jJs2Ai0w | Alex Hormozi's Best Advice on Ads & Marketing | 1 Hour Compilation | 1:04:14 | available (0:00-1:04:06, YouTube transcript panel (desktop browser)) | 7/7 | done | [[sources/V17]] |
 | V18 | marketing video | https://youtu.be/u57s5wmdl5s | How to Scale Meta Ads on a Low Budget (Post-Andromeda) | 20:15 | available (0:00-20:12, YouTube transcript panel (desktop browser)) | 3/3 | done | [[sources/V18]] |
 | V19 | marketing video | https://youtu.be/pz2OpRD6X8c | The New Era of Meta Has Just Begun (Andromeda 2.0) | 12:09 | available (0:00-11:59, YouTube transcript panel (desktop browser)) | 2/2 | done | [[sources/V19]] |
-| V20 | marketing video | https://youtu.be/s6PyrJpBJwA | New BEST 2026 Meta Ads Course After Andromeda | 1:22:21 | available (0:00-1:22:03, YouTube transcript panel (desktop browser)) | 0/9 | not started | - |
+| V20 | marketing video | https://youtu.be/s6PyrJpBJwA | New BEST 2026 Meta Ads Course After Andromeda | 1:22:21 | available (0:00-1:22:03, YouTube transcript panel (desktop browser)) | 9/9 | done | [[sources/V20]] |
 | V21 | marketing video | https://youtu.be/f1PGNuLWQHE | Do THIS and the Meta Andromeda Algorithm Will LOVE You! | 11:09 | available (0:00-11:04, YouTube transcript panel (desktop browser)) | 2/2 | done | [[sources/V21]] |
 | V22 | marketing video | https://youtu.be/x1b4h42HTG8 | Meta's Andromeda & GEM: Clearly Explained | 10:14 | available (0:00-10:11, YouTube transcript panel (desktop browser)) | 2/2 | done | [[sources/V22]] |
-| V23 | marketing video | https://youtu.be/0Z6Rgo6iiUA | Claude + Facebook Ads (FULL COURSE) | 52:24 | available (0:00-52:20, YouTube transcript panel (desktop browser)) | 0/6 | not started | - |
-| V24 | marketing video | https://youtu.be/ReYEYoLsppk | Claude Has Officially Changed Facebook Ads  Forever (And Nobody's Talking About It) | 14:22 | available (0:00-14:16, YouTube transcript panel (desktop browser)) | 0/2 | not started | - |
+| V23 | marketing video | https://youtu.be/0Z6Rgo6iiUA | Claude + Facebook Ads (FULL COURSE) | 52:24 | available (0:00-52:20, YouTube transcript panel (desktop browser)) | 6/6 | done | [[sources/V23]] |
+| V24 | marketing video | https://youtu.be/ReYEYoLsppk | Claude Has Officially Changed Facebook Ads  Forever (And Nobody's Talking About It) | 14:22 | available (0:00-14:16, YouTube transcript panel (desktop browser)) | 2/2 | done | [[sources/V24]] |
 | A01 | additional | https://www.instagram.com/reel/Der2siqRwef/ | unverified | unverified | blocked: instagram.com not on the cloud allowlist; Instagram terms rule out scraping. Nee | - | not started | - |
 | A02 | additional | https://youtu.be/uJuxenfe-NU | AI Agents are too good at marketing now | 52:00 | available (0:00-51:58, YouTube transcript panel (desktop browser)) | 0/6 | not started | - |
 | A03 | additional | https://youtu.be/M4AEsP5EX4Y | Claude Code for Beginners: Full Tutorial | 40:49 | available (0:00-40:46, YouTube transcript panel (desktop browser)) | 0/5 | not started | - |

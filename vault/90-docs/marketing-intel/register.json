@@ -449,11 +449,19 @@
         "covered_until": "1:04:06",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "MoreMozi",
       "sections": {
         "total": 7,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
         "minutes": 10
       }
     },
@@ -528,11 +536,21 @@
         "covered_until": "1:22:03",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Professor Charley T",
       "sections": {
         "total": 9,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
         "minutes": 10
       }
     },
@@ -606,11 +624,18 @@
         "covered_until": "52:20",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Sam Piliero",
       "sections": {
         "total": 6,
-        "done": [],
+        "done": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
         "minutes": 10
       }
     },
@@ -630,11 +655,14 @@
         "covered_until": "14:16",
         "first_ts": "0:00"
       },
-      "extraction": "not started",
+      "extraction": "done",
       "channel": "Chase Chappell",
       "sections": {
         "total": 2,
-        "done": [],
+        "done": [
+          1,
+          2
+        ],
         "minutes": 10
       }
     },
@@ -797,5 +825,5 @@
       }
     }
   ],
-  "updated": "2026-12-22T07:36:43Z"
+  "updated": "2026-12-22T07:40:01Z"
 }
