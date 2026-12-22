@@ -9,6 +9,8 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-22
 
+**23 Dec, sales training (see [[2026-12-23-sales-training-kit]]):** call guide, objection answers, DM reply kit and graded practice calls are ready. "Am I your first client?" is answered yes; the July "I've signed clients before" line is on hold until Mark confirms.
+
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
 **22 Dec, reel comment sheets (see [[2026-12-22-reel-comment-sheets]]):** POOL, HOME, SWAP, NUMBERS, KITCHEN, FORM and PLAN sheets now exist in `social/lead_magnet/reel_sheets/`; Mark sends them by hand as DM photos. Make the sheet before any new "comment X" caption.
