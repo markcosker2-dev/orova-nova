@@ -9,6 +9,8 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-22
 
+**22 Dec, reel comment sheets (see [[2026-12-22-reel-comment-sheets]]):** POOL, HOME, SWAP, NUMBERS, KITCHEN, FORM and PLAN sheets now exist in `social/lead_magnet/reel_sheets/`; Mark sends them by hand as DM photos. Make the sheet before any new "comment X" caption.
+
 **22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR (306), so Nova redeploys once. 12 unused repo skills removed in it.
 
 **22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. Nova's lead rating marks "No, I rent" as hot; not fixed yet.
