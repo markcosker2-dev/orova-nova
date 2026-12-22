@@ -146,7 +146,7 @@ def homeowner_status(raw: str) -> Optional[bool]:
     if re.match(r"(no|false)\b", t) or re.search(r"\b(rent|renter|renting|tenant|lease|leasing)\b", t) \
             or re.search(r"\b(not|don't|dont) (the |an? )?(home ?)?own", t):
         return False
-    if re.match(r"(yes|true|homeowner|home owner|the owner)\b", t):
+    if re.match(r"(yes|true|homeowner|home owner|the owner|(i'm|i am|we're|we are) (the |a )?(home ?)?owners?)\b", t):
         return True
     return None
 

@@ -512,7 +512,7 @@ def test_schema_has_client_engine_tables():
 @pytest.mark.parametrize("raw,owns", [
     ("No, I rent", False), ("I rent", False), ("Renting", False), ("No", False),
     ("no_,_i_rent", False), ("I'm a tenant", False), ("I don't own it", False),
-    ("Yes", True), ("Yes, I own it", True), ("I own", True), ("Homeowner", True),
+    ("Yes", True), ("Yes, I own it", True), ("I own", True), ("Homeowner", True), ("I'm the owner", True),
     ("I own it and rent it out", True), ("My parents do", None), ("", None)])
 def test_homeowner_status(raw, owns):
     assert qualify.homeowner_status(raw) is owns
