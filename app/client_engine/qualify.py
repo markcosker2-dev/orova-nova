@@ -11,7 +11,9 @@ The rubric is 04-speed-to-lead-flow.md's handoff rule:
          not the homeowner
 Owner decision 2026-12-16: the hot window is 3 months, not 30 days, to match
 the lead form's "1-3 months" answer.
-  COLD = outside the area, not a job they do, under the floor, or opted out
+  COLD = outside the area, not a job they do, under the floor, opted out, or
+         starting later than 3 months (still wanted later, see starts_later)
+An unclear job ("Something else") or homeowner answer is never HOT: a person asks.
 """
 from __future__ import annotations
 
@@ -20,6 +22,11 @@ from typing import Optional
 
 # A lead counts as hot when the job starts within this many days.
 HOT_WINDOW_DAYS = 90
+
+STARTS_LATER = "starting later than 3 months"
+
+# Job answers that don't say what the job is.
+_OPEN_JOB_ANSWERS = {"other", "others", "something else", "not sure", "not listed", "not sure yet"}
 
 # Our field -> common Instant Form keys. A client's `field_map` wins over these.
 FIELD_ALIASES = {
@@ -30,10 +37,11 @@ FIELD_ALIASES = {
     "email": ("email", "email_address"),
     "zip": ("zip_code", "zip", "post_code", "postal_code"),
     "job_type": ("job_type", "project_type", "service", "what_do_you_need_help_with?",
-                 "what_type_of_project_is_this?"),
+                 "what_type_of_project_is_this?", "what_would_you_like_done?"),
     "timeline": ("timeline", "when_do_you_want_to_start?", "project_timeline",
                  "when_would_you_like_to_start?"),
-    "budget": ("budget", "project_budget", "what_is_your_budget?"),
+    "budget": ("budget", "project_budget", "what_is_your_budget?",
+               "what_do_you_expect_the_project_to_cost?"),
     "homeowner": ("homeowner", "are_you_the_homeowner?", "do_you_own_the_home?"),
 }
 
@@ -42,14 +50,19 @@ WARM = "warm"
 COLD = "cold"
 
 
+def _form_key(key) -> str:
+    """"When would you like to start?" and "when_would_you_like_to_start" match."""
+    return "_".join(str(key).lower().rstrip("?: ").split())
+
+
 def pick(answers: dict, field: str, field_map: Optional[dict] = None) -> str:
     keys = []
     if field_map and field_map.get(field):
         keys.append(field_map[field])
     keys.extend(FIELD_ALIASES.get(field, ()))
-    lowered = {str(k).strip().lower(): v for k, v in (answers or {}).items()}
+    by_key = {_form_key(k): v for k, v in (answers or {}).items()}
     for k in keys:
-        v = lowered.get(str(k).strip().lower())
+        v = by_key.get(_form_key(k))
         if v not in (None, ""):
             return str(v).strip()
     return ""
@@ -120,6 +133,24 @@ def _job_matches(job: str, wanted: list) -> bool:
     return any(w in j or j in w for w in wanted if w)
 
 
+def is_open_job(job: str) -> bool:
+    """True when the answer is just "Other" / "Something else"."""
+    return re.sub(r"[^a-z ]", "", (job or "").lower().replace("_", " ")).strip() in _OPEN_JOB_ANSWERS
+
+
+def homeowner_status(raw: str) -> Optional[bool]:
+    """True = owns the home, False = doesn't, None = the answer doesn't say."""
+    t = " ".join(re.sub(r"[^a-z' ]", " ", (raw or "").lower().replace("_", " ")).split())
+    if re.match(r"(i |we )?own(er)?\b", t):
+        return True
+    if re.match(r"(no|false)\b", t) or re.search(r"\b(rent|renter|renting|tenant|lease|leasing)\b", t) \
+            or re.search(r"\b(not|don't|dont) (the |an? )?(home ?)?own", t):
+        return False
+    if re.match(r"(yes|true|homeowner|home owner|the owner|(i'm|i am|we're|we are) (the |a )?(home ?)?owners?)\b", t):
+        return True
+    return None
+
+
 def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
     """(rating, reasons). `fields` comes from extract_fields."""
     reasons: list[str] = []
@@ -143,6 +174,9 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
     if cfg.job_types:
         if not job:
             reasons.append("job type not given")
+            job_ok = None
+        elif is_open_job(job) and job.strip().lower() not in cfg.job_types:
+            reasons.append(f"job unclear ({job}): ask what they need")
             job_ok = None
         elif _job_matches(job, cfg.job_types):
             reasons.append(f"wants: {job}")
@@ -171,16 +205,19 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
     elif days <= 90:
         reasons.append("starting in 1–3 months")
     else:
-        reasons.append("starting later than 3 months")
+        reasons.append(STARTS_LATER)
 
-    homeowner = (fields.get("homeowner", "") or "").strip().lower()
-    not_owner = homeowner in ("no", "false", "renter", "i rent")
-    if not_owner:
+    homeowner = (fields.get("homeowner", "") or "").strip()
+    owns = homeowner_status(homeowner)
+    owner_in_doubt = bool(homeowner) and owns is not True
+    if owns is False:
         reasons.append("not the homeowner")
+    elif owner_in_doubt:
+        reasons.append(f"check they own the home ({homeowner})")
 
     budget_good_enough = budget_ok or (budget is None and not cfg.require_budget_for_hot)
     if (in_area is True and job_ok is True and days is not None and days <= HOT_WINDOW_DAYS
-            and budget_good_enough and not not_owner):
+            and budget_good_enough and not owner_in_doubt):
         return HOT, reasons
     if in_area is not False and job_ok is not False and (days is None or days <= 90):
         return WARM, reasons

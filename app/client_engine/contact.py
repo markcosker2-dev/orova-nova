@@ -20,7 +20,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Awaitable, Callable, Optional
 from zoneinfo import ZoneInfo
 
-from app.client_engine.qualify import COLD, HOT, WARM, first_name
+from app.client_engine.qualify import (COLD, HOT, STARTS_LATER, WARM, first_name,
+                                       is_open_job, rate)
 
 AUTO_SEND = "auto_send"
 SEND_BY_HAND = "send_by_hand"
@@ -116,7 +117,7 @@ def draft_reply(fields: dict, rating: str, cfg, now: Optional[datetime] = None) 
     hi = f"Hi {name}," if name else "Hi,"
     biz = cfg.business_name or "our team"
     job_type = (fields.get("job_type") or "").strip().lower()
-    job = f"your {job_type} project" if job_type else "your project"
+    job = f"your {job_type} project" if job_type and not is_open_job(job_type) else "your project"
     job = job.replace(" project project", " project")
     stop = "Reply STOP to opt out."
     if rating == HOT:
@@ -127,6 +128,11 @@ def draft_reply(fields: dict, rating: str, cfg, now: Optional[datetime] = None) 
     if rating == WARM:
         return (f"{hi} this is {biz}. Thanks for asking about {job}. "
                 f"When would suit you for a quick call to talk it through? {stop}")
+    if rating == COLD and STARTS_LATER in rate(fields, cfg)[1]:
+        # A wanted job that is only further off: keep the door open.
+        return (f"{hi} this is {biz}. Thanks for asking about {job}. "
+                f"Would a short call now to talk through your timing help, "
+                f"or should we check back closer to your start date? {stop}")
     if rating == COLD:
         return (f"{hi} this is {biz}. Thanks for reaching out about {job}. "
                 f"From your answers it doesn't look like a job we can take on right now, "

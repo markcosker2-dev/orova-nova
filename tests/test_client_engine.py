@@ -505,3 +505,50 @@ def test_schema_has_client_engine_tables():
     assert "engine_config" in cols
     lead_cols = {r[1] for r in conn.execute("PRAGMA table_info(client_leads)")}
     assert {"intake_key", "consent_json", "rating", "booked_at", "opted_out_at"} <= lead_cols
+
+
+# ── Faults found by the 22 Dec ads test ──────────────────────────────────
+
+@pytest.mark.parametrize("raw,owns", [
+    ("No, I rent", False), ("I rent", False), ("Renting", False), ("No", False),
+    ("no_,_i_rent", False), ("I'm a tenant", False), ("I don't own it", False),
+    ("Yes", True), ("Yes, I own it", True), ("I own", True), ("Homeowner", True), ("I'm the owner", True),
+    ("I own it and rent it out", True), ("My parents do", None), ("", None)])
+def test_homeowner_status(raw, owns):
+    assert qualify.homeowner_status(raw) is owns
+
+
+@pytest.mark.parametrize("raw", ["No, I rent", "My parents do"])
+def test_renter_or_unclear_owner_is_never_hot(raw):
+    assert _rate(**{"are_you_the_homeowner?": raw})[0] == qualify.WARM
+
+
+@pytest.mark.parametrize("job", ["Something else", "Other", "something_else"])
+def test_open_job_answer_is_warm_and_not_named_in_the_draft(job):
+    a = answers(**{"what_type_of_project_is_this?": job})
+    f = qualify.extract_fields(a)
+    assert qualify.rate(f, cfg())[0] == qualify.WARM
+    assert "about your project." in contact.draft_reply(f, qualify.WARM, cfg())
+
+
+def test_later_start_gets_a_keep_in_touch_draft_not_a_decline():
+    f = qualify.extract_fields(answers(**{"when_do_you_want_to_start?": "3-6 months"}))
+    text = contact.draft_reply(f, qualify.rate(f, cfg())[0], cfg())
+    assert "check back closer" in text and "take on" not in text
+    assert text.endswith("Reply STOP to opt out.")
+
+
+def test_out_of_area_later_start_is_still_declined():
+    f = qualify.extract_fields(answers(zip_code="10001",
+                                       **{"when_do_you_want_to_start?": "3-6 months"}))
+    assert "take on" in contact.draft_reply(f, qualify.rate(f, cfg())[0], cfg())
+
+
+@pytest.mark.parametrize("style", [str, lambda k: k.lower().replace(" ", "_")])
+def test_orova_sample_form_rates_hot_without_a_field_map(style):
+    form = {"Full name": "Jordan Sample", "Phone number": "(408) 555-0101", "Zip code": "95014",
+            "What would you like done?": "Kitchen remodel",
+            "When would you like to start?": "Within 30 days",
+            "What do you expect the project to cost?": "$25,000-$50,000"}
+    f = qualify.extract_fields({style(k): v for k, v in form.items()})
+    assert qualify.rate(f, cfg())[0] == qualify.HOT

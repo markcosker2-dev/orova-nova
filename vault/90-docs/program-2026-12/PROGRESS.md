@@ -11,6 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
+- 2026-12-22: six punch-look reels scheduled to auto-post (Dec 24 to Jan 9, 23:00 SGT). [[2026-12-22-storytelling-reels]]
 - 2026-12-22: Claude Opus 5.6 check: only `diagnose_ai.py` calls Claude; migrated in a draft PR (not merged). [[2026-12-22-opus-5-6-migration]]
 - 2026-12-22: six held reels: storytelling look rejected by Mark; rebuilt in the 19 Dec punch look with stronger openings, saved as Metricool drafts. Awaiting Mark's review. [[2026-12-22-storytelling-reels]]
 - 3 Dec: plan written ([[PLAN]]).
@@ -32,6 +33,8 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 10 Dec: new-shop finder now also appends picks to the CRM "Outreach Ready" tab and syncs Status on /sent and /replied (follow-up PR; merging redeploys, so it needs Mark's OK + a fresh Drive backup).
 - 22 Dec: **overnight audit** fixes in one PR (includes #275, #276, #277), waiting for Mark's OK to merge. Correction: docs-only merges still redeploy, because the Render build filter is not applied. [[2026-12-22-overnight-audit]]
 - 22 Dec: **client sources and cold email** researched (docs only, nothing sent). Ranking waits for Mark. [[2026-12-22-client-sources-and-cold-email]]
+
+- 22 Dec: **Nova lead rating** faults from the ads test fixed with tests; merge waits for Mark's OK. [[2026-12-22-nova-lead-rating-fix]]
 
 ## In progress
 - (none)
@@ -73,3 +76,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: marketing-intelligence system stage 1 (PR #301, draft): resumable transcript pipeline with tests, register of 31 sources (all blocked from the cloud), architecture, Meta API + safeguards specs, roadmap, ADR-0030. See [[2026-12-22-marketing-intel-system]]. Later: 30 transcripts pulled, knowledge base from 17 videos and 5 skills added (draft PR 301).
 - 22 Dec: marketing intelligence, second pass: 30 of 31 sources covered (5 long courses gap search only), knowledge base extended.
 - 22 Dec: reviewed a third-party Meta ads plugin for Mark; not installed; four general ideas added to our skills and specs. See [[2026-12-22-external-meta-ads-pack-review]].
+- 22 Dec: made the seven missing reel comment sheets and replies (`social/lead_magnet/reel_sheets/`); nothing posted or sent. See [[2026-12-22-reel-comment-sheets]].
