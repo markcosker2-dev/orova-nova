@@ -74,8 +74,5 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: **pull request cleanup**: 5 outdated PRs closed, the rest combined into PR 306 (merge approved by Mark, after a backup check), 12 repo skills removed. [[2026-12-22-pr-backlog]]
 - 22 Dec: marketing-intelligence system stage 1 (PR #301, draft): resumable transcript pipeline with tests, register of 31 sources (all blocked from the cloud), architecture, Meta API + safeguards specs, roadmap, ADR-0030. See [[2026-12-22-marketing-intel-system]]. Later: 30 transcripts pulled, knowledge base from 17 videos and 5 skills added (draft PR 301).
 - 22 Dec: marketing intelligence, second pass: 30 of 31 sources covered (5 long courses gap search only), knowledge base extended.
-<<<<<<< HEAD
 - 22 Dec: reviewed a third-party Meta ads plugin for Mark; not installed; four general ideas added to our skills and specs. See [[2026-12-22-external-meta-ads-pack-review]].
-=======
 - 22 Dec: made the seven missing reel comment sheets and replies (`social/lead_magnet/reel_sheets/`); nothing posted or sent. See [[2026-12-22-reel-comment-sheets]].
->>>>>>> origin/claude/project-thread-596ts5
