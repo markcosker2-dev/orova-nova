@@ -21,3 +21,9 @@ status: active
 **Files:** social/reels_2026-12-22/ on branch claude/project-thread-tl9tff; project files reel-research/storytelling-2026-12-22/ (MP4s + engine source). Old videos stay in Metricool storage and reel-research/final-2026-12-19/ for restore.
 
 **Status:** local/tested -> committed -> in Metricool as drafts. Not posted. Docs/social only, no deploy.
+
+## Update, 22 Dec (later)
+
+Mark **rejected the storytelling look** ("I didn't say change the style I just said make it more viral... so people will watch it and not swipe away so early"). The storytelling videos were replaced in all six drafts.
+
+All six held reels are now the **19 Dec punch/collage look** (v4) with a stronger first 3 seconds (named audience and stakes, motion from frame 0), an open loop through the middle and no spoken "Next" line. All six are still Metricool drafts (Dec 24, 27, 30, Jan 2, 6, 9 at 23:00 SGT). Nothing posts without Mark's yes. Sources: Angi (pool), Facebook IQ 2016 (1.7s), Meta business asset sharing, Ogilvy 1983 (print), ENERGY STAR. Money figures are labelled examples.

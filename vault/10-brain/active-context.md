@@ -9,7 +9,7 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-22
 
-**22 Dec, storytelling reels:** punch reels lost 77-85% in 3s, so all six held reels were rebuilt in Mark's new storytelling style (identity filter, one diagram per beat, one verified source) plus an anti-AI-slop pass. They sit as Metricool drafts (Dec 24, 27, 30, Jan 2, 6, 9, 23:00 SGT) until Mark approves; 2-3 reels a week. See [[2026-12-22-storytelling-reels]].
+**22 Dec, reels:** Mark rejected the storytelling look. All six held reels are back in the 19 Dec punch look with stronger openings (v4), saved as Metricool drafts (Dec 24, 27, 30, Jan 2, 6, 9, 23:00 SGT) until Mark says yes. See [[2026-12-22-storytelling-reels]].
 
 **19 Dec, IG page system:** promise "one Facebook ad fix a week, with the math", 18-25s retention skeleton (re-hook ~8s, next-post teaser), 10-hook method, pre-post checklist. All 9 queued reels rebuilt to it (v3) and swapped in Metricool, Dec 19-27 daily 23:00 SGT. See [[2026-12-19-ig-page-system-v3-reels]].
 
