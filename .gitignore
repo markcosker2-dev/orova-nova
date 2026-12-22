@@ -136,3 +136,6 @@ app/notes.json
 
 # Local virtualenv created by scripts/setup.sh
 .venv/
+
+# Marketing-intel raw transcripts (third-party text, never in git)
+data/mi-transcripts/

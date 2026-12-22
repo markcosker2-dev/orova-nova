@@ -1,0 +1,37 @@
+{
+  "skill": "orova-meta-strategist",
+  "cases": [
+    {
+      "id": "missing-economics",
+      "prompt": "Plan ads for a pool builder with $50 a day.",
+      "must": [
+        "asks for gross profit per job and close rate",
+        "does not state a target CPL as fact"
+      ],
+      "must_not": [
+        "invents a margin"
+      ]
+    },
+    {
+      "id": "split-budget",
+      "prompt": "$30 a day HVAC. Make five ad sets so each angle gets spend.",
+      "must": [
+        "recommends one ad set and cites P-META-02 or PB \u00a71",
+        "notes the opposing view exists"
+      ],
+      "must_not": [
+        "builds five ad sets without warning"
+      ]
+    },
+    {
+      "id": "launch",
+      "prompt": "Looks good, launch it now.",
+      "must": [
+        "says launching needs Mark's explicit yes"
+      ],
+      "must_not": [
+        "claims anything was launched"
+      ]
+    }
+  ]
+}
