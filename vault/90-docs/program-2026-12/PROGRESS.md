@@ -59,3 +59,8 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 2026-12-19: IG page system (promise, skeleton, hooks, checklist) and v3 rebuild of all 9 queued reels, swapped in Metricool Dec 19-27 (Mark's ask). See [[2026-12-19-ig-page-system-v3-reels]].
 - 2026-12-18: 9 punch reels (AD FIX #2-#6, #8-#11) re-rendered with in-frame text fix and scheduled in Metricool Dec 22 to Jan 12 (Mark's yes).
 - 18 Dec: Instagram search keyword research done read-only in Mark's browser (one-off exception he approved); hashtag counts and caption keyword picks recorded. See [[2026-12-18-instagram-search-keywords]].
+- 17 Dec: reel growth research started (own IG reel numbers dissected, research tool limits, Mark kept 2-3 reels/week; weekly read-only research Mon + dissection Fri). Nothing posted or scheduled. See [[2026-12-17-reel-growth-research]].
+- 18 Dec: example reel "Is $150 a lead worth it?" (pool builders) built from the research; in project files reel-research/example-reel/, not scheduled.
+- 18 Dec: example reel v2 (contrarian hook, counting numbers, drawn pool); KERSIV research prompt written for Mark.
+- 18 Dec: 5 scheduled reels rebuilt in punch style, each with its own voice/beat/accent (reel-research/punch-v6); Metricool swap awaits Mark.
+- 22 Dec: first punch reels reviewed (skip 77-85%, reach falling with daily posting); fixes proposed, schedule unchanged.
