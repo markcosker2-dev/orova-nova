@@ -26,7 +26,7 @@ status: active
 
 ### P-FUN-01: Friction is a dial: add to improve quality, remove if too few
 - Status: CONSENSUS
-- Sources: Hormozi V04 1:35; Ferres V10 10:52; Suby V18 3:13; PB R8
+- Sources: Hormozi V04 1:35; Ferres V10 10:52; Suby V18 3:13; A05 54:37; V14 3:14:14; PB R8
 - Reasoning: Qualifying steps filter people who cannot buy.
 - Conditions and limits: Change one field at a time. Homeowner question waits on the lawyer (PB §7).
 - Fit for HVAC, remodel, builder, pool: High-ticket trades tolerate more friction.
@@ -34,9 +34,9 @@ status: active
 
 ### P-FUN-02: Instant forms are cheap and weak unless the lead is called fast
 - Status: CONSENSUS
-- Sources: Suby V18 3:13 and 17:27; Hormozi V04 3:10; PB §4 (5 minutes)
+- Sources: Suby V18 3:13 and 17:27; Hormozi V04 3:10; V13 4:33:42; A05 54:37; PB §4 (5 minutes)
 - Reasoning: Prefilled forms let people submit without intent and forget.
-- Conditions and limits: Speed raises contact rate; effect on close rate is unproven (PB R11). Calls need consent (PB §1).
+- Conditions and limits: Speed raises contact rate; effect on close rate is unproven (PB R11), and the large figures quoted in V13 and A05 have no source. Calls need consent (PB §1).
 - Fit for HVAC, remodel, builder, pool: Emergency HVAC is most time-sensitive.
 - Test: Contact and booking rate by response time.
 

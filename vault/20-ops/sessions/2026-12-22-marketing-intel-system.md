@@ -41,3 +41,4 @@ proven ingestion pipeline before scaling.
 - Open for Mark: playbook rule K2 is disputed by one source (P-META-06).
 - Then extracted V17, V20, V23, V24 (not yet in `kb/`). Paused for the two-thread limit.
 - Not done: A02, A03, A04, A07; gap search of the 5 long courses; model runs of the eval cases.
+- Resumed the same day: extracted A02, A03, A04, A07; searched V13, V14, V15, A05, A06 for gaps only; added the new findings to `kb/`. 30 of 31 sources covered. Still open: eval model runs, A01, trade seasons and sales cycles, reading Meta's ads MCP docs.

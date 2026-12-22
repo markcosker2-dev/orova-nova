@@ -8,7 +8,7 @@ status: active
 
 # Source processing register
 
-Generated from `register.json` by `scripts/marketing_intel.py render`. Updated 2026-12-22T07:40:01Z.
+Generated from `register.json` by `scripts/marketing_intel.py render`. Updated 2026-12-22T07:52:46Z.
 
 | ID | Group | URL | Title | Duration | Transcript | Sections done | Extraction | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -24,9 +24,9 @@ Generated from `register.json` by `scripts/marketing_intel.py render`. Updated 2
 | V10 | marketing video | https://youtu.be/WV-iGdBEoU8 | How To Write Meta Ads That Print In 2026 (Full Walkthrough) | 19:39 | available (0:00-19:33, YouTube transcript panel (desktop browser)) | 2/2 | done | [[sources/V10]] |
 | V11 | marketing video | https://youtu.be/D-jpozVTfxQ | Alex Hormozi's Facebook Ads Strategy for 2026 | 9:13 | available (0:00-9:07, YouTube transcript panel (desktop browser)) | 1/1 | done | [[sources/V11]] |
 | V12 | marketing video | https://youtu.be/ZydGeio1DGQ | The 5 Levels of Creative Diversity (most brands miss this) | 11:21 | available (0:00-11:17, YouTube transcript panel (desktop browser)) | 2/2 | done | [[sources/V12]] |
-| V13 | marketing video | https://youtu.be/hCV3kGmKpCA | Facebook Ads Full Course for Beginners 2026 (5 Hours) | 5:18:50 | available (0:00-5:18:43, YouTube transcript panel (desktop browser)) | 0/32 | not started | - |
-| V14 | marketing video | https://youtu.be/BiRlATLFEww | f*ck it, full facebook ads course for beginners (12 hours) | 12:00:00 | available (0:00-11:59:51, YouTube transcript panel (desktop browser)) | 0/72 | not started | - |
-| V15 | marketing video | https://youtu.be/LoL1w-k9Mgg | How To Write Meta Ads That Scale: Copywriting Masterclass | 3:00:53 | available (0:00-3:00:46, YouTube transcript panel (desktop browser)) | 0/19 | not started | - |
+| V13 | marketing video | https://youtu.be/hCV3kGmKpCA | Facebook Ads Full Course for Beginners 2026 (5 Hours) | 5:18:50 | available (0:00-5:18:43, YouTube transcript panel (desktop browser)) | 0/32 | gap search only | [[sources/V13]] |
+| V14 | marketing video | https://youtu.be/BiRlATLFEww | f*ck it, full facebook ads course for beginners (12 hours) | 12:00:00 | available (0:00-11:59:51, YouTube transcript panel (desktop browser)) | 0/72 | gap search only | [[sources/V14]] |
+| V15 | marketing video | https://youtu.be/LoL1w-k9Mgg | How To Write Meta Ads That Scale: Copywriting Masterclass | 3:00:53 | available (0:00-3:00:46, YouTube transcript panel (desktop browser)) | 0/19 | gap search only | [[sources/V15]] |
 | V16 | marketing video | https://youtu.be/S7K_RybaTmw | The REAL Secret to Winning with Meta Ads | 22:33 | available (0:00-22:28, YouTube transcript panel (desktop browser)) | 3/3 | done | [[sources/V16]] |
 | V17 | marketing video | https://youtu.be/hG5jJs2Ai0w | Alex Hormozi's Best Advice on Ads & Marketing | 1 Hour Compilation | 1:04:14 | available (0:00-1:04:06, YouTube transcript panel (desktop browser)) | 7/7 | done | [[sources/V17]] |
 | V18 | marketing video | https://youtu.be/u57s5wmdl5s | How to Scale Meta Ads on a Low Budget (Post-Andromeda) | 20:15 | available (0:00-20:12, YouTube transcript panel (desktop browser)) | 3/3 | done | [[sources/V18]] |
@@ -37,9 +37,9 @@ Generated from `register.json` by `scripts/marketing_intel.py render`. Updated 2
 | V23 | marketing video | https://youtu.be/0Z6Rgo6iiUA | Claude + Facebook Ads (FULL COURSE) | 52:24 | available (0:00-52:20, YouTube transcript panel (desktop browser)) | 6/6 | done | [[sources/V23]] |
 | V24 | marketing video | https://youtu.be/ReYEYoLsppk | Claude Has Officially Changed Facebook Ads  Forever (And Nobody's Talking About It) | 14:22 | available (0:00-14:16, YouTube transcript panel (desktop browser)) | 2/2 | done | [[sources/V24]] |
 | A01 | additional | https://www.instagram.com/reel/Der2siqRwef/ | unverified | unverified | blocked: instagram.com not on the cloud allowlist; Instagram terms rule out scraping. Nee | - | not started | - |
-| A02 | additional | https://youtu.be/uJuxenfe-NU | AI Agents are too good at marketing now | 52:00 | available (0:00-51:58, YouTube transcript panel (desktop browser)) | 0/6 | not started | - |
-| A03 | additional | https://youtu.be/M4AEsP5EX4Y | Claude Code for Beginners: Full Tutorial | 40:49 | available (0:00-40:46, YouTube transcript panel (desktop browser)) | 0/5 | not started | - |
-| A04 | additional | https://youtu.be/3TwbE7gv6qo | Learn 99% Of Claude Code in One Video | 48:21 | available (0:00-48:05, YouTube transcript panel (desktop browser)) | 0/5 | not started | - |
-| A05 | additional | https://youtu.be/yulWjh3rq28 | Claude Code for Marketing FULL COURSE 2027 (100% FREE, 6hrs) | 6:02:49 | available (0:00-6:02:42, YouTube transcript panel (desktop browser)) | 0/37 | not started | - |
-| A06 | additional | https://youtu.be/mKyaNr3jK-E | Start a 1-Person Business with Claude (4 HOUR COURSE 2026) | 3:38:26 | available (0:00-3:38:19, YouTube transcript panel (desktop browser)) | 0/22 | not started | - |
-| A07 | additional | https://youtu.be/yCACmFTiCto | Turn Claude Into a One Person Marketing Team in 38 Mins | 38:28 | available (0:00-38:24, YouTube transcript panel (desktop browser)) | 0/4 | not started | - |
+| A02 | additional | https://youtu.be/uJuxenfe-NU | AI Agents are too good at marketing now | 52:00 | available (0:00-51:58, YouTube transcript panel (desktop browser)) | 6/6 | done | [[sources/A02]] |
+| A03 | additional | https://youtu.be/M4AEsP5EX4Y | Claude Code for Beginners: Full Tutorial | 40:49 | available (0:00-40:46, YouTube transcript panel (desktop browser)) | 5/5 | done | [[sources/A03]] |
+| A04 | additional | https://youtu.be/3TwbE7gv6qo | Learn 99% Of Claude Code in One Video | 48:21 | available (0:00-48:05, YouTube transcript panel (desktop browser)) | 5/5 | done | [[sources/A04]] |
+| A05 | additional | https://youtu.be/yulWjh3rq28 | Claude Code for Marketing FULL COURSE 2027 (100% FREE, 6hrs) | 6:02:49 | available (0:00-6:02:42, YouTube transcript panel (desktop browser)) | 0/37 | gap search only | [[sources/A05]] |
+| A06 | additional | https://youtu.be/mKyaNr3jK-E | Start a 1-Person Business with Claude (4 HOUR COURSE 2026) | 3:38:26 | available (0:00-3:38:19, YouTube transcript panel (desktop browser)) | 0/22 | gap search only | [[sources/A06]] |
+| A07 | additional | https://youtu.be/yCACmFTiCto | Turn Claude Into a One Person Marketing Team in 38 Mins | 38:28 | available (0:00-38:24, YouTube transcript panel (desktop browser)) | 4/4 | done | [[sources/A07]] |

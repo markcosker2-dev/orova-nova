@@ -60,3 +60,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 2026-12-18: 9 punch reels (AD FIX #2-#6, #8-#11) re-rendered with in-frame text fix and scheduled in Metricool Dec 22 to Jan 12 (Mark's yes).
 - 18 Dec: Instagram search keyword research done read-only in Mark's browser (one-off exception he approved); hashtag counts and caption keyword picks recorded. See [[2026-12-18-instagram-search-keywords]].
 - 22 Dec: marketing-intelligence system stage 1 (PR #301, draft): resumable transcript pipeline with tests, register of 31 sources (all blocked from the cloud), architecture, Meta API + safeguards specs, roadmap, ADR-0030. See [[2026-12-22-marketing-intel-system]]. Later: 30 transcripts pulled, knowledge base from 17 videos and 5 skills added (draft PR 301).
+- 22 Dec: marketing intelligence, second pass: 30 of 31 sources covered (5 long courses gap search only), knowledge base extended.

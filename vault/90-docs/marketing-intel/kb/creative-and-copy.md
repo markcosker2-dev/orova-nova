@@ -87,3 +87,12 @@ status: active
 - Conditions and limits: Organic success does not always transfer.
 - Fit for HVAC, remodel, builder, pool: Contractors with job videos.
 - Test: Organic-winner ad against new ad.
+
+### P-CRE-11: With few reviews, demonstrate the work and state one checkable fact
+- Status: CONTEXT-DEPENDENT
+- Sources: V15 1:54:41 and 1:04:35 (one speaker, ecommerce)
+- Reasoning: A shown or countable thing is more believable than an adjective.
+- Conditions and limits: The fact must be true and agreed with the client.
+- Fit for HVAC, remodel, builder, pool: All four have filmable work.
+- Test: Demo ad against claim ad on booked visits.
+
