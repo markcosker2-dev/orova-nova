@@ -12,7 +12,7 @@ description: Use when turning a client's trade, buyers and material into ad conc
 
 ## Steps
 
-1. List real material: job photos, video, people willing to be on camera, permissioned reviews.
+1. Ask what the client can really produce (a phone, someone willing to talk on camera, job sites they can film, only existing photos), then list real material: job photos, video, permissioned reviews. Plan no format they cannot produce; list it as an open question instead.
 2. List buying motivations and objections from the client's calls and reviews.
 3. Make 3-6 concepts that differ in motivation, person or format (P-CRE-01).
 4. For each, add 3 opening lines and a shot list a phone can film.

@@ -21,7 +21,7 @@ tags: [brain, active, session-start]
 
 **22 Dec, marketing intelligence (PR 301, combined into PR 306):** 30 transcripts pulled; 17 core ad videos are now a knowledge base (`90-docs/marketing-intel/kb/`) and five `orova-*` skills. The playbook still wins where they differ. All 30 videos are now covered (long courses searched for gaps only); trade seasons and sales cycles are still missing. Nothing launched or spent.
 
-**22 Dec, third-party Meta ads pack:** reviewed, not installed. See [[2026-12-22-external-meta-ads-pack-review]].
+**22 Dec, third-party Meta ads pack:** reviewed, not installed; four general ideas written into the `orova-*` skills and specs. See [[2026-12-22-external-meta-ads-pack-review]].
 
 **22 Dec, reels:** Mark rejected the storytelling look. All six held reels are back in the 19 Dec punch look with stronger openings (v4), saved as Metricool drafts (Dec 24, 27, 30, Jan 2, 6, 9, 23:00 SGT) until Mark says yes. See [[2026-12-22-storytelling-reels]].
 

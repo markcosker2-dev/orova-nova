@@ -17,7 +17,8 @@ description: Use when reading a client's weekly Meta ad results and lead sheet t
 2. Rank by cost per booked visit, with denominators; cost per lead second.
 3. Diagnose by funnel step before blaming the ad.
 4. Apply K1-K5 and S1-S2; mark ads with too little spend as not enough data.
-5. Recommend one batch of changes; change nothing yourself.
+5. If raising the budget stops bringing more booked visits, check three things before blaming targeting: how many clearly different ads ran in the last four weeks; whether the first thing offered (visit, estimate, inspection) is worth a homeowner's time, judged by what happens after it; and what a customer is worth after the first job (repeat service, maintenance plan, referrals), which sets how much a visit may cost.
+6. Recommend one batch of changes; change nothing yourself.
 
 ## Output
 

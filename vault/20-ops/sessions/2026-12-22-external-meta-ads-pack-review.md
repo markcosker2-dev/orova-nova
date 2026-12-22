@@ -16,7 +16,7 @@ and this repo is public, so none of its code or text is stored here.
 - Weaker for OROVA: no instant forms, website conversions only; its housing
   check does not look for remodel or repair wording (ADR-0028 needs that); its
   setup drives Business Settings in a logged-in browser, which our rules forbid.
-- Worth rewriting in our own words, not yet done, waiting for Mark: check
+- Added the same day on Mark's yes, written fresh (skills `orova-campaign-analyst`, `orova-creative-brief`, `orova-meta-strategist`, and INTEGRATION-SPECS B2): check
   creative volume, first offer and repeat value when spend stalls; pick formats
   by what the client can film; independent plan review before approval; API
   safety rules (a failed read is not an empty list, unique names, paced writes).

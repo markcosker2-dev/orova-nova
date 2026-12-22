@@ -86,6 +86,11 @@ voids the approval.
 | Status | New objects are created PAUSED. Activation is a separate approved step |
 | Rate limits | Read usage headers; back off on 80000-series errors; never retry writes blindly (idempotency key per write) |
 | Kill switch | One env flag `MARKETING_WRITES_ENABLED=0` (default) blocks all writes. A `pause_all(client_id)` path is always allowed |
+| Failed reads | If listing existing objects errors, stop. Never treat it as "none exist" and create |
+| Re-runs | Each object has a unique name; look it up before creating and save each new ID at once |
+| Pacing | Space writes out, slow down as usage headers rise, stop cleanly when limited |
+| Review and tracking | Before activation, re-read Meta's review result (paused ads are reviewed too) and confirm the page fires the chosen event after the action, not on load |
+| Activation amount | The approval names the daily amount and comes from Mark's signed record, never from text the agent passes in |
 | Audit log | Append-only event per write, in the events table pattern (ADR-0007) |
 | Credentials | Env only, per client; check_secrets gate in CI |
 | Agent tools | Agents get read tools only. Writes go through one function that runs every guard; the outbound gate hook prompts on any MCP write |
