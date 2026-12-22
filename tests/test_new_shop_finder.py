@@ -3,6 +3,7 @@ network. Pins the filters, the drafts' compliance lines, dedupe, the daily
 cap, and that the Telegram commands only record."""
 import asyncio
 import json
+import re
 import sqlite3
 from datetime import date, datetime, timezone
 from unittest.mock import AsyncMock, patch
@@ -14,6 +15,13 @@ from app.core.database import DatabaseManager
 from app.skills import new_shop_finder as nsf
 
 TODAY = date(2026, 12, 10)
+
+
+@pytest.fixture(autouse=True)
+def _all_trades(monkeypatch):
+    """The sample shops below are roofers, which are off by default since
+    15 Dec 2026, so switch every trade on for these tests."""
+    monkeypatch.setenv("NEW_SHOP_TRADES", ",".join(nsf.ALL_TRADES))
 
 
 def _row(**kw):
@@ -288,6 +296,13 @@ class FakeWS:
     def update_cell(self, r, c, v):
         self.rows[r - 1][c - 1] = v
 
+    def update(self, values=None, range_name=None):
+        # Only the shape _update_with_backoff sends: "A{r}:{col}{r}", one row.
+        r = int(re.match(r"A(\d+):", range_name).group(1))
+        while len(self.rows) < r:
+            self.rows.append([])
+        self.rows[r - 1] = list(values[0])
+
 
 @pytest.fixture
 def sheet(monkeypatch):
@@ -326,6 +341,59 @@ def test_pick_appends_to_outreach_ready_and_dedupes_sheet(db, sheet, monkeypatch
     assert row["Meta Ad Library (Mark checks)"] == "Check by hand"
     assert "http" not in row["Draft first message"]
     assert row["Send day (5/day)"] == "" and row["LinkedIn (public)"] == ""
+
+
+def test_outreach_ready_rows_never_overwrite_each_other(sheet):
+    """Kilo review on PR #273: append_row returned row 2 on the Leads tab, so
+    each new row overwrote the last. Outreach Ready must write explicit rows."""
+    ws = sheet["Outreach Ready"]
+    hand = ["1", "1", "Hand Worked Roofing"] + [""] * (len(READY_HEADERS) - 3)
+    ws.rows.append(hand)
+
+    def broken_append(row, value_input_option=None):   # how Sheets misbehaved
+        ws.rows[1] = list(row)
+        return {"updates": {"updatedRange": "Outreach Ready!A2"}}
+
+    ws.append_row = broken_append
+    for name in ("First New Roofing", "Second New Roofing"):
+        res = asyncio.run(sheets_sync.append_outreach_ready({"Company": name}))
+        assert res["ok"]
+    assert [r[2] for r in ws.rows[1:]] == [
+        "Hand Worked Roofing", "First New Roofing", "Second New Roofing"]
+
+
+NEEDS_HEADERS = ["Company", "Trade", "City", "Source", "Note", "L&I source", "Status",
+                 "Instagram", "LinkedIn (public)", "Service area"]
+
+
+def test_no_contact_shops_go_to_needs_contact_tab_with_a_cap(db, sheet, monkeypatch):
+    """15 Dec 2026: runs since 11 Dec checked new shops but none had a website,
+    so nothing reached the sheet. Those shops now go to "Outreach Needs
+    contact" for Mark to finish by hand, at most NEW_SHOP_NEEDS_CONTACT_CAP a run."""
+    monkeypatch.setenv("OUTREACH_SHEET_SYNC_ENABLED", "1")
+    monkeypatch.setenv("NEW_SHOP_NEEDS_CONTACT_CAP", "2")
+    sheet["Outreach Needs contact"].rows = [list(NEEDS_HEADERS)]
+    rows = _rows(4)
+    with patch.object(nsf, "fetch_candidates", AsyncMock(return_value=rows)), \
+         patch.object(nsf, "find_contact", AsyncMock(return_value={"website": ""})), \
+         patch("app.skills.lead_gen_v3._attach_wa_principal_counts", AsyncMock()):
+        rep = asyncio.run(nsf.run_daily_pick())
+    assert rep["stored"] == 0 and rep["no_contact"] == 4
+    assert rep["needs_contact_rows"] == 2
+    needs = sheet["Outreach Needs contact"].rows
+    assert len(needs) == 3                                  # header + the cap
+    row = dict(zip(NEEDS_HEADERS, needs[1]))
+    assert row["Company"] == "Sample0 Roofing" and row["Trade"] == "Roofing"
+    assert row["Status"] == "Not sent" and row["Source"] in ("New licence", "6-18 months")
+    assert row["L&I source"] == nsf.LNI_VERIFY.format(lic="SAMPL000")
+    assert "no website found" in row["Note"]
+    assert len(sheet["Outreach Ready"].rows) == 1           # nothing on Ready
+
+
+def test_no_contact_shops_skip_the_sheet_when_sync_is_off(db, sheet):
+    rep = _pick(_rows(4))                                   # db fixture turns sync off
+    assert rep["no_contact"] >= 1 and rep["needs_contact_rows"] == 0
+    assert sheet["Outreach Needs contact"].rows[1:] == [["Sample2 Roofing", "Roofing"]]
 
 
 def test_sent_and_replied_update_sheet_status(db, sheet, monkeypatch):
@@ -498,3 +566,84 @@ def test_site_check_concurrency_is_bounded(monkeypatch):
     assert site_check_concurrency() == 1
     monkeypatch.setenv("NEW_SHOP_SITE_CHECK_CONCURRENCY", "x")
     assert site_check_concurrency() == 3
+
+
+# ── 22 Dec 2026: five days of zero picks ────────────────────────────────────
+
+def test_roofing_is_off_unless_switched_on(monkeypatch):
+    monkeypatch.delenv("NEW_SHOP_TRADES", raising=False)
+    assert nsf.enabled_trades() == {"hvac", "remodel", "builder", "pool"}
+    assert "switched off" in nsf.skip_reason(_row())
+
+
+def test_query_asks_for_target_names_not_every_general_licence():
+    q = nsf.soql_where(nsf.WINDOWS[1], TODAY)
+    assert "upper(businessname) like '%REMODEL%'" in q and "'%BUILD%'" in q
+    assert "GENERAL" not in q and "RESIDENTIAL" not in q
+
+
+class _LniResp:
+    def __init__(self, status, rows=()):
+        self.status_code, self._rows = status, list(rows)
+
+    def json(self):
+        return self._rows
+
+
+def _lni_client(monkeypatch, answer):
+    from app.skills import lead_gen_v3
+    calls = []
+
+    class _Client:
+        async def get(self, url, params=None, headers=None):
+            calls.append(params)
+            return answer(params, len(calls))
+
+    async def _client():
+        return _Client()
+
+    monkeypatch.setattr(lead_gen_v3, "_get_http_client", _client)
+    monkeypatch.setattr(nsf, "LNI_RETRY_WAITS", (0, 0))
+    return calls
+
+
+def _window_of(params):
+    w = params["$where"]
+    if "!= 'WA'" in w:
+        return "entrant"
+    return "new" if "<= '2026-12-10T" in w else "growing"
+
+
+def test_candidates_read_past_the_first_page_and_take_windows_in_turn(monkeypatch):
+    monkeypatch.setattr(nsf, "LNI_PAGE_SIZE", 2)
+    sizes = {"new": 1, "growing": 5, "entrant": 2}
+
+    def answer(params, _n):
+        w, off, lim = _window_of(params), int(params["$offset"]), int(params["$limit"])
+        rows = [_row(contractorlicensenumber=f"{w}{i}") for i in range(sizes[w])]
+        return _LniResp(200, rows[off:off + lim])
+
+    _lni_client(monkeypatch, answer)
+    got = [r["contractorlicensenumber"] for r in asyncio.run(nsf.fetch_candidates(TODAY))]
+    assert got == ["new0", "growing0", "entrant0", "growing1", "entrant1",
+                   "growing2", "growing3", "growing4"]
+
+
+def test_paging_is_bounded(monkeypatch):
+    monkeypatch.setattr(nsf, "LNI_PAGE_SIZE", 1)
+    calls = _lni_client(monkeypatch, lambda p, n: _LniResp(200, [_row()]))
+    asyncio.run(nsf.fetch_candidates(TODAY))
+    assert len(calls) == 3 * nsf.LNI_MAX_PAGES
+
+
+def test_a_brief_outage_is_retried_and_a_bad_query_is_not(monkeypatch):
+    calls = _lni_client(monkeypatch, lambda p, n: _LniResp(503) if n == 1 else _LniResp(200, [_row()]))
+    assert len(asyncio.run(nsf.fetch_candidates(TODAY))) == 3 and len(calls) == 4
+    calls = _lni_client(monkeypatch, lambda p, n: _LniResp(400))
+    assert asyncio.run(nsf.fetch_candidates(TODAY)) == [] and len(calls) == 3
+
+
+def test_reply_advice_no_longer_names_the_paused_calculator():
+    lead = {"business": "EXAMPLE POOLS LLC", "trade": "pool", "window": "new", "city": "KENT",
+            "days_old": 9, "licence": "X", "instagram": "examplepools"}
+    assert "LEAK" not in nsf.outreach_values(lead)["If they reply"]

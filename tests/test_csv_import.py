@@ -32,8 +32,7 @@ def _client(existing_rows=None, saved_ids=None):
          patch("app.main.DatabaseManager.query", new_callable=AsyncMock, return_value=existing_rows or []), \
          patch("app.main.DatabaseManager.asave_lead", new_callable=AsyncMock, side_effect=lambda *a, **k: next(saved)) as mock_save, \
          patch("app.main.tg_queue.start", new_callable=AsyncMock), \
-         patch("app.main.tg_queue.stop", new_callable=AsyncMock), \
-         patch("app.main.vault_scheduler_loop", new_callable=AsyncMock):
+         patch("app.main.tg_queue.stop", new_callable=AsyncMock):
         from starlette.testclient import TestClient
         with TestClient(app) as client:
             yield client, mock_save

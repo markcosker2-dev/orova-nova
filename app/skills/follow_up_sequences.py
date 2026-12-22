@@ -2,6 +2,9 @@
 """
 Follow-Up Sequence Skill for OROVA (Quill Agent)
 Manages multi-step email cadences for nurturing prospects.
+
+OROVA has no clients yet, so no template may mention past clients, results or
+a "last chance" (rewritten 22 Dec 2026; tests/test_no_fabricated_claims.py).
 """
 
 import logging
@@ -17,8 +20,8 @@ SEQUENCES = {
         "steps": [
             {"day": 0, "subject": "Quick question about {company}", "template": "intro"},
             {"day": 2, "subject": "Re: Quick question about {company}", "template": "value_add"},
-            {"day": 5, "subject": "Thought you'd want to see this, {first_name}", "template": "case_study"},
-            {"day": 10, "subject": "[Last chance] Free {service} audit for {company}", "template": "breakup"},
+            {"day": 5, "subject": "Would ads pay off for {company}?", "template": "ad_math"},
+            {"day": 10, "subject": "Last note from me, {first_name}", "template": "breakup"},
         ]
     },
     "warm_followup": {
@@ -33,7 +36,7 @@ SEQUENCES = {
         "name": "Re-Engagement (Cold Leads)",
         "steps": [
             {"day": 0, "subject": "{first_name}, noticed something about {company}", "template": "new_hook"},
-            {"day": 4, "subject": "Quick update on what we've been doing", "template": "social_proof"},
+            {"day": 4, "subject": "Would ads pay off for {company}?", "template": "ad_math"},
             {"day": 14, "subject": "Last one from me, {first_name}", "template": "breakup"},
         ]
     },
@@ -43,35 +46,29 @@ SEQUENCES = {
 BODY_TEMPLATES = {
     "intro": """Hey {first_name},
 
-I came across {company} while researching {industry} in {location} — impressive work.
+I came across {company} while looking at {industry} companies in {location}.
 
-At OROVA, we help businesses like yours generate more high-value clients through AI-powered marketing and outreach.
+OROVA runs Facebook and Instagram ads for contractors, so homeowners who want the work ask you for a quote.
 
-Would you be open to a quick 15-minute call this week? I'd love to share a few ideas specific to {company}.
+Are you looking for more jobs right now, or are you booked up?
 
-— Mark Cosker, OROVA""",
+Mark, OROVA""",
 
     "value_add": """Hey {first_name},
 
-Following up on my last note. I did a quick audit of {company}'s online presence and found a few areas where we could 2-3x your inbound leads:
+Following up on my last note. One question worth asking about any ad you run: what did each booked job cost you, not each lead?
 
-• {insight_1}
-• {insight_2}
+If you'd like, I can work that number out with you for {company}.
 
-I put together a free mini-report — want me to send it over?
+Mark, OROVA""",
 
-— Mark""",
+    "ad_math": """Hey {first_name},
 
-    "case_study": """Hey {first_name},
+A quick way to check whether ads make sense for {company}: take the profit on one typical job, and compare it with a month of ad spend plus the agency fee. If one extra job doesn't cover it, ads aren't worth it yet.
 
-Quick story: One of our clients (similar to {company}) was stuck at {pain_point}. Within 60 days, we helped them:
+Want to run your numbers together on a short call?
 
-✅ {result_1}
-✅ {result_2}
-
-I genuinely think we could do the same for {company}. Happy to walk you through it on a 15-minute call.
-
-— Mark""",
+Mark, OROVA""",
 
     "breakup": """Hey {first_name},
 
@@ -117,19 +114,10 @@ No rush — just want to make sure it didn't get buried.
 
 It's been a while since we connected. I was doing some research and noticed {new_insight} about {company}.
 
-We've been refining our approach and I think we could help — interested in hearing more?
+Is getting more jobs still something you're working on?
 
 — Mark""",
 
-    "social_proof": """Hey {first_name},
-
-Quick update from our end — we recently helped {case_company} achieve:
-
-✅ {case_result}
-
-Your business crossed my mind because I think we could deliver similar results for {company}. Worth a quick chat?
-
-— Mark""",
 }
 
 

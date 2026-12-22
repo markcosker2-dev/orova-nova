@@ -1,10 +1,10 @@
 {
   "_description": "Single source of truth for OROVA business context. Loaded by email pipeline, proofreader, and drip templates. All other files (USER.md, brand_guidelines.json, config.py) should align with this.",
-  "_last_updated": "2026-10-16",
+  "_last_updated": "2026-12-22",
   "company": {
     "name": "OROVA",
     "type": "Marketing Agency",
-    "description": "OROVA offers Meta lead generation, qualification/follow-up for consent-checked enquiries, or both. Primary prospects (ADR-0024) are US West Coast residential contractors in plumbing, electrical, roofing, HVAC and general contracting (incl. custom builders and high-end remodelers), tested one trade x metro at a time; first cells are Seattle and Portland, roofing and HVAC. Luxury real-estate top producers are secondary. Diagnose lead volume versus follow-up before proposing scope. AI calling is a separate qualification service for authorized enquiries, subject to verified setup, consent and budget; it does not create demand or guarantee a booking. Acquisition starts with an individually researched manual DM. A prospect may voluntarily call the disclosed inbound simulation only after its live launch gate passes and usage is funded (ADR-0018).",
+    "description": "OROVA offers Meta lead generation, qualification/follow-up for consent-checked enquiries, or both. Primary prospects (owner decision 2026-12-15, replacing ADR-0024's trade list) are US residential construction and home improvement firms: remodelers, home and custom builders, pool builders and HVAC. Plumbing, electrical and roofing are no longer targeted. Diagnose lead volume versus follow-up before proposing scope. AI calling is a separate qualification service for authorized enquiries, subject to verified setup, consent and budget; it does not create demand or guarantee a booking. Acquisition starts with an individually researched manual DM. A prospect may voluntarily call the disclosed inbound simulation only after its live launch gate passes and usage is funded (ADR-0018).",
     "ceo": "Mark",
     "ai_team_member": "Nova",
     "timezone": "America/Los_Angeles",
@@ -59,7 +59,7 @@
     }
   ],
   "commercial_terms": {
-    "new_client_policy": "New clients start on a 1-month trial, then choose 1, 3, or 6 months.",
+    "new_client_policy": "New clients start on the founding-client offer (see first_client_pilot): a paid first term, then month to month. There is no trial.",
     "payment_method": "Invoice paid via Wise bank transfer or ACH.",
     "ad_spend_billing": "Client pays Meta directly for ad spend. Ad budget NEVER flows through OROVA.",
     "onboarding": "After the Google Meet, Mark sends agreement + invoice, then an onboarding call to get added to the client's ad manager and CRM.",
@@ -133,13 +133,14 @@
   },
   "icp": {
     "description": "West Coast residential contractors whose deal economics make the ALL-IN monthly spend an obvious return: ~$3,500-4,000/mo on the founding-client offer ($1,500 fee + $2,000-2,500 ad spend, ADR-0025), or ~$6,500-7,500/mo on standard packages for larger shops and builders. The client experiences one number — the all-in — not the fee alone.",
-    "qualifying_test": "Does ONE extra closed job per month more than cover the all-in monthly cost (~$3,500-4,000 founding; ~$6,500-7,500 standard)? If no, disqualify — the price objection cannot be closed and the lead is a waste of outreach. Higher-ticket replacement/install HVAC and full reroofs can pass at the founding price; small service calls and small repair jobs do not.",
+    "qualifying_test": "Does ONE extra closed job per month more than cover the all-in monthly cost (~$3,500-4,000 founding; ~$6,500-7,500 standard)? If no, disqualify — the price objection cannot be closed and the lead is a waste of outreach. Higher-ticket replacement/install HVAC can pass at the founding price; small service calls and small repair jobs do not.",
     "primary_verticals": [
       "Custom home builders / high-end remodelers (LEAD vertical — a $100K+ job grosses $20-50K, so a single extra job pays 4-7 months of retainer; owner-operated, already buys marketing, proven Meta lead-gen)",
-      "Residential trades: roofing, HVAC, plumbing, electrical (ADR-0024). Qualify ONLY shops whose typical job passes the qualifying_test (replacement and installation work, not small service calls). First cells: roofing + HVAC in Seattle and Portland. Diagnose speed-to-lead and qualification before pitching ads.",
-      "Luxury real estate agents (individual top producers ONLY — score for production volume first; $4K/mo is a large bite of a solo agent's P&L)"
+      "Pool builders (owner decision 2026-12-15; high-ticket installs, planned in winter for spring)",
+      "HVAC (replacement and installation work, not small service calls; must pass the qualifying_test)"
     ],
     "secondary_verticals": [
+      "Luxury real estate agents (moved here 2026-12-15 when the owner narrowed the focus to residential construction; individual top producers only)",
       "Exotic and luxury automotive (OPPORTUNISTIC ONLY — unit economics work (~$10-25K gross/car) but a $200K buyer rarely starts on a Meta lead form; work inbound and existing leads, do not lead the hunt rotation with it)",
       "High-ticket service providers",
       "Private aviation and yacht charter (opportunistic only — decision-makers here are typically family offices/brokerages/fleet operators, not a single owner reachable by cold email; do not hunt these as a default rotation target)",

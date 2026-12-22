@@ -511,6 +511,12 @@ def run(clock: str, keep_db: bool = False) -> dict:
 
         _freeze_worker_clock(worker, clock)
 
+        # The network is blocked here, so waiting between retries only makes
+        # the run slower. Same number of tries, no pause.
+        from app.skills import new_shop_finder
+        worker._TG_RETRY_WAITS = (0,) * len(worker._TG_RETRY_WAITS)
+        new_shop_finder.LNI_RETRY_WAITS = (0,) * len(new_shop_finder.LNI_RETRY_WAITS)
+
         # Spy on the outbound chokepoints. The worker imported some by name,
         # so wrap both the source module and the worker's reference.
         from app.skills import outbound_dialer, agentmail_skill, gmail_skill

@@ -1,7 +1,6 @@
 """
 Email Template Generator for Personalized Cold Outreach
-Uses Jinja2 to generate hyper-personalized cold emails based on company research.
-Perfect for Meta Lead Gen agency targeting premium B2B.
+Uses Jinja2 to fill in short cold emails. Drafts only.
 """
 import logging
 from jinja2 import Template
@@ -11,63 +10,52 @@ logger = logging.getLogger(__name__)
 
 # ─── EMAIL TEMPLATES ────────────────────────────────────────────────────
 
+# OROVA has no clients or case studies yet, so no template may claim past
+# results or name a client (rewritten 22 Dec 2026). The keys are unchanged
+# because learned_strategies stores them.
+_ASK = """Are you open to a 15-minute call to see if it fits {{ company_short }}?
+
+{{ sender_name }}
+OROVA"""
+
 COLD_EMAIL_TEMPLATES = {
-    "premium_b2b_pain_focused": """Subject: {{ company_short }} – Quick question about {{ pain_point }}
+    "premium_b2b_pain_focused": """Subject: {{ company_short }}: quick question about {{ pain_point }}
 
 Hi {{ contact_first_name }},
 
-I noticed {{ company_short }} has been scaling {{ industry }} solutions, and I'm guessing you're managing pain around {{ pain_point }}.
+How is {{ company_short }} handling {{ pain_point }} at the moment?
 
-We work with {{ industry }} leaders like [similar company] to {{ solution_benefit }}. The typical result? {{ result_metric }}.
+OROVA runs Facebook and Instagram ads for contractors, so homeowners who want the work ask you for a quote.
 
-Quick question: Are you open to a 15-minute call to explore if we could do the same for {{ company_short }}?
-
-Best,
-{{ sender_name }}
-{{ sender_title }}
-{{ sender_company }}
-{{ sender_phone }}""",
+""" + _ASK,
 
     "referral_angle": """Subject: {{ contact_first_name }}, {{ mutual_connection }} suggested I reach out
 
 Hi {{ contact_first_name }},
 
-{{ mutual_connection }} mentioned you're leading {{ department }} at {{ company_short }}. Since you two have worked together on {{ context }}, I thought you'd value this.
+{{ mutual_connection }} suggested I get in touch about {{ pain_point }} at {{ company_short }}.
 
-We've been helping {{ industry }} companies with {{ pain_point }}. [{{ recent_client }} saw {{ result_metric }} in 90 days.]
+OROVA runs Facebook and Instagram ads for contractors.
 
-Would a quick 15-min call make sense?
+""" + _ASK,
 
-{{ sender_name }}""",
-
-    "problem_agitate_solve": """Subject: {{ company_short }} + {{ pain_point }} = Opportunity?
+    "problem_agitate_solve": """Subject: {{ company_short }} and {{ pain_point }}
 
 Hi {{ contact_first_name }},
 
-Here's what I'm seeing in {{ industry }}:
-- Companies spending {{ spend_estimate }} on {{ current_solution }}
-- But still struggling with {{ pain_point }}
-- Missing {{ lost_opportunity }}
+A lot of contractors pay for leads and still end up with {{ pain_point }}. Often the ad asks for a name and a number, and nothing about the job.
 
-We've fixed this for {{ similar_company }}. They now {{ result }}.
+We build the ad and the form around the job you want, so you can tell who is serious before you call.
 
-Worth exploring if we could do the same?
+""" + _ASK,
 
-{{ sender_name }}
-{{ sender_company }}""",
-
-    "social_proof_heavy": """Subject: {{ company_short }} + {{ similar_company }} = Same problem, different results
+    "social_proof_heavy": """Subject: Would ads pay off for {{ company_short }}?
 
 Hi {{ contact_first_name }},
 
-{{ similar_company }} was in your exact position 6 months ago:
-- {{ pain_point }} → {{ solution }}
-- {{ metric1 }} → {{ metric1_result }}
-- {{ metric2 }} → {{ metric2_result }}
+OROVA is new, so I won't send you case studies. Here is the check I'd do first: does the profit on one extra job cover a month of ad spend plus the fee? If it doesn't, ads aren't worth it yet.
 
-We're now working with 15+ {{ industry }} leaders. Curious if {{ company_short }} wants in?
-
-{{ sender_name }}""",
+""" + _ASK,
 }
 
 def generate_email(template_type: str = "premium_b2b_pain_focused", **context) -> dict:
@@ -160,7 +148,7 @@ def generate_follow_up_sequence(contact_name: str, company: str, pain_point: str
     
     Sequence strategy:
     - Email 1: Initial pain-focused hook
-    - Email 2: Social proof / case study angle (if no response)
+    - Email 2: Would one extra job cover the cost? (if no response)
     - Email 3: Final soft close / offer alternative contact
     
     Args:
@@ -180,12 +168,7 @@ def generate_follow_up_sequence(contact_name: str, company: str, pain_point: str
         contact_first_name=contact_name,
         company_short=company,
         pain_point=pain_point,
-        solution_benefit="streamline and automate processes",
-        result_metric="30-40% efficiency gain",
         sender_name="Mark",
-        sender_title="Lead Gen Strategist",
-        sender_company="Your Agency",
-        sender_phone="Your Phone"
     )
     sequence.append({
         "sequence_number": 1,
@@ -193,46 +176,32 @@ def generate_follow_up_sequence(contact_name: str, company: str, pain_point: str
         "type": "pain_focused",
         **email1
     })
-    
+
     if num_emails >= 2:
         email2 = generate_email(
             template_type="social_proof_heavy",
             contact_first_name=contact_name,
             company_short=company,
-            similar_company="Similar company in your space",
-            pain_point=pain_point,
-            solution="Our solution",
-            metric1="Cost",
-            metric1_result="Down 30%",
-            metric2="Speed",
-            metric2_result="Up 40%",
-            industry="Industry",
-            sender_name="Mark"
+            sender_name="Mark",
         )
         sequence.append({
             "sequence_number": 2,
             "days_after_initial": days_between,
-            "type": "social_proof",
+            "type": "job_math",
             **email2
         })
-    
+
     if num_emails >= 3:
-        email3 = {
+        sequence.append({
             "sequence_number": 3,
             "days_after_initial": days_between * 2,
             "type": "soft_close",
-            "subject": f"{contact_name}, quick follow-up on {{ company }}",
-            "body": f"""Hi {contact_name},
-
-Not sure if my last emails got buried in your inbox. No worries—I know you're busy.
-
-Quick question: Would you prefer a call or a quick email about how we've helped {{ industry }} companies with {pain_point}?
-
-Either way, I'll stop after this. 😊
-
-{{ sender_name }}""",
+            "subject": f"{contact_name}, last note from me",
+            "body": (f"Hi {contact_name},\n\n"
+                     f"I don't want to fill your inbox, so this is my last note. If {pain_point} "
+                     f"becomes worth fixing at {company}, just reply here.\n\n"
+                     "Mark\nOROVA"),
             "template_used": "custom_soft_close"
-        }
-        sequence.append(email3)
-    
+        })
+
     return sequence

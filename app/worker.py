@@ -214,6 +214,9 @@ def _get_sheets_client():
 _TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 _TG_CHAT_ID = os.getenv("PERSONAL_CHAT_ID") or os.getenv("ADMIN_CHAT_ID")
 
+_TG_RETRY_WAITS = (2, 5, 15)      # seconds between tries
+
+
 async def send_telegram_report(message, parse_mode="Markdown"):
     """Send a report to Mark via Telegram (async, non-blocking).
 
@@ -225,21 +228,39 @@ async def send_telegram_report(message, parse_mode="Markdown"):
         logger.warning("Telegram report skipped: TOKEN or CHAT_ID missing.")
         return
     url = f"https://api.telegram.org/bot{_TG_TOKEN}/sendMessage"
+    data = {"chat_id": _TG_CHAT_ID, "text": message}
+    if parse_mode:
+        data["parse_mode"] = parse_mode
+    # Retry only when Telegram was never reached. After a read timeout the
+    # message may already have arrived, so one more try is the limit there.
+    waits = list(_TG_RETRY_WAITS)
     try:
-        async with httpx.AsyncClient(timeout=10) as client:
-            data = {"chat_id": _TG_CHAT_ID, "text": message}
-            if parse_mode:
-                data["parse_mode"] = parse_mode
-            resp = await client.post(url, data=data)
-            if resp.status_code == 400 and parse_mode:
-                # Formatting Telegram can't parse (often an "_" in a name or
-                # handle). Send the same words as plain text, not nothing.
-                data.pop("parse_mode", None)
-                resp = await client.post(url, data=data)
+        async with httpx.AsyncClient(timeout=20) as client:
+            while True:
+                try:
+                    resp = await client.post(url, data=data)
+                except httpx.TransportError as e:
+                    if not waits:
+                        raise
+                    wait = waits.pop(0)
+                    if isinstance(e, (httpx.ReadTimeout, httpx.ReadError, httpx.RemoteProtocolError)):
+                        waits.clear()
+                    logger.warning(f"Telegram report not delivered ({type(e).__name__}), "
+                                   f"trying again in {wait}s")
+                    await asyncio.sleep(wait)
+                    continue
+                if resp.status_code == 400 and "parse_mode" in data:
+                    # Formatting Telegram can't parse (often an "_" in a name or
+                    # handle). Send the same words as plain text, not nothing.
+                    data.pop("parse_mode")
+                    continue
+                break
             if resp.status_code != 200:
                 logger.error(f"Telegram report rejected: {resp.status_code} {resp.text[:200]}")
     except Exception as e:
-        logger.error(f"Failed to send Telegram report: {e}")
+        # Some timeouts have an empty message, so always name the type. Never
+        # log the URL: it carries the bot token.
+        logger.error(f"Failed to send Telegram report: {type(e).__name__}: {e}")
 
 
 # ═══════════════════════════════════════════════════════

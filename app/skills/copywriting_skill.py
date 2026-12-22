@@ -22,6 +22,16 @@ def _get_ai() -> UnifiedAIClient:
         _ai_client = UnifiedAIClient()
     return _ai_client
 
+# Added to every prompt. OROVA has no clients yet, so a model told to "include
+# proof" would have to make it up.
+HONESTY_RULES = (
+    "\n\nHARD RULES (these win over anything above):\n"
+    "- OROVA is new. Never mention past clients, case studies, testimonials or results.\n"
+    "- Never invent a statistic, name, price, guarantee, discount, trial or deadline.\n"
+    "- Never promise a number of leads, jobs or revenue.\n"
+    "- Never state a price. Mark quotes the price himself."
+)
+
 FRAMEWORKS = {
     "aida": {
         "name": "AIDA (Attention-Interest-Desire-Action)",
@@ -34,15 +44,15 @@ FRAMEWORKS = {
             "- Target audience: {audience}\n"
             "- Offer: {offer}\n\n"
             "STRUCTURE:\n"
-            "1. ATTENTION: Open with a hook that stops them scrolling. Use a shocking stat, bold claim, or pattern interrupt.\n"
+            "1. ATTENTION: Open with a hook that stops them scrolling. Use a plain question or a problem they will recognise.\n"
             "2. INTEREST: Explain the problem they face. Make them feel seen and understood.\n"
-            "3. DESIRE: Paint the transformation. Show results, case studies, and social proof.\n"
-            "4. ACTION: Clear, single CTA with urgency. Make it impossible to say no.\n\n"
+            "3. DESIRE: Describe what working with us looks like, step by step.\n"
+            "4. ACTION: One clear, low-pressure next step.\n\n"
             "RULES:\n"
             "- Write like Alex Hormozi, not a corporate drone\n"
             "- Max 150 words for emails, 250 words for landing pages\n"
             "- Every sentence must earn its place\n"
-            "- Use specific numbers, not vague promises"
+            "- Be specific about what we do"
         )
     },
     "pas": {
@@ -57,12 +67,12 @@ FRAMEWORKS = {
             "- Offer: {offer}\n\n"
             "STRUCTURE:\n"
             "1. PROBLEM: Identify the EXACT pain point. Be specific. 'You're leaving money on the table because...' \n"
-            "2. AGITATE: Twist the knife. Show what happens if they do nothing. Make the status quo painful.\n"
-            "3. SOLVE: Present OROVA as the inevitable solution. Include proof, guarantee, and CTA.\n\n"
+            "2. AGITATE: Show plainly what the problem costs them. Don't exaggerate.\n"
+            "3. SOLVE: Say what OROVA does about it, then one next step.\n\n"
             "RULES:\n"
             "- Start with the pain, not the product\n"
             "- Use 'you' language, not 'we' language\n"
-            "- Include at least one concrete result (number, percentage, timeframe)"
+            "- Keep it concrete, using only facts given above"
         )
     },
     "bab": {
@@ -77,11 +87,11 @@ FRAMEWORKS = {
             "- Offer: {offer}\n\n"
             "STRUCTURE:\n"
             "1. BEFORE: Paint their current reality. The frustration, wasted time, lost revenue.\n"
-            "2. AFTER: Show the dream state. What life looks like with OROVA. Leads flowing, calendar full, revenue up.\n"
+            "2. AFTER: Show the dream state. What they want instead, without promising a number.\n"
             "3. BRIDGE: Show exactly how to get from Before to After. OROVA is the bridge. CTA.\n\n"
             "RULES:\n"
             "- Make 'Before' emotionally resonant\n"
-            "- Make 'After' specific and measurable\n"
+            "- Make 'After' believable\n"
             "- Bridge must be simple (3 steps max)"
         )
     },
@@ -120,15 +130,15 @@ FRAMEWORKS = {
             "- Target audience: {audience}\n"
             "- Offer: {offer}\n\n"
             "STRUCTURE:\n"
-            "1. PROMISE: Bold, specific promise. '3x your leads in 60 days.'\n"
-            "2. PICTURE: Help them visualize the result. 'Imagine opening your inbox to 15 qualified leads every morning.'\n"
-            "3. PROOF: Testimonials, case studies, data. 'We did this for XYZ Company.'\n"
-            "4. PUSH: Urgency + CTA. 'We only take 3 new clients per month. Book your slot.'\n\n"
+            "1. PROMISE: Say exactly what we will do for them. Never promise a result.\n"
+            "2. PICTURE: Help them visualize the result.\n"
+            "3. PROOF: OROVA has no case studies yet. Explain how they can check the work: weekly numbers, their own ad account.\n"
+            "4. PUSH: One clear next step.\n\n"
             "RULES:\n"
-            "- Promise must be measurable\n"
+            "- Promise the work, not the outcome\n"
             "- Picture must be vivid and sensory\n"
-            "- Proof must be specific (names, numbers, timeframes)\n"
-            "- Push must include scarcity or urgency"
+            "- Never invent names, numbers or timeframes\n"
+            "- No scarcity or urgency"
         )
     },
     "sales_problem_first": {
@@ -155,7 +165,7 @@ FRAMEWORKS = {
     },
     "sales_social_proof": {
         "name": "Social Proof Sales (Sales Guide)",
-        "structure": ["Similar-Company", "Outcome", "Soft-Ask"],
+        "structure": ["Shared-Problem", "Honesty", "Soft-Ask"],
         "prompt_template": (
             "Write a {content_type} for {company} using the Social Proof framework.\n\n"
             "CONTEXT:\n"
@@ -163,8 +173,8 @@ FRAMEWORKS = {
             "- Industry: {industry}\n"
             "- Offer: {offer}\n\n"
             "STRUCTURE:\n"
-            "1. HOOK: Mention a similar company dealing with [pain point].\n"
-            "2. PROOF: We helped them [specific outcome/metric] in [timeframe].\n"
+            "1. HOOK: Name a problem common in {industry}.\n"
+            "2. HONESTY: OROVA is new and has no case studies yet. Offer to work through their own numbers instead.\n"
             "3. ASK: If [pain point] is on your radar, might be worth a quick chat? 15 mins this week?\n\n"
             "RULES:\n"
             "- Conversational, not corporate.\n"
@@ -174,7 +184,7 @@ FRAMEWORKS = {
     },
     "sales_straight_pitch": {
         "name": "Straight Pitch Sales (Sales Guide)",
-        "structure": ["Company-Help", "Proof", "Direct-Ask"],
+        "structure": ["Company-Help", "How", "Direct-Ask"],
         "prompt_template": (
             "Write a {content_type} for {company} using the Straight Pitch framework.\n\n"
             "CONTEXT:\n"
@@ -183,11 +193,11 @@ FRAMEWORKS = {
             "- Offer: {offer}\n\n"
             "STRUCTURE:\n"
             "1. HOOK: Your company helps {industry} with [problem].\n"
-            "2. PROOF: We work with [3-4 similar companies]. Typical results: [outcome].\n"
+            "2. HOW: One sentence on how it works.\n"
             "3. ASK: Direct ask for a call or calendar link.\n\n"
             "RULES:\n"
             "- Keep it short. Busy people skim.\n"
-            "- Pitch outcomes, not features."
+            "- Say what they get, without promising results."
         )
     }
 }
@@ -196,7 +206,7 @@ async def write_cold_email(
     prospect: str,
     framework: str = "pas",
     industry: str = "business services",
-    offer: str = "AI-powered lead generation"
+    offer: str = "Facebook and Instagram ads that bring in quote requests"
 ) -> str:
     """Generate a cold email using a marketing psychology framework.
     
@@ -228,7 +238,7 @@ async def write_cold_email(
         industry=industry,
         audience=f"decision makers at {industry} businesses",
         offer=offer
-    )
+    ) + HONESTY_RULES
 
     try:
         result = await _get_ai().write(prompt)
@@ -268,7 +278,7 @@ async def write_ad_copy(
         audience=f"business owners in {industry}",
         offer=offer
     )
-    prompt += f"\n\nPLATFORM RULES ({platform.upper()}):\n{platform_rules.get(platform, 'Standard ad copy rules apply.')}"
+    prompt += f"\n\nPLATFORM RULES ({platform.upper()}):\n{platform_rules.get(platform, 'Standard ad copy rules apply.')}" + HONESTY_RULES
 
     try:
         result = await _get_ai().write(prompt)
@@ -288,10 +298,10 @@ def _template_fallback(fw, prospect, industry, offer):
         f"---\n\n"
         f"**Subject:** Quick question about {prospect}\n\n"
         f"Hi there,\n\n"
-        f"I noticed {prospect} is doing great work in {industry}. "
-        f"We specialize in {offer} and have helped similar businesses see 3-5x growth.\n\n"
+        f"I came across {prospect} while looking at {industry} companies. "
+        f"OROVA runs Facebook and Instagram ads for contractors, so homeowners who want the work ask you for a quote.\n\n"
         f"Would a 15-minute call this week make sense?\n\n"
-        f"— Mark, CEO of OROVA\n\n"
+        f"Mark, OROVA\n\n"
         f"---\n"
         f"⚠️ AI unavailable — using template fallback\n"
     )
@@ -334,7 +344,7 @@ async def handle_sales_objection(objection: str, prospect_name: str = "there") -
         "- If they say 'Not right now': Find out when to check back and what would need to change.\n"
         "- Tone: Conversational, curious, helpful, not pushy.\n"
         "- Max 50 words."
-    )
+    ) + HONESTY_RULES
     
     try:
         response = await _get_ai().write(prompt)
