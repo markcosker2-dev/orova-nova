@@ -59,3 +59,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 2026-12-19: IG page system (promise, skeleton, hooks, checklist) and v3 rebuild of all 9 queued reels, swapped in Metricool Dec 19-27 (Mark's ask). See [[2026-12-19-ig-page-system-v3-reels]].
 - 2026-12-18: 9 punch reels (AD FIX #2-#6, #8-#11) re-rendered with in-frame text fix and scheduled in Metricool Dec 22 to Jan 12 (Mark's yes).
 - 18 Dec: Instagram search keyword research done read-only in Mark's browser (one-off exception he approved); hashtag counts and caption keyword picks recorded. See [[2026-12-18-instagram-search-keywords]].
+- 22 Dec: 5 prospect firms picked from Austin permits and one DM drafted each (project files; nothing sent). See [[2026-12-22-five-firms-and-dms]].
