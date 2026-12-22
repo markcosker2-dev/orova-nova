@@ -32,7 +32,7 @@ VERIFY_TOKEN_VAR = "META_WEBHOOK_VERIFY_TOKEN"
 GRAPH_VERSION_VAR = "META_GRAPH_VERSION"
 # Graph API versions expire about two years after release. Override with
 # META_GRAPH_VERSION when Meta deprecates this one.
-DEFAULT_GRAPH_VERSION = "v24.0"
+DEFAULT_GRAPH_VERSION = "v27.0"
 _FETCH_FIELDS = "id,created_time,ad_id,form_id,field_data,custom_disclaimer_responses"
 
 
