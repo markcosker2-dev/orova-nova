@@ -29,7 +29,7 @@ Added "out of date" notices to [[pricing-and-negotiation]], [[service-agreement]
 ## Waiting for Mark
 - [x] Leaving early: **after month one, with 14 days' notice** (Mark, 23 Dec). Changed to match: the offer page, sales kit, [[10-founding-client-agreement-draft]], [[0025-founding-client-offer]], `company.json` and Nova's proposal draft.
 - [x] Refund when a client leaves mid-month: **none**; the service runs until the 14 days end (Mark, 23 Dec).
-- [ ] If the 14 days run past the next invoice date, what is charged? Bracketed in the agreement (suggested: extra days at the daily rate).
+- [x] If the 14 days run past the next invoice date: **only the extra days, at the daily rate** (about $50 a day at $1,500; Mark, 23 Dec).
 - [ ] Month four increase: automatic or after a signed job?
 - [ ] Pool builders and remodelers first?
 - [ ] One true answer to "am I your first client?" [[outreach-voice]] and the offer page disagree.

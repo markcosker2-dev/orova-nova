@@ -55,7 +55,7 @@ Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS
 - Month one is a minimum. After month one, either side can end the agreement at any time with 14 days' written notice.
 - We plan for three months, because ads need time to show what works, and review the numbers together every 30 days.
 - Fees already paid are not refunded. OROVA keeps providing the service until the 14 days' notice ends.
-- [If the 14 days run past the next invoice date, the extra days are charged at the daily rate. MARK TO CONFIRM.]
+- If the 14 days run past the next invoice date, you pay only for those extra days, at the daily rate (the monthly fee divided by 30, so $50 a day at $1,500 a month).
 
 **9. Confidentiality**
 - Each side keeps the other's business information and customer data private.
