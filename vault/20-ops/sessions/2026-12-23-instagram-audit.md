@@ -31,9 +31,9 @@ Part of Mark's "zero to 3 clients" mission. The audit itself changed nothing; th
 
 - Mark said yes (10:12 PM SGT) to making two of the new scripts and wants to see both before anything is scheduled.
 
-## QUOTE and GATE reels (rendered 23 Dec, waiting for Mark)
-- QUOTE (remodelers, 19.8 s, planned 30 Dec) and GATE (pool builders, 18.2 s, planned 2 Jan), both 23:00 SGT. Same punch look and voice, one ask at the end, no follow card.
-- Checked: 1080x1920, 30 fps, about -15.6 LUFS, frames viewed twice a second, no cut-off text. Not scheduled, not in Metricool.
+## QUOTE and GATE reels (approved by Mark 23 Dec, 10:37 PM SGT)
+- QUOTE (remodelers, 19.8 s, 30 Dec) and GATE (pool builders, 18.2 s, 2 Jan) auto-post at 23:00 SGT on Instagram and Facebook. Same punch look and voice, one ask at the end, no follow card.
+- Checked: 1080x1920, 30 fps, about -15.6 LUFS, frames viewed twice a second, no cut-off text. Metricool ids 482510494 and 482510562. Keyword replies are sent by hand.
 - Prices and the gate width are marked as examples. Photos are CC0 or public domain; the fence gate is a collage built from a fence-board photo.
 - Files, captions and source: project files `reel-research/quote-gate-2026-12-23/`.
 
