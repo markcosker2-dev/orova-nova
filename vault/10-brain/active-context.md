@@ -23,7 +23,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, ads playbooks (see [[2026-12-23-ads-playbooks]]):** one Meta ads playbook per trade plus lessons for Mark. Sell to remodelers first, then pool; HVAC for replacements only; custom builders last. Housing lead forms must not ask ZIP or address ([[META_ADS_PLAYBOOK]] §11).
 
-**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; reel swap waits for Mark. Nothing changed in Metricool.
+**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; on Mark's choice SWAP auto-posts 24 Dec 23:00 SGT; the other five reels are drafts again (corrected POOL waits for Mark's OK for 27 Dec).
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
@@ -31,7 +31,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, plan to three clients (recommended, awaiting Mark; see [[2026-12-23-council-plan-three-clients]]):** talk to owners first, stop building. Remodelers first; 5 new hand-sent DMs a day from 4 Jan plus introductions; month-by-month, prepaid. Nothing sent yet. Simulated from guessed rates: about 41% chance of one client by 31 Mar.
 
-**22 Dec evening, reels scheduled:** six punch-look reels auto-post IG + FB at 23:00 SGT on Dec 24, 27, 30, Jan 2, 6, 9. This replaces the older 'held as drafts' line. See [[2026-12-22-storytelling-reels]].
+**22 Dec evening, reels scheduled (superseded 23 Dec, see above):** six punch-look reels were set to auto-post IG + FB at 23:00 SGT on Dec 24, 27, 30, Jan 2, 6, 9. This replaces the older 'held as drafts' line. See [[2026-12-22-storytelling-reels]].
 
 **22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR (306), so Nova redeploys once. 12 unused repo skills removed in it.
 
