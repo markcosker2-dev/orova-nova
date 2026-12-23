@@ -13,6 +13,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 ## Done
 - 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests, merge waits for Mark's OK. [[2026-12-23-github-audit]]
 - 2026-12-23: sales training kit (call guide, replies, practice calls). [[2026-12-23-sales-training-kit]]
+- 2026-12-23: leaving terms changed to 14 days' notice after month one (Mark's decision) in the offer, agreement, sales kit and Nova's facts. [[2026-12-23-business-audit]]
 - 2026-12-23: business and pricing audit done (docs only); three out-of-date price notes now carry a warning. Recommendations wait for Mark. [[2026-12-23-business-audit]]
 - 2026-12-23: Instagram audit, growth plan and ten reel scripts written; nothing posted or changed. [[2026-12-23-instagram-audit]]
 - 2026-12-22: six punch-look reels scheduled to auto-post (Dec 24 to Jan 9, 23:00 SGT). [[2026-12-22-storytelling-reels]]

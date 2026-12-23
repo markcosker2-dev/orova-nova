@@ -13,13 +13,14 @@
     "service_fee_p3_usd": 3000,
     "ad_spend_recommended_usd": "2000-2500",
     "founding_client_offer": {
-      "_doc": "Owner-set 2026-11-29 (ADR-0025). The live offer for OROVA's first clients. Mark quotes it; Nova never does. Ad-spend floor raised to $2,000/mo by Mark 2026-11-29: below that Meta campaigns don't get enough data to optimise. After-term fee set by Mark 2026-12-15: $1,500/mo for the first 3 months, then $2,000/mo, raised further as clients get more leads and jobs.",
+      "_doc": "Owner-set 2026-11-29 (ADR-0025). The live offer for OROVA's first clients. Mark quotes it; Nova never does. Ad-spend floor raised to $2,000/mo by Mark 2026-11-29: below that Meta campaigns don't get enough data to optimise. After-term fee set by Mark 2026-12-15: $1,500/mo for the first 3 months, then $2,000/mo, raised further as clients get more leads and jobs. Leaving terms set by Mark 2026-12-23, replacing a fixed 3 months.",
       "fee_monthly_usd": 1500,
       "term_days": 90,
       "slots": 3,
       "ad_spend_usd": "2000 minimum (2000-2500 recommended)",
       "ad_spend_paid_by": "client, directly to Meta",
       "after_term": "month to month at $2,000/mo",
+      "leaving": "month one is paid up front and not refunded; after that either side can stop with 14 days' written notice",
       "target": "residential construction and home improvement: home builders, custom homes, remodeling and renovation, pool builders, HVAC (owner decision 2026-12-15; replaces the earlier roofer focus)"
     },
     "never_miss_a_job": {

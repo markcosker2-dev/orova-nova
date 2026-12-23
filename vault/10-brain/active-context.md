@@ -11,7 +11,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. Live only once its PR is merged. AI calls stay off. Mark's own account steps are in the private report.
 
-**23 Dec, business audit (see [[2026-12-23-business-audit]]):** recommends keeping $1,500, letting clients leave after month one, and pool builders and remodelers first. Mark has not decided; the live offer is unchanged.
+**23 Dec, business audit (see [[2026-12-23-business-audit]]):** Mark decided clients can leave after month one with 14 days' notice; month one is prepaid and not refunded. Price unchanged ($1,500 for three months, then $2,000). Still open: tying the month-four rise to a signed job, and trade order.
 
 **22 Dec, sample ads version 2 (see [[2026-12-22-sample-ads-v2]]):** the three sample remodeling ads and form are rewritten from Mark's ad videos, with mockups. Fictional company, nothing published or spent, awaiting Mark's review.
 

@@ -8,7 +8,7 @@ status: active
 
 # Business and pricing audit, 23 Dec 2026
 
-Mark asked for a full business audit, challenging existing decisions. Full text: [OROVA business audit and pricing review](https://claude.ai/artifact/VWBKKzxCN1Gfx29STeSGy7). Nothing was sent, spent or changed in the live offer. **These are recommendations; Mark has not agreed them yet.**
+Mark asked for a full business audit, challenging existing decisions. Full text: [OROVA business audit and pricing review](https://claude.ai/artifact/VWBKKzxCN1Gfx29STeSGy7). Nothing was sent, spent or changed in the live offer. **These are recommendations. Mark has agreed only the leaving terms (23 Dec).**
 
 ## Findings
 - $1,500 a month is mid-market, not cheap. Competitors with a track record advertise roughly $400 to $3,000 (search excerpts only, pages not opened).
@@ -27,7 +27,7 @@ Mark asked for a full business audit, challenging existing decisions. Full text:
 Added "out of date" notices to [[pricing-and-negotiation]], [[service-agreement]] and [[business-model]], which still showed the $4,000 and $5,000 packages as current. Their text is otherwise unchanged. The live price is in [[0025-founding-client-offer]] and `knowledge/facts/company.json`.
 
 ## Waiting for Mark
-- [ ] Leaving early: after month one, or a fixed three months? The offer page and [[10-founding-client-agreement-draft]] disagree.
+- [x] Leaving early: **after month one, with 14 days' notice** (Mark, 23 Dec). Changed to match: the offer page, sales kit, [[10-founding-client-agreement-draft]], [[0025-founding-client-offer]], `company.json` and Nova's proposal draft.
 - [ ] Month four increase: automatic or after a signed job?
 - [ ] Pool builders and remodelers first?
 - [ ] One true answer to "am I your first client?" [[outreach-voice]] and the offer page disagree.
