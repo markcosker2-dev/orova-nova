@@ -29,7 +29,15 @@ Part of Mark's "zero to 3 clients" mission. The audit itself changed nothing; th
 - SWAP now auto-posts 24 Dec, 23:00 SGT on Instagram and Facebook. ADS, HOME, QUESTIONS and HEADLINE are drafts, so they don't post.
 - POOL v5 is approved by Mark (9:16 PM SGT) and auto-posts 27 Dec, 23:00 SGT: corrected line ("You missed Memorial Day"), month cards moving in the first 3 seconds, a count-back chart that fills up, one ask at the end. Project files `reel-research/pool-v5-2026-12-23/`.
 
+- Mark said yes (10:12 PM SGT) to making two of the new scripts and wants to see both before anything is scheduled.
+
+## QUOTE and GATE reels (rendered 23 Dec, waiting for Mark)
+- QUOTE (remodelers, 19.8 s, planned 30 Dec) and GATE (pool builders, 18.2 s, planned 2 Jan), both 23:00 SGT. Same punch look and voice, one ask at the end, no follow card.
+- Checked: 1080x1920, 30 fps, about -15.6 LUFS, frames viewed twice a second, no cut-off text. Not scheduled, not in Metricool.
+- Prices and the gate width are marked as examples. Photos are CC0 or public domain; the fence gate is a collage built from a fence-board photo.
+- Files, captions and source: project files `reel-research/quote-gate-2026-12-23/`.
+
 ## Still proposed
-- New scripts from 30 Dec; ADS, HOME and HEADLINE stay on hold, QUESTIONS gets a new opening.
+- The other new scripts from 6 Jan; ADS, HOME and HEADLINE stay on hold, QUESTIONS gets a new opening.
 - New name line and bio, three pinned posts, 10 hand-made follows and comments a day.
 - 31 Jan check: under 10 US followers means start a fresh account.
