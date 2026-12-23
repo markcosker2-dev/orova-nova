@@ -45,7 +45,7 @@ status: active
    - [ ] **Billing:** the client's card is on the ad account; OROVA's card is never used; spend limit set as agreed in writing.
    - [ ] **Special Ad Category decision** recorded, with the reason (default: Housing declared when in doubt, ADR-0028).
    - [ ] **Instant Form built:**
-     - Higher intent, OTP phone verification, and conditional logic (service ZIP, project type, timeline; the homeowner question waits on the lawyer check);
+     - Higher intent, OTP phone verification, and conditional logic (named service area, not ZIP: [[META_ADS_PLAYBOOK]] §11; project type, timeline; the homeowner question waits on the lawyer check);
      - an **optional** call/text consent box naming the client;
      - a privacy-policy link naming OROVA as the agency.
    - [ ] **Lead sheet** set up with the Meta Lead ID, campaign/ad set/ad IDs and a timestamp column per stage (Lead → Contacted → Qualified → Booked → Attended → Sold).
@@ -68,7 +68,7 @@ So texting costs money and takes approval time. **Client #1 starts without autom
 
 | Step | How (week 1–2) | Cost |
 |---|---|---|
-| Ad | Meta lead ad with an **Instant Form, "higher intent" type**, plus 3–4 qualifying questions: location/zip, job type, timeline, owns the home | client's ad spend |
+| Ad | Meta lead ad with an **Instant Form, "higher intent" type**, plus 3–4 qualifying questions: named service area (no ZIP on Housing ads), job type, timeline, project cost. Ask ownership by phone | client's ad spend |
 | Consent | A **custom disclaimer checkbox** on the form, **optional and unticked by default**, separate from the privacy-policy link. Template: "I agree that [Contractor legal name] (and OROVA on its behalf) may call and text me about this request at the number I gave, including with automated technology and an artificial or AI-generated voice. Consent is not a condition of purchase. Reply STOP to opt out." It must **name the business that will call** (47 C.F.R. § 64.1200(f)(9), "clearly authorizes the seller"). **Required before any automated call or text**; without it, only a person calls by hand. (FCC 24-17 for AI voice; the template wording is **unverified ⚖️**, so a TCPA lawyer reviews it once before the first AI call) | $0 |
 | Consent evidence | Store the checkbox answer with the lead: form ID, disclaimer version, timestamp and a screenshot of the live form. Read the answer from the API's `custom_disclaimer_responses`; it is not in `field_data`. **Keep it for 4+ years.** Meta only keeps leads for download for about 90 days, and the TCPA limitation period is 4 years (research report, **unverified**) | $0 |
 | Alert | New lead → owner and OROVA notified within minutes: Meta's own lead notifications, or Meta lead → Google Sheet via the existing Make account (free plan ops) | $0 |
