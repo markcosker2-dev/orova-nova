@@ -36,3 +36,10 @@ Mark asked for a full audit and fixes while he slept. Reels and Metricool were a
 
 ## Checks
 See the pull request for the final test count. `run_dry.sh` PASS with 0 prospect sends.
+
+## Deployed and live-verified (checked 23 Dec)
+- PR 299 merged and deployed 22 Dec 04:16 UTC on Mark's go. Restored from the 03:31 UTC backup, 392 leads clean.
+- **Shop finder works:** the 23 Dec 7:30 AM run checked 795 licences and stored 5 shops with contact details plus 5 on the Needs contact tab.
+- **Backups:** one per hour, as intended. No Telegram send failures logged.
+- **Learning job, second fault:** the event-loop crash is gone, but every run now fails with `no such column: success_metric`. `learned_patterns` has no such column, so the job cannot work as written. Harmless to the rest of Nova. Recommended fix: stop scheduling it.
+- Later merges (up to PR 310) redeployed Nova; the checks above cover them.

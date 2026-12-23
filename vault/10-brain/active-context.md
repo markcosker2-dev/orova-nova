@@ -14,6 +14,7 @@ tags: [brain, active, session-start]
 **22 Dec, sample ads version 2 (see [[2026-12-22-sample-ads-v2]]):** the three sample remodeling ads and form are rewritten from Mark's ad videos, with mockups. Fictional company, nothing published or spent, awaiting Mark's review.
 **23 Dec, sales training (see [[2026-12-23-sales-training-kit]]):** call guide, objection answers, DM reply kit and graded practice calls are ready. "Am I your first client?" is answered yes; the July "I've signed clients before" line is on hold until Mark confirms.
 **23 Dec, AI caller plan (see [[2026-12-23-ai-voice-agent-plan]]):** stay on Retell; scripts drafted, nothing switched on. Proposed, awaiting Mark: demo number only after a prospect says yes ([[0031-voice-platform-and-demo-number-after-a-yes]]). AI calls stay off.
+**23 Dec, audit fixes live (see [[2026-12-22-overnight-audit]]):** PR 299 is deployed; the shop finder stored leads again on 23 Dec. The learning job still fails (`no such column: success_metric`).
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
