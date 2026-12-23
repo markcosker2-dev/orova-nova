@@ -11,7 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
-- 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests (PR 321, merged 23 Dec with Mark's OK). [[2026-12-23-github-audit]]
+- 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests (PR 321, merged 23 Dec with Mark's OK). Leftovers (second calling path, request limit, unused scripts) plus PRs 323-326 went live the same evening in PR 327. [[2026-12-23-github-audit]]
 - 2026-12-23: Mark approved a small demo-number test (only after a prospect says yes, 10 practice calls first, ends 31 Jan). Setup guide ready; line not set up. [[2026-12-23-ai-voice-agent-plan]]
 - 2026-12-23: reel order changed on Mark's choice: SWAP posts 24 Dec, other five back to drafts, corrected POOL rendered for review. [[2026-12-23-instagram-audit]]
 - 2026-12-23: sales training kit (call guide, replies, practice calls). [[2026-12-23-sales-training-kit]]
