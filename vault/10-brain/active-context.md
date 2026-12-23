@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-22
+# 🧭 Active Context — updated 2026-12-23
+
+**23 Dec, audit fixes live (see [[2026-12-22-overnight-audit]]):** PR 299 is deployed; the shop finder stored leads again on 23 Dec. The learning job still fails (`no such column: success_metric`).
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
