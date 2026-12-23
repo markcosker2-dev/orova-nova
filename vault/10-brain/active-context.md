@@ -29,7 +29,7 @@ tags: [brain, active, session-start]
 
 **22 Dec, reel comment sheets (see [[2026-12-22-reel-comment-sheets]]):** POOL, HOME, SWAP, NUMBERS, KITCHEN, FORM and PLAN sheets now exist in `social/lead_magnet/reel_sheets/`; Mark sends them by hand as DM photos. Make the sheet before any new "comment X" caption.
 
-**23 Dec, plan to three clients (recommended, awaiting Mark; see [[2026-12-23-council-plan-three-clients]]):** talk to owners first, stop building. Remodelers first; 5 new hand-sent DMs a day from 4 Jan plus introductions; month-by-month, prepaid. Nothing sent yet. Simulated from guessed rates: about 41% chance of one client by 31 Mar.
+**23 Dec, plan to three clients (Mark approved the DM pace: 5 new a day with follow-ups on top; the rest is recommended; see [[2026-12-23-council-plan-three-clients]]):** talk to owners first, stop building. Remodelers first; 5 new hand-sent DMs a day from 4 Jan plus introductions; month-by-month, prepaid. Nothing sent yet. Simulated from guessed rates: about 41% chance of one client by 31 Mar.
 
 **22 Dec evening, reels scheduled:** six punch-look reels auto-post IG + FB at 23:00 SGT on Dec 24, 27, 30, Jan 2, 6, 9. This replaces the older 'held as drafts' line. See [[2026-12-22-storytelling-reels]].
 
