@@ -14,6 +14,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 2026-12-22: six punch-look reels scheduled to auto-post (Dec 24 to Jan 9, 23:00 SGT). [[2026-12-22-storytelling-reels]]
 - 2026-12-22: Claude Opus 5.6 check: only `diagnose_ai.py` calls Claude; migrated in a draft PR (not merged). [[2026-12-22-opus-5-6-migration]]
 - 2026-12-22: six held reels: storytelling look rejected by Mark; rebuilt in the 19 Dec punch look with stronger openings, saved as Metricool drafts. Awaiting Mark's review. [[2026-12-22-storytelling-reels]]
+- 2026-12-23: AI council run and three-client plan written (roadmap, 30 days, daily checklist, risks). Recommendations only; nothing sent or spent. [[2026-12-23-council-plan-three-clients]]
 - 3 Dec: plan written ([[PLAN]]).
 - 3 Dec: Phase 1, slice 1. Test baseline: **1,840 passed, 1 skipped**. [[ARCHITECTURE]] written from the code; the root-script inventory is in it (§8).
 - 3 Dec: Phase 1, slice 3. Idempotency audit done ([[AUDIT]]). Call lanes could re-dial after a crash (A2). That's mitigated by single-use approvals and the $0 mode, and it **must be fixed before `CALLS_AUTOPILOT=1`**. Email paths are OK.
