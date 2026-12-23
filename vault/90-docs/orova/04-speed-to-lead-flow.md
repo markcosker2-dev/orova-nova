@@ -36,7 +36,7 @@ T+0–5min  Business hours → call:
           Outside hours → text only: "We'll call you at {next opening}." No calls outside allowed hours.
 T+5–30min No answer → voicemail (human) or one follow-up text. Max 2 attempts day 1, then 1/day for 2 days, then stop.
   ▼
-Qualify (3–4 questions): job type · address/ZIP in service area · timing · budget band · decision-maker
+Qualify (3–4 questions): job type · in the service area (ask the address by phone, never on a Housing ad form) · timing · budget band · decision-maker
   ▼
 Handoff to a human:
   • HOT (in area, timing ≤30 days, budget fits) → warm transfer, or book on the contractor's calendar + instant alert with a summary

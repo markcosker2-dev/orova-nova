@@ -85,3 +85,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 23 Dec: prospecting workstream (mission to 3 clients): ranked list and DMs in project files; nothing sent. See sessions/2026-12-23-prospect-sourcing.
 - 23 Dec: AI caller plan (docs only): Retell kept, Vapi as backup, three scripts role-played in text, ADR-0031 proposed. No calls, accounts or spend. See [[2026-12-23-ai-voice-agent-plan]].
 - 23 Dec: audit fixes (PR 299) live-verified: shop finder stored 5 leads plus 5 needs-contact, backups hourly. Learning job still fails on a missing column. [[2026-12-22-overnight-audit]]
+- 23 Dec: per-trade Meta ad playbooks, eight lessons and practice campaigns made for Mark; lead-form plan corrected (no ZIP on Housing ads). Nothing launched or spent. See [[2026-12-23-ads-playbooks]].
