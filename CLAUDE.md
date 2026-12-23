@@ -82,8 +82,9 @@ around it.
 - Use a skill pack or tool whose source can't be verified.
 - Re-enable the old "Orova dm reply agent" / "Orova lead prospecting agent"
   scheduled tasks without rewriting them to current policy.
-- Put the Retell demo number in any copy (ADR-0018), or send any outbound
-  message without sender identity (OROVA + Mark) and a working opt-out.
+- Put the AI demo number in any copy. One exception (ADR-0031, Mark 23 Dec): Mark
+  hand-sends it to someone who replied and said yes to trying it, after 10 clean
+  test calls, until 31 Jan 2027. Never send any outbound message without sender identity (OROVA + Mark) and a working opt-out.
 
 ## What this repo is
 

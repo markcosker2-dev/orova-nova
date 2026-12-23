@@ -17,7 +17,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, sales training (see [[2026-12-23-sales-training-kit]]):** call guide, objection answers, DM reply kit and graded practice calls are ready. "Am I your first client?" is answered yes; the July "I've signed clients before" line is on hold until Mark confirms.
 
-**23 Dec, AI caller plan (see [[2026-12-23-ai-voice-agent-plan]]):** stay on Retell; scripts drafted, nothing switched on. Proposed, awaiting Mark: demo number only after a prospect says yes ([[0031-voice-platform-and-demo-number-after-a-yes]]). AI calls stay off.
+**23 Dec, AI caller plan (see [[2026-12-23-ai-voice-agent-plan]]):** stay on Retell; scripts drafted, nothing switched on. Mark approved a demo-number test: only after a prospect says yes, once 10 practice calls pass, until 31 Jan ([[0031-voice-platform-and-demo-number-after-a-yes]]). The line isn't set up yet. AI calls stay off.
 
 **23 Dec, audit fixes live (see [[2026-12-22-overnight-audit]]):** PR 299 is deployed; the shop finder stored leads again on 23 Dec. The learning job still failed on 23 Dec; the GitHub audit PR removes it.
 
@@ -129,7 +129,7 @@ OROVA sells Meta lead generation plus consent-based AI lead qualification and bo
 
 ## Approved first-conversation path (when outreach is released)
 
-Individual, researched DM on a public business channel → the prospect *chooses* to call the inbound demo number → disclosed simulation → Mark takes the meeting ([[0018-the-prospect-initiates-the-demo-call]]). The number stays out of all copy until the Retell gate passes and usage is funded. No automated cold calls, bulk DMs or cold email ([[0021-agentmail-is-inbound-reply-only]]).
+Individual, researched DM on a public business channel → the prospect *chooses* to call the inbound demo number → disclosed simulation → Mark takes the meeting ([[0018-the-prospect-initiates-the-demo-call]]). The number stays out of all copy; the one exception is a hand-sent reply after a prospect says yes, once 10 practice calls pass ([[0031-voice-platform-and-demo-number-after-a-yes]]). No automated cold calls, bulk DMs or cold email ([[0021-agentmail-is-inbound-reply-only]]).
 
 ## Open items, in priority order
 

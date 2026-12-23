@@ -17,3 +17,5 @@ Mission "0 to 3 clients", workstream 3. Files are in the project folder `mission
 **Correction:** FCC 26-67 is real and in force since 25 Nov 2026, but it is a general opt-out rule. It does not single out conversational AI agents, as our notes said. Fixed in [[03-consent-suppression-spec]] and [[04-speed-to-lead-flow]].
 
 **Weak spots:** most platform facts came from search summaries, not opened pages. No published numbers were found on how often prospects ring a demo line.
+
+**Later on 23 Dec:** Mark chose "Yes, test it after they say yes" for the demo number. Setup guide and paste-ready Vapi prompt written (`demo-line-setup.md`, `demo-line-prompt.txt` in the same project folder). Vapi's menus come from search summaries and are untested. Next: Mark opens the free account and makes 10 practice calls. The number itself never goes in this repo.
