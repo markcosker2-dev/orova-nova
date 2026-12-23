@@ -62,7 +62,7 @@ A client can buy either line or both. Each line has its own offer, its own prosp
 - **Who and where *(Claude)*:** Seattle home-service shops that are **not** running Meta ads, HVAC first. Shops already running ads get the Line 1 offer instead, so no shop gets two pitches. This builds on the Seattle presence the Reels and DMs are creating, rather than splitting attention across three new cities.
 
 **Rules that apply to Line 2, because it sells under OROVA:**
-- **No demo number in any copy** ([[0018-the-prospect-initiates-the-demo-call]]). The laptop playbook's scripts put it in first messages; that part is overridden. The Retell demo is also still on HOLD (unpublished, unfunded).
+- **No demo number in any copy** ([[0018-the-prospect-initiates-the-demo-call]]; one exception since 23 Dec, only after a prospect says yes: [[0031-voice-platform-and-demo-number-after-a-yes]]). The laptop playbook's scripts put it in first messages; that part is overridden. The Retell demo is also still on HOLD (unpublished, unfunded).
 - Mark quotes prices; Nova and the Retell agents never do.
 - Never invent results, clients, urgency, trials or consent. "Free" only for genuinely free things, such as the checklist.
 - **Outreach stays paused except Mark's hand-sent, approved messages.** The playbook's "30 calls or 50 messages a day" target needs a fresh owner decision on channel and volume. Cold calls or texts to cell phones with an autodialer or AI voice need prior express consent (FCC 24-17, TCPA).
