@@ -11,6 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
+- 2026-12-23: reel order changed on Mark's choice: SWAP posts 24 Dec, other five back to drafts, corrected POOL rendered for review. [[2026-12-23-instagram-audit]]
 - 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests, merge waits for Mark's OK. [[2026-12-23-github-audit]]
 - 2026-12-23: sales training kit (call guide, replies, practice calls). [[2026-12-23-sales-training-kit]]
 - 2026-12-23: business and pricing audit done (docs only); three out-of-date price notes now carry a warning. Recommendations wait for Mark. [[2026-12-23-business-audit]]

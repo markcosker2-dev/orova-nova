@@ -1,6 +1,6 @@
 ---
 name: 2026-12-23-instagram-audit
-description: Instagram audit, growth plan and ten new reel scripts; nothing posted or changed
+description: Instagram audit, growth plan and ten new reel scripts, and the reel order Mark chose
 type: session
 created: 2026-12-23
 status: active
@@ -8,7 +8,7 @@ status: active
 
 # Instagram audit, growth plan and scripts
 
-Part of Mark's "zero to 3 clients" mission. Nothing was rendered, posted or changed.
+Part of Mark's "zero to 3 clients" mission. The audit itself changed nothing; the reel swap below came after Mark's choice.
 
 - Audit and plan: https://claude.ai/artifact/4L3Rc17tCtLivfVCMcYKZp
 - Ten scripts and three pinned posts: https://claude.ai/artifact/EhZ5TCDzzLAd6NQLtZM6jQ
@@ -25,7 +25,11 @@ Part of Mark's "zero to 3 clients" mission. Nothing was rendered, posted or chan
 - Faceless reels that took off in this niche follow one object through one story and open on the owner's day, not on ad terms.
 - POOL's hook ("Ads in April? You're selling next summer") is only true for a Memorial Day swim.
 
-## Proposed, waiting for Mark
-- SWAP moves to 24 Dec, corrected POOL on 27 Dec, the other four back to drafts.
+## Decided by Mark (23 Dec, 1:13 PM SGT)
+- SWAP now auto-posts 24 Dec, 23:00 SGT on Instagram and Facebook. POOL, ADS, HOME, QUESTIONS and HEADLINE are drafts, so they don't post.
+- POOL v5 is rendered and waits for Mark's OK for 27 Dec: corrected line ("You missed Memorial Day"), month cards moving in the first 3 seconds, a count-back chart that fills up, one ask at the end. Project files `reel-research/pool-v5-2026-12-23/`.
+
+## Still proposed
+- New scripts from 30 Dec; ADS, HOME and HEADLINE stay on hold, QUESTIONS gets a new opening.
 - New name line and bio, three pinned posts, 10 hand-made follows and comments a day.
 - 31 Jan check: under 10 US followers means start a fresh account.
