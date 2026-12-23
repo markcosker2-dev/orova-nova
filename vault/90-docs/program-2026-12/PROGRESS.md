@@ -79,3 +79,5 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: made the seven missing reel comment sheets and replies (`social/lead_magnet/reel_sheets/`); nothing posted or sent. See [[2026-12-22-reel-comment-sheets]].
 - 22 Dec: Meta ads connector connected; sample campaign staged as an unpublished draft (campaign and ad set; no ads, nothing spent). See [[2026-12-22-ads-test]].
 - 22 Dec: rebuilt the three sample remodeling ads and lead form from the ad videos, with mockups and a source per choice; nothing published. See [[2026-12-22-sample-ads-v2]].
+
+- 23 Dec: prospecting workstream (mission to 3 clients): ranked list and DMs in project files; nothing sent. See sessions/2026-12-23-prospect-sourcing.
