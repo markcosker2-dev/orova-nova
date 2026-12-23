@@ -8,6 +8,9 @@ status: active
 
 # MARKETING SERVICES AGREEMENT
 
+> [!warning] Out of date for new clients (noted 2026-12-23)
+> This July template uses old prices and a trial. Use [[10-founding-client-agreement-draft]] instead. The live offer is $1,500 a month for the first 3 months, then $2,000: see [[0025-founding-client-offer]] and `knowledge/facts/company.json`.
+
 > DRAFT TEMPLATE — not legal advice. Have a lawyer review once before first use.
 > Replace every `[BRACKET]`. Delete this callout before sending.
 

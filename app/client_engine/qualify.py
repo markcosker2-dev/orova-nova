@@ -13,6 +13,8 @@ Owner decision 2026-12-16: the hot window is 3 months, not 30 days, to match
 the lead form's "1-3 months" answer.
   COLD = outside the area, not a job they do, under the floor, opted out, or
          starting later than 3 months (still wanted later, see starts_later)
+The area comes from a ZIP or, on US Housing forms (where Meta bans ZIP
+questions), from a named-area answer. An unclear one is WARM: a person checks.
 An unclear job ("Something else") or homeowner answer is never HOT: a person asks.
 """
 from __future__ import annotations
@@ -36,6 +38,7 @@ FIELD_ALIASES = {
     "phone": ("phone_number", "phone", "mobile_number"),
     "email": ("email", "email_address"),
     "zip": ("zip_code", "zip", "post_code", "postal_code"),
+    "service_area": ("service_area", "in_service_area", "where_is_the_project?"),
     "job_type": ("job_type", "project_type", "service", "what_do_you_need_help_with?",
                  "what_type_of_project_is_this?", "what_would_you_like_done?"),
     "timeline": ("timeline", "when_do_you_want_to_start?", "project_timeline",
@@ -66,6 +69,31 @@ def pick(answers: dict, field: str, field_map: Optional[dict] = None) -> str:
         if v not in (None, ""):
             return str(v).strip()
     return ""
+
+
+def pick_service_area(answers: dict, field_map: Optional[dict] = None) -> str:
+    """The named-area answer. Meta builds the key from the question's own words
+    ("is_the_project_in_king_or_pierce_county?"), so match how it starts."""
+    found = pick(answers, "service_area", field_map)
+    if found:
+        return found
+    for k, v in (answers or {}).items():
+        if re.match(r"is_(the|your)_(project|home|job)_in_", _form_key(k)) and v not in (None, ""):
+            return str(v).strip()
+    return ""
+
+
+def service_area_status(raw: str, areas: list) -> Optional[bool]:
+    """True = in the area, False = outside it, None = the answer doesn't say."""
+    t = " ".join(re.sub(r"[^a-z' ]", " ", (raw or "").lower().replace("_", " ")).split())
+    if not t or re.search(r"\b(not sure|unsure|don't know)\b", t):
+        return None
+    if re.match(r"(no|neither|none|other|another|outside|elsewhere|somewhere else)\b", t) \
+            or re.search(r"\b(outside|not in)\b", t):
+        return False
+    if re.match(r"yes\b", t) or any(re.search(rf"\b{re.escape(a)}\b", t) for a in areas if a):
+        return True
+    return None
 
 
 def normalize_phone(raw: str) -> str:
@@ -158,9 +186,16 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
         return COLD, ["asked not to be contacted"]
 
     z = fields.get("zip", "")
-    if cfg.service_zips:
-        if not z:
-            reasons.append("no ZIP given")
+    area = fields.get("service_area", "")
+    said_in_area = service_area_status(area, cfg.service_areas)
+    if said_in_area is False:
+        return COLD, [f"outside your service area ({area})"]
+    if said_in_area and not (z and cfg.service_zips):
+        reasons.append("in your area" if area.lower() == "yes" else f"in your area ({area})")
+        in_area = True
+    elif cfg.service_zips or cfg.service_areas:
+        if not (z and cfg.service_zips):
+            reasons.append(f"check the area ({area})" if area else "service area not given")
             in_area = None
         elif z in cfg.service_zips:
             reasons.append(f"in your area ({z})")
@@ -234,6 +269,7 @@ def extract_fields(answers: dict, field_map: Optional[dict] = None) -> dict:
         "phone": normalize_phone(pick(answers, "phone", field_map)),
         "email": pick(answers, "email", field_map).lower(),
         "zip": normalize_zip(pick(answers, "zip", field_map)),
+        "service_area": pick_service_area(answers, field_map),
         "job_type": pick(answers, "job_type", field_map),
         "timeline": pick(answers, "timeline", field_map),
         "budget": pick(answers, "budget", field_map),

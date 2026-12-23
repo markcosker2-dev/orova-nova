@@ -63,16 +63,6 @@ def test_markdown_rejection_still_falls_back_to_plain_text(monkeypatch):
     assert "parse_mode" in posts[0] and "parse_mode" not in posts[1]
 
 
-def test_learning_cycle_is_scheduled_as_a_coroutine():
-    """A sync wrapper runs in a thread with no event loop and crashed every 6 hours."""
-    import inspect
-    from pathlib import Path
-    from app.core.pattern_reinforcer import reinforcer
-    assert inspect.iscoroutinefunction(reinforcer.run_cycle)
-    src = (Path(__file__).resolve().parents[1] / "app" / "main.py").read_text(encoding="utf-8")
-    assert "scheduler.add_job(reinforcer.run_cycle," in src
-
-
 def test_enrichment_client_is_not_reused_on_a_dead_loop():
     from app.skills import light_enrich
 

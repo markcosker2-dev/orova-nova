@@ -1132,6 +1132,7 @@ async def run_cold_lead_escalation(client_id=0):
                 # firm with staff, his own calendar for a one-man operation.
                 # Free, from the named principals on the state licence.
                 "principal_count": lead.get("principal_count", 0),
+                "state": lead.get("state") or "",
                 "lead_id": lead_id,
                 "client_id": client_id,
             }
@@ -1317,7 +1318,8 @@ async def run_phone_first_lane(client_id=0):
             #
             # So an AI call is placed only against a recorded consent event.
             # Mark's manual IG DM reply is the canonical one for this funnel.
-            allowed, why = await ai_call_allowed(phone)
+            allowed, why = await ai_call_allowed(
+                phone, state=lead.get("state") or "", client_id=client_id)
             if not allowed:
                 skipped_no_consent += 1
                 logger.info(f"📞 [PHONE-FIRST] NOT calling {business} — {why}.")
@@ -1355,6 +1357,7 @@ async def run_phone_first_lane(client_id=0):
                 # let the Retell prompt open cold.
                 "icebreaker": (lead.get("icebreaker") or "").replace("Pending review...", "").strip(),
                 "call_type": "phone_first",
+                "state": lead.get("state") or "",
                 "lead_id": lead_id,
                 "client_id": client_id,
             }
@@ -1537,20 +1540,13 @@ def self_improvement_job():
     logger.info("[LANE 8] Triggering Self-Improvement Loop...")
     from app.core.self_improvement import ImprovementLoop
     _run_async(ImprovementLoop().run())
-    # Also run the two learning loops that existed but were never scheduled:
-    # SelfLearningLoop crystallizes repeated tool-sequences into reusable skills;
-    # PatternReinforcer decays stale patterns and reinforces winners. Best-effort —
-    # a failure in one must not stop the lane.
+    # SelfLearningLoop crystallizes repeated tool-sequences into reusable skills.
+    # Best-effort: a failure here must not stop the lane.
     try:
         from app.core.self_learning import SelfLearningLoop
         _run_async(SelfLearningLoop().run_cycle())
     except Exception as e:
         logger.error(f"[LANE 8] SelfLearningLoop failed: {e}")
-    try:
-        from app.core.pattern_reinforcer import PatternReinforcer
-        _run_async(PatternReinforcer().run_cycle())
-    except Exception as e:
-        logger.error(f"[LANE 8] PatternReinforcer failed: {e}")
     # ADR-0004 Phase 2: skill-version champion/challenger evaluation. A clean
     # no-op until a challenger version is registered via the forge flow.
     try:

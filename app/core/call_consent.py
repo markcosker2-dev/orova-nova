@@ -30,8 +30,15 @@ violation** (47 U.S.C. §227).
 
 ### So the rule this module implements
 
-    verified business LANDLINE  ->  lawful, no consent required
-    CELL / TOLL-FREE / UNKNOWN  ->  prior express consent required
+    OROVA's own calls (client_id 0)
+      LANDLINE verified as a BUSINESS  ->  lawful, no consent required
+      anything else                    ->  prior express consent required
+    A client's calls (client_id > 0), any line type
+      only a lead who ticked THAT client's own consent box
+
+A landline alone proves nothing: homes have landlines too, and (b)(1)(B) covers
+exactly those. So the exemption needs someone to have confirmed the business
+(2026-12-23).
 
 ### The real operational blocker, measured
 
@@ -71,6 +78,7 @@ worthless in exactly the dispute where it matters.
 It does not touch `dnc.py`. Suppression and consent are different questions and
 both must pass; a suppression entry always wins.
 """
+import json
 import logging
 import os
 import time
@@ -97,13 +105,17 @@ LINE_UNKNOWN = "unknown"
 _CONSENT_EXEMPT_LINE_TYPES = frozenset({LINE_LANDLINE})
 
 
-async def record_line_type(phone: str, line_type: str, source: str = "") -> bool:
+async def record_line_type(phone: str, line_type: str, source: str = "",
+                           is_business: bool = False) -> bool:
     """Cache a VERIFIED line type for a number.
 
     `line_type` must be one of landline/mobile/toll_free. This is written by a
     carrier/HLR lookup (a paid API — not enabled by default) or by a human who
     has confirmed it. It is never inferred from the number's prefix, because US
     number portability makes that unreliable.
+
+    Pass `is_business=True` only when the line is confirmed to be a business
+    one. Without it a landline is treated like any other number.
     """
     norm = _normalize(phone)
     if not norm or line_type not in (LINE_LANDLINE, LINE_MOBILE, LINE_TOLL_FREE):
@@ -112,6 +124,7 @@ async def record_line_type(phone: str, line_type: str, source: str = "") -> bool
     try:
         cache = await DatabaseManager.get_state(_LINE_TYPE_KEY, {}) or {}
         cache[norm] = {"line_type": line_type, "source": source or "",
+                       "is_business": is_business is True,
                        "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ",
                                                    time.gmtime())}
         await DatabaseManager.set_state(_LINE_TYPE_KEY, cache)
@@ -143,16 +156,34 @@ async def get_line_type(phone: str) -> str:
         return entry["line_type"]
     return LINE_UNKNOWN
 
+
+async def _is_verified_business_line(phone: str) -> bool:
+    """True only if someone confirmed this number belongs to a business."""
+    try:
+        cache = await DatabaseManager.get_state(_LINE_TYPE_KEY, {}) or {}
+        entry = cache.get(_normalize(phone))
+        return isinstance(entry, dict) and entry.get("is_business") is True
+    except Exception as e:
+        logger.error(f"[LINETYPE] Business check failed ({e}); consent required.")
+        return False
+
+
 # Channels through which consent can be captured. Anything not on this list is
 # rejected rather than silently trusted — a source we cannot point at later is
 # not evidence.
 VALID_CONSENT_SOURCES = frozenset({
     "ig_dm_reply",       # replied to Mark's manual DM agreeing to a call
-    "inbound_call",      # they rang us — consent is the call itself
     "web_form",          # submitted a form asking to be contacted
     "email_reply",       # replied to correspondence agreeing to a call
     "manual",            # Mark recorded it himself; detail must say how
 })
+
+# The subset that permits an ARTIFICIAL VOICE to call. The consent spec
+# (vault/90-docs/orova/03-consent-suppression-spec.md §1) limits the others: a
+# spoken yes and OROVA's own web form cover a call from a PERSON only, and a
+# call someone placed to us covers that call only. Checked when the ledger is
+# read, so an old or hand-edited entry can't open the gate either.
+AI_VOICE_CONSENT_SOURCES = frozenset({"ig_dm_reply", "email_reply"})
 
 
 def _normalize(phone: str) -> str:
@@ -222,7 +253,11 @@ async def record_call_consent(phone: str, source: str, detail: str = "",
 
 
 async def consent_record(phone: str) -> Optional[dict]:
-    """The most recent consent entry for this number, or None."""
+    """The most recent entry that lets OROVA's AI call this number, or None.
+
+    OROVA's own prospects only. A client's leads are checked against that
+    client's form (`client_lead_consent`), never against this ledger.
+    """
     norm = _normalize(phone)
     if not norm:
         return None
@@ -232,8 +267,38 @@ async def consent_record(phone: str) -> Optional[dict]:
         logger.error(f"[CONSENT] Ledger read failed for {phone} ({e}).")
         return None
     hits = [e for e in ledger
-            if isinstance(e, dict) and _same_number(e.get("phone", ""), norm)]
+            if isinstance(e, dict) and _same_number(e.get("phone", ""), norm)
+            and e.get("source") in AI_VOICE_CONSENT_SOURCES]
     return hits[-1] if hits else None
+
+
+async def client_lead_consent(phone: str, client_id: int) -> tuple:
+    """(allowed, reason): did this person tick THIS client's consent box?
+
+    Reads the client's own `client_leads` rows, where the form's answer is
+    stored with its wording version. The newest form decides, and an opt-out on
+    any of them wins. Fails closed.
+    """
+    try:
+        rows = await DatabaseManager.query(
+            "SELECT phone, consent_json, opted_out_at FROM client_leads "
+            "WHERE client_id = ? AND is_demo = 0 ORDER BY id",
+            (int(client_id),), fetchall=True)
+        mine = [dict(r) for r in rows or []]
+        mine = [r for r in mine if _same_number(r.get("phone") or "", phone)]
+        if not mine:
+            return False, f"no form from this number for client {client_id}"
+        if any(r.get("opted_out_at") for r in mine):
+            return False, f"opted out of contact from client {client_id}"
+        consent = json.loads(mine[-1].get("consent_json") or "{}")
+    except Exception as e:
+        logger.error(f"[CONSENT] Client lead lookup failed ({type(e).__name__}); blocking call.")
+        return False, "client lead consent unreadable (fail-closed)"
+    if not isinstance(consent, dict) or consent.get("has_consent") is not True:
+        return False, f"did not tick client {client_id}'s consent box"
+    if not consent.get("text_version"):
+        return False, "consent wording version not recorded, so it can't be produced later"
+    return True, f"ticked client {client_id}'s consent box ({consent['text_version']})"
 
 
 async def has_call_consent(phone: str) -> bool:
@@ -326,6 +391,12 @@ def jurisdiction_allowed(phone: str, state: str = "") -> tuple:
     if digits[:3] in _TOLL_FREE_NPAS:
         return True, "toll-free — no jurisdiction test applies; see §227(b)"
 
+    # A number can move with its owner, so when the lead's state and the area
+    # code disagree, both must be cleared.
+    by_npa = state_for(phone)
+    if by_npa and by_npa not in allow:
+        return False, f"area code is {by_npa}, not in {_ALLOWED_STATES_VAR} ({sorted(allow)})"
+
     st = state_for(phone, state)
     if not st:
         return False, ("state undetermined (unlisted area code, no state on "
@@ -335,13 +406,14 @@ def jurisdiction_allowed(phone: str, state: str = "") -> tuple:
     return True, f"{st} is cleared"
 
 
-async def ai_call_allowed(phone: str, state: str = "") -> tuple:
+async def ai_call_allowed(phone: str, state: str = "", client_id: int = 0) -> tuple:
     """(allowed, reason) — the single gate the AI calling lane must consult.
 
     ALL conditions must hold, and suppression always wins:
       · the STATE permits an AI-placed call at all (jurisdiction_allowed)
       · not on the DNC/opt-out list  (app/core/dnc.py, unmodified)
-      · prior express consent on record for an artificial-voice call
+      · prior express consent on record for an artificial-voice call: from the
+        client's own form when `client_id` > 0, else from OROVA's ledger
 
     `state` is optional: pass it when the caller has the lead row, otherwise it
     is inferred from the area code and an unlisted NPA REFUSES.
@@ -361,7 +433,7 @@ async def ai_call_allowed(phone: str, state: str = "") -> tuple:
 
     # Suppression next — an opt-out overrides any earlier consent.
     try:
-        from app.core.dnc import is_suppressed
+        from app.core.dnc import is_suppressed, suppression_list_incomplete
         if await is_suppressed(phone):
             return False, "on the DNC/opt-out list (or lookup failed; fail-closed)"
     except Exception as e:
@@ -369,12 +441,25 @@ async def ai_call_allowed(phone: str, state: str = "") -> tuple:
                      f"blocking call (fail-closed).")
         return False, "DNC lookup error (fail-closed)"
 
+    # A restore that failed brings consent back from Sheets but not the opt-out
+    # list, so "not on the list" would mean nothing on such a boot.
+    if suppression_list_incomplete():
+        return False, "opt-out list may be incomplete after a failed restore (fail-closed)"
+
+    # A client's lead needs that client's tick, whatever the line type.
+    try:
+        client = int(client_id or 0)
+    except (TypeError, ValueError):
+        return False, "unreadable client id (fail-closed)"
+    if client:
+        return await client_lead_consent(phone, client)
+
     # A VERIFIED business landline is outside both artificial-voice provisions:
     # §227(b)(1)(B) reaches only a "residential telephone line", and
     # §227(b)(1)(A)(iii) reaches cellular / called-party-charged services.
     # No consent is required to place an AI call to one.
     line = await get_line_type(phone)
-    if line in _CONSENT_EXEMPT_LINE_TYPES:
+    if line in _CONSENT_EXEMPT_LINE_TYPES and await _is_verified_business_line(phone):
         return True, f"verified business {line} — outside §227(b)(1)(B) and (A)(iii)"
 
     rec = await consent_record(phone)
@@ -388,6 +473,9 @@ async def ai_call_allowed(phone: str, state: str = "") -> tuple:
     elif line == LINE_MOBILE:
         why = ("mobile — §227(b)(1)(A)(iii) covers cellular regardless of "
                "business use, so consent is required")
+    elif line == LINE_LANDLINE:
+        why = ("landline not confirmed as a business line — §227(b)(1)(B) covers "
+               "residential landlines, so consent is required")
     else:
         why = ("line type UNKNOWN — cannot show it is a landline, and "
                "§227(b)(1)(A)(iii) makes a cell a $500-$1,500 mistake. Verify "

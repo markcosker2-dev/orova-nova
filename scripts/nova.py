@@ -1069,7 +1069,6 @@ _CONSENT_SOURCES = {
     "dm": "ig_dm_reply",
     "call": "manual",
     "email": "email_reply",
-    "inbound": "inbound_call",
     "form": "web_form",
 }
 
@@ -1199,7 +1198,8 @@ def cmd_demo(args) -> int:
     if not ok:
         print(f"  REFUSED by the §227(b) gate: {why}")
         print(f'  Record consent first:  nova.py consent {args.lead_id} '
-              f'call "what they said"')
+              f'dm "what they wrote"')
+        print("  (A spoken yes covers a call from you, not from the AI.)")
         return 1
     print(f"  §227(b): {why}")
 

@@ -7,17 +7,35 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-22
+# 🧭 Active Context — updated 2026-12-23
+
+**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. Live only once its PR is merged. AI calls stay off. Mark's own account steps are in the private report.
+
+**23 Dec, business audit (see [[2026-12-23-business-audit]]):** recommends keeping $1,500, letting clients leave after month one, and pool builders and remodelers first. Mark has not decided; the live offer is unchanged.
+
+**22 Dec, sample ads version 2 (see [[2026-12-22-sample-ads-v2]]):** the three sample remodeling ads and form are rewritten from Mark's ad videos, with mockups. Fictional company, nothing published or spent, awaiting Mark's review.
+
+**23 Dec, sales training (see [[2026-12-23-sales-training-kit]]):** call guide, objection answers, DM reply kit and graded practice calls are ready. "Am I your first client?" is answered yes; the July "I've signed clients before" line is on hold until Mark confirms.
+
+**23 Dec, AI caller plan (see [[2026-12-23-ai-voice-agent-plan]]):** stay on Retell; scripts drafted, nothing switched on. Proposed, awaiting Mark: demo number only after a prospect says yes ([[0031-voice-platform-and-demo-number-after-a-yes]]). AI calls stay off.
+
+**23 Dec, audit fixes live (see [[2026-12-22-overnight-audit]]):** PR 299 is deployed; the shop finder stored leads again on 23 Dec. The learning job still failed on 23 Dec; the GitHub audit PR removes it.
+
+**23 Dec, ads playbooks (see [[2026-12-23-ads-playbooks]]):** one Meta ads playbook per trade plus lessons for Mark. Sell to remodelers first, then pool; HVAC for replacements only; custom builders last. Housing lead forms must not ask ZIP or address ([[META_ADS_PLAYBOOK]] §11).
+
+**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; reel swap waits for Mark. Nothing changed in Metricool.
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
 **22 Dec, reel comment sheets (see [[2026-12-22-reel-comment-sheets]]):** POOL, HOME, SWAP, NUMBERS, KITCHEN, FORM and PLAN sheets now exist in `social/lead_magnet/reel_sheets/`; Mark sends them by hand as DM photos. Make the sheet before any new "comment X" caption.
 
+**23 Dec, plan to three clients (recommended, awaiting Mark; see [[2026-12-23-council-plan-three-clients]]):** talk to owners first, stop building. Remodelers first; 5 new hand-sent DMs a day from 4 Jan plus introductions; month-by-month, prepaid. Nothing sent yet. Simulated from guessed rates: about 41% chance of one client by 31 Mar.
+
 **22 Dec evening, reels scheduled:** six punch-look reels auto-post IG + FB at 23:00 SGT on Dec 24, 27, 30, Jan 2, 6, 9. This replaces the older 'held as drafts' line. See [[2026-12-22-storytelling-reels]].
 
 **22 Dec, pull request cleanup (see [[2026-12-22-pr-backlog]]):** Mark approved closing the old reel PRs (264, 287, 290, 294, 295) and combining the rest into one PR (306), so Nova redeploys once. 12 unused repo skills removed in it.
 
-**22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. The lead-rating faults it found are fixed in PR 310 (see above).
+**22 Dec, ads test (see [[2026-12-22-ads-test]]):** OROVA has a Meta ads plan but has never run a campaign. Checked against Meta's pages: 8 of 14 points right; fixes in [[META_ADS_PLAYBOOK]] §10. Keep declaring Housing. The lead-rating faults it found are fixed in PR 310 (see above). Meta's ads connector is connected and the sample is staged as an unpublished draft (not published; do not publish it).
 
 **22 Dec, first DM batch from permits (see [[2026-12-22-five-firms-and-dms]]):** 5 Austin firms picked and one DM drafted each, for Mark to check ads and send by hand. Nothing sent.
 
@@ -77,6 +95,8 @@ tags: [brain, active, session-start]
 Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/playbook/README|playbook]]. History before this rewrite: [[active-context-history-2026-07-to-10]].
 
 ---
+
+> 23 Dec: new ranked prospect list and DMs are in project files (none sent). Ad library connector use awaits Mark's OK. See sessions/2026-12-23-prospect-sourcing.
 
 ## Status board
 

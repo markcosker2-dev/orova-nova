@@ -74,7 +74,7 @@ def test_api_agents_with_api_key():
 
 
 def test_route_client_does_not_boot_scheduler_or_shutdown_backup():
-    with patch("app.main.AsyncIOScheduler", side_effect=AssertionError("startup attempted")), \
+    with patch("app.main._task_execution_loop", side_effect=AssertionError("startup attempted")), \
          patch("app.main.backup_database", AsyncMock(side_effect=AssertionError("live backup attempted"))) as backup:
         with _make_test_client() as client:
             assert client.get("/health").status_code == 200

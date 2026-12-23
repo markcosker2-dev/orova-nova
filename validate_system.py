@@ -64,7 +64,6 @@ def verify_imports():
         ("httpx", "HTTPX client"),
         ("telegram", "Telegram bot"),
         ("retell_sdk", "Retell AI"),
-        ("apscheduler", "APScheduler"),
         ("agentmail", "AgentMail (optional)"),
     ]
     

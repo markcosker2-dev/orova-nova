@@ -74,7 +74,8 @@ async def trigger_retell_call(phone: str, context: Dict[str, str]) -> Dict[str, 
     # twice on the phone-first path is free and harmless.
     try:
         from app.core.call_consent import ai_call_allowed
-        allowed, why = await ai_call_allowed(phone)
+        allowed, why = await ai_call_allowed(
+            phone, state=context.get("state") or "", client_id=context.get("client_id") or 0)
     except Exception as e:
         # Fail CLOSED. A gate that opens when it errors is not a gate, and the
         # downside here is a four-figure statutory penalty per call.

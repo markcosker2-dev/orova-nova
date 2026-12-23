@@ -11,9 +11,14 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
+- 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests, merge waits for Mark's OK. [[2026-12-23-github-audit]]
+- 2026-12-23: sales training kit (call guide, replies, practice calls). [[2026-12-23-sales-training-kit]]
+- 2026-12-23: business and pricing audit done (docs only); three out-of-date price notes now carry a warning. Recommendations wait for Mark. [[2026-12-23-business-audit]]
+- 2026-12-23: Instagram audit, growth plan and ten reel scripts written; nothing posted or changed. [[2026-12-23-instagram-audit]]
 - 2026-12-22: six punch-look reels scheduled to auto-post (Dec 24 to Jan 9, 23:00 SGT). [[2026-12-22-storytelling-reels]]
 - 2026-12-22: Claude Opus 5.6 check: only `diagnose_ai.py` calls Claude; migrated in a draft PR (not merged). [[2026-12-22-opus-5-6-migration]]
 - 2026-12-22: six held reels: storytelling look rejected by Mark; rebuilt in the 19 Dec punch look with stronger openings, saved as Metricool drafts. Awaiting Mark's review. [[2026-12-22-storytelling-reels]]
+- 2026-12-23: AI council run and three-client plan written (roadmap, 30 days, daily checklist, risks). Recommendations only; nothing sent or spent. [[2026-12-23-council-plan-three-clients]]
 - 3 Dec: plan written ([[PLAN]]).
 - 3 Dec: Phase 1, slice 1. Test baseline: **1,840 passed, 1 skipped**. [[ARCHITECTURE]] written from the code; the root-script inventory is in it (§8).
 - 3 Dec: Phase 1, slice 3. Idempotency audit done ([[AUDIT]]). Call lanes could re-dial after a crash (A2). That's mitigated by single-use approvals and the $0 mode, and it **must be fixed before `CALLS_AUTOPILOT=1`**. Email paths are OK.
@@ -77,3 +82,10 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: marketing intelligence, second pass: 30 of 31 sources covered (5 long courses gap search only), knowledge base extended.
 - 22 Dec: reviewed a third-party Meta ads plugin for Mark; not installed; four general ideas added to our skills and specs. See [[2026-12-22-external-meta-ads-pack-review]].
 - 22 Dec: made the seven missing reel comment sheets and replies (`social/lead_magnet/reel_sheets/`); nothing posted or sent. See [[2026-12-22-reel-comment-sheets]].
+- 22 Dec: Meta ads connector connected; sample campaign staged as an unpublished draft (campaign and ad set; no ads, nothing spent). See [[2026-12-22-ads-test]].
+- 22 Dec: rebuilt the three sample remodeling ads and lead form from the ad videos, with mockups and a source per choice; nothing published. See [[2026-12-22-sample-ads-v2]].
+
+- 23 Dec: prospecting workstream (mission to 3 clients): ranked list and DMs in project files; nothing sent. See sessions/2026-12-23-prospect-sourcing.
+- 23 Dec: AI caller plan (docs only): Retell kept, Vapi as backup, three scripts role-played in text, ADR-0031 proposed. No calls, accounts or spend. See [[2026-12-23-ai-voice-agent-plan]].
+- 23 Dec: audit fixes (PR 299) live-verified: shop finder stored 5 leads plus 5 needs-contact, backups hourly. Learning job still fails on a missing column. [[2026-12-22-overnight-audit]]
+- 23 Dec: per-trade Meta ad playbooks, eight lessons and practice campaigns made for Mark; lead-form plan corrected (no ZIP on Housing ads). Nothing launched or spent. See [[2026-12-23-ads-playbooks]].

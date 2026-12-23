@@ -27,8 +27,8 @@ status: active
 | Audience | **Advantage+ Audience** on; location = service area; age minimum only if the client's job needs it (and not when a Special Ad Category applies) | R6, R7 |
 | Placements | **Advantage+ Placements**. Act only when the breakdown shows a placement with a worse **booked rate**, using a placement value rule, not removal (ad-set placement controls are being retired for Leads) | R6 |
 | Special Ad Category | **Housing:** declare it by default on repair and remodel ads whenever it's unclear (Mark, 4 Dec, [[0028-declare-housing-special-ad-category-when-in-doubt|ADR-0028]]); skip it only when the campaign clearly isn't Housing, with the reason in the client file ([§7](#7-compliance-gates-before-any-ad-goes-live)). **Financial:** mandatory if the ad mentions financing, 0% APR or $X/month, so keep financing **out of the ad** | R7 |
-| Radius | Plan for **≥15 miles**, with ZIP screening done in the form, not in targeting | R7 |
-| Form | **Instant Form, Higher intent** + **SMS/WhatsApp OTP** + conditional logic (homeowner, service ZIP, project type, timeline) + optional call/text consent checkbox naming the client | R8, R9 |
+| Radius | Plan for **≥15 miles**, with a named service-area question in the form (not ZIP, see §11) | R7 |
+| Form | **Instant Form, Higher intent** + **SMS/WhatsApp OTP** + conditional logic (named service-area question, project type, timeline; **no ZIP or address question**, see §11) + optional call/text consent checkbox naming the client | R8, R9 |
 | Budget | Start at what the client's capacity supports, typically **$30–$50/day** (≈ 21–35 leads/month at $43 CPL, unverified for any single trade) | R11 |
 
 ## 2. Naming convention
@@ -131,7 +131,7 @@ Notes: only numbers we have; nothing estimated.
 - [ ] **Special Ad Category decision written in the client file** (declare Housing or not, and why). **Default: declare when in doubt** (Mark, 4 Dec, [[0028-declare-housing-special-ad-category-when-in-doubt|ADR-0028]]).
 - [ ] No financing in the ad, or the Financial category is declared.
 - [ ] Copy has passed the R10 bans list; every claim can be backed up; photos are the client's real work.
-- [ ] Form: Higher intent, OTP, ZIP and homeowner questions (the homeowner question waits on a lawyer: Fair Housing, open question), and an **optional** consent box that names the client, with a privacy policy that names the agency (R9).
+- [ ] Form: Higher intent, OTP and a named service-area question, no ZIP, city, address, age or gender (§11). Ask ownership by phone until the lawyer answers (Fair Housing, open question), and an **optional** consent box that names the client, with a privacy policy that names the agency (R9).
 - [ ] The Lead Ads Terms have been accepted **on the client's Page** by the client.
 - [ ] Measurement ready (§8).
 - [ ] Mark's explicit yes to launch and to the budget.
@@ -159,3 +159,14 @@ These corrections win over the sections above. Evidence: [[2026-12-22-ads-test]]
 - **Budget (§1):** use the offer's minimum of $2,000 a month (about $65 a day), not $30-$50 a day.
 - **Tooling (§9):** Meta now has an [official ads connector](https://www.facebook.com/business/help/1456422242197840) for AI tools. It creates campaigns paused. Not connected; using it needs Mark's approval.
 - **Lead-quality goal (§8):** new campaigns [can't use it](https://www.facebook.com/business/help/375478503258484) without the Conversions API. Start on "Maximize number of leads".
+
+## 11. Corrections from the per-trade playbooks, 23 Dec 2026
+
+Read on Meta's own pages. These win over the sections above.
+
+- **No ZIP, postal code, city, street address, age or gender on a US Housing lead form** ([Meta, About lead ads](https://www.facebook.com/business/help/1481110642181372)). Custom questions may ask location preferences but may not copy those fields. Use "Is the project in [County A] or [County B]?" and get the address by phone. Whether Meta approves that wording is untested.
+- **Nova:** leave `service_zips` empty for Housing clients. Put the county or town names in `service_areas` instead: a "no" or outside answer is rated cold, a yes or a listed name counts as in area, and anything unclear is warm with "check the area" (built 23 Dec, live once its PR merges).
+- **Higher intent forms** are only delivered in the Facebook and Instagram feeds on phones ([Meta](https://www.facebook.com/business/help/252352181957512)). Make 4:5 feed creative first.
+- **Daily spend** can run up to 75% over the daily budget; the week is capped at 7 times it ([Meta](https://www.facebook.com/business/help/190490051321426)).
+- **Retargeting** with custom audiences is allowed under Housing; lookalikes are not ([Meta](https://developers.facebook.com/docs/marketing-api/audiences/special-ad-category)). Lead-form audiences last 90 days at most.
+- **K1 (dead ad), for Mark to decide:** at 2x target cost with no leads, a good ad is paused by chance about 1 time in 7; at 3x about 1 in 20. Recommended: 3x. The rule stays 2x until Mark says yes.

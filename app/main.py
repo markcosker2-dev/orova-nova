@@ -153,8 +153,6 @@ def _append_log(msg: str):
 
 
 from app.core.telegram_queue import tg_queue
-from app.core.pattern_reinforcer import reinforcer
-from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 # [P1] Mandatory Client Isolation Dependency
 async def require_client(x_client_id: Optional[str] = Header(None), client_id: Optional[int] = None) -> int:
@@ -433,13 +431,6 @@ async def lifespan(app: FastAPI):
     # ⏱️ Start task execution loop
     asyncio.create_task(_task_execution_loop())
     
-    # [P2] Start Autonomous Learning Loop
-    scheduler = AsyncIOScheduler()
-    
-    # Pass the coroutine itself: AsyncIOScheduler runs it on this loop. A sync
-    # wrapper runs in a thread with no loop, so every cycle used to crash.
-    scheduler.add_job(reinforcer.run_cycle, "interval", hours=6, max_instances=1)
-    scheduler.start()
     # Keep-alive ping for Render free tier (reuse single client)
     keep_alive_url = os.getenv("RENDER_EXTERNAL_URL")
     if keep_alive_url:
@@ -496,7 +487,6 @@ async def lifespan(app: FastAPI):
     _task_loop_event.set()  # Signal task loop to exit
     stop_worker_scheduler()  # Signal worker daemon thread to exit
     await tg_queue.stop()
-    scheduler.shutdown()
     # Close keep-alive client if it exists
     try:
         if _keep_alive_client is not None:
@@ -785,17 +775,9 @@ async def api_health_check(authorized: bool = Depends(require_dashboard_api_key)
     from app.core.ai_client import _BREAKER
     from app.core.hardening import memory_monitor, health_checks, tracer
 
-    now = datetime.utcnow()
-    window_24h = now - timedelta(hours=24)
-
     breaker_status = {k: {"state": "open" if v["open_until"] > time.time() else "closed", "failures": v["failures"]} for k, v in _BREAKER.items()}
     try: q_depth = tg_queue._q.qsize()
     except Exception: q_depth = -1
-
-    try:
-        row = await DatabaseManager.fetchone("SELECT COUNT(*) as cnt, AVG(decay_score) as avg_score FROM learned_patterns WHERE last_used_at >= ?", (window_24h.isoformat(),))
-        learning_stats = {"patterns_reinforced": row["cnt"], "avg_confidence": row["avg_score"]}
-    except Exception: learning_stats = {}
 
     memory_status = await memory_monitor.check_memory()
     hardening_health = await health_checks.run_all()
@@ -818,7 +800,6 @@ async def api_health_check(authorized: bool = Depends(require_dashboard_api_key)
         },
         "queue_depth": q_depth,
         "memory": memory_status,
-        "learning_stats": learning_stats,
         # `hardening_health` was computed above and then dropped on the floor.
         # It already carries the env-capability report: `check_env_contract` is
         # registered into `health_checks` at startup, so `run_all()` returns it
@@ -1086,11 +1067,6 @@ async def run_agent(request: Request, background: BackgroundTasks, authorized: b
     background.add_task(_run_bg, agent, goal, client_id, task_id)
     return {"status": "queued", "task_id": task_id, "agent": agent, "goal": goal}
 
-@app.post("/api/leads/clear")
-async def clear_leads(authorized: bool = Depends(require_dashboard_api_key)):
-    await DatabaseManager.query("DELETE FROM leads")
-    return {"status": "ok", "message": "All leads cleared"}
-
 @app.get("/api/agents")
 async def get_agent_status(authorized: bool = Depends(require_dashboard_api_key)):
     agents = {
@@ -1335,6 +1311,82 @@ async def process_telegram_message(data: dict):
     except Exception as e:
         logger.error(f"[Swarm] Worker failed: {e}", exc_info=True)
 
+def _flag(value) -> bool:
+    """A yes/no field from a call summary. A relay can turn False into "false",
+    which plain bool() reads as yes."""
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "yes", "1")
+    return bool(value)
+
+
+def retell_call_lane(call: dict) -> str:
+    """Whose call was this? Decides where the result may be written.
+
+      outbound    OROVA's own call to a prospect
+      inbound     someone rang OROVA's line (demo or callback)
+      client      about a client's lead: never OROVA's pipeline or calendar
+      other_line  someone rang a line that isn't OROVA's (a client's number)
+      test        a browser practice call, no phone involved
+    """
+    if (call.get("call_type") or "").strip().lower() == "web_call":
+        return "test"
+    metadata = call.get("metadata") or {}
+    if metadata.get("client_lead_id") or str(metadata.get("client_id") or "0") != "0":
+        return "client"
+    if (call.get("direction") or "").strip().lower() != "inbound":
+        return "outbound"
+    ours = _digits10(os.getenv("RETELL_FROM_NUMBER", ""))
+    rang = _digits10(call.get("to_number") or "")
+    return "other_line" if (ours and rang and rang != ours) else "inbound"
+
+
+def _digits10(phone: str) -> str:
+    return "".join(ch for ch in phone if ch.isdigit())[-10:]
+
+
+async def _retell_call_already_handled(call_id: str) -> bool:
+    """Retell resends a webhook it thinks failed. Without this, one booked call
+    could make two calendar events and count twice."""
+    if not call_id:
+        return False
+    try:
+        seen = await DatabaseManager.get_state("retell_calls_handled", []) or []
+        if call_id in seen:
+            return True
+        await DatabaseManager.set_state("retell_calls_handled", (seen + [call_id])[-500:])
+    except Exception as e:
+        logger.warning(f"[Retell] Repeat check unavailable: {type(e).__name__}")
+    return False
+
+
+async def _handle_client_call(call: dict, lane: str, *, summary: str, booked: bool,
+                              opted_out: bool, when: str) -> None:
+    """A client's lead was on the line. Save an opt-out on their lead and tell
+    Mark. Nothing is marked booked: no calendar has confirmed it yet."""
+    lead_ref = str((call.get("metadata") or {}).get("client_lead_id") or "")
+    if opted_out and lead_ref.isdigit():
+        try:
+            from app.client_engine import pipeline
+            await pipeline.record_opt_out(pipeline.Deps(), int(lead_ref), "on an AI call")
+        except Exception as e:
+            logger.error(f"[Retell] FAILED to mark client lead opted out: {type(e).__name__}")
+    who = f"client lead #{lead_ref}" if lead_ref else (
+        "a caller on a line that isn't OROVA's" if lane == "other_line" else "a client's lead")
+    lines = [f"AI call finished with {who}."]
+    if opted_out:
+        lines.append("They asked not to be contacted. Don't call or text them.")
+    elif booked:
+        lines.append(f"They asked for a visit: {when or 'no time given'}. Not booked yet. "
+                     "Confirm the time with the client first.")
+    if summary:
+        lines.append(summary[:300])
+    try:
+        from app.worker import send_telegram_report
+        await send_telegram_report("\n".join(lines), parse_mode=None)
+    except Exception as e:
+        logger.warning(f"[Retell] Client call alert failed: {type(e).__name__}")
+
+
 @app.post("/api/retell/webhook")
 async def retell_webhook(request: Request):
     """Post-call ingest from Retell (directly or relayed via Make).
@@ -1377,8 +1429,13 @@ async def retell_webhook(request: Request):
     analysis = call.get("call_analysis") or {}
     custom = analysis.get("custom_analysis_data") or {}
     temperature = (custom.get("lead temperature") or "").strip().lower()
-    booked = bool(custom.get("appointment booked"))
-    summary = analysis.get("call_summary", "")
+    booked = _flag(custom.get("appointment booked"))
+    opted_out = _flag(custom.get("opt out requested"))
+    summary = analysis.get("call_summary") or ""
+
+    lane = retell_call_lane(call)
+    if lane == "test":
+        return {"status": "ignored", "reason": "browser test call"}
 
     # ── Opt-out → DNC (TCPA) ─────────────────────────────────────────────
     # Both Retell agents are told to honour "take me off your list", but until
@@ -1392,10 +1449,10 @@ async def retell_webhook(request: Request):
     # own number and silently kill every future outbound call. Take the
     # prospect's side of the leg, and refuse to suppress our own number even if
     # the payload claims we should.
-    if bool(custom.get("opt out requested")):
-        direction = (call.get("direction") or "").strip().lower()
-        prospect_number = (call.get("from_number") if direction == "inbound"
-                           else call.get("to_number")) or ""
+    direction = (call.get("direction") or "").strip().lower()
+    prospect_number = (call.get("from_number") if direction == "inbound"
+                       else call.get("to_number")) or ""
+    if opted_out:
         our_numbers = {n for n in (os.getenv("RETELL_FROM_NUMBER", ""),) if n}
         if prospect_number and prospect_number not in our_numbers:
             try:
@@ -1412,6 +1469,16 @@ async def retell_webhook(request: Request):
                          f"number (direction={direction or 'unknown'}) — "
                          "MUST be actioned manually.")
 
+    # Repeats stop here, after the opt-out above, which is safe to save twice.
+    if await _retell_call_already_handled(str(call.get("call_id") or "")):
+        return {"status": "ok", "duplicate": True}
+
+    if lane in ("client", "other_line"):
+        await _handle_client_call(call, lane, summary=summary, booked=booked,
+                                  opted_out=opted_out,
+                                  when=str(custom.get("appointment date and time") or ""))
+        return {"status": "ok", "lane": lane}
+
     result = "meeting" if booked else (
         "replied" if temperature == "hot" else (
             "answered" if analysis.get("call_successful") else "no_answer"))
@@ -1419,8 +1486,9 @@ async def retell_webhook(request: Request):
     try:
         from app.core.self_improvement import OutcomeTracker
         await OutcomeTracker.record_outcome(
-            action="call", strategy="cold_call", result=result,
-            recipient=call.get("to_number", ""), lead_id=int(lead_id or 0),
+            action="inbound_call" if lane == "inbound" else "call",
+            strategy="inbound_call" if lane == "inbound" else "cold_call", result=result,
+            recipient=prospect_number, lead_id=int(lead_id or 0),
             client_id=client_id,
             metadata={"temperature": temperature, "booked": booked, "objection": custom.get("specific objection", "")},
         )
@@ -1431,7 +1499,7 @@ async def retell_webhook(request: Request):
         try:
             new_status = "Meeting Booked" if booked else ("Hot Lead" if temperature == "hot" else "Called")
             await DatabaseManager.query(
-                "UPDATE leads SET status = ?, notes = notes || ? WHERE id = ? AND client_id = ?",
+                "UPDATE leads SET status = ?, notes = COALESCE(notes, '') || ? WHERE id = ? AND client_id = ?",
                 (new_status, f" | Call: {summary[:200]}", int(lead_id), client_id),
             )
         except Exception as e:
@@ -1444,13 +1512,14 @@ async def retell_webhook(request: Request):
         when = custom.get("appointment date and time", "")
         try:
             from app.skills.calendar_skill import create_event
-            prospect = custom.get("name") or call.get("to_number", "prospect")
+            prospect = custom.get("name") or prospect_number or "prospect"
+            how = "when they called in" if lane == "inbound" else "on a cold call"
             loop = asyncio.get_running_loop()
             cal_res = await loop.run_in_executor(None, lambda: create_event(
                 summary=f"OROVA demo — {prospect}",
                 start_time=when,
                 duration_minutes=15,
-                description=f"Booked by Nova on a cold call.\nPhone: {custom.get('contact number', call.get('to_number', ''))}\nCall summary: {summary[:400]}",
+                description=f"Booked by Nova {how}.\nPhone: {custom.get('contact number') or prospect_number}\nCall summary: {summary[:400]}",
             ))
             calendar_note = "\n📅 Calendar event created" if cal_res.get("success") else f"\n⚠️ Calendar event failed ({cal_res.get('error', 'unparseable time')}) — book manually!"
         except Exception as e:
@@ -1464,7 +1533,7 @@ async def retell_webhook(request: Request):
             await send_telegram_report(
                 telegram_voice.call_outcome(
                     name=custom.get('name', '') or '',
-                    phone=custom.get('contact number', call.get('to_number', '')) or '',
+                    phone=custom.get('contact number') or prospect_number,
                     when=custom.get('appointment date and time', '') or '',
                     summary=summary or '',
                     booked=bool(booked)) + (calendar_note or '')
@@ -1485,7 +1554,8 @@ async def cal_webhook(request: Request):
     raw_body = await request.body()
 
     # Cal.com signs the raw body with HMAC-SHA256 (X-Cal-Signature-256) when a
-    # webhook secret is configured. Verify it when we have one; warn if we don't.
+    # webhook secret is configured. Without the secret anyone could post a fake
+    # booking to Mark's calendar, so unsigned requests are refused.
     secret = os.getenv("CAL_WEBHOOK_SECRET", "")
     if secret:
         import hmac
@@ -1496,7 +1566,9 @@ async def cal_webhook(request: Request):
             logger.warning("[Cal.com] Rejected webhook with invalid signature")
             return JSONResponse(status_code=401, content={"status": "unauthorized"})
     else:
-        logger.warning("[Cal.com] CAL_WEBHOOK_SECRET not set — processing webhook unverified")
+        logger.error("[Cal.com] Booking refused: set CAL_WEBHOOK_SECRET to the secret "
+                     "on the Cal.com webhook")
+        return JSONResponse(status_code=503, content={"status": "not_configured"})
 
     try:
         payload = await request.json()

@@ -105,6 +105,18 @@ async def is_suppressed(phone: str) -> bool:
         return True
 
 
+def suppression_list_incomplete() -> bool:
+    """True when this boot failed to restore the backup that holds both opt-out
+    lists. They exist nowhere else, so an automated send or call can't trust
+    "not on the list" until /restore works. Hand-sent replies are unaffected."""
+    try:
+        from app.skills.vault_skill import is_degraded
+        return is_degraded()
+    except Exception as e:
+        logger.error(f"[DNC] Restore state unreadable ({e}); treating the list as incomplete.")
+        return True
+
+
 # ── Email suppression ────────────────────────────────────────────────────────
 # The same defect the phone gate fixed, on the other channel: agentmail_skill
 # DETECTS opt-out language ("unsubscribe", "remove me", "no thanks") and

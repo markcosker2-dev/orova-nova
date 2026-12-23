@@ -96,7 +96,7 @@ def test_import_requires_business_column_and_body():
 
 
 def test_import_client_never_runs_production_lifecycle():
-    with patch("app.main.AsyncIOScheduler", side_effect=AssertionError("startup attempted")), \
+    with patch("app.main._task_execution_loop", side_effect=AssertionError("startup attempted")), \
          patch("app.main.backup_database", AsyncMock(side_effect=AssertionError("live backup attempted"))) as backup:
         with _client() as (client, _):
             assert client.get("/health").status_code == 200

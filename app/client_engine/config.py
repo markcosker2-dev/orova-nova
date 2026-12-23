@@ -26,6 +26,10 @@ class ClientConfig:
     timezone: str = "America/Los_Angeles"
     meta_page_id: str = ""           # routes a Meta webhook to this client
     service_zips: list = field(default_factory=list)   # empty = not screened
+    # County or town names, for forms that ask "Is the project in X or Y?".
+    # Meta bans ZIP, city and address questions on US Housing lead forms, so
+    # those clients use this and leave service_zips empty.
+    service_areas: list = field(default_factory=list)
     job_types: list = field(default_factory=list)      # jobs the client wants
     min_budget: int = 0              # 0 = no floor
     require_budget_for_hot: bool = True
@@ -68,6 +72,7 @@ class ClientConfig:
         known.pop("business_name", None)
         cfg = cls(client_id=int(client_id or 0), business_name=business_name or "", **known)
         cfg.service_zips = [str(z).strip()[:5] for z in (cfg.service_zips or []) if str(z).strip()]
+        cfg.service_areas = [str(a).strip().lower() for a in (cfg.service_areas or []) if str(a).strip()]
         cfg.job_types = [str(j).strip().lower() for j in (cfg.job_types or []) if str(j).strip()]
         cfg.auto_channels = [str(c).strip().lower() for c in (cfg.auto_channels or [])]
         return cfg
