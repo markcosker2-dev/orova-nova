@@ -44,16 +44,19 @@ on-brand, and tuned to book qualified conversations.
    can I have it call you?"* The prospect is then qualified BY it and books from
    inside the demo. The differentiator underneath is unchanged: *"every lead is
    called and qualified within minutes — you only talk to people ready to buy."*
-   **Asking permission is also the legal cure** — a yes on a live call is prior
-   express consent under §227(b). Record it: `nova.py consent <id> dm|call|email`.
+   **Get the yes in writing** (a DM or email reply) before the AI calls anyone.
+   A spoken yes covers a call from a person only. Record it:
+   `nova.py consent <id> dm|email` (`call` = human call only).
 3. **The past is closed.** Zero past-client claims, names, numbers, or verticals.
    Never mention Mark's previous agency, any channel, ever. If asked "am I your
-   first?": *"No — I've signed and worked with clients before."*
+   first?": *"Yes, you'd be my first."* (The older "I've signed clients
+   before" line is on hold until Mark confirms it; see [[2026-12-23-sales-training-kit]].)
 4. **Cadence is a hard cap:** 1 email → up to 3 follow-ups (different days) → 1
    cold call → mark cold, never contact again. **Five touches, ever.** The
    break-up email must be true.
-5. **Price is the price.** P1 $4k/mo (ads), **P3 $3k/mo (the AI caller alone)**,
-   P2 $5k/mo (both). Tiers in `business_context.json > services`. No discounts,
+5. **Price is the price.** The live offer is the founding one in
+   `knowledge/facts/company.json` ([[0025-founding-client-offer]]); the older $3k
+   to $5k packages are not on sale. No discounts,
    no freebies, no fake urgency, no spam-trigger words. **Nova never states a
    price at all** — every commercial question goes to Mark on the call.
 6. **Compliance:** business lines only (TCPA); the voice agent discloses AI when

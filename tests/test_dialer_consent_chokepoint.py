@@ -98,7 +98,8 @@ def test_dialer_allows_a_verified_business_landline(dialable):
     would be a wall, not a gate, and the phone channel would be dead.
     """
     async def _run():
-        await cc.record_line_type("+15035551234", "landline", source="carrier_lookup")
+        await cc.record_line_type("+15035551234", "landline", source="carrier_lookup",
+                                  is_business=True)
         allowed, why = await cc.ai_call_allowed("+15035551234")
         assert allowed is True, why
         res = await outbound_dialer.trigger_retell_call("+15035551234", {"owner_name": "Test"})

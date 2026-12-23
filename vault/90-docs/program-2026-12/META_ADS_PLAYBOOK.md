@@ -165,7 +165,7 @@ These corrections win over the sections above. Evidence: [[2026-12-22-ads-test]]
 Read on Meta's own pages. These win over the sections above.
 
 - **No ZIP, postal code, city, street address, age or gender on a US Housing lead form** ([Meta, About lead ads](https://www.facebook.com/business/help/1481110642181372)). Custom questions may ask location preferences but may not copy those fields. Use "Is the project in [County A] or [County B]?" and get the address by phone. Whether Meta approves that wording is untested.
-- **Nova:** leave `service_zips` empty for Housing clients. With it set, a lead without a ZIP can never be rated hot. An out-of-area answer isn't screened by code yet.
+- **Nova:** leave `service_zips` empty for Housing clients. Put the county or town names in `service_areas` instead: a "no" or outside answer is rated cold, a yes or a listed name counts as in area, and anything unclear is warm with "check the area" (built 23 Dec, live once its PR merges).
 - **Higher intent forms** are only delivered in the Facebook and Instagram feeds on phones ([Meta](https://www.facebook.com/business/help/252352181957512)). Make 4:5 feed creative first.
 - **Daily spend** can run up to 75% over the daily budget; the week is capped at 7 times it ([Meta](https://www.facebook.com/business/help/190490051321426)).
 - **Retargeting** with custom audiences is allowed under Housing; lookalikes are not ([Meta](https://developers.facebook.com/docs/marketing-api/audiences/special-ad-category)). Lead-form audiences last 90 days at most.

@@ -334,7 +334,13 @@ async def send_outreach(
     # here — so a later drip cycle could email someone who had explicitly asked
     # to be left alone, breaking the promise the footer's opt-out line makes.
     # Fail-closed, same as the phone gate.
-    from app.core.dnc import is_email_suppressed
+    from app.core.dnc import is_email_suppressed, suppression_list_incomplete
+    if suppression_list_incomplete():
+        logger.warning("[AgentMail] Blocked send: opt-out list may be incomplete "
+                       "after a failed restore.")
+        return {"status": "error", "skipped": True,
+                "error": "Opt-out list may be incomplete after a failed restore. "
+                         "Send /restore first."}
     if await is_email_suppressed(to):
         logger.warning("[AgentMail] Blocked send — recipient is on the email "
                        "opt-out list (or the lookup failed; fail-closed).")

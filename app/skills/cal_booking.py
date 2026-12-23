@@ -23,7 +23,7 @@ async def handle_cal_booking_webhook(payload: Dict[str, Any]) -> Dict[str, Any]:
     {
         "triggerEvent": "BOOKING_CREATED|BOOKING_CANCELLED|BOOKING_RESCHEDULED",
         "createdAt": "2024-05-14T10:30:00Z",
-        "data": {
+        "payload": {
             "eventTypeId": 12345,
             "eventSlug": "initial-consultation",
             "uid": "booking_uuid",
@@ -51,9 +51,11 @@ async def handle_cal_booking_webhook(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     try:
         trigger_event = payload.get("triggerEvent", "")
-        event_data = payload.get("data", {})
+        # Cal.com wraps the booking in "payload". "data" is kept for the shape
+        # this handler was first written against.
+        event_data = payload.get("payload") or payload.get("data") or {}
         
-        attendee = event_data.get("attendees", [{}])[0]
+        attendee = (event_data.get("attendees") or [{}])[0]
         
         if trigger_event == "BOOKING_CREATED":
             return await _handle_booking_created(event_data, attendee)

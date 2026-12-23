@@ -125,7 +125,7 @@ async def test_empty_number_never_recorded(store):
 @pytest.mark.asyncio
 async def test_matches_across_country_code_formatting(store):
     """'+15035550102' and '5035550102' are the same line written two ways."""
-    await cc.record_call_consent("+15035550102", "inbound_call")
+    await cc.record_call_consent("+15035550102", "ig_dm_reply")
     assert await cc.has_call_consent("5035550102") is True
     assert await cc.has_call_consent("(503) 555-0102") is True
 
@@ -147,7 +147,8 @@ async def test_verified_landline_needs_no_consent(store):
     number. That was too broad. §227(b)(1)(B) reaches only a RESIDENTIAL line,
     and (A)(iii) reaches cellular / called-party-charged services — so a
     verified business landline is outside both, and blocking it was wrong."""
-    await cc.record_line_type("+15035550102", cc.LINE_LANDLINE, source="carrier_lookup")
+    await cc.record_line_type("+15035550102", cc.LINE_LANDLINE, source="carrier_lookup",
+                              is_business=True)
     with patch("app.core.dnc.is_suppressed", AsyncMock(return_value=False)):
         allowed, why = await cc.ai_call_allowed("+15035550102")
     assert allowed is True
@@ -280,3 +281,127 @@ async def test_jurisdiction_is_checked_before_consent(store, monkeypatch):
         allowed, why = await cc.ai_call_allowed("+12535550142")   # WA
     assert allowed is False
     assert "jurisdiction" in why
+
+
+# ── who the consent covers (2026-12-23) ────────────────────────────────────
+
+@pytest.fixture
+def not_suppressed(monkeypatch):
+    monkeypatch.setattr("app.core.dnc.is_suppressed", AsyncMock(return_value=False))
+
+
+@pytest.mark.asyncio
+async def test_a_landline_nobody_confirmed_as_a_business_needs_consent(store, not_suppressed):
+    """Homes have landlines, and §227(b)(1)(B) covers exactly those."""
+    await cc.record_line_type("+15035550102", cc.LINE_LANDLINE, source="carrier_lookup")
+    allowed, why = await cc.ai_call_allowed("+15035550102")
+    assert allowed is False
+    assert "residential" in why
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("source", ["manual", "web_form", "inbound_call"])
+async def test_human_only_consent_never_opens_the_ai_gate(store, not_suppressed, source):
+    """Even when the entry is already in the ledger from before this rule."""
+    store[cc._CONSENT_KEY] = [{"phone": "+15035550102", "source": source}]
+    allowed, _ = await cc.ai_call_allowed("+15035550102")
+    assert allowed is False
+
+
+@pytest.mark.asyncio
+async def test_ringing_us_is_not_recorded_as_consent(store):
+    assert await cc.record_call_consent("+15035550102", "inbound_call") is False
+
+
+@pytest.mark.asyncio
+async def test_a_cleared_lead_state_cannot_override_an_uncleared_area_code(store, monkeypatch):
+    monkeypatch.setenv("AI_CALL_ALLOWED_STATES", "OR")
+    ok, why = cc.jurisdiction_allowed("+12065550102", "OR")   # 206 is Washington
+    assert ok is False and "WA" in why
+
+
+@pytest.mark.asyncio
+async def test_a_failed_restore_blocks_calls_even_with_consent(store, not_suppressed, monkeypatch):
+    """Consent comes back from Sheets on such a boot; the opt-out list doesn't."""
+    await cc.record_call_consent("+15035550102", "ig_dm_reply")
+    assert (await cc.ai_call_allowed("+15035550102"))[0] is True
+    monkeypatch.setattr("app.skills.vault_skill.is_degraded", lambda: True)
+    allowed, why = await cc.ai_call_allowed("+15035550102")
+    assert allowed is False and "opt-out list" in why
+
+
+# ── a client's leads ───────────────────────────────────────────────────────
+
+TICKED = {"has_consent": True, "text_version": "v1"}
+
+
+@pytest.fixture
+def client_leads(store, not_suppressed, monkeypatch):
+    """Real client_leads rows in an in-memory database."""
+    from app.client_engine import demo
+    from app.client_engine import store as leads
+    query = demo.memory_query()
+    monkeypatch.setattr(cc.DatabaseManager, "query", query)
+
+    async def add(client_id, consent, phone="+15035550102", **extra):
+        await leads.ensure_tables(query)
+        await query(
+            "INSERT INTO client_leads (client_id, source, phone, consent_json, opted_out_at, is_demo) "
+            "VALUES (?, 'test', ?, ?, ?, ?)",
+            (client_id, phone, cc.json.dumps(consent),
+             extra.get("opted_out_at"), extra.get("is_demo", 0)))
+    return add
+
+
+@pytest.mark.asyncio
+async def test_a_tick_covers_that_client_and_nobody_else(client_leads):
+    await client_leads(1, TICKED)
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is True
+    assert (await cc.ai_call_allowed("+15035550102", client_id=2))[0] is False
+    assert (await cc.ai_call_allowed("+15035550102"))[0] is False      # OROVA itself
+
+
+@pytest.mark.asyncio
+async def test_orova_consent_does_not_cover_a_client(client_leads):
+    await client_leads(1, {"has_consent": False})
+    await cc.record_call_consent("+15035550102", "ig_dm_reply")
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("consent", [
+    {}, {"has_consent": False}, {"has_consent": "true", "text_version": "v1"},
+    {"has_consent": True}, {"has_consent": True, "text_version": ""}, ["ticked"],
+])
+async def test_anything_short_of_a_recorded_tick_is_refused(client_leads, consent):
+    await client_leads(1, consent)
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is False
+
+
+@pytest.mark.asyncio
+async def test_the_newest_form_decides(client_leads):
+    await client_leads(1, TICKED)
+    await client_leads(1, {"has_consent": False})
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is False
+
+
+@pytest.mark.asyncio
+async def test_an_opt_out_beats_a_later_tick(client_leads):
+    await client_leads(1, TICKED, opted_out_at="2026-12-01T00:00:00Z")
+    await client_leads(1, TICKED)
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is False
+
+
+@pytest.mark.asyncio
+async def test_a_client_lead_needs_the_tick_on_any_line_type(client_leads):
+    await client_leads(1, {"has_consent": False})
+    await cc.record_line_type("+15035550102", cc.LINE_LANDLINE, is_business=True)
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is False
+
+
+@pytest.mark.asyncio
+async def test_demo_rows_and_an_unreadable_table_are_refused(client_leads, monkeypatch):
+    await client_leads(1, TICKED, is_demo=1)
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is False
+    monkeypatch.setattr(cc.DatabaseManager, "query", AsyncMock(side_effect=RuntimeError("no such table")))
+    assert (await cc.ai_call_allowed("+15035550102", client_id=1))[0] is False

@@ -22,11 +22,14 @@ status: active
 | State "mini-TCPA" laws (e.g. FL, OK, WA) add rules on hours, frequency and autodialers | **unverified** ⚖️ |
 | A Meta lead-form submission, a public phone number, or a licence-registry listing is **not** consent to an AI call | OROVA policy (operating brief); legal basis ⚖️ |
 
-## What Nova already has (verified in code, 29 Nov)
+## What Nova already has (verified in code, 29 Nov; consent gate updated 23 Dec, live once its PR merges)
 
 - `app/core/call_consent.py`:
-  - `record_call_consent(phone, source, detail)` accepts only `VALID_CONSENT_SOURCES`: `ig_dm_reply`, `inbound_call`, `web_form`, `email_reply`, `manual`.
-  - `ai_call_allowed()` combines consent, line type and jurisdiction (`AI_CALL_ALLOWED_STATES`).
+  - `record_call_consent(phone, source, detail)` accepts only `VALID_CONSENT_SOURCES`: `ig_dm_reply`, `web_form`, `email_reply`, `manual`. Only the two written ones, `ig_dm_reply` and `email_reply`, let the AI voice call; the others cover a call from a person.
+  - `ai_call_allowed(phone, state, client_id)` combines consent, line type and jurisdiction (`AI_CALL_ALLOWED_STATES`). When the lead's state and the area code disagree, both must be cleared.
+  - **A client's lead** (`client_id` above 0) needs a tick on *that client's* form, with the wording version stored (`client_leads.consent_json`). It never covers another client or OROVA, and it is needed on any line type.
+  - **Landlines** skip consent only when someone confirmed the line is a business (`record_line_type(..., is_business=True)`).
+  - If a boot failed to restore the backup, automated calls and emails are refused: opt-outs exist only in that backup.
   - The gate sits inside `outbound_dialer.trigger_retell_call` and fails closed.
 - `app/core/dnc.py`: `is_suppressed` and `add_suppression` hold the manual opt-out list (fail-closed). `is_dnc_registered` is the National DNC scrub.
   - **Gap:** it **fails open** and is **unconfigured** (no `DNC_SCRUB_URL` on the $0 tier).
@@ -37,10 +40,10 @@ status: active
 
 | Channel | Consent captured how | Stored |
 |---|---|---|
-| Meta lead form (client campaigns) | A separate, unticked checkbox naming the business and saying calls/texts **may use automated or AI voice**, with an opt-out statement. The Meta form's custom disclaimer + custom question ⚖️ | Form ID, timestamp, checkbox text version, IP if available → `record_call_consent(source="web_form", detail=<form id + text version>)` |
+| Meta lead form (client campaigns) | A separate, unticked checkbox naming the business and saying calls/texts **may use automated or AI voice**, with an opt-out statement. The Meta form's custom disclaimer + custom question ⚖️ | Form ID, timestamp, checkbox text version, IP if available → the client's lead row (`client_leads.consent_json`), never OROVA's own consent list |
 | Presale interest form (Tally) | The checkbox in `presale-offer-2026-11-29.md` §3 (human calls only) | Same, `source="web_form"` |
 | IG DM | The prospect writes that they agree to a call; Mark records verbatim text | `source="ig_dm_reply"`, detail = message text + timestamp |
-| Inbound call | The call itself; consent covers that call only | `source="inbound_call"` |
+| Inbound call | The call itself; consent covers that call only | Not stored: it gives no permission to call back with AI |
 | Verbal on a manual call | Only for a follow-up *human* call; not valid for AI voice ⚖️ | `source="manual"`, detail = date/time + what was said |
 
 Rules:
