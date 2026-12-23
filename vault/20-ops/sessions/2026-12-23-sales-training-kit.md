@@ -26,6 +26,6 @@ Mark has never closed a client. The 2025 Drive scripts quote client results OROV
 
 ## Follow-ups
 - [ ] Mark: has he run paid client ads before OROVA? Then fix the July playbook lines.
-- [ ] Mark: leaving early. Offer page = 3 months fixed, then 30 days' notice; [[10-founding-client-agreement-draft]] = 14 days' notice at any time. Make them match.
+- [x] Leaving early: after month one, 14 days' notice (Mark, 23 Dec). All documents now match; see [[2026-12-23-business-audit]].
 - [ ] Mark: one client per trade per city, yes or no?
 - [ ] Sample ads exist for remodeling only; pool, builder and HVAC are missing.

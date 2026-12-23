@@ -38,6 +38,12 @@ The August note `first_client_pilot` already held that client #1 buys proof, not
   - Only Mark quotes the price. Nova and the Retell agents never state any price.
   - The offer is never called "free" or a "trial", and carries no guarantee.
 
+## Amendment, 23 Dec 2026 (decided by Mark)
+
+- **Leaving:** month one is paid up front and not refunded. After that, either side can stop with 14 days' written notice. This replaces the fixed three months (then 30 days' notice) on the offer page.
+- **Why:** with no results to show, tying an owner to about $3,500 at signing is an easier yes than $10,500. The cost is up to $3,000 in lost fees if a client quits after month one.
+- The price is unchanged: $1,500 a month for the first three months, then $2,000 (set 15 Dec).
+
 ## Consequences
 
 - **Easier:** the offer passes its own maths; a yes is lower-risk for the contractor; proof can arrive within 90 days.

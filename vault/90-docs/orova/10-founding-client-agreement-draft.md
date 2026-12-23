@@ -8,7 +8,7 @@ status: active
 
 # Founding-client agreement: DRAFT
 
-> A short, plain-English agreement from the terms Mark set ([[0025-founding-client-offer]]). Mark signs as a freelancer trading as OROVA. `[BRACKETS]` are filled per client, and only Mark sends it. It is not legal advice; if a client wants changes, keep it simple and fair.
+> A short, plain-English agreement from the terms Mark set ([[0025-founding-client-offer]]). Mark signs as a freelancer trading as OROVA. `[BRACKETS]` are filled per client, and only Mark sends it. Leaving terms (section 8) set by Mark on 23 Dec 2026. It is not legal advice; if a client wants changes, keep it simple and fair.
 
 ---
 
@@ -28,8 +28,8 @@ Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS
 - OROVA is not a call centre and does not do the work for your customers.
 
 **3. Fee**
-- $1,500 a month for the first 90 days, invoiced monthly in advance, due within [7] days.
-- After 90 days, it continues month to month at $2,000 a month unless either side gives [14] days' written notice.
+- $1,500 a month for the first 90 days, invoiced monthly in advance, due within [7] days. Month one is paid before work starts and is not refunded.
+- After 90 days, it continues month to month at $2,000 a month until either side ends it (section 8).
 
 **4. Ad spend**
 - You pay Meta directly, on your own card, in your own ad account. It is never paid through OROVA.
@@ -52,8 +52,9 @@ Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS
 - Outside those hours, [AGREED PLAN].
 
 **8. Ending early**
-- Either side can end the agreement with [14] days' written notice.
-- Fees already paid for the current month are [not refunded / refunded pro rata].
+- Month one is a minimum. After month one, either side can end the agreement at any time with 14 days' written notice.
+- We plan for three months, because ads need time to show what works, and review the numbers together every 30 days.
+- Month one is not refunded. From month two, fees already paid for the current month are [not refunded / refunded pro rata].
 
 **9. Confidentiality**
 - Each side keeps the other's business information and customer data private.

@@ -59,7 +59,7 @@
     }
   ],
   "commercial_terms": {
-    "new_client_policy": "New clients start on the founding-client offer (see first_client_pilot): a paid first term, then month to month. There is no trial.",
+    "new_client_policy": "New clients start on the founding-client offer (see first_client_pilot): month one paid up front and not refunded, then either side can stop with 14 days' written notice. There is no trial.",
     "payment_method": "Invoice paid via Wise bank transfer or ACH.",
     "ad_spend_billing": "Client pays Meta directly for ad spend. Ad budget NEVER flows through OROVA.",
     "onboarding": "After the Google Meet, Mark sends agreement + invoice, then an onboarding call to get added to the client's ad manager and CRM.",
@@ -67,7 +67,7 @@
     "margin_target": "90%+ realistic operating margin at current vendor pricing (see vault/10-brain/profitability-plan.md §3); 75-80% retained as the conservative worst-case floor for external/investor conversations. Ad spend is not an OROVA cost.",
     "pricing_note": "6-month tier corrected 2026-07-04 to $18K (P1) / $24K (P2) so longer commitments are cheaper per month ($3,000/$4,000 vs the 3-month $3,333/$4,333).",
     "_offer_status": "SET 2026-11-29 by Mark (ADR-0025): the founding-client offer in knowledge/facts/company.json pricing.founding_client_offer — $1,500/mo for 90 days, 3 slots, client pays Meta ad spend directly (minimum $2,000/mo). ONLY MARK QUOTES IT, on a call or in writing he approves. Nova and the Retell agents still never state a price (see retell_pitch._offer_rule). History: an unauthorised 'free two-week pilot' found 2026-08-06 was never approved and stays banned.",
-    "first_client_pilot": "Founding-client offer (ADR-0025, owner-set 2026-11-29): $1,500/mo, 90 days, first 3 clients, then month to month at $2,000/mo (owner decision 2026-12-15). The reduced rate is PAID FOR with rights: a testimonial and case-study permission if results are real, written at signature, plus the post-founding price for new clients ($2,500-3,000/mo once 3 documented results exist). Never called 'free', never a trial, no guarantee.",
+    "first_client_pilot": "Founding-client offer (ADR-0025, owner-set 2026-11-29): $1,500/mo, 90 days, first 3 clients, then month to month at $2,000/mo (owner decision 2026-12-15). Month one is paid up front and not refunded; after that either side can stop with 14 days' written notice (owner decision 2026-12-23). The reduced rate is PAID FOR with rights: a testimonial and case-study permission if results are real, written at signature, plus the post-founding price for new clients ($2,500-3,000/mo once 3 documented results exist). Never called 'free', never a trial, no guarantee.",
     "all_in_framing": "Always quote and think in ALL-IN terms. Founding clients: $1,500 fee + $2,000-2,500 ad spend (minimum $2,000) = ~$3,500-4,000/mo all-in. Standard packages (larger shops, builders): retainer + $2,000-2,500 ad spend = ~$6,500-7,500/mo. The prospect writes checks totalling that number; 'the ad spend is separate' must never be used to make the ask sound smaller than it is."
   },
   "sales_funnel": {
