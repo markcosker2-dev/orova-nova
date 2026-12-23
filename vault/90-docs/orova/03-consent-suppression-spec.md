@@ -63,7 +63,7 @@ Retell webhook (call analysis says "stop"/"don't call") ──► same add_suppr
 Text reply STOP/UNSUBSCRIBE/QUIT/END/CANCEL ──► add_suppression (to build if texting launches)
 ```
 
-- Honour opt-outs immediately. Timing requirements, including FCC revocation rules, are **unverified** ⚖️. The 2 Dec research cites a revised FCC revocation rule ("FCC 26-67", effective 25 Nov 2026): opt-outs honoured within 10 business days, and conversational AI agents must catch **spoken** opt-outs unless an exclusive opt-out method is designated and disclosed. Not checked against the FCC's own text. Immediate handling meets it either way. See [[04-speed-to-lead-flow]].
+- Honour opt-outs immediately. FCC 26-67 (47 CFR 64.1200(a)(10)-(12), in force since 25 Nov 2026) allows up to 10 business days. Checked against the FCC text on 22 Dec 2026: it is a general opt-out rule and does not mention conversational AI agents, as this note used to say ⚖️. Immediate handling meets it either way. See [[04-speed-to-lead-flow]].
 - **Never delete** a suppression entry. Re-opt-in needs fresh written consent.
 - Make must **never** be a second writer. It only reads or receives Nova's event.
 

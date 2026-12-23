@@ -83,3 +83,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: rebuilt the three sample remodeling ads and lead form from the ad videos, with mockups and a source per choice; nothing published. See [[2026-12-22-sample-ads-v2]].
 
 - 23 Dec: prospecting workstream (mission to 3 clients): ranked list and DMs in project files; nothing sent. See sessions/2026-12-23-prospect-sourcing.
+- 23 Dec: AI caller plan (docs only): Retell kept, Vapi as backup, three scripts role-played in text, ADR-0031 proposed. No calls, accounts or spend. See [[2026-12-23-ai-voice-agent-plan]].
