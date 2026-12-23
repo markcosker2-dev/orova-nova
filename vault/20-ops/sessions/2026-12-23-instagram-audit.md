@@ -26,8 +26,8 @@ Part of Mark's "zero to 3 clients" mission. The audit itself changed nothing; th
 - POOL's hook ("Ads in April? You're selling next summer") is only true for a Memorial Day swim.
 
 ## Decided by Mark (23 Dec, 1:13 PM SGT)
-- SWAP now auto-posts 24 Dec, 23:00 SGT on Instagram and Facebook. POOL, ADS, HOME, QUESTIONS and HEADLINE are drafts, so they don't post.
-- POOL v5 is rendered and waits for Mark's OK for 27 Dec: corrected line ("You missed Memorial Day"), month cards moving in the first 3 seconds, a count-back chart that fills up, one ask at the end. Project files `reel-research/pool-v5-2026-12-23/`.
+- SWAP now auto-posts 24 Dec, 23:00 SGT on Instagram and Facebook. ADS, HOME, QUESTIONS and HEADLINE are drafts, so they don't post.
+- POOL v5 is approved by Mark (9:16 PM SGT) and auto-posts 27 Dec, 23:00 SGT: corrected line ("You missed Memorial Day"), month cards moving in the first 3 seconds, a count-back chart that fills up, one ask at the end. Project files `reel-research/pool-v5-2026-12-23/`.
 
 ## Still proposed
 - New scripts from 30 Dec; ADS, HOME and HEADLINE stay on hold, QUESTIONS gets a new opening.
