@@ -66,6 +66,7 @@ def test_proposal_quotes_only_the_canonical_offer():
     text = asyncio.run(proposal_gen.generate_proposal("Example Homes", "Alex", "remodeling", tier="empire"))
     assert text.startswith("DRAFT FOR MARK")
     assert f"${offer['fee_monthly_usd']:,}" in text and offer["after_term"] in text
+    assert offer["leaving"] in text and "14 days" in offer["leaving"]
     assert set(re.findall(r"\$[\d,]+", text)) == {"$1,500", "$2,000", "$2000"}
     assert "don't guarantee" in text
 

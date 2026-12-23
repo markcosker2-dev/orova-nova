@@ -301,6 +301,7 @@ def emit_facts_md(facts: dict) -> str:
             f"**${fco['fee_monthly_usd']:,}/mo** for {fco['term_days']} days, "
             f"{fco['slots']} slots; ad spend ${fco['ad_spend_usd']}/mo paid by "
             f"{fco['ad_spend_paid_by']}; then {fco['after_term']}. "
+            f"Leaving: {fco['leaving']}. "
             f"Target: {fco['target']}. Mark quotes it; Nova never does.",
             "",
         ]

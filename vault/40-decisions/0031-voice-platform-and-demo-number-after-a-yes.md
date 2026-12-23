@@ -1,15 +1,15 @@
 ---
 name: 0031-voice-platform-and-demo-number-after-a-yes
-description: PROPOSED. Stay on Retell; allow the demo number only in a reply to someone who said yes; homeowner-calls-first before any AI-placed client call
+description: Demo number accepted 23 Dec (after a yes only). Platform and client-call parts still proposed. Stay on Retell; allow the demo number only in a reply to someone who said yes; homeowner-calls-first before any AI-placed client call
 type: decision
 created: 2026-12-23
 status: active
-tags: [adr, proposed, retell, voice, consent]
+tags: [adr, retell, voice, consent]
 ---
 
 # ADR-0031: Voice platform, and the demo number only after a yes
 
-**Status:** Proposed, waiting on Mark. Until he decides, the current rules stand (no demo number in any copy, `CALLS_AUTOPILOT=0`).
+**Status:** Point 2 (demo number) **accepted by Mark, 23 Dec 2026**: "Yes, test it after they say yes". It replaces the blanket "no demo number in any copy" rule for that one case. No prospect gets the number until all 10 test calls pass. Points 1, 3 and 4 are still proposed. `CALLS_AUTOPILOT=0` is unchanged.
 
 ## Context
 Mark asked (23 Dec) for a fresh look at Retell vs Vapi, AI calls to clients' leads, and a demo number in outreach. [[0018-the-prospect-initiates-the-demo-call]] approved the number in hand-sent DMs; the operating brief, [[0026-second-service-line-never-miss-a-job]] and CLAUDE.md later held it back because the line was untested and unfunded.

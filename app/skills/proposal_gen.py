@@ -74,6 +74,7 @@ async def generate_proposal(
         "## What it costs",
         f"- OROVA's fee: ${offer['fee_monthly_usd']:,} a month for the first "
         f"{offer['term_days'] // 30} months, then {offer['after_term']}.",
+        f"- Leaving: {offer['leaving']}.",
         f"- Ad spend: ${offer['ad_spend_usd']} a month, paid by the "
         f"{offer['ad_spend_paid_by']}. It never goes through OROVA.",
         f"- This is the founding-client price, for the first {offer['slots']} clients.",

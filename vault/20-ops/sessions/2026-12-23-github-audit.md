@@ -8,7 +8,7 @@ status: active
 
 # GitHub audit, 23 Dec 2026
 
-Goal: check the whole repository, fix what can be fixed safely, and give Mark one pull request to approve. It builds on [[2026-12-22-overnight-audit]]. Everything below is tested locally and **not live until Mark approves the merge**.
+Goal: check the whole repository, fix what can be fixed safely, and give Mark one pull request to approve. It builds on [[2026-12-22-overnight-audit]]. **PR 321 was merged with Mark's OK and went live on 23 Dec at 1:13 PM Manila time.** Nova restored the 12:27 PM backup with 397 leads, hourly backups continued, and the logs show no errors or warnings in the first 3 hours.
 
 ## Fixed (with tests)
 - **Consent for AI calls is per client.** A tick on one client's form no longer has any way to unlock calls for another client or for OROVA. No tick, no stored wording, or an opt-out means no call. See [[03-consent-suppression-spec]].
@@ -24,12 +24,18 @@ Goal: check the whole repository, fix what can be fixed safely, and give Mark on
 
 ## Mark must do
 - [ ] The account clean-up steps in the private report (kept out of this public repo).
-- [ ] Approve the merge. It restarts Nova, so a fresh Drive backup is checked first.
+- [x] Approve PR 321 (merged 23 Dec).
+- [ ] Say which answer is true to "am I your first client?": the July script says no, the December offer says OROVA is new.
+
+## Follow-up pull request (needs its own OK)
+- Approved rows in OROVA's sheet were read once per client, so a prospect could have been called twice. Now read once. Calls were off, so this never happened.
+- The request limit trusted an address the caller can make up. It now uses the one Cloudflare sets.
+- Ten unused scripts removed from the main folder. One of them could write test rows to the live sheet.
+- Docs-only merges can skip the restart with `[skip render]` in the merge message ([Render docs](https://render.com/docs/deploys)). Not tried yet.
 
 ## Left as they are
 - `main` has no protection, and docs-only merges still restart Nova until Build Filters are set in Render.
-- The National DNC check is not set up and lets calls through when it is missing. This must change before any cold AI call.
+- The National DNC check is not set up. The consent gate already stops AI calls to anyone who has not said yes in writing, except confirmed business lines. Calls Mark makes by hand are not checked.
 - Database on a free disk: opt-outs live only in the hourly backup.
-- About ten old scripts in the main folder are unused.
 - Reel videos make the repository about 1.8 GB. Do not delete reel branches while Metricool loads videos from them.
 - AI calls stay off: `CALLS_AUTOPILOT=0`, `ZERO_BUDGET_MODE=1`.

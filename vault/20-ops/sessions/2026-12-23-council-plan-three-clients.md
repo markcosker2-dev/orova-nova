@@ -26,8 +26,10 @@ Plan for Mark: https://claude.ai/artifact/4dK49ZPJZkkFNBA2jFBa61 (tabs: Plan, 30
 Simulation with guessed rates: at 5 new a day plus introductions, one client by 31 Mar about 41%, by 30 Jun about 70%, three by 30 Jun about 17%. A paid client by 22 Jan is close to zero.
 
 ## Follow-ups
-- [ ] Mark: reel choice before 23:00 SGT on 24 Dec
+- [x] Mark chose (23 Dec): SWAP reel first, the other five back to drafts
 - [ ] Mark: finish the first item in the private GitHub report
-- [ ] Mark: messages per day, leaving early, demo number, ad library lookups, the $500 one-time fix
+- [x] Mark chose (23 Dec): 5 new firms a day with follow-ups on top; 8 test messages on 29-30 Dec, weekdays from 4 Jan; any account warning stops it
+- [x] Mark chose (23 Dec): test the demo number, by hand, only after a prospect says yes (this overrides the council's "not now")
+- [ ] Mark: leaving early, ad library lookups, the $500 one-time fix
 - [ ] Match the offer page, agreement and call guide to Mark's exit choice
 - [ ] Replace guessed rates with real counts at the 22 Jan review

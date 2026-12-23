@@ -89,3 +89,13 @@ def test_verification_never_loads_local_dotenv(tmp_path, monkeypatch):
     env_file.write_text(f"{marker}=synthetic-value\n", encoding="utf-8")
     assert load_dotenv(env_file) is False
     assert marker not in os.environ
+
+
+def test_a_made_up_forwarded_address_does_not_reset_the_request_limit():
+    from app.core.hardening import api_rate_limiter
+    seen = []
+    with patch.object(api_rate_limiter, "is_allowed", side_effect=lambda who, path: seen.append(who) or True), \
+         _make_test_client() as client:
+        for fake in ("1.1.1.1", "2.2.2.2"):
+            client.get("/api/leads", headers={"cf-connecting-ip": "203.0.113.9", "x-forwarded-for": fake})
+    assert seen == ["api_203.0.113.9"] * 2

@@ -548,8 +548,12 @@ async def per_route_rate_limit(request: Request, call_next):
     if request.url.path in ("/health", "/api/health"):
         return await call_next(request)
     
-    # Identify client: use X-Forwarded-For if behind proxy, else client host
-    client_ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    # Identify the caller. Cloudflare, in front of Render, sets
+    # CF-Connecting-IP itself. A caller can write the first X-Forwarded-For
+    # entry, and with it get a fresh allowance on every request.
+    client_ip = request.headers.get("cf-connecting-ip", "").strip()
+    if not client_ip:
+        client_ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
     if not client_ip:
         client_ip = request.client.host if request.client else "unknown"
     client_id = f"api_{client_ip}"

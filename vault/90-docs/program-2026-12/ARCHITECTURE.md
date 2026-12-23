@@ -108,9 +108,4 @@ flowchart LR
 
 ## 8. Root-level scripts (Phase 1 cleanup input)
 
-15 files at the repo root, all last touched 21 Aug 2026:
-- **10 scripts:** `check_auth.py`, `cleanup_db.py`, `diagnose_ai.py`, `health_check.py`, `hunt_leads.py`, `list_sheets.py`, `sanity_check_sheets.py`, `validate_system.py`, `verify_agent.py`, plus the `test_*.py` pair;
-- **Windows starters:** `start_nova*.bat`;
-- **other:** `orova_worker.service`, `requirements-mega.txt`.
-
-**No app code imports any of them.** Only `pytest.ini` (the two `test_*.py`) and `requirements.txt` (a mention of `requirements-mega.txt`) reference them. They're candidates to move to `scripts/legacy/`; see [[PROGRESS]].
+Ten unused scripts were removed on 23 Dec 2026 (they stay in git history). No app code, test or workflow imported them. Still at the root: `diagnose_ai.py`, the Windows starters `start_nova*.bat`, `orova_worker.service` and `requirements-mega.txt`.
