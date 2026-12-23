@@ -224,7 +224,9 @@ Your auto-memory directory is for your own recall. Anything Mark should be able 
 - Mark merges and approves deploys. Render's free disk is ephemeral, so verify
   a full backup before any deploy: `python scripts/predeploy_check.py` (public
   `/health`; exit 0 = fresh backup and healthy boot). Docs/vault/social-only
-  commits still redeploy (seen 17-18 Dec) until Build Filters are set in Render's settings. Release gate: `operating-brief.md` §9.
+  commits still redeploy (seen 17-18 Dec) until Build Filters are set in Render's
+  settings. For a docs-only merge, put `[skip render]` in the **merge commit
+  message**: Render then skips the deploy (render.com/docs/deploys). Release gate: `operating-brief.md` §9.
 - Chat history lives in bounded `nova_chat:<chat_id>` entries in `state_store`.
 - Report every item as *local/tested → committed → merged → deployed →
   live-verified*, with the date.

@@ -1420,12 +1420,11 @@ async def run_phone_first_lane(client_id=0):
 # SCHEDULE WRAPPERS
 # ═══════════════════════════════════════════════════════
 def fast_lane_job():
-    clients = DatabaseManager.get_clients()
-    client_list = [{"id": 0}] + (clients if clients else [])
-    async def run_all():
-        tasks = [run_ceo_fast_lane(client_id=c.get("id", 0)) for c in client_list]
-        await asyncio.gather(*tasks, return_exceptions=True)
-    _run_async(run_all())
+    # OROVA only. This lane dials the approved rows of OROVA's own sheet, so a
+    # pass per client would read the same rows again and dial a prospect twice,
+    # once under the client's name. Client leads have their own path
+    # (app/client_engine).
+    _run_async(run_ceo_fast_lane(client_id=0))
 
 def slow_lane_job():
     clients = DatabaseManager.get_clients()

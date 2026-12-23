@@ -9,7 +9,7 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-23
 
-**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. Live only once its PR is merged. AI calls stay off. Mark's own account steps are in the private report.
+**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PR 321 is live (23 Dec 1:13 PM Manila, 397 leads, no errors in the first 3 hours). AI calls stay off. Mark's own account steps are in the private report.
 
 **23 Dec, business audit (see [[2026-12-23-business-audit]]):** recommends keeping $1,500, letting clients leave after month one, and pool builders and remodelers first. Mark has not decided; the live offer is unchanged.
 
@@ -19,7 +19,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, AI caller plan (see [[2026-12-23-ai-voice-agent-plan]]):** stay on Retell; scripts drafted, nothing switched on. Proposed, awaiting Mark: demo number only after a prospect says yes ([[0031-voice-platform-and-demo-number-after-a-yes]]). AI calls stay off.
 
-**23 Dec, audit fixes live (see [[2026-12-22-overnight-audit]]):** PR 299 is deployed; the shop finder stored leads again on 23 Dec. The learning job still failed on 23 Dec; the GitHub audit PR removes it.
+**23 Dec, audit fixes live (see [[2026-12-22-overnight-audit]]):** PR 299 is deployed; the shop finder stored leads again on 23 Dec. The failing learning job was removed by PR 321.
 
 **23 Dec, ads playbooks (see [[2026-12-23-ads-playbooks]]):** one Meta ads playbook per trade plus lessons for Mark. Sell to remodelers first, then pool; HVAC for replacements only; custom builders last. Housing lead forms must not ask ZIP or address ([[META_ADS_PLAYBOOK]] §11).
 

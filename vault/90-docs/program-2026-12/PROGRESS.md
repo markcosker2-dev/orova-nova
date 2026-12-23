@@ -11,7 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
-- 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests, merge waits for Mark's OK. [[2026-12-23-github-audit]]
+- 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests (PR 321, merged 23 Dec with Mark's OK). [[2026-12-23-github-audit]]
 - 2026-12-23: sales training kit (call guide, replies, practice calls). [[2026-12-23-sales-training-kit]]
 - 2026-12-23: business and pricing audit done (docs only); three out-of-date price notes now carry a warning. Recommendations wait for Mark. [[2026-12-23-business-audit]]
 - 2026-12-23: Instagram audit, growth plan and ten reel scripts written; nothing posted or changed. [[2026-12-23-instagram-audit]]
@@ -49,7 +49,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 
 ## Next
 1. Share the calculator link and render the LEAK reel. Each deploy needs his own OK plus a fresh Drive backup checked first.
-2. Phase 1, slice 5: move the root scripts to `scripts/legacy/`, then the security and compliance pass.
+2. Phase 1, slice 5: security and compliance pass (the unused root scripts were removed 23 Dec).
 
 ## Decisions made
 - 3 Dec: program docs live in `vault/90-docs/program-2026-12/`, not the repo root (CLAUDE.md).

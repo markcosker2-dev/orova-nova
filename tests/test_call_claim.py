@@ -235,3 +235,16 @@ class TestNoRedialAfterCrash:
             counter = _run(lane, dialer)
         dialer.assert_not_awaited()
         assert counter == 0
+
+
+def test_approved_rows_are_dialled_once_however_many_clients_exist(monkeypatch):
+    """The fast lane reads OROVA's own sheet, so a pass per client double-dials."""
+    from app import worker
+    passes = []
+
+    async def lane(client_id=0):
+        passes.append(client_id)
+    monkeypatch.setattr(worker, "run_ceo_fast_lane", lane)
+    monkeypatch.setattr(worker.DatabaseManager, "get_clients", lambda: [{"id": 1}, {"id": 2}])
+    worker.fast_lane_job()
+    assert passes == [0]
