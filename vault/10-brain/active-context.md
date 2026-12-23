@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-22
+# 🧭 Active Context — updated 2026-12-23
+
+**23 Dec, business audit (see [[2026-12-23-business-audit]]):** recommends keeping $1,500, letting clients leave after month one, and pool builders and remodelers first. Mark has not decided; the live offer is unchanged.
 
 **22 Dec, sample ads version 2 (see [[2026-12-22-sample-ads-v2]]):** the three sample remodeling ads and form are rewritten from Mark's ad videos, with mockups. Fictional company, nothing published or spent, awaiting Mark's review.
 **23 Dec, sales training (see [[2026-12-23-sales-training-kit]]):** call guide, objection answers, DM reply kit and graded practice calls are ready. "Am I your first client?" is answered yes; the July "I've signed clients before" line is on hold until Mark confirms.
