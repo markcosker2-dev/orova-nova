@@ -30,6 +30,7 @@ Simulation with guessed rates: at 5 new a day plus introductions, one client by 
 - [ ] Mark: finish the first item in the private GitHub report
 - [x] Mark chose (23 Dec): 5 new firms a day with follow-ups on top; 8 test messages on 29-30 Dec, weekdays from 4 Jan; any account warning stops it
 - [x] Mark chose (23 Dec): test the demo number, by hand, only after a prospect says yes (this overrides the council's "not now")
-- [ ] Mark: leaving early, ad library lookups, the $500 one-time fix
-- [ ] Match the offer page, agreement and call guide to Mark's exit choice
+- [x] Mark chose (23 Dec): a client can leave after month one with 14 days' notice; month one prepaid, not refunded
+- [ ] Mark: the rise to $2,000 (automatic or only after a signed job), ad library lookups, the $500 one-time fix
+- [x] Offer page, agreement and call guide matched to the leaving terms (business audit thread)
 - [ ] Replace guessed rates with real counts at the 22 Jan review
