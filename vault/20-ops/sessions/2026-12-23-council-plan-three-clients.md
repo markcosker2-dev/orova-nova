@@ -27,7 +27,7 @@ Simulation with guessed rates: at 5 new a day plus introductions, one client by 
 
 ## Follow-ups
 - [ ] Mark: reel choice before 23:00 SGT on 24 Dec
-- [ ] Mark: delete the two old keys (GitHub audit)
+- [ ] Mark: finish the first item in the private GitHub report
 - [ ] Mark: messages per day, leaving early, demo number, ad library lookups, the $500 one-time fix
 - [ ] Match the offer page, agreement and call guide to Mark's exit choice
 - [ ] Replace guessed rates with real counts at the 22 Jan review
