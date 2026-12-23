@@ -25,5 +25,5 @@ Recommended client ad spend: **$2000-2500/mo** (paid by the client directly to M
 
 ### Founding-client offer (live, first clients only)
 
-**$1,500/mo** for 90 days, 3 slots; ad spend $2000 minimum (2000-2500 recommended)/mo paid by client, directly to Meta; then month to month at $2,000/mo. Leaving: month one is paid up front and not refunded; after that either side can stop with 14 days' written notice. Target: residential construction and home improvement: home builders, custom homes, remodeling and renovation, pool builders, HVAC (owner decision 2026-12-15; replaces the earlier roofer focus). Mark quotes it; Nova never does.
+**$1,500/mo** for 90 days, 3 slots; ad spend $2000 minimum (2000-2500 recommended)/mo paid by client, directly to Meta; then month to month at $2,000/mo. Leaving: each month is paid up front and not refunded; after month one either side can stop with 14 days' written notice, and the service runs until the notice ends. Target: residential construction and home improvement: home builders, custom homes, remodeling and renovation, pool builders, HVAC (owner decision 2026-12-15; replaces the earlier roofer focus). Mark quotes it; Nova never does.
 

@@ -28,7 +28,7 @@ Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS
 - OROVA is not a call centre and does not do the work for your customers.
 
 **3. Fee**
-- $1,500 a month for the first 90 days, invoiced monthly in advance, due within [7] days. Month one is paid before work starts and is not refunded.
+- $1,500 a month for the first 90 days, invoiced monthly in advance, due within [7] days. Month one is paid before work starts. Fees are not refunded.
 - After 90 days, it continues month to month at $2,000 a month until either side ends it (section 8).
 
 **4. Ad spend**
@@ -54,7 +54,8 @@ Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS
 **8. Ending early**
 - Month one is a minimum. After month one, either side can end the agreement at any time with 14 days' written notice.
 - We plan for three months, because ads need time to show what works, and review the numbers together every 30 days.
-- Month one is not refunded. From month two, fees already paid for the current month are [not refunded / refunded pro rata].
+- Fees already paid are not refunded. OROVA keeps providing the service until the 14 days' notice ends.
+- [If the 14 days run past the next invoice date, the extra days are charged at the daily rate. MARK TO CONFIRM.]
 
 **9. Confidentiality**
 - Each side keeps the other's business information and customer data private.
