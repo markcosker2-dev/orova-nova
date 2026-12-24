@@ -25,9 +25,10 @@ Goal: check the whole repository, fix what can be fixed safely, and give Mark on
 ## Mark must do
 - [ ] The account clean-up steps in the private report (kept out of this public repo).
 - [x] Approve PR 321 (merged 23 Dec).
+- [x] Approve PR 327 (merged 23 Dec, live 9:17 PM Manila; restored the 9:14 PM backup, 397 leads, no errors at start-up).
 - [ ] Say which answer is true to "am I your first client?": the July script says no, the December offer says OROVA is new.
 
-## Follow-up pull request (needs its own OK)
+## Follow-up, PR 327 (live)
 - Approved rows in OROVA's sheet were read once per client, so a prospect could have been called twice. Now read once. Calls were off, so this never happened.
 - The request limit trusted an address the caller can make up. It now uses the one Cloudflare sets.
 - Ten unused scripts removed from the main folder. One of them could write test rows to the live sheet.

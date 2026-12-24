@@ -11,7 +11,7 @@ tags: [brain, active, session-start]
 
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 
-**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PR 321 is live (23 Dec 1:13 PM Manila, 397 leads, no errors in the first 3 hours). AI calls stay off. Mark's own account steps are in the private report.
+**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PRs 321 and 327 are live (23 Dec, 1:13 PM and 9:17 PM Manila; 397 leads, clean restarts). AI calls stay off. Mark's own account steps are in the private report.
 
 **23 Dec, business audit (see [[2026-12-23-business-audit]]):** Mark decided clients can leave after month one with 14 days' notice; each month is prepaid and not refunded. Price unchanged ($1,500 for three months, then $2,000). Still open: tying the month-four rise to a signed job, and trade order.
 
