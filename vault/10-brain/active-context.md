@@ -7,11 +7,13 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-23
+# 🧭 Active Context — updated 2026-12-24
 
-**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PR 321 is live (23 Dec 1:13 PM Manila, 397 leads, no errors in the first 3 hours). AI calls stay off. Mark's own account steps are in the private report.
+**24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 
-**23 Dec, business audit (see [[2026-12-23-business-audit]]):** Mark decided clients can leave after month one with 14 days' notice; month one is prepaid and not refunded. Price unchanged ($1,500 for three months, then $2,000). Still open: tying the month-four rise to a signed job, and trade order.
+**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PRs 321 and 327 are live (23 Dec, 1:13 PM and 9:17 PM Manila; 397 leads, clean restarts). AI calls stay off. Mark's own account steps are in the private report.
+
+**23 Dec, business audit (see [[2026-12-23-business-audit]]):** Mark decided clients can leave after month one with 14 days' notice; each month is prepaid and not refunded. Price unchanged ($1,500 for three months, then $2,000). Still open: tying the month-four rise to a signed job, and trade order.
 
 **22 Dec, sample ads version 2 (see [[2026-12-22-sample-ads-v2]]):** the three sample remodeling ads and form are rewritten from Mark's ad videos, with mockups. Fictional company, nothing published or spent, awaiting Mark's review.
 
@@ -23,7 +25,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, ads playbooks (see [[2026-12-23-ads-playbooks]]):** one Meta ads playbook per trade plus lessons for Mark. Sell to remodelers first, then pool; HVAC for replacements only; custom builders last. Housing lead forms must not ask ZIP or address ([[META_ADS_PLAYBOOK]] §11).
 
-**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; on Mark's choice SWAP auto-posts 24 Dec 23:00 SGT; the other five reels are drafts again (corrected POOL waits for Mark's OK for 27 Dec).
+**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; on Mark's choice SWAP auto-posts 24 Dec and the corrected POOL 27 Dec, 23:00 SGT; the other four reels are drafts again. Mark also approved the new QUOTE (30 Dec) and GATE (2 Jan) reels; both auto-post at 23:00 SGT.
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 

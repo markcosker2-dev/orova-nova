@@ -20,7 +20,7 @@
       "ad_spend_usd": "2000 minimum (2000-2500 recommended)",
       "ad_spend_paid_by": "client, directly to Meta",
       "after_term": "month to month at $2,000/mo",
-      "leaving": "month one is paid up front and not refunded; after that either side can stop with 14 days' written notice",
+      "leaving": "month one starts the day the ads go live (or 14 days after payment if the client is slow); each month is paid up front and not refunded; after month one either side can stop with 14 days' written notice, and the service runs until the notice ends",
       "target": "residential construction and home improvement: home builders, custom homes, remodeling and renovation, pool builders, HVAC (owner decision 2026-12-15; replaces the earlier roofer focus)"
     },
     "never_miss_a_job": {
