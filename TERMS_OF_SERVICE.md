@@ -134,7 +134,7 @@ Changes take effect upon posting. Continued use constitutes acceptance.
 ## 12. Dispute Resolution
 
 ### 12.1 Informal Resolution
-Before legal action, contact `support@orova.ai` to resolve disputes.
+Before legal action, contact OROVA (DM @orova.co on Instagram) to resolve disputes.
 
 ### 12.2 Arbitration (if no resolution in 30 days)
 - Binding arbitration in Delaware
@@ -147,9 +147,7 @@ These Terms are governed by Delaware law, without regard to conflicts of law.
 
 ## 13. Contact & Support
 
-- **Support Email:** support@orova.ai
-- **Legal Inquiries:** legal@orova.ai
-- **Security Issues:** security@orova.ai
+- **Support, legal and security:** DM @orova.co on Instagram
 
 ---
 

@@ -27,4 +27,6 @@ The playbooks' form questions are not read without a `field_map`: pool and HVAC 
 
 **Applied on Mark's yes, 24 Dec:** the offer page, agreement draft, call guide and Nova's saved facts now match. Month one starts the day the ads go live, or 14 days after payment if the client is slow. The agreement gained the missing clauses; the lawyer still sets the governing law and how long consent records are kept.
 
-**Open:** contact line on the offer page, the rehearsal, a lawyer quote, DTI and BIR registration, and Nova's form matching (not fixed).
+**Contact details, 24 Dec:** OROVA has no business email yet, so the offer page, terms and privacy pages point to a DM to @orova.co. The old `orova.ai` addresses were on another company's domain ([[pipeline-runbook-2026-08-03]] §11). The unsupported "bug bounty" line is gone too.
+
+**Open:** an OROVA email, the rehearsal, a lawyer quote, DTI and BIR registration, and Nova's form matching (not fixed).

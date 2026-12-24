@@ -100,7 +100,7 @@ We use the following third-party services:
 **Incident Response:**
 - Critical security issues reported to affected users within 72 hours
 - Security audits conducted quarterly
-- Bug bounty program available at `security@orova.ai`
+- To report a security issue, DM @orova.co on Instagram
 
 ## 8. Changes to This Policy
 
@@ -109,7 +109,7 @@ We reserve the right to modify this policy. Users will be notified of material c
 ## 9. Contact
 
 For privacy-related inquiries:
-- **Email:** privacy@orova.ai
+- **Contact:** DM @orova.co on Instagram
 - **Response Time:** 14 business days
 
 ---
