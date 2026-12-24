@@ -11,3 +11,4 @@ status: done
 - Rules: low-volume searching is fine; high volume can be blocked.
 - Records give owner name and city, no phone, email or website. 8 recent filers checked: no own website confirmed.
 - Not adopted for list building. Details in project files (mission-3-clients/prospects/).
+- Later 24 Dec: Mark questioned targeting firms that already advertise. Rules tightened: no agency or in-house signs; growing firms with no ads first (city permits). 5 of 12 firms still pass. No new ad library lookups.
