@@ -11,7 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
-- 2026-12-25: NAMES reel made with the "Illusion of Novelty" steps; not scheduled, waits for Mark. [[2026-12-25-novelty-reel]]
+- 2026-12-25: NAMES reel made with the "Illusion of Novelty" steps, approved by Mark and scheduled for 6 Jan. [[2026-12-25-novelty-reel]]
 - 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
 - 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests (PR 321, merged 23 Dec with Mark's OK). Leftovers (second calling path, request limit, unused scripts) plus PRs 323-326 went live the same evening in PR 327. [[2026-12-23-github-audit]]
 - 2026-12-23: Mark approved a small demo-number test (only after a prospect says yes, 10 practice calls first, ends 31 Jan). Setup guide ready; line not set up. [[2026-12-23-ai-voice-agent-plan]]

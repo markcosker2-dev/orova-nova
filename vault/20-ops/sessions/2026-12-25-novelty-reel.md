@@ -1,6 +1,6 @@
 ---
 name: 2026-12-25-novelty-reel
-description: NAMES reel built with the "Illusion of Novelty" steps; awaiting Mark's review for 6 Jan
+description: NAMES reel built with the "Illusion of Novelty" steps; scheduled for 6 Jan
 type: session
 created: 2026-12-25
 status: active
@@ -8,7 +8,7 @@ status: active
 
 # NAMES reel, "Illusion of Novelty" steps
 
-Mark asked (24 Dec) to use this storytelling framework on OROVA's Instagram. One reel was made first. **Nothing is scheduled; it waits for Mark's yes** (proposed 6 Jan, 23:00 Manila, Instagram and Facebook).
+Mark asked (24 Dec) to use this storytelling framework on OROVA's Instagram. One reel was made first. **Mark approved it on 25 Dec, 12:12 AM Manila: it auto-posts 6 Jan, 23:00 Manila, on Instagram and Facebook (Metricool 484433096).** The video is hosted on branch `claude/reel-host-names-14`, which must never be merged.
 
 ## The reel
 - OROVA AD FIX #14, remodelers, 20.4 s, same punch look and voice, keyword NAMES.

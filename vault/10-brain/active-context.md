@@ -25,7 +25,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, ads playbooks (see [[2026-12-23-ads-playbooks]]):** one Meta ads playbook per trade plus lessons for Mark. Sell to remodelers first, then pool; HVAC for replacements only; custom builders last. Housing lead forms must not ask ZIP or address ([[META_ADS_PLAYBOOK]] §11).
 
-**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; on Mark's choice SWAP auto-posts 24 Dec and the corrected POOL 27 Dec, 23:00 SGT; the other four reels are drafts again. Mark also approved the new QUOTE (30 Dec) and GATE (2 Jan) reels; both auto-post at 23:00 SGT. A NAMES reel for 6 Jan waits for Mark's review ([[2026-12-25-novelty-reel]]).
+**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; on Mark's choice SWAP auto-posts 24 Dec and the corrected POOL 27 Dec, 23:00 SGT; the other four reels are drafts again. Mark also approved the new QUOTE (30 Dec) and GATE (2 Jan) reels; both auto-post at 23:00 SGT. Mark also approved the NAMES reel; it auto-posts 6 Jan ([[2026-12-25-novelty-reel]]).
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
