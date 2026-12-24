@@ -8,7 +8,7 @@ status: active
 
 # 24 Dec 2026: service and business audit
 
-Mark asked for an audit of the full service and business. It builds on [[2026-12-23-business-audit]] and treats price, no refunds and 14 days' notice as decided. The full report is a private Claude Doc. Nothing was changed, sent or spent; every item below waits for Mark.
+Mark asked for an audit of the full service and business. It builds on [[2026-12-23-business-audit]] and treats price, no refunds and 14 days' notice as decided. The full report is a private Claude Doc. Nothing was sent or spent.
 
 **Fix before the first sales call or signing**
 
@@ -16,7 +16,7 @@ Mark asked for an audit of the full service and business. It builds on [[2026-12
 - [[10-founding-client-agreement-draft]] §6 bans any call to a homeowner who leaves the optional consent box empty. That contradicts [[09-first-client-delivery]] §2, which lets a person call by hand. The lawyer confirms the new wording.
 - The agreement has no start date for month one, late payment, ad approval, client duties, Meta problems, ad ownership, price-rise rule, lead-data deletion or governing law.
 - The delivery setup has never been rehearsed.
-- Earliest exit is day 44: about $5,100 in total for the client, with ads. The call guide says $3,500.
+- Earliest exit is day 44: about $5,100 in total for the client, with ads. The call guide said $3,500.
 - Start clients about a month apart, not two weeks (hours are guesses).
 
 **Nova, tested offline with made-up leads**
@@ -25,4 +25,6 @@ The playbooks' form questions are not read without a `field_map`: pool and HVAC 
 
 **Settled 24 Dec:** Mark works from the Philippines, so business registration is DTI (the OROVA name) and BIR, not Singapore. Both come before the first invoice.
 
-**Open for Mark:** when month one starts, go-ahead for the wording fixes, contact line on the offer page.
+**Applied on Mark's yes, 24 Dec:** the offer page, agreement draft, call guide and Nova's saved facts now match. Month one starts the day the ads go live, or 14 days after payment if the client is slow. The agreement gained the missing clauses; the lawyer still sets the governing law and how long consent records are kept.
+
+**Open:** contact line on the offer page, the rehearsal, a lawyer quote, DTI and BIR registration, and Nova's form matching (not fixed).

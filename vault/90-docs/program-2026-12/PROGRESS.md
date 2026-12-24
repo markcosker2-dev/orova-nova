@@ -11,7 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
-- 2026-12-24: full service and business audit done (docs only); fixes wait for Mark. [[2026-12-24-service-and-business-audit]]
+- 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
 - 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests (PR 321, merged 23 Dec with Mark's OK). [[2026-12-23-github-audit]]
 - 2026-12-23: Mark approved a small demo-number test (only after a prospect says yes, 10 practice calls first, ends 31 Jan). Setup guide ready; line not set up. [[2026-12-23-ai-voice-agent-plan]]
 - 2026-12-23: reel order changed on Mark's choice: SWAP posts 24 Dec, other five back to drafts, corrected POOL rendered for review. [[2026-12-23-instagram-audit]]

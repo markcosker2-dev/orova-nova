@@ -41,6 +41,7 @@ The August note `first_client_pilot` already held that client #1 buys proof, not
 ## Amendment, 23 Dec 2026 (decided by Mark)
 
 - **Leaving:** each month is paid up front and not refunded. After month one, either side can stop with 14 days' written notice, and the service runs until the notice ends. If the 14 days run past the next invoice date, the client pays only for those extra days at the daily rate (monthly fee ÷ 30). This replaces the fixed three months (then 30 days' notice) on the offer page.
+- **Start of month one (Mark, 24 Dec):** the day the ads go live, or 14 days after payment if OROVA is still waiting on the client.
 - **Why:** with no results to show, tying an owner to about $3,500 at signing is an easier yes than $10,500. The cost is up to $3,000 in lost fees if a client quits after month one.
 - The price is unchanged: $1,500 a month for the first three months, then $2,000 (set 15 Dec).
 
