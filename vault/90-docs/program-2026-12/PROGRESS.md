@@ -12,6 +12,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 
 ## Done
 - 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
+- 2026-12-24: Nova's answers now say OROVA has never signed a client (Mark); retired prices and AWS leftovers removed; new test guards the claim. [[2026-12-23-github-audit]]
 - 2026-12-23: GitHub audit; AI-caller, webhook, learning-job and service-area faults fixed with tests (PR 321, merged 23 Dec with Mark's OK). Leftovers (second calling path, request limit, unused scripts) plus PRs 323-326 went live the same evening in PR 327. [[2026-12-23-github-audit]]
 - 2026-12-23: Mark approved a small demo-number test (only after a prospect says yes, 10 practice calls first, ends 31 Jan). Setup guide ready; line not set up. [[2026-12-23-ai-voice-agent-plan]]
 - 2026-12-23: reel order changed on Mark's choice: SWAP posts 24 Dec, corrected POOL 27 Dec, other four back to drafts. QUOTE (30 Dec) and GATE (2 Jan) approved by Mark and scheduled. [[2026-12-23-instagram-audit]]

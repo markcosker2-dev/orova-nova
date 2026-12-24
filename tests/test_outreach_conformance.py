@@ -61,8 +61,20 @@ def test_business_context_carries_cadence_policy_and_scripts():
     assert "3 follow-up" in cadence["rule"]
     assert any("urgency" in n.lower() for n in cadence["never"])
     scripts = ctx["case_studies"]
-    assert "privacy" in scripts["when_asked_for_proof"].lower()
-    assert scripts["when_asked_am_i_your_first"].startswith("No")
+    assert "no client results" in scripts["when_asked_for_proof"].lower()
+    assert scripts["when_asked_am_i_your_first"].startswith("Yes")
+
+
+def test_no_live_script_implies_earlier_clients():
+    """Mark, 2026-12-24: OROVA has never signed a client."""
+    claim = re.compile(r"signed and\s+worked with\s+clients|don't share\s+client information", re.IGNORECASE)
+    files = [
+        ROOT / "app" / "core" / "business_context.json",
+        *(ROOT / ".claude" / "skills" / "sales-intelligence").rglob("*.md"),
+        *(ROOT / "vault" / "hermesclaw-orova" / "playbook").glob("*.md"),
+    ]
+    assert len(files) > 3
+    assert [f.name for f in files if claim.search(f.read_text(encoding="utf-8"))] == []
 
 
 def test_no_fake_urgency_phrases_in_sequences():

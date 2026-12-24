@@ -30,11 +30,8 @@ escalation is sequential and spaced by design (approved; it is not
 
 - **Zero past-client claims**: no names, no numbers, no verticals, no tenure,
   no "our clients see…", no placeholder case studies. Forward-looking only.
-- Asked for proof/references: *"Due to our privacy policy we don't share
-  client information — and that same privacy protects you: your numbers
-  never get shown to prospects who don't end up buying."*
-- Asked point-blank "am I your first?": **"No — I've signed and worked with
-  clients before."** True, and that's the whole answer.
+- Asked for proof/references: *"OROVA is new, so I have no client results or references to show yet. What you can check is the work itself: the ads run in your own ad account, so you see every dollar, and you get a report every week."*
+- Asked point-blank "am I your first?": **"Yes. OROVA is new and you'd be the first, so I have no results to show you and I won't pretend I do."** (Mark, 24 Dec 2026: OROVA has never signed a client. This replaces the July line.)
 - 🔴 **NEVER mention or identify Mark's previous agency.** Any channel, ever.
 
 ## Tone (already codified, still true)
