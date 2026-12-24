@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-23
+# 🧭 Active Context — updated 2026-12-24
+
+**24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Nothing changed yet; waits for Mark.
 
 **23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PR 321 is live (23 Dec 1:13 PM Manila, 397 leads, no errors in the first 3 hours). AI calls stay off. Mark's own account steps are in the private report.
 
