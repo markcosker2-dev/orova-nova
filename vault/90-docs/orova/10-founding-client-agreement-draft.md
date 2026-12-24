@@ -14,7 +14,7 @@ status: active
 
 **OROVA Founding-Client Agreement**
 
-Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS], [EMAIL]) and **[CLIENT BUSINESS NAME]** ([CLIENT ADDRESS]) ("you"). Agreement date: [DATE].
+Between **Mark [SURNAME], an independent freelancer trading as OROVA** ([ADDRESS], orova.co@gmail.com) and **[CLIENT BUSINESS NAME]** ([CLIENT ADDRESS]) ("you"). Agreement date: [DATE].
 
 **1. What OROVA does**
 - Sets up and manages Meta (Facebook and Instagram) lead ads for your business in [SERVICE AREA].
