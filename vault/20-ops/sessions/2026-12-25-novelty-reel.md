@@ -27,3 +27,9 @@ Mark asked (24 Dec) to use this storytelling framework on OROVA's Instagram. One
 - The video has five steps, not four: the fifth is to commit to the story and not undercut it. Urgency is optional, and the video warns against faking it.
 - Its strongest proof is someone like the viewer; a third-party source is the weakest kind. OROVA has no clients yet, so it uses the source and never invents a story.
 - The 2006 Neuron study (Bunzeck and Düzel) is real, from its abstract in search results; it showed still images in a brain scanner. It does not prove anything about reels.
+
+## Standing rule (Mark, 25 Dec, 12:17 AM Manila)
+"From now on all vidoes should be created in this style and script." Read as: the NAMES reel's look, voice and script steps are the default for every new video.
+- Written into `.claude/skills/orova-reels/SKILL.md` (7-beat script replaces the 9-part one) and CLAUDE.md.
+- The full engine is in project files `reel-research/reel-engine/`.
+- Scheduled reels stay as they are. The old drafts (ADS, HOME, QUESTIONS, HEADLINE) need new scripts before use.
