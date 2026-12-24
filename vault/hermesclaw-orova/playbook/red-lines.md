@@ -15,7 +15,8 @@ status: active
    contact after the break-up email. No simultaneous multi-channel blasts.
 4. **Never name-drop** people or brands we haven't worked with.
 5. **Never cite the past**: no past clients, results, numbers, verticals, or
-   tenure. The single exception: the honest "no" to "am I your first?"
+   tenure. The single exception: the honest "yes, you'd be the first" to
+   "am I your first?"
 6. **Never mention Mark's previous agency.** Identity-protected, permanently.
 7. **Never promise the impossible** — and never accept a client who insists
    on it after one honest expectation-reset.

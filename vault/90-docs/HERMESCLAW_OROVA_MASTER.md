@@ -82,8 +82,8 @@ to prospects). This drift is now *detected* by CI but not yet *fixed*.
 ### Owner playbook (hard rules — `vault/hermesclaw-orova/playbook/`)
 - **Price is the price** (no discounts/freebies). **Past is closed** — zero
   past-client claims, no names/numbers/verticals; **never mention Mark's previous
-  agency**, any channel, ever. If asked "am I your first?": *"No — I've signed and
-  worked with clients before."*
+  agency**, any channel, ever. If asked "am I your first?": *"Yes. OROVA is new and
+  you'd be the first."* (Mark, 24 Dec 2026)
 - **Cadence cap:** 1 email → up to 3 follow-ups (different days) → 1 cold call →
   mark cold, never contact again. **Five touches, ever.** The break-up email must be
   true. No fake urgency.

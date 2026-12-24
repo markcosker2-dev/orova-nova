@@ -15,9 +15,9 @@ never claim past clients.
 
 | They say | Respond (reframe in bold) |
 |---|---|
-| "Too expensive / what's it cost?" | "Fair — it's $4k a month for the ads-and-creative package, $5k if we also qualify every lead for you. **The point isn't cost, it's that you stop paying your team to chase tire-kickers** — you only talk to buyers ready to move. Want the 15-minute version?" |
-| "Am I your first client?" | "No — I've signed and worked with clients before. **What matters for you is the system: every lead called and qualified in minutes.** Want to see it on your numbers?" |
-| "Send me proof / references." | "Due to our privacy policy we don't share client information — **and that same privacy protects you**: your numbers never get shown to prospects who don't buy. The proof you can see is this outreach — you're already inside the machine that would work your leads." |
+| "Too expensive / what's it cost?" | "Fair question. Mark gives you the exact price on the call, and there's one price for everyone. **The useful test is whether one extra job covers it.** Want to run that on your numbers?" (Never state a price here; Mark does.) |
+| "Am I your first client?" | "Yes. OROVA is new and you'd be the first, so I have no results to show you and I won't pretend I do. **What you get is Mark's full attention, your own ad account and a report every week.** If being first is a dealbreaker, I understand." |
+| "Send me proof / references." | "OROVA is new, so I have no client results or references to show yet. **What you can check is the work itself**: the ads run in your own ad account, so you see every dollar, and you get a report every week." |
 | "We already tried an agency / got burned." | "Most agencies hand you a pile of leads to chase — that's the part that burned you. **We do the opposite: every lead is called and qualified before it reaches you.** Different product. Worth 15 minutes to compare?" |
 | "Just email me the info." | "Happy to — I'll send a short note. **One line so it's useful: we book you qualified buyer conversations, not raw leads.** If it lands, a 15-minute call beats a PDF. Which inbox?" |
 | "I don't have time." | "That's exactly the problem we remove — **your team's time goes only to ready buyers, not tire-kickers.** Ten minutes now saves the hours later. Thursday or Friday?" |
