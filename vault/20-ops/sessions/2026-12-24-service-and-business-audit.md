@@ -23,4 +23,6 @@ Mark asked for an audit of the full service and business. It builds on [[2026-12
 
 The playbooks' form questions are not read without a `field_map`: pool and HVAC leads come out warm with every field unread, a custom-home lead outside the area is warm, and a remodeling lead who answers "Both" is cold unless "both" is in `job_types`. Mapping fixes the remodeling form. Not fixed in code yet.
 
-**Open for Mark:** country of business registration, when month one starts, go-ahead for the wording fixes, contact line on the offer page.
+**Settled 24 Dec:** Mark works from the Philippines, so business registration is DTI (the OROVA name) and BIR, not Singapore. Both come before the first invoice.
+
+**Open for Mark:** when month one starts, go-ahead for the wording fixes, contact line on the offer page.
