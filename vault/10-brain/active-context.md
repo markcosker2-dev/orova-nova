@@ -100,6 +100,8 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 
 > 23 Dec: new ranked prospect list and DMs are in project files (none sent). Ad library connector use awaits Mark's OK. See sessions/2026-12-23-prospect-sourcing.
 
+> 25 Dec: weekly reel dissection: punch reels lose 77-91% of viewers in 3s (earlier median 67%). Nothing posted or changed. See sessions/2026-12-17-reel-growth-research.
+
 ## Status board
 
 | Area | State | Last verified |
