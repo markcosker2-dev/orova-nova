@@ -80,3 +80,20 @@ No new IG reels since 14 Dec, so nothing new to dissect. The last two are alread
 | KITCHEN punch | 20 Dec 23:00 | 14 | 24 | 76.5% | 5.9s | 0 | 0/0/0 |
 | PLAN punch | 21 Dec 23:00 | 2 | 6 | (6h old) | - | 1 | 0/1/0 |
 Verdict: the punch style has not fixed the first 3 seconds. Skip is 77-85%, against the baseline's best of 38.5% ("Before you buy another Facebook lead"). Reach fell as posting went daily (84, then 32, then 14). Proposed: (1) open on a voiced question to one niche within 1s with motion and a photo, not the dark title card; (2) put the payoff number in frame 1; (3) go back to 2-3 reels a week. Changes to the schedule need Mark's yes. The YouTube outlier pass was skipped this week because the cloud browser isn't available in this session.
+
+## Fri 25 Dec dissection (scheduled, read-only)
+Metricool, IG, read 25 Dec 10:45 SGT. Baseline is the 2-14 Dec table above (median skip 67%, median reach 21).
+
+| Reel | Reach | Views | Skip 3s | Avg watch | FB reach |
+|---|---|---|---|---|---|
+| NUMBERS | 84 | 95 | 77% | 5.5s | 3 |
+| FORM | 32 | 49 | 86% | 11.9s | 1 |
+| KITCHEN | 23 | 39 | 86% | 5.3s | 0 |
+| PLAN | 20 | 33 | 91% | 7.8s (1 save) | 1 |
+| SWAP (12h old) | 1 | 5 | not in yet | not in yet | 0 |
+
+- All four punch reels lose more viewers in 3s than the old median. Reach is about the same or better. Samples are tiny.
+- Project copies of the four: NUMBERS, KITCHEN and PLAN hold one title card for the first 2.9s; FORM holds it until just before 2.9s. Likely cause of the swipe (inference, not proven).
+- Fix per type, same look: money reels change picture by about 1.2s; how-to reels open on the form itself; season reels open with the calendar already moving.
+- SWAP shows 1 comment; Mark to check whether it asks for the keyword.
+- Nothing posted, scheduled, changed or spent.
