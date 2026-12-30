@@ -97,3 +97,11 @@ Metricool, IG, read 25 Dec 10:45 SGT. Baseline is the 2-14 Dec table above (medi
 - Fix per type, same look: money reels change picture by about 1.2s; how-to reels open on the form itself; season reels open with the calendar already moving.
 - SWAP shows 1 comment; Mark to check whether it asks for the keyword.
 - Nothing posted, scheduled, changed or spent.
+
+## 30 Dec post-reel check (read 30 Dec 10:00 SGT)
+| Reel | Reach | Views | Skip 3s | Avg watch | Saves/Comments |
+|---|---|---|---|---|---|
+| SWAP (24 Dec) | 23 | 36 | 68% | 5.4s | 1 / 1 |
+| POOL v5 (27 Dec) | 14 | 19 | 64% | 6.9s | 0 / 0 |
+
+Both are back near the 2-14 Dec median (67%) after the punch week's 77-91%. Samples are tiny. QUOTE (30 Dec) left as is. Nothing posted or changed.
