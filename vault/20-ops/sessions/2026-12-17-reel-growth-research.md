@@ -105,3 +105,6 @@ Metricool, IG, read 25 Dec 10:45 SGT. Baseline is the 2-14 Dec table above (medi
 | POOL v5 (27 Dec) | 14 | 19 | 64% | 6.9s | 0 / 0 |
 
 Both are back near the 2-14 Dec median (67%) after the punch week's 77-91%. Samples are tiny. QUOTE (30 Dec) left as is. Nothing posted or changed.
+
+## 31 Dec: viewers leaving at 3-4 seconds (Mark)
+QUOTE (30 Dec): reach 11, skip 75%, avg watch 4.1s. In QUOTE, GATE, NAMES and POOL, the dark title card wipes at about 3s to a pale page with little on it that holds still 1.5-2s (seen in frames; the link to drop-off is an inference). GATE and NAMES rebuilt: full frame, motion throughout, punch-in cuts, same voice and words. Files in project files reel-research/dropoff-2026-12-31/. Not swapped into Metricool; waiting on Mark.
