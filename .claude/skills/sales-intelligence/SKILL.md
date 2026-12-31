@@ -49,8 +49,7 @@ on-brand, and tuned to book qualified conversations.
    `nova.py consent <id> dm|email` (`call` = human call only).
 3. **The past is closed.** Zero past-client claims, names, numbers, or verticals.
    Never mention Mark's previous agency, any channel, ever. If asked "am I your
-   first?", leave the answer to Mark. (His July answer and the December offer
-   disagree; he still has to say which is true. See [[2026-12-23-sales-training-kit]].)
+   first?", the answer is yes: OROVA has never signed a client (Mark, 24 Dec 2026).
 4. **Cadence is a hard cap:** 1 email → up to 3 follow-ups (different days) → 1
    cold call → mark cold, never contact again. **Five touches, ever.** The
    break-up email must be true.

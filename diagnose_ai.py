@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 OROVA — Nova AI Client Diagnostic Tool
-Run this on the AWS EC2 instance to diagnose why all AI providers are failing.
+Run this to find out why all AI providers are failing.
 Usage: python diagnose_ai.py
 """
 

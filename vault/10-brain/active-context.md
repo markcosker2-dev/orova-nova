@@ -17,7 +17,7 @@ tags: [brain, active, session-start]
 
 **22 Dec, sample ads version 2 (see [[2026-12-22-sample-ads-v2]]):** the three sample remodeling ads and form are rewritten from Mark's ad videos, with mockups. Fictional company, nothing published or spent, awaiting Mark's review.
 
-**23 Dec, sales training (see [[2026-12-23-sales-training-kit]]):** call guide, objection answers, DM reply kit and graded practice calls are ready. "Am I your first client?" is answered yes; the July "I've signed clients before" line is on hold until Mark confirms.
+**23 Dec, sales training (see [[2026-12-23-sales-training-kit]]):** call guide, objection answers, DM reply kit and graded practice calls are ready. "Am I your first client?" is answered yes. Mark confirmed on 24 Dec that OROVA has never signed a client, so the July line is gone from Nova, the skill and the playbook.
 
 **23 Dec, AI caller plan (see [[2026-12-23-ai-voice-agent-plan]]):** stay on Retell; scripts drafted, nothing switched on. Mark approved a demo-number test: only after a prospect says yes, once 10 practice calls pass, until 31 Jan ([[0031-voice-platform-and-demo-number-after-a-yes]]). The line isn't set up yet. AI calls stay off.
 

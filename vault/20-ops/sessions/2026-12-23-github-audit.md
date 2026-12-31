@@ -26,13 +26,20 @@ Goal: check the whole repository, fix what can be fixed safely, and give Mark on
 - [ ] The account clean-up steps in the private report (kept out of this public repo).
 - [x] Approve PR 321 (merged 23 Dec).
 - [x] Approve PR 327 (merged 23 Dec, live 9:17 PM Manila; restored the 9:14 PM backup, 397 leads, no errors at start-up).
-- [ ] Say which answer is true to "am I your first client?": the July script says no, the December offer says OROVA is new.
+- [x] "Am I your first client?" is answered yes (Mark, 24 Dec: OROVA has never signed a client).
 
 ## Follow-up, PR 327 (live)
 - Approved rows in OROVA's sheet were read once per client, so a prospect could have been called twice. Now read once. Calls were off, so this never happened.
 - The request limit trusted an address the caller can make up. It now uses the one Cloudflare sets.
 - Ten unused scripts removed from the main folder. One of them could write test rows to the live sheet.
 - Docs-only merges can skip the restart with `[skip render]` in the merge message ([Render docs](https://render.com/docs/deploys)). Not tried yet.
+
+## 24 Dec, after Mark's answers
+- Nova's saved answers, the sales skill and the owner playbook now say OROVA is new and the caller would be the first. The proof answer no longer hides behind a privacy policy. A test fails if the old claims come back.
+- The objection list quoted retired package prices. It now leaves the price to Mark.
+- OROVA is no longer on AWS. The old server unit file and two stale mentions are removed. AWS stays in the secret scanner and in the list of image hosts, because those protect or read other people's sites.
+- PR 330 went live on 24 Dec at 7:44 PM Manila time, with 397 leads.
+- Making the repository private is Mark's decision. Scheduled reels load from Metricool, so they are safe. On the free plan GitHub would switch off the Google app information site and code scanning ([GitHub docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)). The reason for staying public in [[0016-the-repo-stays-public]] was Make.com, which is retired.
 
 ## Left as they are
 - `main` has no protection, and docs-only merges still restart Nova until Build Filters are set in Render.

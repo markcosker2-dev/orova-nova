@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 def get_browser_launch_args() -> Dict[str, Any]:
     """
     Returns the appropriate launch arguments for Playwright.
-    Handles ARM64 (Oracle Cloud) vs x64 (Local/AWS) environments.
+    Handles ARM64 as well as x64 machines.
     """
     # Check for custom executable path (crucial for ARM64)
     executable_path = os.environ.get("CHROME_PATH") or os.environ.get("EXECUTABLE_PATH")

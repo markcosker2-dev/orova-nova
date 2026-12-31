@@ -25,7 +25,7 @@ Workstream 2 of the "zero to 3 clients" mission. Nothing was sent to anyone.
 Mark has never closed a client. The 2025 Drive scripts quote client results OROVA can't back up, and old prices.
 
 ## Follow-ups
-- [ ] Mark: has he run paid client ads before OROVA? Then fix the July playbook lines.
+- [x] July playbook lines fixed: Mark confirmed on 24 Dec that OROVA has never signed a client.
 - [x] Leaving early: after month one, 14 days' notice (Mark, 23 Dec). All documents now match; see [[2026-12-23-business-audit]].
 - [ ] Mark: one client per trade per city, yes or no?
 - [ ] Sample ads exist for remodeling only; pool, builder and HVAC are missing.

@@ -44,8 +44,9 @@ retell_pitch` — keep this in sync with them.
   touch after emails, then the prospect is marked cold.
 - Voice agent **discloses AI when asked** (CA bot-disclosure law). Never argues it.
 - No fake urgency, no discount to close, no past-client claims.
-- If they ask "am I your first?": *"No — I've signed and worked with clients
-  before."* Then back to their business.
+- If they ask "am I your first?": *"Yes. OROVA is new and you'd be the
+  first, so I have no results to show you and I won't pretend I do."* Then back
+  to their business.
 - Legal/press/big-name/anything harmful → escalate to Mark, don't improvise
   (`playbook/escalation.md`).
 

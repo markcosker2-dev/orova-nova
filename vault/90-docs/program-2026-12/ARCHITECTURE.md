@@ -108,4 +108,4 @@ flowchart LR
 
 ## 8. Root-level scripts (Phase 1 cleanup input)
 
-Ten unused scripts were removed on 23 Dec 2026 (they stay in git history). No app code, test or workflow imported them. Still at the root: `diagnose_ai.py`, the Windows starters `start_nova*.bat`, `orova_worker.service` and `requirements-mega.txt`.
+Ten unused scripts were removed on 23 Dec 2026 (they stay in git history). No app code, test or workflow imported them. Still at the root: `diagnose_ai.py`, the Windows starters `start_nova*.bat` and `requirements-mega.txt`.
