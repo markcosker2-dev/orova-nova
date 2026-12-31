@@ -39,6 +39,7 @@ Goal: check the whole repository, fix what can be fixed safely, and give Mark on
 - The objection list quoted retired package prices. It now leaves the price to Mark.
 - OROVA is no longer on AWS. The old server unit file and two stale mentions are removed. AWS stays in the secret scanner and in the list of image hosts, because those protect or read other people's sites.
 - PR 330 went live on 24 Dec at 7:44 PM Manila time, with 397 leads.
+- These corrections (PR 331) went live on 31 Dec at 10:02 AM Manila time on Mark's OK: 404 leads restored, clean start. The logs since 24 Dec show two small errors: one empty answer from a free AI model, and one harmless connection clean-up message.
 - Making the repository private is Mark's decision. Scheduled reels load from Metricool, so they are safe. On the free plan GitHub would switch off the Google app information site and code scanning ([GitHub docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)). The reason for staying public in [[0016-the-repo-stays-public]] was Make.com, which is retired.
 
 ## Left as they are

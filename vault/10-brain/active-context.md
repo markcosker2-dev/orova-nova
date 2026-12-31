@@ -11,7 +11,7 @@ tags: [brain, active, session-start]
 
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 
-**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PRs 321 and 327 are live (23 Dec, 1:13 PM and 9:17 PM Manila; 397 leads, clean restarts). AI calls stay off. Mark's own account steps are in the private report.
+**23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PRs 321, 327 and 331 are live (last restart 31 Dec, 10:02 AM Manila; 404 leads, clean). AI calls stay off. Mark's own account steps are in the private report.
 
 **23 Dec, business audit (see [[2026-12-23-business-audit]]):** Mark decided clients can leave after month one with 14 days' notice; each month is prepaid and not refunded. Price unchanged ($1,500 for three months, then $2,000). Still open: tying the month-four rise to a signed job, and trade order.
 
@@ -25,7 +25,7 @@ tags: [brain, active, session-start]
 
 **23 Dec, ads playbooks (see [[2026-12-23-ads-playbooks]]):** one Meta ads playbook per trade plus lessons for Mark. Sell to remodelers first, then pool; HVAC for replacements only; custom builders last. Housing lead forms must not ask ZIP or address ([[META_ADS_PLAYBOOK]] §11).
 
-**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; on Mark's choice SWAP auto-posts 24 Dec and the corrected POOL 27 Dec, 23:00 SGT; the other four reels are drafts again. Mark also approved the new QUOTE (30 Dec) and GATE (2 Jan) reels; both auto-post at 23:00 SGT.
+**23 Dec, Instagram audit (see [[2026-12-23-instagram-audit]]):** 170 followers, none in the US; punch reels swiped away 82% vs 66% before. Plan and ten scripts written; on Mark's choice SWAP auto-posts 24 Dec and the corrected POOL 27 Dec, 23:00 SGT; the other four reels are drafts again. Mark also approved the new QUOTE (30 Dec) and GATE (2 Jan) reels; both auto-post at 23:00 SGT. Mark also approved the NAMES reel; it auto-posts 6 Jan, and its look and script are now the default for all new videos ([[2026-12-25-novelty-reel]]).
 
 **22 Dec, Nova lead rating (see [[2026-12-22-nova-lead-rating-fix]]):** renters are no longer rated hot, "Something else" is warm, later starters get a keep-in-touch draft. Live only once its PR is merged.
 
@@ -99,6 +99,8 @@ Full operating rules: [[operating-brief]]. Owner judgement: [[hermesclaw-orova/p
 ---
 
 > 23 Dec: new ranked prospect list and DMs are in project files (none sent). Ad library connector use awaits Mark's OK. See sessions/2026-12-23-prospect-sourcing.
+
+> 25 Dec: weekly reel dissection: punch reels lose 77-91% of viewers in 3s (earlier median 67%). Nothing posted or changed. See sessions/2026-12-17-reel-growth-research. 30 Dec: the next two reels skipped 68% and 64%.
 
 ## Status board
 

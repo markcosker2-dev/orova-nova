@@ -1,14 +1,21 @@
 ---
 name: orova-reels
-description: OROVA's Reel pipeline: research, 10 hooks scored down to 1-3, a 9-part script with two aha moments, humanizer pass, five-still QA before the final render, lead-magnet CTA, then Metricool. Use whenever making, rewriting or scheduling an OROVA Reel or short video.
+description: OROVA's Reel pipeline in the owner-approved NAMES style: check past numbers, research a real source, 10 hooks, a 7-beat "Illusion of Novelty" script, punch look, full-frame QA, then Metricool after Mark's yes. Use whenever making, rewriting or scheduling an OROVA Reel or short video.
 ---
 
-# OROVA Reels: the pipeline (owner process, 30 Nov 2026)
+# OROVA Reels: the pipeline
 
-Run every Reel through these steps in order. Nothing is scheduled until Mark says yes.
+**Standing rule (Mark, 25 Dec 2026): "From now on all vidoes should be created in this style and script."** "This" is the NAMES reel (OROVA AD FIX #14). It is the model for every new video. Don't change the look or the script shape unless Mark asks in clear words.
 
-## 0. Strategy
-- Once posts have data, read the Metricool numbers and plan topics and the posting mix from what held viewers.
+- Model video, script, caption and sources: project files `reel-research/novelty-names-2026-12-25/`.
+- Engine, ready to run, with a README: project files `reel-research/reel-engine/`.
+- Background: `vault/20-ops/sessions/2026-12-25-novelty-reel.md`.
+
+Run every Reel through these steps in order. Nothing is scheduled until Mark has seen the video and says yes to it.
+
+## 0. Before you start
+- Read the Metricool numbers of the last reels. Judge in groups of four or at 200 plays, never on one small reel.
+- 2 to 3 reels a week. Niches: remodelers, home builders, pool builders, HVAC.
 
 ## 1. Research (what's working)
 - Read `reference-reels.md` in this folder: Reels we've studied, the format and hook lessons we kept, and what not to copy.
@@ -20,27 +27,36 @@ Run every Reel through these steps in order. Nothing is scheduled until Mark say
   - "first to answer wins".
 - **Never use vendor statistics** (e.g. "missed calls cost $126k") as fact.
 
-## 2. Hooks: write 10, keep 1-3
+## 2. Hooks: write 10, pick 1
 - Write 10 spoken hooks with different formulas (`.claude/skills/ig-reel/hooks.json`). Score them:
   `python3 .claude/skills/ig-reel/hookscore.py hooks.txt`.
-- Keep a hook only if it scores **75+** and every claim in it is true. Drop any hook that needs an unverified fact ("most shops answer late").
+- Use the score as a hint, not a gate: the approved NAMES hook scores only 50. Pick the shortest hook that names the trade and says one new, true fact. Every claim in it must be true. Drop any hook that needs an unverified fact ("most shops answer late").
 - The on-screen hook card is up at frame 1, says the claim in 6 words or fewer, and sits in the safe zone.
 
-## 3. Script structure (9 parts, owner framework)
+## 3. Script: the "Illusion of Novelty" steps in 7 beats
+About 18-21 seconds, one topic, one object carried through the whole reel (NAMES: a box of inquiry cards).
 
-| # | Part | Job |
+| # | Beat | NAMES example |
 |---|---|---|
-| 1 | **Hook** | Stop the scroll. 8 words or fewer, spoken by about 2.5s. |
-| 2 | **Lock-in zone** | Why this matters to the viewer, in one line. |
-| 3 | **Body block 1** | Ends on **aha #1**: a reframe they hadn't seen ("the job often goes to whoever answers first"). |
-| 4 | **Rehook** | A pattern break that re-earns attention ("Here's what most shops get wrong."). |
-| 5 | **Body block 2** | Ends on **aha #2**: the deeper, practical insight ("a fast reply gets decided before the lead lands"). |
-| 6 | **Rehook 2** | A short push into the action ("So decide it tonight."). |
-| 7 | Body block 3 (optional) | The how: concrete, copyable. |
-| 8 | Closing (optional) | Echo a word from the hook so the replay loops. |
-| 9 | **CTA + aligned lead magnet** | One ask, tied to a real asset that matches the topic. Current magnet: "Comment CHECKLIST" → Mark DMs the one-page checklist (`social/lead_magnet/OROVA_2-line_lead_reply_checklist.pdf`). |
+| 1 | **New reveal.** Name the trade, then a true fact they haven't heard, tied to money or jobs. | "Remodelers. Your Facebook inquiries expire." |
+| 2 | **Contrast.** What they believe now. | "You'd think they stay in there forever." |
+| 3 | **The turn.** What really happens. | "But after ninety days, you still see the count. You can't download the names." |
+| 4 | **Proof.** A real source, named. | "That's on Meta's own help page." |
+| 5 | **Urgency.** A clock, only if it is true. | "So all through January, October drops off." |
+| 6 | **Close to home.** One small scene the viewer knows, tagged EXAMPLE. | "And the kitchen that said, maybe spring? That was October." |
+| 7 | **One action, one ask.** | "Download your list tonight. Comment names, and I'll send you the steps." |
 
-**Double Aha:** the viewer should have two light-bulb moments, one at the end of block 1 and one at the end of block 2. If either aha is missing, rewrite before rendering.
+- **Proof:** open the source yourself and quote it exactly. Never invent a client story or a result: OROVA has no clients yet. If no source holds up, change the topic.
+- **Urgency is optional.** If there is no real deadline, leave beat 5 out. Never fake one. If a date makes it true, say in the caption file when the reel stops being true.
+- **Commit to the story.** Don't undercut the new fact halfway. Exceptions that matter go in the caption (NAMES: forms already sending to a CRM or sheet).
+- **One ask at the end.** No follow card and no "Next" line. The keyword is new for each reel, and its DM reply is written in `reel-sheets/dm-replies.md` (project files) before scheduling.
+
+### Voice and look
+- Voice: Kokoro `am_onyx`, speed 1.2, gap 0.08. Never say "lead" (say "inquiry"; on-screen text may say lead). Write HVAC as "H vac" in the voice line, and say "math".
+- Look: the punch look. Black opening and ending, cream grid pages between, torn paper, big serif words, one accent colour, series tag "OROVA AD FIX #N". Faceless. No green, no purple.
+- Something new moves or lands on a spoken word through the whole first 3 seconds.
+- **New pictures for every reel**, never a photo from another one: public domain or CC0 with the source noted, or drawn for the reel. Made-up names, prices and numbers carry an EXAMPLE tag.
+- Each reel gets its own accent colour and beat; the README lists the ones used.
 
 ## 4. Humanize
 - Run the script and the caption through `/humanizer` (rewrite), then `/slopbeth` (second pass: keeps facts, cuts filler) and score with `python3 .claude/skills/ig-human/detect.py script.txt`.
@@ -48,29 +64,20 @@ Run every Reel through these steps in order. Nothing is scheduled until Mark say
 - Add concrete true details: times, numbers, places, names.
 - Vary sentence length.
 - Target human score **60+**, with zero slop terms and zero fingerprint characters.
-- Time it: `python3 .claude/skills/ig-reel/beats.py script.txt --target 35`. Aim for 30-40s and fix every flag.
+- Time it from the recorded voice: 18-21 seconds.
 
-## 5. Build and QA before the final render (Beatreel)
-- Script JSON next to the Reel: `social/reel_NN_slug/reel_NN.json`, with `"caption_y": 260` so captions clear Instagram's top bar (safe zone y 230-1440 on 1080x1920; keep the right 230px clear).
-- `beatreel board` → pull **five stills** spread across the Reel (about 6%, 25%, 50%, 72% and 95%) → **look at every one** and check:
-  - text clipped or off-frame;
-  - captions inside the safe zone;
-  - hook claim visible at frame 1;
-  - stray characters (curly quotes in captions: remove quote marks from spoken lines);
-  - icons render;
-  - facts match the source;
-  - no price, results, demo number or invented stats.
-- Fix, re-board, re-check. Only then run `beatreel make`, and spot-check two frames of the final mp4.
-
-## 5b. Retention upgrades (from `short-form-video`, 30 Nov)
-- **A visual change every 2-4s, with uneven gaps.** No beat holds one static card longer than about 3s. Split long lines into 2 shots (`shots` with `at: "word:..."`). Beatreel prints `! held Xs` warnings; fix every one over 3s.
-- **Captions in short pages:** `"caption_words": 4` (2-4 words per page). Keep the 64px bold size, high contrast, inside the safe zone.
-- **Loop the ending:** the last frame should echo the first (same sticker or stamp as the hook), and the last line should repeat a hook word.
-- **Open loop in the first 3s and close it last.** Don't answer the hook early.
-- **Biggest upgrade still open:** Mark on camera (face + voice) instead of the AI voice over cards. The `video-agent-skills` repo (Melvynx, MIT) can edit his phone takes locally, if Mark films.
+## 5. Build and QA
+- Build with the engine in project files (`reel-research/reel-engine/README.md`). Beatreel is no longer the default.
+- Look at stills from every scene before the full render.
+- After the render, look at the whole video at 2 frames a second and the first 3 seconds at 5 frames a second. Check:
+  - no text clipped or off-frame, nothing important covered;
+  - the hook is readable on frame 1;
+  - facts match the source, EXAMPLE tags are there, no demo number or invented results;
+  - 1080x1920, 30 fps, loudness about -15.5 LUFS, peak under -1 dBFS.
 
 ## 6. Publish
 - Mark approves, then schedule via **Metricool** (IG + FB Reel, `isAiGenerated: true`), 23:00 UTC+8 = 07:00 Seattle.
-- The media URL is the committed mp4 on GitHub raw. Metricool copies it on upload.
-- The caption follows the same rules: humanized, sources named, 3-5 hashtags, CTA = the same keyword.
-- When someone comments the keyword, Mark DMs them the checklist by hand.
+- The media URL is the mp4 on GitHub raw, on its own hosting branch that is never merged (ask Mark on the approval card). Metricool copies it on upload. Never commit an mp4 to a branch that gets merged.
+- After scheduling, read the post back from Metricool. Pick a cover frame that shows the hook.
+- The caption follows the same rules: humanized, sources named, 3-5 hashtags. Line 1 is what the reel is about, line 2 is "Comment KEYWORD and I'll send you ...".
+- When someone comments the keyword, Mark sends that keyword's reply by hand.
