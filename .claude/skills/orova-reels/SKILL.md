@@ -55,6 +55,17 @@ About 18-21 seconds, one topic, one object carried through the whole reel (NAMES
 - Voice: Kokoro `am_onyx`, speed 1.2, gap 0.08. Never say "lead" (say "inquiry"; on-screen text may say lead). Write HVAC as "H vac" in the voice line, and say "math".
 - Look: the punch look. Black opening and ending, cream grid pages between, torn paper, big serif words, one accent colour, series tag "OROVA AD FIX #N". Faceless. No green, no purple.
 - Something new moves or lands on a spoken word through the whole first 3 seconds.
+
+### Hold attention (from the 31 Dec and 1 Jan reel checks)
+People leave in the first 3 seconds, and again when the picture stops after them.
+- **Say the problem within about 2 seconds.** Trade name, then the conflict, then the context: "Pool builders. The digger won't fit the gate. And the pool is sold."
+- **Never let the frame rest.** Something moves from frame 1 to the last frame, including the comment scene. Aim for no still stretch longer than about 1 second (the 1 Jan versions' longest: 0.9 s GATE, 1.1 s NAMES).
+- **After second 3, keep the frame full.** Beat 2 adds a new fact. It doesn't repeat beat 1 on an empty page.
+- **Hard punch-in about every second** (`cuts` in the plan file). Check that no text is cropped at the closest zoom.
+- **Checklist reels:** each item lands as its own event (a stamp, a count, a board coming off).
+- **Deadline reels:** a day counter runs from frame 1 and keeps running through the later scenes.
+- **Season reels:** name the payoff month by second 5.
+- These are our best reading of very small samples. Check them against the numbers after every four reels.
 - **New pictures for every reel**, never a photo from another one: public domain or CC0 with the source noted, or drawn for the reel. Made-up names, prices and numbers carry an EXAMPLE tag.
 - Each reel gets its own accent colour and beat; the README lists the ones used.
 
@@ -71,6 +82,7 @@ About 18-21 seconds, one topic, one object carried through the whole reel (NAMES
 - Look at stills from every scene before the full render.
 - After the render, look at the whole video at 2 frames a second and the first 3 seconds at 5 frames a second. Check:
   - no text clipped or off-frame, nothing important covered;
+  - no still stretch longer than about 1 second (compare frames 0.1 s apart);
   - the hook is readable on frame 1;
   - facts match the source, EXAMPLE tags are there, no demo number or invented results;
   - 1080x1920, 30 fps, loudness about -15.5 LUFS, peak under -1 dBFS.

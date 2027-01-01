@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-24
+# 🧭 Active Context — updated 2027-01-01
+
+**1 Jan, reels (see [[2027-01-01-reels-hold-attention]]):** GATE (2 Jan) and NAMES (6 Jan) rebuilt to cut early swipes, same look and voice. Mark approved them; both are in Metricool, 23:00 SGT.
 
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 
