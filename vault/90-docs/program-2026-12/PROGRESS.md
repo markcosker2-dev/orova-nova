@@ -11,7 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
-- 2027-01-01: GATE (2 Jan) and NAMES (6 Jan) reels rebuilt so the picture keeps moving and GATE says the problem sooner; the swap in Metricool waits for Mark's yes. Rules added to the reel skill. [[2027-01-01-reels-hold-attention]]
+- 2027-01-01: GATE (2 Jan) and NAMES (6 Jan) reels rebuilt so the picture keeps moving and GATE says the problem sooner; swapped into Metricool on Mark's yes. Rules added to the reel skill. [[2027-01-01-reels-hold-attention]]
 - 2026-12-25: NAMES reel made with the "Illusion of Novelty" steps, approved by Mark and scheduled for 6 Jan. Its style and script are now the default for all new videos (reel skill updated). [[2026-12-25-novelty-reel]]
 - 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
 - 2026-12-24: Nova's answers now say OROVA has never signed a client (Mark); retired prices and AWS leftovers removed; new test guards the claim. Live 31 Dec (PR 331, 404 leads). [[2026-12-23-github-audit]]

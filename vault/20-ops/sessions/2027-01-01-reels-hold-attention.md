@@ -1,6 +1,6 @@
 ---
 name: 2027-01-01-reels-hold-attention
-description: GATE and NAMES reels rebuilt so fewer people swipe away early; swap waits for Mark
+description: GATE and NAMES reels rebuilt so fewer people swipe away early; swapped into Metricool
 type: session
 created: 2027-01-01
 status: active
@@ -28,7 +28,7 @@ tags: [reels, instagram]
 
 Measured by comparing frames 0.1 seconds apart. Both are 1080x1920, 30 fps, about -15.6 and -15.8 LUFS.
 
-**Status:** rendered and checked. NOT in Metricool: the 31 Dec versions stay scheduled (GATE 2 Jan, NAMES 6 Jan, 23:00 SGT) until Mark says yes.
+**Status:** Mark said yes to both on 1 Jan, 12:59 PM Manila. Both are swapped into Metricool with the same captions and times (GATE 2 Jan, NAMES 6 Jan, 23:00 SGT) and read back. The videos are hosted on branch `claude/reel-host-hold-13-14`, which is never merged.
 
 **Files:** project files `reel-research/hold-2027-01-01/` (videos and source).
 
