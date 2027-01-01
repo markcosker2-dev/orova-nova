@@ -9,6 +9,8 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2026-12-24
 
+**1 Jan, big bets (see [[2027-01-01-big-bets]]):** recommended, not approved: DMs first, then introductions, then one delivery rehearsal. Pause new reels and new Nova work until 22 Jan.
+
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 
 **23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PRs 321, 327 and 331 are live (last restart 31 Dec, 10:02 AM Manila; 404 leads, clean). AI calls stay off. Mark's own account steps are in the private report.
