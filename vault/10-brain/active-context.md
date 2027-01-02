@@ -24,8 +24,9 @@ tags: [brain, active, session-start]
 
 ## Acquisition
 
-- Reach 25 remodelers and 25 builders before drawing conclusions. The daily mix can vary. Track the two separately.
-- First DM: natural, one real question, no pitch, nothing unverified. Reply within 2 to 6 hours when awake.
+- Reach 25 remodelers and 25 builders before drawing conclusions. Planned mix Wed 6 to Fri 8 Jan: 2 remodelers and 3 builders a day; never add a weak firm to hit a ratio. Track the two separately.
+- First DM: natural, one real question, no pitch, nothing unverified. Every one carries the opt-out line "If you'd rather I didn't follow up, just let me know." (Mark, 2 Jan). Reply within 2 to 6 hours when awake.
+- A reply with no marketing interest: thank them, don't pitch or push. "Not interested" means no follow-up.
 - Track: sent, replies, positive replies, interested, discovery calls, proposals, paying clients. Goal: 3 clients. A drafted message is not a sent one.
 - The December test DMs don't count until Mark confirms they were sent.
 - No replies by the first Friday: check delivery, recipient and personalisation, then change only the opening message.

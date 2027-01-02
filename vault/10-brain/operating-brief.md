@@ -30,7 +30,7 @@ Never expose, log, request or paste API keys, OAuth codes, refresh tokens, Googl
 ## 2. Outreach policy
 
 - Manual, individual, researched outreach only, on public business channels and published business contact details.
-- First DM: natural, one real question, no pitch, nothing unverified.
+- First DM: natural, one real question, no pitch, nothing unverified. It always carries an opt-out line; the standard one is "If you'd rather I didn't follow up, just let me know." First messages start conversations; don't turn every reply into a sales call.
 - **Channel now:** DMs that Mark sends by hand: at most 5 new firms per weekday from 4 Jan 2027, follow-ups on top. Stop at any platform warning. Claude drafts; Mark sends.
 - No automated cold calls. No bulk unsolicited messages. No automated LinkedIn/Instagram sending against platform rules. **No AgentMail cold email, no cold email from Gmail.** No cold calls until a lawyer clears Do Not Call rules.
 - A stored or public phone number is **not** consent to call. An AI call needs written consent first.
