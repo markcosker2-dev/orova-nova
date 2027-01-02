@@ -41,7 +41,7 @@ Also: the hot window is 3 months (Mark, 16 Dec), so a custom-home lead who says 
 - Adding a client replies with id `0`, not the stored id.
 - Client settings, replied, booked, outcome and opt-out have **no screen and no Telegram command**. They need the dashboard key and a direct API call.
 - The lead alert goes to Mark (Philippines time), not the client. The client relies on Meta's own lead notices.
-- Old Drive backups are kept forever unless pruning is switched on, so a deleted person stays in them.
+- Old Drive backups are kept forever unless `BACKUP_PRUNE_ENABLED` is set, so a deleted person stays in them. The agreement draft (section 5) promises OROVA deletes its copies within 30 days of the end: **neither the delete path nor the backups can keep that promise today.**
 - How long consent evidence must be kept, against a deletion request, is a lawyer question.
 
 ## Proposed fixes (not built; needs Mark's yes)
