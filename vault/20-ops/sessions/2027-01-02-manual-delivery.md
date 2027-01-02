@@ -1,0 +1,17 @@
+---
+name: 2027-01-02-manual-delivery
+description: Mark chose the manual delivery path for client one; workflow and housing ad check written
+type: session
+created: 2027-01-02
+status: active
+---
+
+# Manual delivery for client one (2 Jan 2027)
+
+**Mark decided:** client one runs on the manual path. Meta delivers leads to the client, tracking is a client-owned spreadsheet, Nova holds no client leads. No agreement, legal page or client campaign until the legal checks are done; Mark has no lawyer budget for now.
+
+**Written (not set up or tested in any real account):** [manual delivery workflow](https://claude.ai/artifact/X7HC2bycqzMyma99zsLyKT) with roles, access, spreadsheet, opt-out, deletion, Housing ad check and a pre-launch test. The delete versus consent-evidence rule is the proposed one in the [legal consultation pack](https://claude.ai/artifact/RBTAezRW4dbJzCBnxmWqj3).
+
+**Housing check:** declare Housing for remodelers, custom builders, HVAC and pool builders, which keeps [[0028-declare-housing-special-ad-category-when-in-doubt]].
+
+**Still to do:** lawyer review, two agreement lines that don't match this path, the made-up-data test, confirming the consent answer is visible to OROVA.

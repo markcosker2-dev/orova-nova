@@ -11,6 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
+- 2027-01-02: client one will be delivered by hand (Mark); workflow and Housing ad check written, nothing set up. [[2027-01-02-manual-delivery]]
 - 2027-01-02: outbound permission gate widened (audit B-07); PR open, not merged. [[2027-01-02-outbound-gate]]
 - 2026-12-25: NAMES reel made with the "Illusion of Novelty" steps, approved by Mark and scheduled for 6 Jan. Its style and script are now the default for all new videos (reel skill updated). [[2026-12-25-novelty-reel]]
 - 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
