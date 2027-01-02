@@ -34,6 +34,7 @@ def _minutes(a: str, b: str) -> Optional[float]:
 
 def build(leads: list[dict], *, client_name: str, period_start: str, period_end: str,
           spend: Optional[float] = None, is_demo: bool = False) -> dict:
+    leads = [lead for lead in leads if not lead.get("is_test")]
     n = len(leads)
     by_rating = {"hot": 0, "warm": 0, "cold": 0}
     for lead in leads:

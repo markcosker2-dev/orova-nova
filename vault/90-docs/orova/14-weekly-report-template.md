@@ -19,7 +19,7 @@ Hi [name],
 | Measure | This week | Since start |
 |---|---|---|
 | Ad spend (Ads Manager) | $ | $ |
-| Leads (test leads removed) | | |
+| Leads (test leads already excluded) | | |
 | Cost per lead | $ | $ |
 | Rated hot / warm / not a fit | / / | / / |
 | Reached | of | of |

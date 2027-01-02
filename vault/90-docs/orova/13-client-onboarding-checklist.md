@@ -10,7 +10,7 @@ status: active
 
 Detail: [[09-first-client-delivery]] and [[META_ADS_PLAYBOOK]]. One copy per client, kept **outside git** (client data).
 
-**Do not start a live client until** lead deletion, durable storage and a real test lead have passed ([[12-client-rehearsal]]).
+**Do not start a live client until** the delivery fixes are deployed and a real test lead, its Drive copy and a delete have passed ([[12-client-rehearsal]]).
 
 ## Agreement and money
 - [ ] Agreement signed (lawyer-checked), first month paid
@@ -38,11 +38,17 @@ Detail: [[09-first-client-delivery]] and [[META_ADS_PLAYBOOK]]. One copy per cli
 
 ## Nova
 - [ ] Client added; Page id, time zone, areas, jobs, budget floor, consent box key and wording version set
-- [ ] Each form question mapped, then one test answer per question checked for the right rating
+- [ ] Job types written as the form words its answers; hot window set if the work is planned further out
+- [ ] One test answer per question checked for the right rating; map any question Nova does not read
 - [ ] Screenshot of the live form saved with the consent wording version
+
+## If someone asks to be deleted
+- [ ] `/lead delete <client> <lead>`, then `yes`
+- [ ] Remove their Telegram alert; ask the client to remove them from Meta Leads Center and their own records
+- [ ] Note which Drive backups still hold them
 
 ## Go live
 - [ ] Test lead went from the form to the client's phone, and into Nova or the manual log
-- [ ] Test lead deleted or marked so it stays out of the report
-- [ ] Opt-out and delete tried once on a test lead
+- [ ] Test lead shows `[TEST]` or is deleted, so it stays out of the report
+- [ ] Opt-out and `/lead delete` tried once on a test lead; its file is gone from `OROVA_CLIENT_LEADS`
 - [ ] Mark said yes to this launch and this budget

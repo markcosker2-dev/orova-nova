@@ -1476,6 +1476,9 @@ def cloud_backup_job():
         # schedule-thread job to the async backup.
         from app.skills.vault_skill import backup_database
         _run_async(backup_database())
+        # Retry any client lead copy or deletion that failed (ADR-0033).
+        from app.client_engine import pipeline as client_pipeline
+        _run_async(client_pipeline.restore_from_copy(client_pipeline.Deps()))
     except Exception as e:
         logger.error(f"[LANE 5] Backup Error: {e}")
 

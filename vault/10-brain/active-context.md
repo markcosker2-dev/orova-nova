@@ -156,4 +156,4 @@ Individual, researched DM on a public business channel → the prospect *chooses
 - Mark merges and approves deploys.
 
 - 18 Dec evening: 9 punch reels scheduled in Metricool with Mark's yes (Dec 22 to Jan 12, 23:00 SGT); text fits frame; HVAC said "H vac". See session note 2026-12-18-ig-keywords-and-tutorial-methods.
-- 2 Jan: fake-client rehearsal run offline; delete, durable storage and field reading are not ready for a live client. Nothing deployed. See [[12-client-rehearsal]].
+- 2 Jan: fake-client rehearsal run; delivery fixes (delete, second copy, form reading, email opt-out, `/lead`) built in draft PR 344, not merged or deployed. No live client yet. See [[12-client-rehearsal]].

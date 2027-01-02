@@ -12,50 +12,31 @@ A made-up remodeler, run from lead form to weekly report with the real app code 
 
 **Not proven:** anything about a real Meta page (form approval, permissions, delivery, alerts on a phone).
 
-## The seven must-haves
+## The seven must-haves, after the fixes
 
-| Must-have | Today | Still needed before a live client |
+The first run (2 Jan, morning) found no delete, hourly-only storage, playbook questions unread, no email opt-out block, test leads counted and no way to record replied or booked. Mark approved fixing them. They are **in draft PR 344, not merged or deployed**.
+
+| Must-have | Rehearsal now | Still needed before a live client |
 |---|---|---|
-| Meta lead integration | Code works with a faked Meta: signed lead accepted, forged one refused, repeat stored once | A Meta app, three settings on Render, and a real test lead. With no Page token a lead is **not stored**, Mark only gets an alert |
-| Per-client field mapping | A setting exists and works for one question at a time | The trade playbooks' own questions are mostly not read (table below) |
-| Durable lead storage | Leads are in the database snapshot that goes to Drive hourly | A restart can lose up to an hour of leads. Take a backup right after each new lead |
-| Lead deletion | **None.** A delete request is refused (HTTP 405) | A delete for one person, and a written rule for old backups and Telegram alerts |
-| Opt-out handling | Phone opt-out blocks a repeat sign-up | An email-only opt-out does not. A STOP text reaches the client, so the client must tell OROVA |
-| Onboarding checklist | Written: [[13-client-onboarding-checklist]] | Walk it once with Mark |
-| Weekly report | Nova builds it; template: [[14-weekly-report-template]] | Test leads are counted in it; nothing sends it |
+| Meta lead integration | Works with a faked Meta | A Meta app, three settings on Render, a real test lead. With no Page token a lead is not stored, Mark only gets an alert |
+| Per-client field mapping | The playbooks' questions and "Both" are read; each client can set a longer hot window | A real form's question keys, checked with one test lead per question |
+| Durable lead storage | Each lead and change is copied to Drive at once and replayed after a restart ([[0033-client-lead-second-copy-in-drive]]) | Confirm on the live Google sign-in; nothing has run against real Drive |
+| Lead deletion | `/lead delete <client> <lead>`, confirmed, logged, copy removed, stays deleted | Old database backups, Telegram alerts and Meta Leads Center still hold the person |
+| Opt-out handling | Phone and email opt-outs block later sign-ups | A STOP text reaches the client, who must tell OROVA. Recording it needs an API call, not Telegram |
+| Onboarding checklist | [[13-client-onboarding-checklist]] | Walk it once |
+| Weekly report | Test leads left out: [[14-weekly-report-template]] | Nothing sends it |
 
-## Field mapping, with no per-client map
+## Deletion and the agreement
 
-| Form (from the playbooks) | Not read | Effect |
-|---|---|---|
-| Remodeler | budget ("What do you expect **it** to cost?") | No lead can be rated hot |
-| Remodeler, job answer "Both" | read, but matched to no job | Rated **cold** even with the budget mapped |
-| Custom builder | job, timing, budget, and the area question "Will you build in…?" | An out-of-area "No" is not rated cold |
-| Pool builder | job, timing, budget | Everything rated warm |
-| HVAC | job, timing | Everything rated warm |
+The agreement draft (section 5) promises OROVA deletes its copies within 30 days of the end. The new delete removes one lead at a time from Nova and its copy. **Older Drive backups are kept forever unless `BACKUP_PRUNE_ENABLED` is set**, so that promise still cannot be kept without removing them by hand. How long consent evidence must be kept is a lawyer question.
 
-Also: the hot window is 3 months (Mark, 16 Dec), so a custom-home lead who says "Within 6 months" is rated cold even when mapped.
+## Also open
 
-## Other things found
+- Adding a client and saving its settings still needs the dashboard key and a direct API call.
+- The lead alert goes to Mark (Philippines time), not the client.
+- `/lead` records replied, booked and delete only (Mark, 2 Jan). Outcome and opt-out need an API call.
 
-- Adding a client replies with id `0`, not the stored id.
-- Client settings, replied, booked, outcome and opt-out have **no screen and no Telegram command**. They need the dashboard key and a direct API call.
-- The lead alert goes to Mark (Philippines time), not the client. The client relies on Meta's own lead notices.
-- Old Drive backups are kept forever unless `BACKUP_PRUNE_ENABLED` is set, so a deleted person stays in them. The agreement draft (section 5) promises OROVA deletes its copies within 30 days of the end: **neither the delete path nor the backups can keep that promise today.**
-- How long consent evidence must be kept, against a deletion request, is a lawyer question.
-
-## Proposed fixes (not built; needs Mark's yes)
-
-One small pull request with tests, no new services:
-
-1. Read the four playbooks' questions and "Both"; let a client have its own hot window.
-2. Delete one person's lead data, keeping only the opt-out entry.
-3. Block email-only opt-outs.
-4. Back up right after each new client lead.
-5. Return the right id when adding a client; leave test leads out of reports.
-6. A few Telegram commands to record replied, booked, outcome, opt-out and delete.
-
-## Then the live test (needs Mark, after the fixes are deployed)
+## Then the live test (needs Mark, after merge and deploy)
 
 1. Create a free Meta developer app and use OROVA's own Page with a test instant form.
 2. Set the app secret, verify token and Page token on Render (this restarts Nova: health and backup check first).

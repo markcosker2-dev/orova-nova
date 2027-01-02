@@ -11,7 +11,7 @@ pytest.importorskip("fastapi")
 from fastapi import FastAPI, HTTPException, Request  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app.client_engine import demo, pipeline, store  # noqa: E402
+from app.client_engine import demo, durable, pipeline, store  # noqa: E402
 from app.client_engine.routes import build_router  # noqa: E402
 
 KEY = {"X-API-Key": "test-key"}
@@ -42,9 +42,20 @@ def env():
     async def no_gate(*a):
         return False
 
+    emails = set()
+
+    async def is_email_sup(e):
+        return e in emails
+
+    async def add_email_sup(e, r):
+        emails.add(e)
+        return True
+
     def deps_factory():
         return pipeline.Deps(query=query, is_suppressed=is_sup, add_suppression=add_sup,
-                             notify=notify, approval_gate=no_gate, now=lambda: NOW)
+                             notify=notify, approval_gate=no_gate, now=lambda: NOW,
+                             is_email_suppressed=is_email_sup,
+                             add_email_suppression=add_email_sup, copy=durable.NoCopy())
 
     import asyncio
 
@@ -154,3 +165,14 @@ def test_demo_page_is_labelled(env):
     assert page.status_code == 200 and "DEMO: sample data" in page.text
     data = env["client"].get("/api/client-engine/demo?format=json", headers=KEY).json()
     assert data["report"]["is_demo"] and len(data["owner_alerts"]) == 6
+
+
+def test_delete_route_needs_confirmation(env):
+    c = env["client"]
+    c.post("/api/client-engine/clients/1/config", headers=KEY, json=SETTINGS)
+    lead_id = c.post("/api/client-engine/clients/1/leads", headers=KEY, json=LEAD).json()["lead_id"]
+    url = f"/api/client-engine/clients/1/leads/{lead_id}"
+    assert c.delete(url, headers=KEY).status_code == 400
+    assert c.delete(f"/api/client-engine/clients/2/leads/{lead_id}?confirm={lead_id}",
+                    headers=KEY).status_code == 404
+    assert c.delete(url + f"?confirm={lead_id}", headers=KEY).status_code == 200

@@ -6,7 +6,7 @@ in 1–3 months · budget $40,000+"). No LLM decides who gets a call.
 
 The rubric is 04-speed-to-lead-flow.md's handoff rule:
   HOT  = in the service area, a job the client does, starting within 3 months
-         (HOT_WINDOW_DAYS), budget at or above the client's floor
+         (the client's hot_window_days), budget at or above the client's floor
   WARM = in area and a wanted job, but start date or budget not given, or
          not the homeowner
 Owner decision 2026-12-16: the hot window is 3 months, not 30 days, to match
@@ -22,10 +22,8 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-# A lead counts as hot when the job starts within this many days.
-HOT_WINDOW_DAYS = 90
-
-STARTS_LATER = "starting later than 3 months"
+LATER_PREFIX = "starting later than "
+STARTS_LATER = LATER_PREFIX + "3 months"
 
 # Job answers that don't say what the job is.
 _OPEN_JOB_ANSWERS = {"other", "others", "something else", "not sure", "not listed", "not sure yet"}
@@ -40,11 +38,14 @@ FIELD_ALIASES = {
     "zip": ("zip_code", "zip", "post_code", "postal_code"),
     "service_area": ("service_area", "in_service_area", "where_is_the_project?"),
     "job_type": ("job_type", "project_type", "service", "what_do_you_need_help_with?",
-                 "what_type_of_project_is_this?", "what_would_you_like_done?"),
+                 "what_type_of_project_is_this?", "what_would_you_like_done?",
+                 "what_are_you_planning?", "what_do_you_need?"),
     "timeline": ("timeline", "when_do_you_want_to_start?", "project_timeline",
-                 "when_would_you_like_to_start?"),
+                 "when_would_you_like_to_start?", "when_do_you_hope_to_start?",
+                 "when_would_you_like_to_swim?", "when_do_you_want_it_done?"),
     "budget": ("budget", "project_budget", "what_is_your_budget?",
-               "what_do_you_expect_the_project_to_cost?"),
+               "what_do_you_expect_the_project_to_cost?", "what_do_you_expect_it_to_cost?",
+               "what_do_you_expect_the_whole_project_to_cost?"),
     "homeowner": ("homeowner", "are_you_the_homeowner?", "do_you_own_the_home?"),
 }
 
@@ -68,6 +69,12 @@ def pick(answers: dict, field: str, field_map: Optional[dict] = None) -> str:
         v = by_key.get(_form_key(k))
         if v not in (None, ""):
             return str(v).strip()
+    if field == "budget":
+        # "What do you expect the build to cost, not counting land?" and the like:
+        # Meta makes the key from the question's words, so match how it starts.
+        for k, v in by_key.items():
+            if k.startswith("what_do_you_expect_") and "cost" in k and v not in (None, ""):
+                return str(v).strip()
     return ""
 
 
@@ -78,7 +85,7 @@ def pick_service_area(answers: dict, field_map: Optional[dict] = None) -> str:
     if found:
         return found
     for k, v in (answers or {}).items():
-        if re.match(r"is_(the|your)_(project|home|job)_in_", _form_key(k)) and v not in (None, ""):
+        if re.match(r"(is_(the|your)_(project|home|job)|will_you_build)_in_", _form_key(k)) and v not in (None, ""):
             return str(v).strip()
     return ""
 
@@ -124,6 +131,10 @@ def timeline_days(raw: str) -> Optional[int]:
         return 365
     if re.search(r"\b(this|next) month\b", t):
         return 30
+    if re.search(r"\bnext year\b", t):
+        return 365
+    if re.search(r"\bover a year\b", t):
+        return 366
     units = {"day": 1, "week": 7, "month": 30, "year": 365}
     m = re.search(r"(\d+)\s*(?:-|to|–)\s*(\d+)\s*(day|week|month|year)", t)
     if m:
@@ -161,9 +172,20 @@ def _job_matches(job: str, wanted: list) -> bool:
     return any(w in j or j in w for w in wanted if w)
 
 
+def is_both(job: str) -> bool:
+    """"Both" on a two-job question: they want the jobs the form offered."""
+    return re.sub(r"[^a-z ]", "", (job or "").lower()).strip() in ("both", "both of them")
+
+
+def is_test_submission(answers: dict) -> bool:
+    """Meta's Lead Ads Testing Tool fills fields with "<test lead: dummy data ...>"."""
+    return any("test lead: dummy data" in str(v).lower() for v in (answers or {}).values())
+
+
 def is_open_job(job: str) -> bool:
     """True when the answer is just "Other" / "Something else"."""
-    return re.sub(r"[^a-z ]", "", (job or "").lower().replace("_", " ")).strip() in _OPEN_JOB_ANSWERS
+    t = re.sub(r"[^a-z ]", "", (job or "").lower().replace("_", " ")).strip()
+    return t in _OPEN_JOB_ANSWERS or t.startswith("not sure ")
 
 
 def homeowner_status(raw: str) -> Optional[bool]:
@@ -213,7 +235,7 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
         elif is_open_job(job) and job.strip().lower() not in cfg.job_types:
             reasons.append(f"job unclear ({job}): ask what they need")
             job_ok = None
-        elif _job_matches(job, cfg.job_types):
+        elif is_both(job) or _job_matches(job, cfg.job_types):
             reasons.append(f"wants: {job}")
             job_ok = True
         else:
@@ -232,6 +254,7 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
     elif budget is None:
         reasons.append("budget not given")
 
+    window = cfg.hot_window_days
     days = timeline_days(fields.get("timeline", ""))
     if days is None:
         reasons.append("start date not given")
@@ -239,8 +262,11 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
         reasons.append("starting within 30 days")
     elif days <= 90:
         reasons.append("starting in 1–3 months")
+    elif days <= window:
+        reasons.append(f"starting within your {window}-day window")
     else:
-        reasons.append(STARTS_LATER)
+        reasons.append(STARTS_LATER if window == 90
+                       else f"{LATER_PREFIX}your {window}-day window")
 
     homeowner = (fields.get("homeowner", "") or "").strip()
     owns = homeowner_status(homeowner)
@@ -251,10 +277,10 @@ def rate(fields: dict, cfg, suppressed: bool = False) -> tuple[str, list[str]]:
         reasons.append(f"check they own the home ({homeowner})")
 
     budget_good_enough = budget_ok or (budget is None and not cfg.require_budget_for_hot)
-    if (in_area is True and job_ok is True and days is not None and days <= HOT_WINDOW_DAYS
+    if (in_area is True and job_ok is True and days is not None and days <= window
             and budget_good_enough and not owner_in_doubt):
         return HOT, reasons
-    if in_area is not False and job_ok is not False and (days is None or days <= 90):
+    if in_area is not False and job_ok is not False and (days is None or days <= window):
         return WARM, reasons
     return COLD, reasons
 

@@ -11,11 +11,12 @@ status: done
 ## What changed
 - Added `scripts/client_rehearsal.py` (offline, throwaway database).
 - Added [[12-client-rehearsal]], [[13-client-onboarding-checklist]], [[14-weekly-report-template]].
-- No app code, settings or live system touched.
+- Then, on Mark's yes the same day: the delivery fixes in draft PR 344 ([[0033-client-lead-second-copy-in-drive]]). No live system or settings touched.
 
 ## Why
 Mark's 2 Jan decision 8: the delivery must-haves are tested before a client goes live.
 
 ## Follow-ups
-- [ ] Mark to say yes or no to the fixes listed in [[12-client-rehearsal]]
-- [ ] Real Meta test lead (needs Mark)
+
+- [ ] Mark to decide on merge and deploy of PR 344 (health and verified backup first)
+- [ ] Real Meta test lead and real Drive copy (needs Mark)

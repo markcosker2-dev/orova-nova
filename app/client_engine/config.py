@@ -33,6 +33,9 @@ class ClientConfig:
     job_types: list = field(default_factory=list)      # jobs the client wants
     min_budget: int = 0              # 0 = no floor
     require_budget_for_hot: bool = True
+    # How soon a job must start to be rated hot. 90 days unless the client's
+    # work is planned further out (custom homes).
+    hot_window_days: int = 90
     booking_url: str = ""            # the client's own booking page, if any
     contact_start_hour: int = DEFAULT_CONTACT_START_HOUR
     contact_end_hour: int = DEFAULT_CONTACT_END_HOUR
@@ -74,5 +77,9 @@ class ClientConfig:
         cfg.service_zips = [str(z).strip()[:5] for z in (cfg.service_zips or []) if str(z).strip()]
         cfg.service_areas = [str(a).strip().lower() for a in (cfg.service_areas or []) if str(a).strip()]
         cfg.job_types = [str(j).strip().lower() for j in (cfg.job_types or []) if str(j).strip()]
+        try:
+            cfg.hot_window_days = min(730, max(30, int(cfg.hot_window_days)))
+        except (TypeError, ValueError):
+            cfg.hot_window_days = 90
         cfg.auto_channels = [str(c).strip().lower() for c in (cfg.auto_channels or [])]
         return cfg

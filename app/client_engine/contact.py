@@ -20,8 +20,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Awaitable, Callable, Optional
 from zoneinfo import ZoneInfo
 
-from app.client_engine.qualify import (COLD, HOT, STARTS_LATER, WARM, first_name,
-                                       is_open_job, rate)
+from app.client_engine.qualify import (COLD, HOT, LATER_PREFIX, WARM, first_name,
+                                       is_both, is_open_job, rate)
 
 AUTO_SEND = "auto_send"
 SEND_BY_HAND = "send_by_hand"
@@ -117,7 +117,7 @@ def draft_reply(fields: dict, rating: str, cfg, now: Optional[datetime] = None) 
     hi = f"Hi {name}," if name else "Hi,"
     biz = cfg.business_name or "our team"
     job_type = (fields.get("job_type") or "").strip().lower()
-    job = f"your {job_type} project" if job_type and not is_open_job(job_type) else "your project"
+    job = f"your {job_type} project" if job_type and not is_open_job(job_type) and not is_both(job_type) else "your project"
     job = job.replace(" project project", " project")
     stop = "Reply STOP to opt out."
     if rating == HOT:
@@ -128,7 +128,7 @@ def draft_reply(fields: dict, rating: str, cfg, now: Optional[datetime] = None) 
     if rating == WARM:
         return (f"{hi} this is {biz}. Thanks for asking about {job}. "
                 f"When would suit you for a quick call to talk it through? {stop}")
-    if rating == COLD and STARTS_LATER in rate(fields, cfg)[1]:
+    if rating == COLD and any(r.startswith(LATER_PREFIX) for r in rate(fields, cfg)[1]):
         # A wanted job that is only further off: keep the door open.
         return (f"{hi} this is {biz}. Thanks for asking about {job}. "
                 f"Would a short call now to talk through your timing help, "
@@ -141,7 +141,7 @@ def draft_reply(fields: dict, rating: str, cfg, now: Optional[datetime] = None) 
 
 
 async def decide_contact(lead: dict, cfg, now: datetime, is_suppressed,
-                         approval_gate=None) -> ContactDecision:
+                         approval_gate=None, is_email_suppressed=None) -> ContactDecision:
     """Decide how the first reply goes out. Every check fails closed.
 
     `is_suppressed(phone) -> bool` is the global opt-out list (app/core/dnc.py
@@ -158,6 +158,13 @@ async def decide_contact(lead: dict, cfg, now: datetime, is_suppressed,
     if phone:
         try:
             if await is_suppressed(phone):
+                return ContactDecision(NO_CONTACT, reasons=["on the opt-out list"])
+        except Exception:
+            return ContactDecision(NO_CONTACT, reasons=["opt-out list unreadable (fail-closed)"])
+
+    if lead.get("email") and is_email_suppressed is not None:
+        try:
+            if await is_email_suppressed(lead["email"]):
                 return ContactDecision(NO_CONTACT, reasons=["on the opt-out list"])
         except Exception:
             return ContactDecision(NO_CONTACT, reasons=["opt-out list unreadable (fail-closed)"])
