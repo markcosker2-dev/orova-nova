@@ -62,7 +62,9 @@ then build. Small, reversible fixes inside an approved task need no extra plan.
 Approval for one item does not carry over to the next. Posts, sends, schedules,
 shares and deletes through MCP tools also hit a permission prompt from the
 outbound gate hook (`.claude/hooks/outbound_gate.py`, ADR-0027). Never work
-around it.
+around it. **Cloud threads in a claude.ai project do not run this hook**
+(code.claude.com/docs/en/claude-projects): there, only these written rules and
+auto mode apply, so ask Mark yourself before any such action.
 
 - Any send, call, DM, email or post to a prospect or the public; releasing held
   leads (lead by lead, or through an explicitly approved campaign gate).
@@ -106,7 +108,7 @@ the newest ICP ADR in `vault/40-decisions/`.
 | `knowledge/` | canonical business facts + compiler (ADR-0005) |
 | `mission-control/` | dashboard UI served by the app |
 | `social/` | Instagram assets, caption style, drafts, lead magnet. **Every Reel follows `.claude/skills/orova-reels`** (Mark, 25 Dec: every new video copies the NAMES reel's look, voice and 7-beat script → full-frame QA → Mark's yes → Metricool); hooks via `ig-reel`, de-AI via `humanizer` + `ig-human` |
-| `.claude/hooks/`, `.claude/settings.json` | the outbound gate (ADR-0027): a permission prompt before any MCP post, send, schedule or delete |
+| `.claude/hooks/`, `.claude/settings.json` | the outbound gate (ADR-0027): a permission prompt before any outward MCP action (post, send, schedule, spend, delete) and any deploy command |
 | `.claude/skills/` | project skills (`orova-start`, `orova-experiments`, `sales-intelligence`, vendored MIT marketing skills, …) |
 | `vault/10-brain/` | operating brief, active context, strategy |
 | `vault/20-ops/sessions/` | dated session notes |
