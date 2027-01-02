@@ -17,3 +17,5 @@ status: active
 **Still to do:** lawyer review, two agreement lines that don't match this path, the made-up-data test, confirming the consent answer is visible to OROVA.
 
 **Added after Mark's review (2 Jan):** lead response and missed-lead sheet, spreadsheet security checks, opt-outs passed on at once, report definitions dated by Meta creation time, service boundary. The weekly report for client one is in the workflow doc.
+
+**Lead categories (Mark, 2 Jan):** Qualified (budget confirmed), Needs confirmation, Not qualified, replacing hot and warm. Start bands: remodelers 0-3 and 4-6 months; builders 0-6 and 7-12 until Mark says otherwise.
