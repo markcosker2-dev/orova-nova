@@ -42,3 +42,7 @@ now sets a 15-minute checking interval in staffed hours, a repeat-submission rul
 a security incident procedure. The Meta rehearsal waits for a reviewed, published
 privacy notice. Lawyer questions are at the end of the test. Test sheet and answer
 key rebuilt; report figures rechecked.
+
+Mark, 7:49 PM: 15-minute checking stays preferred; a longer written interval is
+allowed only with stated cover, otherwise decline. Workflow and test 1.2 updated.
+The new agreement draft does not contradict them on lead checking.
