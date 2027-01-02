@@ -68,7 +68,13 @@ Its legal and pricing claims (FCC rule numbers, case law, Meta terms, Claude pla
 - also asks before a shell command that deploys (push or merge into `main`, Render writes);
 - lets reads, Gmail drafts and labels, the session's own tools and everyday git and test commands through.
 
-It prompts, never blocks. It is a guard against mistakes, not a sandbox: a script that calls an API itself, or a click in a logged-in browser, is not seen. Tests: `tests/test_outbound_gate.py`.
+It prompts, never blocks. Tests: `tests/test_outbound_gate.py`.
+
+**Open security limitations (2 Jan 2027):**
+- **Cloud threads in a claude.ai project do not run repository hooks**, so the gate does nothing there ([Anthropic docs](https://code.claude.com/docs/en/claude-projects), "What threads pick up from your repositories", read 2 Jan). Cloud sessions started above several repositories don't either. It applies to Claude Code started in this repo folder, and to single-repo cloud sessions per the [settings docs](https://code.claude.com/docs/en/settings).
+- Clicks in a logged-in browser or computer use are not seen.
+- A script that calls an API itself, or a command written to hide what it does, is not seen.
+- A live prompt has not been observed yet.
 
 ## Consequences
 

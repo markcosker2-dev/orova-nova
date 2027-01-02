@@ -16,8 +16,9 @@ missed Buffer, Meta ads, Render and Apollo):
   * Shell commands ask only when they deploy: a push or merge into main, or a
     write to Render. Everyday git, test and gh commands pass.
 
-It is a guard against mistakes, not a sandbox: a script that calls an API by
-itself, or clicks in a logged-in browser, is not seen here.
+It is a guard against mistakes, not a sandbox. Not seen here: clicks in a
+logged-in browser or computer use, a script that calls an API by itself, and a
+command written to hide what it does.
 
 Stdlib only. Fails open to "ask" (never to silent allow) on bad MCP input.
 """
@@ -43,6 +44,9 @@ GITHUB_BRANCH_WRITE = re.compile(r"^(push_files|create_or_update_file|delete_fil
 GUARDED = re.compile(
     r"facebook|meta_ads|instagram|buffer|metricool|gmail|apollo|render|composio|(^|_)make($|_)"
 )
+# Named like reads, but they can spend Apollo credits: a company search costs
+# one, and a reply to an Apollo agent can approve its spend or changes.
+COSTS = re.compile(r"^apollo_(mixed_companies_search$|agent_(?!poll_|explain_))")
 # Writes that never leave Mark's own mailbox and are easy to undo.
 GMAIL_SAFE = {
     "create_draft", "update_draft", "create_label", "label_message", "label_thread",
@@ -61,7 +65,7 @@ WRITE_VERBS = set(
     "unarchive set clear append insert write copy mark respond submit finalize "
     "configure assign unassign enroll pause unpause interact revoke rotate accept "
     "decline request restart rollback refund pay charge buy purchase refine upscale "
-    "reschedule execute manage".split()
+    "reschedule execute manage compose".split()
 )
 
 
@@ -111,7 +115,7 @@ def check_mcp(name: str, tin: dict) -> str | None:
     if "gmail" in server and action in GMAIL_SAFE:
         return None
     guarded = bool(GUARDED.search(server)) or action.startswith(("apollo_", "ads_"))
-    if is_write(action, guarded):
+    if COSTS.search(action) or is_write(action, guarded):
         return f"{name} publishes, sends, spends or changes something outside the repo."
     return None
 
@@ -120,7 +124,7 @@ def check_mcp(name: str, tin: dict) -> str | None:
 
 MAIN_REFS = {"main", "master", "refs/heads/main", "refs/heads/master"}
 SEPARATORS = set(";&|()\n")
-WRAPPERS = {"sudo", "env", "nohup", "time", "command", "exec", "timeout", "then", "do", "else"}
+WRAPPERS = {"sudo", "env", "nohup", "time", "command", "exec", "timeout", "then", "do", "else", "xargs"}
 HTTP_CLIENTS = {"curl", "wget", "http", "https", "xh", "iwr", "irm",
                 "invoke-webrequest", "invoke-restmethod"}
 GH_API_WRITE = re.compile(
@@ -176,7 +180,8 @@ def pushes_main(args: list[str], cwd: str) -> bool:
         return on_main(cwd)
     for ref in refs:
         dest = ref.lstrip("+").split(":")[-1]
-        if dest in MAIN_REFS or (dest == "HEAD" and on_main(cwd)):
+        # HEAD or a shell variable: judge by the branch that is checked out.
+        if dest in MAIN_REFS or ((dest == "HEAD" or "$" in dest) and on_main(cwd)):
             return True
     return False
 
@@ -203,12 +208,18 @@ def check_segment(seg: list[str], cwd: str) -> str | None:
     if head == "gh":
         if args[:2] == ["pr", "merge"]:
             return "merging a pull request (a merge to main deploys)."
+        if args[:2] == ["workflow", "run"] and "deploy" in line.lower():
+            return "starting the deploy workflow."
+        if args[:2] == ["api", "graphql"] and re.search(r"mutation[\s\S]*(merge|createcommit|updateref)", line, re.I):
+            return "merging through the GitHub API (a merge to main deploys)."
         if args[:1] == ["api"] and re.search(r"/(merge|merges|auto_merge)\b|git/refs/heads/(main|master)", line):
             if GH_API_WRITE.search(line):
                 return "merging through the GitHub API (a merge to main deploys)."
     if head == "render" and re.search(r"\b(create|trigger|restart|rollback|delete|update|suspend|resume|ssh)\b", line):
         return "Render CLI change to the live service."
     if head in HTTP_CLIENTS:
+        if any(re.search(r"\$\{?\w*(RENDER|DEPLOY)\w*HOOK", a, re.I) for a in args):
+            return "Render deploy hook."
         paths = render_paths(args)
         if any(p.startswith("/deploy/") for p in paths):
             return "Render deploy hook."

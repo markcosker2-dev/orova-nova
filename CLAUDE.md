@@ -62,7 +62,9 @@ then build. Small, reversible fixes inside an approved task need no extra plan.
 Approval for one item does not carry over to the next. Posts, sends, schedules,
 shares and deletes through MCP tools also hit a permission prompt from the
 outbound gate hook (`.claude/hooks/outbound_gate.py`, ADR-0027). Never work
-around it.
+around it. **Cloud threads in a claude.ai project do not run this hook**
+(code.claude.com/docs/en/claude-projects): there, only these written rules and
+auto mode apply, so ask Mark yourself before any such action.
 
 - Any send, call, DM, email or post to a prospect or the public; releasing held
   leads (lead by lead, or through an explicitly approved campaign gate).

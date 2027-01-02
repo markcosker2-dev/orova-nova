@@ -40,6 +40,8 @@ MUST_ASK = [
     "Apollo_io__apollo_people_match", "Apollo_io__apollo_organizations_enrich",
     "Apollo_io__apollo_phone_calls_create", "Apollo_io__apollo_autonomous_agents_run_now",
     "Apollo_io__apollo_agent_connect_mailbox", "Apollo_io__apollo_agent_workflow_automation",
+    "Apollo_io__apollo_mixed_companies_search", "Apollo_io__apollo_agent_find_prospects",
+    "vidIQ__vidiq_compose",
     # Render
     "Render__trigger_deploy", "Render__update_environment_variables", "Render__suspend_service",
     "Render__create_web_service", "Render__approve_blueprint", "Render__run_cron_job",
@@ -69,6 +71,7 @@ MUST_PASS = [
     "Apollo_io__apollo_contacts_search", "Apollo_io__apollo_mixed_people_api_search",
     "Apollo_io__apollo_labels_index", "Apollo_io__apollo_deals_show",
     "Apollo_io__apollo_domain_purchase_index", "Apollo_io__apollo_analytics_sync_report",
+    "Apollo_io__apollo_organizations_lookup", "Apollo_io__apollo_agent_poll_task",
     "Render__list_services", "Render__get_deploy", "Render__list_logs",
     "Render__select_workspace", "Render__query_render_postgres",
     "Metricool_Social_Media_Management__getScheduledPosts",
@@ -114,6 +117,10 @@ def test_github_file_writes_ask_only_on_main():
     "git add . && git commit -m x && git push origin main",
     "git push --all",
     "bash -c 'git push origin main'",
+    "echo x | xargs git push origin main",
+    "gh workflow run render-deploy.yml",
+    "gh api graphql -f query='mutation{mergePullRequest(input:{})}'",
+    "curl -X POST $RENDER_DEPLOY_HOOK",
     "gh pr merge 12 --squash",
     "gh api -X PUT repos/o/r/pulls/12/merge",
     "gh api --method=PUT repos/o/r/pulls/12/ccr/auto_merge -f merge_method=squash",
@@ -142,6 +149,8 @@ def test_deploy_commands_ask(command):
     "gh api repos/o/r/pulls/12/merge",
     "gh api -X POST repos/o/r/pulls -f head=x -f base=main",
     "gh pr view 12",
+    "gh api graphql -f query='query{viewer{login}}'",
+    "curl -s $RENDER_EXTERNAL_URL/health",
     "curl -s https://orova-nova.onrender.com/health",
     "curl -s https://api.render.com/v1/services",
     "grep -r 'api.render.com/deploy/' .",
@@ -165,6 +174,9 @@ def test_bare_push_depends_on_current_branch(tmp_path):
     git("checkout", "-b", "feature")
     assert bash("git push", str(tmp_path)) is None
     assert bash("git push -u origin HEAD", str(tmp_path)) is None
+    assert bash('git push -u origin "$BRANCH"', str(tmp_path)) is None
+    git("checkout", "main")
+    assert bash("git push origin $BRANCH", str(tmp_path))
 
 
 def test_other_tools_are_ignored():
