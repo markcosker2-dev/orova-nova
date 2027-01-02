@@ -36,9 +36,8 @@ SEQUENCES = {
                 "subject_template": "Quick question about {company}",
                 "body_template": (
                     "Hi {first_name},\n\n"
-                    "Saw {company} and thought of you. We help {industry} businesses on the West Coast "
-                    "stop chasing bad leads — our system qualifies every lead automatically so you only "
-                    "talk to people who are actually interested.\n\n"
+                    "Saw {company} and thought of you. We run Meta ads that bring homeowner leads to "
+                    "{industry} businesses, and check each one against your rules.\n\n"
                     "Worth a 15-min chat?\n\n"
                     "Nova @ OROVA"
                 ),
@@ -49,9 +48,8 @@ SEQUENCES = {
                 "subject_template": "Re: Quick question about {company}",
                 "body_template": (
                     "Hi {first_name},\n\n"
-                    "Just circling back. The short version of what we do: every lead your ads "
-                    "bring in gets called and qualified within minutes, so the only calls you "
-                    "take are people ready to move.\n\n"
+                    "Just circling back. The short version of what we do: we run the ads, the "
+                    "leads come straight to you, and we check and report on every one.\n\n"
                     "Happy to show you how it works.\n\n"
                     "Nova @ OROVA"
                 ),
@@ -62,8 +60,8 @@ SEQUENCES = {
                 "subject_template": "Your leads, {company}",
                 "body_template": (
                     "Hi {first_name},\n\n"
-                    "Quick thought — what if every lead that came in was already qualified before you "
-                    "picked up the phone? That's what we do with Meta Ads + AI qualification.\n\n"
+                    "Quick thought — what if each lead came with the job, the area and the start date "
+                    "before you picked up the phone? That's what our Meta ad forms ask.\n\n"
                     "Want me to show you?\n\n"
                     "Nova @ OROVA"
                 ),
@@ -76,7 +74,7 @@ SEQUENCES = {
                     "Hi {first_name},\n\n"
                     "I don't want to be that person who keeps emailing, so this is my last note.\n\n"
                     "If getting better leads is ever a priority for {company}, we'd love to help. "
-                    "Our system runs 24/7 so you don't have to chase.\n\n"
+                    "We run the ads and report every week.\n\n"
                     "Here when you're ready.\n\n"
                     "Nova @ OROVA"
                 ),
@@ -93,8 +91,8 @@ SEQUENCES = {
                 "subject_template": "Great connecting, {first_name}",
                 "body_template": (
                     "Hi {first_name},\n\n"
-                    "Great chatting! Quick recap — we run Meta Ads that bring in leads, "
-                    "then our AI qualifies them within 60 seconds so you only talk to real prospects.\n\n"
+                    "Great chatting! Quick recap — we run Meta ads that bring in homeowner leads, "
+                    "check each one against your rules and send you a weekly report.\n\n"
                     "Let me know if you want to dive deeper.\n\n"
                     "Nova @ OROVA"
                 ),
@@ -105,9 +103,8 @@ SEQUENCES = {
                 "subject_template": "How this works for {industry}",
                 "body_template": (
                     "Hi {first_name},\n\n"
-                    "Picture your lead flow with the chasing removed — every enquiry called and "
-                    "qualified by our AI before it ever reaches you, so each call you take is "
-                    "someone ready to talk business.\n\n"
+                    "Picture your lead flow with the guesswork removed — each enquiry arrives with the "
+                    "job, the area and the start date, and gets checked against your rules.\n\n"
                     "Could this work for {company}?\n\n"
                     "Nova @ OROVA"
                 ),
@@ -119,7 +116,7 @@ SEQUENCES = {
                 "body_template": (
                     "Hi {first_name},\n\n"
                     "I put together a custom proposal for {company} based on our conversation — "
-                    "Meta Ads + AI lead qualification tailored to the {industry} space.\n\n"
+                    "Meta lead ads tailored to the {industry} space.\n\n"
                     "Mark's free this week to walk you through it. When works?\n\n"
                     "Nova @ OROVA"
                 ),
@@ -137,7 +134,7 @@ SEQUENCES = {
                 "body_template": (
                     "Hi {first_name},\n\n"
                     "We were reviewing our pipeline and {company} came up. Since we last spoke, "
-                    "we've sharpened how our AI qualifies leads — worth a fresh look if better "
+                    "we've sharpened how we check leads — worth a fresh look if better "
                     "lead quality is on your radar this quarter.\n\n"
                     "Worth a quick call?\n\n"
                     "Nova @ OROVA"
@@ -149,8 +146,8 @@ SEQUENCES = {
                 "subject_template": "Only speak to buyers, {first_name}",
                 "body_template": (
                     "Hi {first_name},\n\n"
-                    "The pitch in one line: your ads bring leads in, our AI calls and qualifies "
-                    "every one within minutes, and {company} only ever talks to the serious ones.\n\n"
+                    "The pitch in one line: we run your ads, the leads come straight to {company}, "
+                    "and every one gets checked and reported.\n\n"
                     "If growth is on the plan this quarter, Mark would love to chat.\n\n"
                     "Nova @ OROVA"
                 ),
@@ -169,8 +166,8 @@ SEQUENCES = {
                     "Hi {first_name},\n\n"
                     "Thanks for the great conversation! Here's what happens next:\n\n"
                     "1. We'll set up your Meta Ads campaigns\n"
-                    "2. Our AI starts qualifying every lead within 60 seconds\n"
-                    "3. You only take calls from real prospects\n\n"
+                    "2. New leads come straight to you, and we check each one every working day\n"
+                    "3. You get a report every week\n\n"
                     "Mark will send over the proposal by end of week.\n\n"
                     "Nova @ OROVA"
                 ),
@@ -181,7 +178,7 @@ SEQUENCES = {
                 "subject_template": "Your {company} campaign setup",
                 "body_template": (
                     "Hi {first_name},\n\n"
-                    "We're getting your Meta Ads + lead qualification system set up. "
+                    "We're getting your Meta lead ads set up. "
                     "Found some quick wins that could boost your lead flow right away.\n\n"
                     "Mark can walk you through the findings on a quick call — when works?\n\n"
                     "Nova @ OROVA"

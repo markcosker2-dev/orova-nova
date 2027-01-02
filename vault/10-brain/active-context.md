@@ -13,6 +13,10 @@ tags: [brain, active, session-start]
 
 **2 Jan, outbound permission gate (audit B-07, see [[2027-01-02-outbound-gate]]):** widened to Buffer, Meta ads, Gmail, Apollo, Render and deploy commands. Works only in Claude Code opened in the repo folder, **not in project cloud threads** and not for browser clicks.
 
+**2 Jan, server freeze fix (see [[2027-01-02-server-freeze-fix]]):** the dashboard's run-lane freeze (B-06) is fixed in a draft PR. Not merged: needs Mark's OK, a healthy Nova and a verified backup.
+
+**2 Jan, one offer and one target (see [[2027-01-02-business-facts]]):** Mark set it: US remodelers and custom home builders first (equally), pool and HVAC second; managed Meta lead service, not software; $1,500 for three months then $2,000, no refunds. Older target and package lines below are out. The code change is in a draft PR, not merged or live.
+
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 
 **23 Dec, GitHub audit (see [[2026-12-23-github-audit]]):** AI-caller consent is now per client, client calls stay out of OROVA's pipeline, the failing learning job is removed and area answers replace ZIPs. PRs 321, 327 and 331 are live (last restart 31 Dec, 10:02 AM Manila; 404 leads, clean). AI calls stay off. Mark's own account steps are in the private report.

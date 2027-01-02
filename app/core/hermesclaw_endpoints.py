@@ -148,19 +148,22 @@ async def api_improvement_log(since_id: int = 0, limit: int = 500):
 @router.post("/worker/trigger/lane/{lane}")
 async def api_trigger_lane(lane: int, client_id: int = 0):
     """Manually trigger a specific worker lane for testing."""
-    from app.core.hardening import zero_budget_mode
+    from app.core.hardening import kill_switch_engaged, zero_budget_mode
     if lane == 8 and zero_budget_mode():
         return {"status": "blocked", "message": "Learning lane is paused in $0 mode. Use Check Learning for ledger observations only."}
     from app.worker import (
         run_ceo_fast_lane, run_lead_hunt_slow_lane, run_reply_monitor,
         run_cold_lead_escalation, run_phone_first_lane, cloud_backup_job,
-        ceo_brain_job, health_check_job, self_improvement_job, sequence_drip_job
+        ceo_brain_job, health_check_job, self_improvement_job, sequence_drip_job,
+        _run_async, start_lane_in_background,
     )
+    # Lanes 1-4 and 10 are coroutines for one client; 5-9 are the scheduler's
+    # own sync jobs. Both become a plain callable for a background thread.
     lane_map = {
-        1: lambda: run_ceo_fast_lane(client_id),
-        2: lambda: run_lead_hunt_slow_lane(client_id),
-        3: lambda: run_reply_monitor(client_id),
-        4: lambda: run_cold_lead_escalation(client_id),
+        1: lambda: _run_async(run_ceo_fast_lane(client_id)),
+        2: lambda: _run_async(run_lead_hunt_slow_lane(client_id)),
+        3: lambda: _run_async(run_reply_monitor(client_id)),
+        4: lambda: _run_async(run_cold_lead_escalation(client_id)),
         5: cloud_backup_job,
         6: ceo_brain_job,
         7: health_check_job,
@@ -170,14 +173,17 @@ async def api_trigger_lane(lane: int, client_id: int = 0):
         # already-emailed leads, so this is the one that can call a fresh
         # licence-sourced lead. Triggering it by hand is the fastest route to
         # the first transcript.
-        10: lambda: run_phone_first_lane(client_id),
+        10: lambda: _run_async(run_phone_first_lane(client_id)),
     }
-    fn = lane_map.get(lane)
-    if not fn:
+    job = lane_map.get(lane)
+    if not job:
         raise HTTPException(status_code=400, detail=f"Unknown lane {lane}. Valid: 1-10")
-    from app.worker import _run_async
-    _run_async(fn())
-    return {"status": "ok", "message": f"Lane {lane} triggered"}
+    # Same rule as the scheduler: the kill switch stops every lane but backup.
+    if lane != 5 and kill_switch_engaged():
+        return {"status": "blocked", "message": "Kill switch is engaged. Only the backup lane can run."}
+    if not start_lane_in_background(lane, job):
+        return {"status": "busy", "message": f"Lane {lane} is already running"}
+    return {"status": "ok", "message": f"Lane {lane} started"}
 
 
 @router.get("/revenue_metrics")

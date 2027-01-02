@@ -19,14 +19,13 @@ Each email is a **different day**. Escalation email→call is sequential and spa
 
 ## Per-touch craft
 
-- **FU1** — new value, not a nag: *"One more thought, {name} — the reason this fits
-  {niche} specifically is speed-to-lead: every inquiry called in minutes. Worth 10?"*
-- **FU2** — proof-by-existence: *"{name} — quick reframe: the outreach you're
-  reading is the product. If your leads got worked this fast, would that move the
-  needle for {company}?"*
+- **FU1** — new value, not a nag: *"One more thought, {name} — our ad forms ask
+  the job, area and start date, so you know what you're driving out to. Worth 10?"*
+- **FU2** — show the work: *"{name} — I can show you a sample ad and form for a
+  {niche} business. Would that help?"*
 - **FU3 / break-up** — clean exit, no guilt-trip, no fake deadline:
-  > "{name}, I'll leave it here — last note from me. If qualifying every lead in
-  > minutes ever becomes worth a look for {company}, I'm one reply away. — Nova"
+  > "{name}, I'll leave it here — last note from me. If homeowner leads from Meta
+  > ever become worth a look for {company}, I'm one reply away. — Nova"
   Nothing may send after a break-up. If the system would, that's a bug — flag it.
 
 ## Reply handling

@@ -29,14 +29,15 @@ def test_icp_narrowed_to_owner_reachable_verticals():
     icp = _load_context()["icp"]
     primary = " | ".join(icp["primary_verticals"])
     secondary = " | ".join(icp["secondary_verticals"])
-    # Owner decision 2026-12-15: remodelers, builders, pool builders and HVAC.
-    for wanted in ("remodelers", "home builders", "Pool builders", "HVAC"):
+    # ADR-0032 (2027-01-02): remodelers + custom builders first, pool + HVAC second.
+    for wanted in ("remodeling contractors", "custom home builders"):
         assert wanted in primary
-    for dropped in ("plumbing", "electrical", "roofing", "real estate"):
-        assert dropped not in primary.lower()
+    for wanted in ("Pool builders", "HVAC"):
+        assert wanted in secondary
+    for dropped in ("plumbing", "electrical", "roofing", "real estate", "automotive"):
+        assert dropped not in (primary + secondary).lower()
     assert "aviation" not in primary.lower()      # moved out of primary
     assert "yacht" not in primary.lower()
-    assert "opportunistic only" in secondary       # kept, explicitly deprioritized
 
 
 def test_funnel_benchmarks_present_with_derivation_pointer():
@@ -52,9 +53,10 @@ def test_margin_target_corrected_with_conservative_floor_retained():
     assert "75-80%" in margin  # worst-case floor kept for external conversations
 
 
-def test_outreach_leads_with_package_1():
+def test_outreach_diagnoses_before_prescribing():
     value = _load_context()["outreach"]["initial_email_framework"]["value"]
-    assert "Package 1" in value
+    assert "DIAGNOSE BEFORE PRESCRIBING" in value
+    assert "Package" not in value
 
 
 def test_calling_policy_pins_business_line_only():
@@ -64,11 +66,15 @@ def test_calling_policy_pins_business_line_only():
     assert "dnc.py" in policy["known_gap"]
 
 
-def test_pricing_unchanged_by_this_edit():
-    """§6 touched margin WORDING only — package prices must be untouched."""
-    services = _load_context()["services"]
-    assert services[0]["price_monthly_usd"] == 4000
-    assert services[1]["price_monthly_usd"] == 5000
+def test_one_offer_one_price_no_refunds():
+    ctx = _load_context()
+    assert len(ctx["services"]) == 1
+    assert ctx["services"][0]["price_monthly_usd"] == 1500
+    assert ctx["services"][0]["price_after_term_monthly_usd"] == 2000
+    assert "never refunded" in ctx["commercial_terms"]["refund_policy"]
+    text = json.dumps(ctx)
+    for stale in ("$4,000 and $5,000 packages", "Partial refunds", "Package 3"):
+        assert stale not in text
 
 
 def test_hunt_rotation_excludes_aviation_and_yachting():
@@ -100,8 +106,13 @@ def test_hunt_rotation_leads_with_homes_and_drops_auto():
     """
     from app.worker import DEFAULT_HUNT_NICHES
     joined = " | ".join(DEFAULT_HUNT_NICHES).lower()
-    for expected in ("custom home builder", "luxury real estate agent"):
+    for expected in ("custom home builder", "remodel", "pool builder", "hvac"):
         assert expected in joined, f"missing rotation niche: {expected}"
+    # ADR-0032: remodelers and custom builders are hunted equally.
+    assert sum("remodel" in n for n in DEFAULT_HUNT_NICHES) == sum(
+        "builder" in n and "pool" not in n for n in DEFAULT_HUNT_NICHES)
+    for dropped in ("real estate", "interior design"):
+        assert dropped not in joined
 
     def _count(keys):
         return len([n for n in DEFAULT_HUNT_NICHES if any(k in n.lower() for k in keys)])
