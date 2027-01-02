@@ -3,12 +3,12 @@ name: 2027-01-02-critical-docs
 description: Brought the critical documents up to Mark's 2 Jan decisions
 type: session
 created: 2027-01-02
-status: active
+status: done
 ---
 
 # Critical documentation update
 
-**State 2 Jan 2027:** PR 343, draft, based on `main`. Not merged. Documents only.
+**State 2 Jan 2027:** PR 343, merged to `main` with `[skip render]` on Mark's conditional OK (diff reviewed, live state and backup checked). Documents only; no restart.
 
 **Later the same day:** PR 341 went live, so the docs were moved onto `main` and brought up to Mark's later decisions (manual path for client one, four weeks of acquisition, money wording, lead groups).
 

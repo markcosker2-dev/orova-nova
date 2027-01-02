@@ -1,6 +1,6 @@
 ---
 name: program-2026-12-architecture
-description: Current OROVA / Nova system map (2 Jan 2027), built from the code. Process model, the 9 worker lanes, endpoints, data stores, integrations and the gates on every side effect
+description: Current OROVA / Nova system map (2 Jan 2027), built from the code. Process model, the scheduled lanes, endpoints, data stores, integrations and the gates on every side effect
 type: doc
 created: 2026-12-03
 status: active
@@ -45,7 +45,6 @@ flowchart LR
 - **Every lane runs through `_safe_job`** (`app/worker.py`). It contains exceptions so one failing lane can't starve the others (a July 2026 incident). With `ZERO_BUDGET_MODE` on (the default) it skips lanes 1, 4, 4b, 7, 8 and 9, and lane 2 once 20 or more leads are stored.
 - **Free-tier sleep:** Render free services can sleep; while asleep no lane runs. Read `/health` before assuming Nova is up.
 - **Boot restore:** when the database is empty, Nova restores the newest Drive backup, and falls back to the Google Sheet (leads only). A failed restore marks the run degraded so it can't overwrite the good backup.
-
 - **Manual lane runs** (`POST /api/worker/trigger/lane/{n}`) run on their own thread, and a second press is refused while one is going.
 - **Render hours:** 750 free hours a month shared across the workspace; when used up, free services stop until next month.
 
@@ -56,7 +55,7 @@ flowchart LR
 | 1 Fast | `APPROVAL_CHECK_MINUTES` | Checks approvals, executes approved calls | Retell calls | `ZERO_BUDGET_MODE`, `CALLS_AUTOPILOT=0`, the consent gate, DNC |
 | 2 Slow | `HUNT_INTERVAL_MINUTES` | Lead hunting | DB writes | daily limit, per-source switches, $0-mode cap; `TARGET_NICHE` (set in Render) overrides the built-in hunt list |
 | 2b New shops | daily 07:30 Manila | Up to 5 new-shop leads as `DM Ready` | DB writes | research only |
-| 3 Replies | `REPLY_CHECK_MINUTES` | Reply and drip monitoring | reads inbox | none |
+| 3 Replies | `REPLY_CHECK_MINUTES` | Reply and drip monitoring | reads inbox | kill switch |
 | 4 Cold escalation | `COLD_CALL_CHECK_MINUTES` | Cold lead → call | Retell calls | `ZERO_BUDGET_MODE`, consent gate |
 | 4b Phone-first | `PHONE_FIRST_CHECK_MINUTES` | Calls never-emailed leads | Retell calls | `ZERO_BUDGET_MODE`, `PHONE_FIRST_ENABLED`, consent gate |
 | 5 Backup | hourly | Drive backup (an unchanged DB is not re-uploaded) | Drive write | runs even with the kill switch on |
