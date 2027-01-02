@@ -15,3 +15,5 @@ status: active
 **Housing check:** declare Housing for remodelers, custom builders, HVAC and pool builders, which keeps [[0028-declare-housing-special-ad-category-when-in-doubt]].
 
 **Still to do:** lawyer review, two agreement lines that don't match this path, the made-up-data test, confirming the consent answer is visible to OROVA.
+
+**Added after Mark's review (2 Jan):** lead response and missed-lead sheet, spreadsheet security checks, opt-outs passed on at once, report definitions dated by Meta creation time, service boundary. The weekly report for client one is in the workflow doc.
