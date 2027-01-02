@@ -39,6 +39,13 @@ These are test thresholds, not benchmarks. My additions: wait a week after the 2
 - Builders hear about the long sales cycle before the price. Judge them on early signs: qualified inquiries, consultations, appointments, site visits, pipeline. Never sell these as contracts.
 - Prices unchanged.
 
+## Two hard answers added (Mark, 2:44 PM)
+- "Why be your first client?": direct accountability. The client owns the ad account, ad money goes to Meta, a qualified inquiry is agreed before launch and reported against. Say it is the planned process, not a proven one, and that leaving after month one doesn't remove the risk.
+- "What is a qualified lead?": right project, area, budget and timing, agreed in writing before launch. Who decides is asked on the client's call, not the form. Some wrong people will still come; the report shows them and the ad or form changes. Never promise every lead is qualified, and never promise exact area targeting (Housing category: no ZIP codes, at least 15 miles around a city).
+- Sample work, client work and results are three different things. Remodeling samples are not shown to builders as proof.
+- The first five firms stay. 25 remodelers and 25 builders before comparing the two.
+- New practice drill on lead quality.
+
 ## Follow-ups
 - [ ] Mark: has Mark run paid ads for anyone before OROVA?
 - [x] One client per trade per city: no promise for now (Mark, 2 Jan).
