@@ -59,6 +59,12 @@ These are test thresholds, not benchmarks. My additions: wait a week after the 2
 - Wednesday to Friday: two remodelers and three custom builders a day, if both have good firms. Planned total after Friday: 12 and 13. The tracker shows planned against sent.
 - Practice calls are paused for now.
 
+## Checkpoints and lead checking (Mark, 7:49 PM)
+- The week of 4 to 8 January is now 21 messages: 10 remodelers and 11 builders (Friday has one builder). This replaces the 12 and 13 above.
+- The tracker's Results tab shows the Friday checkpoints, filled from the log: sent, logged in full, detail checked, opt-out line, positive replies, calls booked. They are internal checkpoints, not benchmarks. December messages are left out.
+- The log has three new columns: account messaged, detail checked, opt-out line.
+- The call guide asks whether someone can check leads every 15 minutes. A longer interval is fine if it is written down and workable. Otherwise, decline the client. Never call it an instant alert.
+
 ## Follow-ups
 - [ ] Mark: has Mark run paid ads for anyone before OROVA?
 - [x] One client per trade per city: no promise for now (Mark, 2 Jan).

@@ -11,9 +11,10 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
-- 2027-01-02: sales kit matched to Mark's four-week plan, and an outreach tracker with decision rules built. Same day: cost wording, no exclusivity promise, remodeler first for client one. Answers added for "why be first?" and "what is a qualified lead?". Call timing with the demo deck, three lead groups and start-date bands added. Opt-out sentence, no-interest reply and week-one mix added. [[2027-01-02-sales-kit-and-outreach-tracker]]
-- 2027-01-02: server freeze on manual "run lane" (B-06) fixed with tests in a draft PR; not merged or deployed. [[2027-01-02-server-freeze-fix]]
-- 2027-01-02: one offer, price, refund rule and target customer across Nova (audit B-03); tested, draft PR, not merged. [[2027-01-02-business-facts]]
+- 2027-01-02: sales kit matched to Mark's four-week plan, and an outreach tracker with decision rules built. Same day: cost wording, no exclusivity promise, lead groups, start bands, opt-out sentence, no-interest reply, Friday 8 Jan checkpoints and the lead-checking question added. [[2027-01-02-sales-kit-and-outreach-tracker]]
+- 2027-01-02: critical documents updated (operating brief, active context, commercial terms, architecture); PR 343, merged 2 Jan with [skip render] on Mark's OK. [[2027-01-02-critical-docs]]
+- 2027-01-02: server freeze on manual "run lane" (B-06) fixed with tests; merged and live 2 Jan (PR 341). [[2027-01-02-server-freeze-fix]]
+- 2027-01-02: one offer, price, refund rule and target customer across Nova (audit B-03); tested; merged and live 2 Jan (PR 341). [[2027-01-02-business-facts]]
 - 2027-01-02: outbound permission gate widened (audit B-07); PR 338 merged with [skip render]. [[2027-01-02-outbound-gate]]
 - 2026-12-25: NAMES reel made with the "Illusion of Novelty" steps, approved by Mark and scheduled for 6 Jan. Its style and script are now the default for all new videos (reel skill updated). [[2026-12-25-novelty-reel]]
 - 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
