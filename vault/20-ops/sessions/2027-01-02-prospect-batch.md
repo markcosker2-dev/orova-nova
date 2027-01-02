@@ -16,3 +16,5 @@ status: done
 - Later on 2 Jan: Monday and Tuesday drafts checked and reworded to Mark's style; 24 more builders screened (9 strong, 14 possible, 1 reject). Usable builders: 39.
 - Mark restored one opt-out sentence in every first message. Monday and Tuesday texts finalised; 12 firms proposed for Wed to Fri (2 remodelers + 3 builders Wed and Thu, only 2 strong enough for Fri), waiting for approval.
 - Nothing sent.
+- Mark approved 11 of the 12 Wed to Fri firms provisionally (one on hold). Extra size, decision-maker and activity checks done for four of them.
+- 25 more firms (13 remodelers, 12 builders) listed for the week of 11 Jan, each with something dated 2026. Licences, capacity and (mostly) ads not checked. Waiting for Mark's approval.
