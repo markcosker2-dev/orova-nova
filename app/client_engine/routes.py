@@ -12,6 +12,8 @@ Dashboard key required:
   POST /api/client-engine/leads/{id}/outcome       {"outcome": "attended|no_show|sold|lost|not_a_fit"}
   POST /api/client-engine/leads/{id}/opt-out       the lead asked to stop
   DELETE /api/client-engine/clients/{id}/leads/{lead_id}?confirm={lead_id}
+  DELETE /api/client-engine/clients/{id}/leads?confirm={id}
+  GET  /api/client-engine/backup-check
   GET  /api/client-engine/clients/{id}/report      ?days=7&spend=&format=json|text|html
   GET  /api/client-engine/demo                     ?format=json|text|html  (sample data only)
 
@@ -19,6 +21,7 @@ Nothing here sends a message to a lead. See contact.py for why.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import uuid
@@ -206,6 +209,28 @@ def build_router(auth_dependency: Callable[..., Any],
             raise HTTPException(status_code=404, detail="Lead not found for that client")
         return {"status": "ok", "copy_removed": result["copy_removed"],
                 "note": pipeline.deletion_message(result, lead_id)}
+
+    @router.delete("/api/client-engine/clients/{client_id}/leads")
+    async def delete_all_leads(client_id: int, confirm: int = 0, authorized: bool = auth):
+        """End of an agreement. `confirm` must repeat the client id."""
+        if confirm != client_id:
+            raise HTTPException(status_code=400,
+                                detail=f"Deleting is permanent. Add ?confirm={client_id}")
+        result = await pipeline.delete_client_leads(deps_factory(), client_id, by="api")
+        return {"status": "ok", **result}
+
+    @router.get("/api/client-engine/backup-check")
+    async def backup_check(authorized: bool = auth):
+        """Client lead rows still held by each database backup in Drive."""
+        from app.skills.vault_skill import client_rows_in_backups
+        try:
+            backups = await asyncio.to_thread(client_rows_in_backups)
+        except Exception as e:
+            logger.error(f"[CLIENT ENGINE] Backup check failed: {type(e).__name__}")
+            raise HTTPException(status_code=503, detail="Could not read the backups")
+        dirty = [b for b in backups if b["client_rows"] != 0]
+        return {"status": "ok", "checked": len(backups), "clean": not dirty,
+                "holding_client_rows_or_unreadable": dirty}
 
     # ── Reports ──────────────────────────────────────────────────────────
     @router.get("/api/client-engine/clients/{client_id}/report")

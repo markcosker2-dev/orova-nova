@@ -45,7 +45,11 @@ Detail: [[09-first-client-delivery]] and [[META_ADS_PLAYBOOK]]. One copy per cli
 ## If someone asks to be deleted
 - [ ] `/lead delete <client> <lead>`, then `yes`
 - [ ] Remove their Telegram alert; ask the client to remove them from Meta Leads Center and their own records
-- [ ] Note which Drive backups still hold them
+- [ ] Open the backup check (`/api/client-engine/backup-check`): it must be clean
+
+## When an agreement ends (within 30 days)
+- [ ] Delete all of the client's leads (after the lawyer has set the consent-record rule)
+- [ ] Backup check is clean; alerts and downloaded files cleared
 
 ## Go live
 - [ ] Test lead went from the form to the client's phone, and into Nova or the manual log

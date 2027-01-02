@@ -60,6 +60,11 @@ class DriveCopy:
         return service.files().list(q=q, fields="files(id)").execute().get("files", [])
 
     @staticmethod
+    def _anywhere(service, folder: str, name: str) -> list:
+        q = f"'{folder}' in parents and name='{name}'"
+        return service.files().list(q=q, fields="files(id)").execute().get("files", [])
+
+    @staticmethod
     def _media(data: dict):
         from googleapiclient.http import MediaIoBaseUpload
         raw = json.dumps(data, ensure_ascii=False, default=str).encode()
@@ -86,8 +91,12 @@ class DriveCopy:
             service.files().create(body={"name": name, "parents": [folder]},
                                    media_body=self._media(tombstone), fields="id").execute()
         # A permanent delete, not the bin: revisions go with it.
-        for f in self._find(service, folder, f"lead_{key}.json"):
+        for f in self._anywhere(service, folder, f"lead_{key}.json"):
             service.files().delete(fileId=f["id"]).execute()
+        # Verified, not assumed: ask Drive again, the bin included.
+        if self._anywhere(service, folder, f"lead_{key}.json"):
+            logger.error("[CLIENT ENGINE] Lead copy is still in Drive after delete")
+            return False
         return True
 
     def _load(self):

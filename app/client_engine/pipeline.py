@@ -299,14 +299,27 @@ async def delete_lead(deps: Deps, client_id: int, lead_id: int, by: str) -> dict
     return {"deleted": True, "copy_removed": copy}
 
 
+async def delete_client_leads(deps: Deps, client_id: int, by: str) -> dict:
+    """Every lead of one client, for the end of an agreement. Same path as one
+    delete, so each is logged, verified in Drive and retried if it fails."""
+    deleted = unverified = 0
+    for lead in await store.leads_for_client(deps.query, client_id):
+        result = await delete_lead(deps, client_id, lead["id"], by)
+        deleted += 1 if result["deleted"] else 0
+        unverified += 1 if result.get("copy_removed") is False else 0
+    return {"deleted": deleted, "not_yet_removed_from_drive": unverified}
+
+
 def deletion_message(result: dict, lead_id: int) -> str:
     if not result.get("deleted"):
         return f"Lead {lead_id} was not found for that client."
     lines = [f"Lead {lead_id} deleted and logged."]
     if result.get("copy_removed") is False:
         lines.append("Its Drive copy could NOT be removed yet; Nova will retry.")
-    lines.append("Still holding it: earlier database backups in Drive, Nova's Telegram "
-                 "alerts and Meta Leads Center. Clear those by hand.")
+    elif result.get("copy_removed"):
+        lines.append("Its Drive copy is gone (checked).")
+    lines.append("Still holding it: Nova's Telegram alert and Meta Leads Center. "
+                 "Clear those by hand.")
     return " ".join(lines)
 
 

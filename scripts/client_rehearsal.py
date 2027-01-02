@@ -249,6 +249,19 @@ def delete(client_id):
     asyncio.run(pipeline.restore_from_copy(pipeline.Deps()))
     check(not leads("intake_key = 'meta:3000000000003'"),
           "a retried delivery or a restore does not bring it back")
+    import sqlite3
+
+    from app.skills.vault_skill import _strip_client_leads
+    copy = Path(SCRATCH, "backup.db")
+    live, out = sqlite3.connect(Path(SCRATCH, "orova.db")), sqlite3.connect(copy)
+    with out:
+        live.backup(out)
+    live.close()
+    out.close()
+    _strip_client_leads(copy)
+    raw = copy.read_bytes()
+    check(b"Jordan Sample" not in raw and b"Example Remodeling" in raw,
+          "what would be uploaded as a database backup holds no copied lead's details")
 
 
 def stages_and_report(client_id):

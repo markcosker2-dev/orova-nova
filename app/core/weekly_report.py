@@ -107,7 +107,7 @@ async def _client_leads_week(now: datetime) -> Optional[dict]:
     try:
         rows = await DatabaseManager.query(
             "SELECT rating, first_reply_at, booked_at FROM client_leads "
-            "WHERE COALESCE(is_demo, 0) = 0 AND received_at >= ?",
+            "WHERE COALESCE(is_demo, 0) = 0 AND COALESCE(is_test, 0) = 0 AND received_at >= ?",
             ((now - timedelta(days=7)).isoformat(),), fetchall=True) or []
     except Exception as e:
         # No client_leads table yet is normal before the first client.

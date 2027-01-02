@@ -21,14 +21,31 @@ The first run (2 Jan, morning) found no delete, hourly-only storage, playbook qu
 | Meta lead integration | Works with a faked Meta | A Meta app, three settings on Render, a real test lead. With no Page token a lead is not stored, Mark only gets an alert |
 | Per-client field mapping | The playbooks' questions and "Both" are read; each client can set a longer hot window | A real form's question keys, checked with one test lead per question |
 | Durable lead storage | Each lead and change is copied to Drive at once and replayed after a restart ([[0033-client-lead-second-copy-in-drive]]) | Confirm on the live Google sign-in; nothing has run against real Drive |
-| Lead deletion | `/lead delete <client> <lead>`, confirmed, logged, copy removed, stays deleted | Old database backups, Telegram alerts and Meta Leads Center still hold the person |
+| Lead deletion | `/lead delete <client> <lead>`, confirmed and logged. Drive copy removed and checked. Database backups no longer hold client leads | The real-Drive test below. Telegram alerts and Meta Leads Center are cleared by hand |
 | Opt-out handling | Phone and email opt-outs block later sign-ups | A STOP text reaches the client, who must tell OROVA. Recording it needs an API call, not Telegram |
 | Onboarding checklist | [[13-client-onboarding-checklist]] | Walk it once |
 | Weekly report | Test leads left out: [[14-weekly-report-template]] | Nothing sends it |
 
-## Deletion and the agreement
+## Deletion, retention and the 30-day promise
 
-The agreement draft (section 5) promises OROVA deletes its copies within 30 days of the end. The new delete removes one lead at a time from Nova and its copy. **Older Drive backups are kept forever unless `BACKUP_PRUNE_ENABLED` is set**, so that promise still cannot be kept without removing them by hand. How long consent evidence must be kept is a lawyer question.
+**Not yet fulfilled: none of this has run against real Drive.**
+
+| Where a person's details can be | How long | How they go |
+|---|---|---|
+| Nova's database | Until deleted | `/lead delete`, or all of a client's leads: `DELETE /api/client-engine/clients/{id}/leads?confirm={id}` |
+| Their own file in Drive (`OROVA_CLIENT_LEADS`) | Until deleted | Removed permanently by the same delete, then checked |
+| Database backups in Drive | Never added | Client leads are stripped before upload. A lead whose copy failed stays in backups made before the copy succeeds |
+| Opt-out list | Kept | Deliberate: phone or email only, so they are not contacted again |
+| Nova's Telegram alerts (name, phone) | Until removed | By hand. Suggested: switch on Telegram's auto-delete for that chat, one month, if the chat offers it |
+| Meta Leads Center, the client's own records, CSV files Mark downloads | Theirs, or until removed | By hand |
+
+**Rule for an agreement that ends:** within 30 days, delete all of that client's leads, run the backup check, and clear alerts and downloads. **Lawyer question:** the agreement keeps consent and opt-out records for a period not yet set, and this delete removes the consent record with the lead. Settle that before using it on a real client.
+
+**Real-Drive test (after merge and deploy, with Mark's yes):**
+1. Send one test lead under a made-up client. Its file appears in `OROVA_CLIENT_LEADS`.
+2. Send `/backup`, then open the backup check. It must say `"clean": true`. This also checks the older backups, which should hold no client leads because there has been no client.
+3. `/lead delete`, then confirm. The file is gone from Drive and from Drive's bin.
+4. Restart Nova. The test lead must not come back.
 
 ## Also open
 

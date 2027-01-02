@@ -1,6 +1,8 @@
 """Client delivery fixes from the 2 Jan rehearsal: the playbooks' own form
 questions, deleting one client's lead, the second copy (ADR-0033), email
 opt-outs, test leads and /lead commands. All data is fictional."""
+from contextlib import closing
+import sqlite3
 import pytest
 
 from app.client_engine import commands, durable, pipeline, qualify, report, store
@@ -295,3 +297,86 @@ def test_drive_copy_reports_unconfigured_and_failed(monkeypatch):
 
     monkeypatch.setattr(vault_skill, "_get_drive_service", broken)
     assert run(durable.DriveCopy().save({"intake_key": "x"})) is False
+
+
+# ── Database backups never keep a deleted person ──────────────────────────
+
+def _snapshot(tmp_path, durable_at):
+    import sqlite3
+    from app.client_engine.store import _schema_statements
+    path = tmp_path / "snap.db"
+    con = sqlite3.connect(path)
+    for stmt in _schema_statements():
+        con.execute(stmt)
+    con.execute("INSERT INTO client_leads (client_id, intake_key, full_name, phone, durable_at) "
+                "VALUES (7, 'meta:1', 'Jordan Sample', '+12065550101', ?)", (durable_at,))
+    con.commit()
+    con.close()
+    return path
+
+
+def test_backups_leave_out_copied_client_leads(tmp_path):
+    from app.skills.vault_skill import _strip_client_leads
+    path = _snapshot(tmp_path, "2027-01-02T00:00:00Z")
+    assert b"Jordan Sample" in path.read_bytes()
+    with closing(sqlite3.connect(str(path))) as con:
+        _strip_client_leads(con)
+    assert b"Jordan Sample" not in path.read_bytes()
+    assert b"2065550101" not in path.read_bytes()
+
+
+def test_backups_keep_a_lead_that_has_no_other_copy_yet(tmp_path):
+    from app.skills.vault_skill import _strip_client_leads
+    path = _snapshot(tmp_path, "")
+    with closing(sqlite3.connect(str(path))) as con:
+        _strip_client_leads(con)
+    assert b"Jordan Sample" in path.read_bytes()
+
+
+def test_the_uploaded_backup_and_the_backup_check(tmp_path, monkeypatch):
+    from app.skills import vault_skill
+    source = _snapshot(tmp_path, "2027-01-02T00:00:00Z")
+    api = FakeDriveApi()
+    monkeypatch.setattr(vault_skill, "DB_PATH", str(source))
+    monkeypatch.setattr(vault_skill, "_get_drive_service", lambda: api)
+    monkeypatch.setattr(vault_skill, "MediaIoBaseUpload",
+                        lambda stream, **_: _Bytes(stream.read()), raising=False)
+    monkeypatch.setitem(vault_skill._state, "last_sha256", None)
+    for key in ("last_ok_at", "last_verified_at", "last_filename", "last_attempt_ok"):
+        monkeypatch.setitem(vault_skill._state, key, vault_skill._state[key])
+    assert vault_skill._backup_database_sync(force=True)["ok"]
+    assert b"Jordan Sample" not in api.store["1"][1]
+    assert b"Jordan Sample" in source.read_bytes()            # the live database keeps it
+    assert [b["client_rows"] for b in vault_skill.client_rows_in_backups()] == [0]
+    api.store["9"] = ("nova_backup_old.db", source.read_bytes())
+    assert sorted(b["client_rows"] for b in vault_skill.client_rows_in_backups()) == [0, 1]
+
+
+class _Bytes:
+    def __init__(self, data):
+        self.data = data
+
+    def size(self):
+        return len(self.data)
+
+    def getbytes(self, start, length):
+        return self.data[start:start + length]
+
+
+def test_a_delete_that_drive_ignores_is_not_called_done(monkeypatch):
+    from app.skills import vault_skill
+    api = FakeDriveApi()
+    monkeypatch.setattr(vault_skill, "_get_drive_service", lambda: api)
+    run(durable.DriveCopy().save({"intake_key": "meta:1"}))
+    api.delete = lambda fileId: _Call({})
+    assert run(durable.DriveCopy().delete(durable.record_key("meta:1"), {})) is False
+
+
+def test_delete_all_of_one_clients_leads():
+    h = setup()
+    add(h)
+    add(h, key="meta:2")
+    assert run(pipeline.delete_client_leads(h.deps, 8, by="t"))["deleted"] == 0
+    assert run(pipeline.delete_client_leads(h.deps, 7, by="t")) == {
+        "deleted": 2, "not_yet_removed_from_drive": 0}
+    assert not h.deps.copy.leads

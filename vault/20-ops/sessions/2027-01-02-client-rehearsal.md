@@ -20,3 +20,9 @@ Mark's 2 Jan decision 8: the delivery must-haves are tested before a client goes
 
 - [ ] Mark to decide on merge and deploy of PR 344 (health and verified backup first)
 - [ ] Real Meta test lead and real Drive copy (needs Mark)
+
+## Deleted leads and old backups (later on 2 Jan, Mark's decision 3)
+
+- Database backups now leave out every client lead that has its own Drive file, so deleting that file removes the person from Drive.
+- Deleting a lead now checks the Drive file is really gone; added delete-all for the end of an agreement and a read-only check of old backups.
+- Not tested on real Drive. The 30-day deletion promise is not fulfilled until it is (test steps in `vault/90-docs/orova/12-client-rehearsal.md`).
