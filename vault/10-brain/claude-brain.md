@@ -8,6 +8,9 @@ status: active
 
 # The Brain — LLMs & Learning
 
+> [!warning] Model names below are out of date (noted 2 Jan 2027)
+> Current order: Groq `openai/gpt-oss-120b` → Gemini → OpenRouter free. `app/core/ai_client.py` is the authority.
+
 How Nova actually thinks, and how it gets smarter over time. Code lives in
 `app/core/ai_client.py` (routing) and `app/core/self_improvement.py` (learning).
 

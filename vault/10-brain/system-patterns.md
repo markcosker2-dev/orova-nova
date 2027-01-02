@@ -1,6 +1,6 @@
 ---
 name: system-patterns
-description: How the 9 worker lanes, the agent loop, and the firewall fit together
+description: How the agent loop, approvals and firewall fit together
 type: brain
 created: 2026-07-03
 status: active
@@ -12,7 +12,7 @@ status: active
 
 1. Nova receives a goal → scopes the relevant tools (`_scope_tools()`).
 2. **Semantic Firewall** validates each tool call before execution (rules in
-   `config/firewall-rules.json`, shared by the Python core and the TS mirror).
+   `config/firewall-rules.json`).
 3. Circuit breaker prevents runaway execution; per-provider breakers open on
    repeated LLM failures and cool down.
 4. Efficiency optimizer caches results to cut redundant calls.
@@ -20,22 +20,9 @@ status: active
 6. High-risk actions go through a **Telegram HITL approval** (approve/reject
    `APPROVAL-XXXX`, DB-persisted, single-use, 24h TTL).
 
-## 9 worker lanes (`schedule` lib in a daemon thread; APScheduler only runs the vault backup interval)
+## Scheduled lanes
 
-| # | Lane | Cadence | Does |
-|---|---|---|---|
-| 1 | Fast Lane | ~2 min | Process approvals + execute queued calls |
-| 2 | Lead Hunt | ~60 min | Discover leads (Google Maps + DuckDuckGo + free enrich) |
-| 3 | Reply Monitor | ~5 min | Check AgentMail for responses |
-| 4 | Cold Escalation | ~30 min | Trigger Retell.ai cold calls on cold leads |
-| 5 | Cloud Backup | ~3–6 hr | Back up SQLite to Google Drive |
-| 6 | CEO Brief | daily | Operator-voice executive briefing |
-| 7 | Health Monitor | ~2 hr | Pipeline health score + alerts (incl. SerpAPI quota at ≥90%) |
-| 8 | Self-Improvement | ~6 hr | Wilson-ranked strategy optimization ([[claude-brain]]) |
-| 9 | Drip Sequence | ~1 hr | Send pending sequence emails |
-
-Lanes are individually triggerable for testing via
-`POST /api/worker/trigger/lane/{1-9}`.
+A daemon thread runs them with the `schedule` library. The table, cadences and what gates each one are in [[ARCHITECTURE]] section 3; don't keep a second copy here.
 
 ## State & memory
 

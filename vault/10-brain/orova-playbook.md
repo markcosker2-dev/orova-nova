@@ -3,8 +3,10 @@ name: orova-playbook
 description: The full OROVA operating playbook — the deep business detail HermesClaw runs on
 type: brain
 created: 2026-07-03
-status: active
+status: archived
 ---
+> [!warning] Superseded (2 Jan 2027). Don't act on the offer, prices, customers or system described here.
+> Use [[active-context]], [[business-model]] and [[ARCHITECTURE]].
 
 # OROVA Playbook
 

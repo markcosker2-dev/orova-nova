@@ -3,8 +3,10 @@ name: hermesclaw-orova-master
 description: Complete system documentation for HermesClaw / OROVA — hand this to any new chat to understand the whole system
 type: doc
 created: 2026-07-14
-status: active
+status: archived
 ---
+> [!warning] Superseded (2 Jan 2027). Don't act on the offer, prices, customers or system described here.
+> Use [[active-context]], [[business-model]] and [[ARCHITECTURE]].
 
 # HermesClaw / OROVA — Master Documentation
 

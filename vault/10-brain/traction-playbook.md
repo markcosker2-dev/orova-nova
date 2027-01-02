@@ -3,8 +3,10 @@ name: traction-playbook
 description: How to find and convert the first 10 customers manually, and the 2-week MVP that tests whether OROVA can actually deliver
 type: brain
 created: 2026-07-24
-status: active
+status: archived
 ---
+> [!warning] Superseded (2 Jan 2027). Don't act on the offer, prices, customers or system described here.
+> Use [[active-context]], [[business-model]] and [[ARCHITECTURE]].
 
 # Traction Playbook — first 10 customers + the MVP
 
