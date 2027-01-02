@@ -11,9 +11,9 @@ tags: [brain, active, session-start]
 
 **2 Jan, outbound permission gate (audit B-07, see [[2027-01-02-outbound-gate]]):** widened to Buffer, Meta ads, Gmail, Apollo, Render and deploy commands. Works only in Claude Code opened in the repo folder, **not in project cloud threads** and not for browser clicks.
 
-**2 Jan, server freeze fix (see [[2027-01-02-server-freeze-fix]]):** the dashboard's run-lane freeze (B-06) is fixed in a draft PR. Not merged: needs Mark's OK, a healthy Nova and a verified backup.
+**2 Jan, server freeze fix (see [[2027-01-02-server-freeze-fix]]):** the dashboard's run-lane freeze (B-06) is fixed. PR 341 (with the one-offer facts) went live 2 Jan, 3:20 PM Manila.
 
-**2 Jan, one offer and one target (see [[2027-01-02-business-facts]]):** Mark set it: US remodelers and custom home builders first (equally), pool and HVAC second; managed Meta lead service, not software; $1,500 for three months then $2,000, no refunds. Older target and package lines below are out. The code change is in a draft PR, not merged or live.
+**2 Jan, one offer and one target (see [[2027-01-02-business-facts]]):** Mark set it: US remodelers and custom home builders first (equally), pool and HVAC second; managed Meta lead service, not software; $1,500 for three months then $2,000, no refunds. Older target and package lines below are out. Live since 2 Jan (PR 341); Mark keeps a `TARGET_NICHE` override in Render (CA, WA, OR remodelers and builders).
 
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 

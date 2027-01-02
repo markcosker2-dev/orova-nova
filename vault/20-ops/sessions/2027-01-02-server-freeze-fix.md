@@ -8,7 +8,7 @@ status: active
 
 # Server freeze fix (audit B-06)
 
-**State 2 Jan 2027:** fixed and tested locally, draft PR. Not merged, not deployed.
+**State 2 Jan 2027:** merged (PR 341, `9b47499`) and deployed 3:20 PM Manila. After restart: /health Operational, database restored from the pre-merge backup, no warnings beyond the usual missing-config notice. The run-lane button has not been pressed on the live server.
 
 - **Cause:** the manual "run lane" endpoint waited on the same event loop that had to run the job, so the server stalled for 120 seconds, answered with an error, and then ran the job anyway. Lanes 5-9 hit the same wait inside their own job wrapper.
 - **Fix:** manual lanes run on their own thread, like scheduled ones. A second press is refused while a manual run of that lane is going. The kill switch now blocks manual lanes too (backup excepted). `_run_async` raises instead of blocking a running loop.

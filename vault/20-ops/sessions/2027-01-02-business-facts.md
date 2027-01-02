@@ -8,9 +8,9 @@ status: active
 
 # 2 Jan: one offer and one target customer in Nova ([[0032-one-offer-and-target-customer]])
 
-Status: tested, in a draft PR. Not merged or deployed. Mark wants Nova
-confirmed healthy and freshly backed up first, ideally one deploy with the
-server-freeze fix.
+Status: deployed 2 Jan inside PR 341, after health and backup checks. Mark
+kept `TARGET_NICHE` set in Render, so its seven remodeler and builder
+searches (CA, WA, OR) override the new rotation.
 
 - Canonical facts, runtime context, draft templates, Telegram persona, sales
   skill, pricing playbook, hunt rotation and lead score now agree.
