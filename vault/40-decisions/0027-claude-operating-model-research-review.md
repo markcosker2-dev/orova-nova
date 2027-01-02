@@ -63,8 +63,21 @@ Its legal and pricing claims (FCC rule numbers, case law, Meta terms, Claude pla
 - **"Commit to builders/remodelers as the ICP."** Mark already chose residential trades ([[0024-icp-widens-to-residential-trades]]); the report predates that decision. The ICP is unchanged.
 - **Any automated cold first-touch, logged-in browser control of Meta, or AI calls to contractors.** These were already ruled out; the report agrees.
 
+**Gate widened 2 Jan 2027 (audit B-07, Mark's Task 3).** The list of tool names had gone stale and missed Buffer, Meta ads, Render, Apollo and Gmail delete. The gate now:
+- judges every MCP tool by the verb in its name, and fails closed for connectors that reach the public, prospects, money or production;
+- also asks before a shell command that deploys (push or merge into `main`, Render writes);
+- lets reads, Gmail drafts and labels, the session's own tools and everyday git and test commands through.
+
+It prompts, never blocks. Tests: `tests/test_outbound_gate.py`.
+
+**Open security limitations (2 Jan 2027):**
+- **Cloud threads in a claude.ai project do not run repository hooks**, so the gate does nothing there ([Anthropic docs](https://code.claude.com/docs/en/claude-projects), "What threads pick up from your repositories", read 2 Jan). Cloud sessions started above several repositories don't either. It applies to Claude Code started in this repo folder, and to single-repo cloud sessions per the [settings docs](https://code.claude.com/docs/en/settings).
+- Clicks in a logged-in browser or computer use are not seen.
+- A script that calls an API itself, or a command written to hide what it does, is not seen.
+- A live prompt has not been observed yet.
+
 ## Consequences
 
 - **The posting rule is now enforced by code, not memory.** Claude can still draft and prepare everything, but nothing goes out without a click from Mark. The cost is one extra confirm per post.
-- **The hook needs `python3` on the PATH.** On a Windows machine with only `python`, the hook errors and the call proceeds without a prompt. If that happens, change the command in `.claude/settings.json` to `python`.
+- **The hook needs `python3` on the PATH.** Since 2 Jan 2027 the command falls back to `python` if `python3` fails (for Windows). Not yet tried on Mark's PC.
 - **Client #1 launches on a stronger consent and evidence footing.** The consent wording still needs one lawyer review before the first AI call.
