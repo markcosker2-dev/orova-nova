@@ -1,41 +1,40 @@
 ---
 name: program-2026-12-architecture
-description: Current OROVA / Nova system map (3 Dec 2026), built from the code. Process model, the 9 worker lanes, endpoints, data stores, integrations and the gates on every side effect
+description: Current OROVA / Nova system map (2 Jan 2027), built from the code. Process model, the 9 worker lanes, endpoints, data stores, integrations and the gates on every side effect
 type: doc
 created: 2026-12-03
 status: active
 ---
 
-# OROVA / Nova architecture (as of 3 Dec 2026)
+# OROVA / Nova architecture (as of 2 Jan 2027)
 
-Built from the code at `f63263f`. Where this disagrees with older notes (e.g. [[HERMESCLAW_OROVA_MASTER]], July 2026), **this file wins**.
+Built from the code on `main` at `37760fd`, plus the business-facts branch (PR 340). Where this disagrees with older notes (e.g. [[HERMESCLAW_OROVA_MASTER]], July 2026), **this file wins**.
 
 ## 1. Diagram
 
 ```mermaid
 flowchart LR
   subgraph Render["Render free web service (one process)"]
-    API["FastAPI app.main<br/>60 endpoints, /health"]
-    W["Worker thread app.worker<br/>schedule library, 9 lanes"]
-    DB[("SQLite app/orova.db<br/>ephemeral disk")]
+    API["FastAPI app.main<br/>dashboard, webhooks, client engine, /health"]
+    W["Worker thread app.worker<br/>scheduled lanes"]
+    DB[("SQLite DATA_DIR/orova.db<br/>ephemeral disk")]
     API --- DB
     W --- DB
   end
+  META["Client Meta lead forms<br/>(not yet connected)"] -->|POST /api/meta/leadgen/webhook| API
   TG["Telegram bot<br/>POST /telegram (webhook)"] --> API
   API -->|alerts, briefs| TG
   MC["mission-control dashboard<br/>(served by API, key-protected)"] --> API
   RET["Retell (AI voice)<br/>HOLD: unfunded, unpublished"] -->|POST /api/retell/webhook| API
   CAL["Cal.com"] -->|POST /api/cal/webhook| API
   AM["AgentMail<br/>inbound replies only"] --> W
-  W -->|every 3h + on shutdown| GD["Google Drive backup"]
+  W -->|hourly + on shutdown| GD["Google Drive backup"]
   W <-->|projection + recovery tier| GS["Google Sheet 'OROVA CRM' / Leads"]
   W -->|discovery| REG["Licence and permit registries<br/>WA L&I, OR CCB, City of Seattle"]
   W -->|free LLM routing| LLM["Groq → Gemini → OpenRouter free"]
-  MAKE["Make.com<br/>IG publisher OFF; CRM webhook ON"] -.-> GS
   subgraph Claude["Claude sessions (outside Nova)"]
     MET["Metricool: IG + FB Reels"]
-    LI["Composio: LinkedIn posts, IG read"]
-    TALLY["Tally form (published 2 Dec)"]
+    LI["Buffer: LinkedIn posts"]
   end
 ```
 
@@ -43,25 +42,28 @@ flowchart LR
 
 - **One Render web service** (`render.yaml`, `Procfile`): `uvicorn app.main:app`. On free-tier Render the disk is ephemeral, so the SQLite DB is lost on redeploy unless it's restored from the Drive backup.
 - **The worker is a daemon thread started in the FastAPI lifespan** (`start_worker_scheduler`), not a separate service. The lifespan shutdown runs a final Drive backup and then stops the worker.
-- **Every lane runs through `_safe_job`** (`app/worker.py`). It contains exceptions so one failing lane can't starve the others (a July 2026 incident). With `ZERO_BUDGET_MODE=1` it skips the send and call lanes.
-- **Free-tier sleep:** Render free services sleep when idle. `hf_keep_awake.py` and the external pings in the brief address this; live status needs a check (unverified here).
+- **Every lane runs through `_safe_job`** (`app/worker.py`). It contains exceptions so one failing lane can't starve the others (a July 2026 incident). With `ZERO_BUDGET_MODE` on (the default) it skips lanes 1, 4, 4b, 7, 8 and 9, and lane 2 once 20 or more leads are stored.
+- **Free-tier sleep:** Render free services can sleep; while asleep no lane runs. Read `/health` before assuming Nova is up.
+- **Boot restore:** when the database is empty, Nova restores the newest Drive backup, and falls back to the Google Sheet (leads only). A failed restore marks the run degraded so it can't overwrite the good backup.
 
 ## 3. Worker lanes (`app/worker.py`, schedule set at the bottom of the file)
 
 | Lane | Cadence | Does | Side effects | Gated by |
 |---|---|---|---|---|
 | 1 Fast | `APPROVAL_CHECK_MINUTES` | Checks approvals, executes approved calls | Retell calls | `ZERO_BUDGET_MODE`, `CALLS_AUTOPILOT=0`, the consent gate, DNC |
-| 2 Slow | `HUNT_INTERVAL_MINUTES` | Lead hunting from registries | DB writes | daily limit, per-source switches |
+| 2 Slow | `HUNT_INTERVAL_MINUTES` | Lead hunting | DB writes | daily limit, per-source switches, $0-mode cap |
+| 2b New shops | daily 07:30 Manila | Up to 5 new-shop leads as `DM Ready` | DB writes | research only |
 | 3 Replies | `REPLY_CHECK_MINUTES` | Reply and drip monitoring | reads inbox | none |
 | 4 Cold escalation | `COLD_CALL_CHECK_MINUTES` | Cold lead → call | Retell calls | `ZERO_BUDGET_MODE`, consent gate |
 | 4b Phone-first | `PHONE_FIRST_CHECK_MINUTES` | Calls never-emailed leads | Retell calls | `ZERO_BUDGET_MODE`, `PHONE_FIRST_ENABLED`, consent gate |
-| 5 Backup | every 3h | Drive backup | Drive write | none |
-| 6 CEO brain | daily 17:00 UTC | Morning brief | Telegram message | none |
+| 5 Backup | hourly | Drive backup (an unchanged DB is not re-uploaded) | Drive write | runs even with the kill switch on |
+| 6 CEO brain | daily 08:00 Manila | Morning brief | Telegram message | kill switch |
+| 6b–6d Owner reports | daily 19:47, Sunday 19:00, Monday 09:00 Manila | Engagement reminder, DM scorecard, weekly plan | Telegram to Mark only | kill switch |
 | 7 Health | every 2h | Pipeline health check | Telegram alert | `ZERO_BUDGET_MODE` |
 | 8 Self-improvement | every 6h | Strategy learning | DB | held in $0 mode |
 | 9 Drip | hourly | Sequence sender | email | `ZERO_BUDGET_MODE` |
 
-**Global kill switch (added 3 Dec, Phase 1, slice 2):** `kill_switch_engaged()` in `app/core/hardening.py`. It's engaged by `OROVA_KILL_SWITCH=1` (env, wins) or the runtime `kill_switch` flag in `state_store`, and it **fails closed** if the flag can't be read. It's checked in `_safe_job` (every lane except backup), `trigger_retell_call`, AgentMail `send_outreach` and Gmail `send_email`. Telegram `/kill` and `/resume` come in Phase 2.
+**Global kill switch (added 3 Dec, Phase 1, slice 2):** `kill_switch_engaged()` in `app/core/hardening.py`. It's engaged by `OROVA_KILL_SWITCH=1` (env, wins) or the runtime `kill_switch` flag in `state_store`, and it **fails closed** if the flag can't be read. It's checked in `_safe_job` (every lane except backup; manual lane triggers bypass it until PR 341 is merged), `trigger_retell_call`, AgentMail `send_outreach` and Gmail `send_email`. Telegram `/kill` and `/resume` set the runtime flag.
 
 ## 4. Gates on every side effect (`app/core`)
 
@@ -76,36 +78,43 @@ flowchart LR
 | `event_log.py` | Event log; whether the `events` table exists in production is unverified (see CLAUDE.md) |
 | `.claude/hooks/outbound_gate.py` | **Claude sessions:** a permission prompt before any MCP post, send, schedule or delete (ADR-0027) |
 
-## 5. HTTP surface (`app/main.py`, 60 routes)
+## 5. Client engine (`app/client_engine/`, [[0029-client-engine-inbound-meta-leads]])
+
+- **Flow:** signed Meta webhook (or manual entry) → `client_leads` table → rule-based hot / warm / not-a-fit → draft first reply and alert to OROVA's Telegram → a person records replied, booked, outcome or opt-out → per-client report.
+- **Sends nothing.** An automatic reply path exists but has no registered channel.
+- **Not proven** against a real Meta page. **No way to delete a client's leads yet.** Data is only in SQLite and the Drive backup.
+- **Demo:** `/api/client-engine/demo` runs on fictional data.
+
+## 6. HTTP surface
 
 - **Public:** `/health`, `/api/health`.
 - **Webhooks:**
+  - `/api/meta/leadgen/webhook` (client lead forms);
   - `/telegram` (bot);
   - `/api/retell/webhook`;
   - `/api/cal/webhook`.
 
-  Each must verify a secret or signature; that's checked in the Phase 1 security pass.
+  Each must verify a secret or signature.
 - **Dashboard and API (key-protected):**
   - leads, clients, tasks, content, memory and chat;
   - actions (`hunt-leads`, `send-emails`, `resync-sheet`…);
   - observability (metrics, errors, traces, circuit breaker, firewall stats).
 
-## 6. Data
+## 7. Data
 
-- **SQLite** `app/orova.db`. The `leads` table is canonical for prospects, and `state_store` holds runtime state and chat history.
+- **SQLite** `DATA_DIR/orova.db`. The `leads` table is canonical for OROVA's prospects, `client_leads` for clients' leads (never pooled), and `state_store` holds runtime state and chat history.
 - **Google Sheet "OROVA CRM" → Leads:** a projection plus a partial recovery tier. It's not a full backup.
-- **Google Drive:** full DB backups every 3h and on shutdown.
+- **Google Drive:** full DB backups hourly and on shutdown; the newest 5 are kept. `/health` reports when the last one was verified.
 - **Prospect PII never goes in git.** Lists built in Claude sessions stay in the scratchpad or are handed to Mark.
 
-## 7. Outside Nova (run from Claude sessions, approved by Mark)
+## 8. Outside Nova (run from Claude sessions, approved by Mark)
 
 - **Social:**
   - Reels are made with `.claude/skills/orova-reels` + `beatreel`, scheduled IG + FB through Metricool;
-  - LinkedIn posts go through Composio;
-  - the Make IG publisher is OFF.
-- **The Tally interest form** (both service lines).
-- **Line 2 delivery runs on Anthropic's Small Business plugin in each client's own Claude account**, not on Nova ([[0026-second-service-line-never-miss-a-job]]).
+  - LinkedIn posts go through Buffer;
+  - Make is retired.
+- **Deploys:** merging to `main` deploys on Render unless the merge message has `[skip render]`. Release gate: [[operating-brief]] section 9.
 
-## 8. Root-level scripts (Phase 1 cleanup input)
+## 9. Root-level scripts
 
-Ten unused scripts were removed on 23 Dec 2026 (they stay in git history). No app code, test or workflow imported them. Still at the root: `diagnose_ai.py`, the Windows starters `start_nova*.bat` and `requirements-mega.txt`.
+`diagnose_ai.py`, the Windows starters `start_nova*.bat` and `requirements-mega.txt` remain.

@@ -10,28 +10,32 @@ tags: [brain, session-start, rules]
 # OROVA / Nova — Master Operating Brief
 
 > [!important] How to use this note
-> These are the **rules**. [[active-context]] holds the **current state**. The repo, this vault, the canonical Google Sheet, Render `/health`, Make and connected accounts are the authority on what is true today. Most production facts were last verified around **16–20 Oct 2026**. Recheck them before calling them current.
+> These are the **rules**. [[active-context]] holds the **current state**. The repo, this vault, the canonical Google Sheet, Render `/health`, Make and connected accounts are the authority on what is true today. Check the dates; recheck anything before calling it current. Business and priority sections updated 2 Jan 2027.
 > Adopted from Mark's Codex-era master prompt on 2026-11-26, when work moved to Claude Code.
 
-Never expose, log, request or paste API keys, OAuth codes, refresh tokens, Google credentials, Telegram tokens, prospect PII or DB dumps. **This repo is public** ([[0016-the-repo-stays-public]]). Keep Sheet IDs, phone numbers and lead rows out of it too.
+Never expose, log, request or paste API keys, OAuth codes, refresh tokens, Google credentials, Telegram tokens, prospect PII or DB dumps. **Treat this repo as public.** Mark decided on 2 Jan 2027 to make it private (replacing [[0016-the-repo-stays-public]]); until that is confirmed, keep Sheet IDs, phone numbers and lead rows out of it too.
 
 ## 1. The business
 
-- **Offer:** Meta lead-generation systems for service businesses. After a lead opts in, AI-assisted qualification and booking. Plus strategy, creative, funnel fixes and follow-up. A future inbound Retell demo agent that a prospect can choose to call.
-- **ICP:** (1) West Coast US custom home builders and high-end remodelers; (2) luxury real-estate top producers. **Med spas excluded.**
-- **Reality:** pre-revenue. No paid client, no case study, no business-domain email.
-- **Objective:** make OROVA reliable, build a clean evidence-based pipeline, prepare manual outreach and the inbound demo, then land the first one or two clients.
+- **Offer** ([[0032-one-offer-and-target-customer]]): qualified homeowner leads generated through Meta advertising, with lead qualification, notification and reporting support. A managed advertising service, not SaaS. No packages and no standalone AI caller on sale.
+- **Target:** US home remodeling contractors and custom home builders first, prospected equally; pool builders and HVAC companies second. **Med spas excluded.**
+- **Price and terms:** [[business-model]]; the canonical figures are in `knowledge/facts/company.json`. Only Mark quotes.
+- **Reality:** pre-revenue. No client has ever signed. No case study, no business-domain email.
+- **Objective:** get the first paying client, then three. Nova is an internal tool that serves that.
+- **Three systems:** client acquisition (research, outreach, sales), client delivery (Meta lead intake, qualification, alerts, reporting, campaigns), and Nova (research, drafting, analysis, support).
 - **Budget: $0** until the first client. No purchases, paid plans, paid API fallback, ad spend or upgrades without explicit approval.
 - **Never invent** customers, case studies, metrics, urgency, guarantees, discounts, free trials, consent or meeting availability.
 
 ## 2. Outreach policy
 
 - Manual, individual, researched outreach only, on public business channels and published business contact details.
-- No automated cold calls. No bulk unsolicited messages. No automated LinkedIn/Instagram sending against platform rules. **No AgentMail cold email.**
-- A stored or public phone number is **not** consent to call.
-- Stop at once on refusal, opt-out or clear disinterest. Diagnose the prospect's pain before pitching: empty pipeline → lead gen; enquiries needing qualification → qualification; both → combined.
-- The Retell number stays out of all outreach until the live demo gate passes, the agent is verified and usage is funded.
-- **Current status: outreach PAUSED.** Any live outreach needs explicit owner release, lead by lead or through an unambiguous approved campaign gate.
+- **Channel now:** DMs that Mark sends by hand: at most 5 new firms per weekday from 4 Jan 2027, follow-ups on top. Stop at any platform warning. Claude drafts; Mark sends.
+- No automated cold calls. No bulk unsolicited messages. No automated LinkedIn/Instagram sending against platform rules. **No AgentMail cold email, no cold email from Gmail.** No cold calls until a lawyer clears Do Not Call rules.
+- A stored or public phone number is **not** consent to call. An AI call needs written consent first.
+- Stop at once on refusal, opt-out or clear disinterest. Find the prospect's problem before pitching.
+- The AI demo number stays out of all copy. One exception ([[0031-voice-platform-and-demo-number-after-a-yes]]): Mark hand-sends it to someone who replied yes to trying it, after 10 clean test calls, until 31 Jan 2027.
+- Every outbound message carries sender identity (OROVA + Mark) and a working opt-out.
+- **Automated outreach, email and calling stay disabled.** Enabling any of them needs Mark's explicit release.
 
 ## 3. Owner preferences and the limits of autonomy
 
@@ -45,61 +49,60 @@ Mark wants autonomous, proactive work. He wants plain English, few questions and
 
 | System | Notes |
 |---|---|
-| GitHub | `markcosker2-dev/orova-nova` (public). Pages site hosts homepage/privacy/terms for the Google app |
-| Render | Existing Nova service. Last verified build `deb59605cfa5` (~20 Oct, stale) |
-| Google Sheet | Canonical prospect/pipeline view: **"OROVA CRM", tab `Leads`** (link kept out of git). Not "OROVA IG Post Log", which an earlier brief linked by mistake, and not the stale May sheet "OROVA Leads". Exactly one Master Leads view; no competing lead sheets |
-| Obsidian | Owner's OneDrive vault = this repo's `vault/` checked out locally. Cloud sessions see only the repo copy |
+| GitHub | `markcosker2-dev/orova-nova`. A Pages site hosts homepage, privacy and terms; check it survives before changing repo visibility |
+| Render | Free web service running Nova. Public `/health` shows status, build and backup state. Free services can sleep |
+| Google Drive | Database backups (see [[ARCHITECTURE]]) |
+| Google Sheet | Canonical prospect and pipeline view: **"OROVA CRM", tab `Leads`** (link kept out of git). No competing lead sheets |
+| Obsidian | Mark's OneDrive vault = this repo's `vault/` checked out locally. Cloud sessions see only the repo copy |
 | Telegram | @orovaNOVA_bot |
-| Make | Instagram publisher `9881852` and Nova CRM `9333477` reported active; original `9546332` deactivated (all stale) |
+| Social | Instagram and Facebook through Metricool, LinkedIn through Buffer. Mark approves every post |
+| Make | Retired 4 Dec 2026. Don't reconnect it |
 
-Vault rules: read [[active-context]], the newest handoffs and the playbook before acting. Write a dated session note after every material task. Update active-context only when direction or verified live state changes. Durable decisions become ADRs. No secrets, raw logs, DB exports, OAuth data or prospect PII in the vault.
+Vault rules: read [[active-context]], the newest session notes and the playbook before acting. Write a dated session note after every material task. Update active-context only when direction or verified live state changes. Durable decisions become ADRs. No secrets, raw logs, DB exports, OAuth data or prospect PII or names in the vault.
 
 ## 5. What exists (don't regress it)
 
-**Nova (Telegram):** evidence and truthfulness rules. Grounded `/status`, useful `/focus` and `/next`, a preserved held-lead workflow, and kept suppression, consent, sender, postal-address, offer, spend and approval gates. No strategy promotion from synthetic or zero-outcome data. No bulk pruning without a specific, reversible, approved proposal ([[0022-learning-observations-and-no-age-only-pruning]]). Learning reports say "not enough real data" when that's true. Status words stay distinct: *stored → researched → prepared → approved → sent → replied → booked*.
+**Nova:** evidence and truthfulness rules; grounded `/status`, `/focus`, `/next`; new-shop lead picks (`/leads`); held-lead workflow; suppression, consent, sender, postal-address, offer, spend and approval gates; the kill switch. No strategy promotion from synthetic or zero-outcome data. No bulk pruning without a specific, reversible, approved proposal ([[0022-learning-observations-and-no-age-only-pruning]]). Status words stay distinct: *stored → researched → prepared → approved → sent → replied → booked*.
 
-Earlier failures to keep out: repeated "stale leads pruning" nags, the 141-lead archive proposal, invented PAS/send-time lifts, "the data is unequivocal", and vague "it's in the sheet".
+**Client engine** ([[0029-client-engine-inbound-meta-leads]]): takes a client's Meta leads, rates them, readies a first reply and reports. It sends nothing. Client leads are never pooled with OROVA's prospects.
 
-**Lead recovery:** a 384-lead recovery copy restored and held. Old backups kept. Known gaps in a recovery copy: unbacked chats, approvals, opt-outs and event history ([[0023-quarantined-partial-recovery-and-preserved-backups]]). Never mark recovered leads eligible by default, assume consent, or delete leads for age.
+**Lead recovery:** recovered leads are held. Never mark them eligible by default, assume consent, or delete leads for age ([[0023-quarantined-partial-recovery-and-preserved-backups]]).
 
-**Google:** Drive OAuth repaired through the official flow. Pages site published. App moved Testing → Production with **no new scopes**. Least privilege; no casual scope or audience changes.
+**LLM routing** ([[0019-free-llm-redundancy-is-not-self-learning]]): free tiers only, Groq `openai/gpt-oss-120b` → Gemini → OpenRouter free. Never fall back to paid silently; provider failures must be visible. Use deterministic code for structured tasks.
 
-**Telegram bio incident:** inappropriate promo text reported on the bot's profile. Bot still listed under Mark's verified BotFather. **Not confirmed fixed.** Fix it through BotFather or a securely stored replacement token. Never ask for a token in chat. Don't use the bot for outreach until identity, token, webhook and persona are verified.
-
-**LLM routing** ([[free-llm-routing-2026-09-23]], [[0019-free-llm-redundancy-is-not-self-learning]]): Groq `openai/gpt-oss-120b` primary. Gemini free as fallback, with no unnecessary PII. OpenRouter free is volatile. NVIDIA NIM is unproven and not production. Never silently fall back to paid; provider failures must be visible. Use deterministic code for structured tasks. Claim "learning" only when the attempt and outcome are logged, the sample is meaningful, and a challenger is compared with evidence.
+**Don't build** more agents, planner features or lead finders.
 
 ## 6. Prospecting research
 
-Apollo free tier: small, targeted, on-demand searches only. It doesn't reliably give Instagram handles or verified emails, and results can be masked or out of region. Add finds to the canonical Sheet as `Research Hold`. No bulk scraping, enrichment or sending. Apollo data is not consent. Other free sources: business websites, Google Maps profiles, Instagram business profiles, manual LinkedIn, Meta Ad Library, permitted public directories and licence registries ([[0014-licence-registries-as-the-discovery-source]]).
+Target per section 1. Record only what is verified: business identity, website, that it serves homeowners, location and published contact details. Never guess an email or phone number. Public sources: business websites, Instagram and Facebook business pages, manual LinkedIn, manual Meta Ad Library browsing, licence and permit registries ([[0014-licence-registries-as-the-discovery-source]]). Skip firms that already show signs of an agency or in-house marketer, or 7 or more live ads (Mark, 24 Dec). No scraping, no Google Maps lists, no bulk enrichment. Mark approves a list before outreach. Prospect data never goes in git.
 
-## 7. Instagram and content
+## 7. Social content
 
-- Brand: minimal, premium OROVA (black wordmark). Varied layouts, human captions, readable paragraphs, and a separate block of 3–6 specific hashtags. See `social/CAPTION_STYLE.md`.
-- Topics: Meta lead gen, qualification, booked appointments, follow-up, funnel leaks, operational lessons. Not only AI calling.
-- Reels: informational, well paced, with voiceover matched to runtime, a strong hook, on-screen text and a takeaway. No short, silent, generic AI reels.
-- ChatCut is desktop-only; the cloud task can't use it. Reels stay draft-only until the tool, exported media, queue row, duplicate guard and publisher are confirmed.
-- The cloud social manager (Mon/Wed/Fri 21:00 Asia/Singapore) is **draft-only**. It works from the Sheets queue cutover. It shouldn't nag about known limits.
-- Publishing requires fresh verification: queue, no duplicate, live media URL, final caption, Meta connection not expiring. Never alter a live Make scenario without a backup and a non-publishing test.
+- Brand: black, off-white and grey, matching the logo. No green, no purple backgrounds. Faceless only. Voiceover says "oh-RO-va" and "inquiry", never "lead".
+- Every reel follows `.claude/skills/orova-reels`. Check past reel numbers in Metricool before making a new one.
+- Save as drafts; nothing is scheduled or published until Mark says yes to that item.
 
-## 8. Calendar / travel
+## 8. Calendar
 
-A private "OROVA Availability Blocks" calendar. The service account edits only that calendar, with free/busy-only access to the main one. It never edits or cancels personal events and never reveals titles or attendees. `/away` code and tests exist locally. **Not live** until service-account access, the target calendar ID, free/busy behaviour and an idempotent test are verified. The local credential setup is still pending.
+The `/away` availability feature exists in code and tests but is not live. Not a current priority.
 
 ## 9. Release gate
 
+**Permanent rule (Mark, 2 Jan 2027): before every production deployment, confirm Nova is healthy and a fresh backup is completed and verified. If either fails or can't be checked, don't deploy.**
+
 1. Inspect git status and the diff (preserve unrelated work; never reset or force-push).
-2. Focused tests → `python scripts/nova.py benchmark` (can exceed 2 min; a timeout is not a pass).
-3. Fresh verified backup.
-4. Review release scope.
-5. **Explicit owner deploy approval.**
-6. Deploy → verify `/health` build SHA and data.
+2. Focused tests, then the full suite for code changes. A timeout is not a pass.
+3. Health and backup check (`python scripts/predeploy_check.py`, or read `/health`).
+4. Review release scope. Combine changes into as few deploys as is safe.
+5. **Explicit owner deploy approval.** Merging to `main` deploys, unless the merge commit message carries `[skip render]` (docs only).
+6. Deploy → verify `/health` build and data.
 7. Record in the vault.
 
 Always state which level an item reached: *local/tested → committed → merged → deployed → live-verified*, with the date.
 
 ## 10. Never claim without fresh verification
 
-All leads are in the Sheet. The Sheet is deduplicated. Nova is ready to send or has sent. Any reply or booking. Apollo integrated. NVIDIA active. Learning proven. Telegram bio fixed. Calendar live. Retell demo safe to promote. Instagram posting autonomously. ChatCut available to the cloud. Make free API record access. Render healthy today. A Reel approved or published. "47 calls" corrected live.
+Nova is healthy or awake today. A backup is fresh. All leads are in the Sheet. A message was sent, delivered or answered. Anything booked. A post published or scheduled. The client engine works with a real Meta page. The outbound gate protects this session. A draft PR is merged or live.
 
 ## 11. First actions for a new session
 
@@ -111,15 +114,11 @@ Use `/orova-start` in Claude Code. It runs this list:
 4. Reconcile leads: DB, recovery copy, Sheet, duplicates, statuses, missing rows.
 5. Write dated, verified findings to the vault before claiming progress.
 
-## 12. Priority order
+## 12. Priority order (Mark, 2 Jan 2027)
 
-1. Lead source of truth
-2. Production reliability
-3. Nova quality
-4. Calendar
-5. Instagram
-6. Prospect research
-7. Retell inbound demo
+1. Protect: account security, consistent business facts, outbound gate, server reliability, current documents
+2. First-client readiness: rehearsal, Meta lead test, field mapping, durable storage, deletion and opt-out, onboarding and report templates
+3. Business: daily outreach, prospect list, sales practice, client #1
 
 ## 13. Reporting to Mark
 

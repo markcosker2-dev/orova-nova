@@ -169,7 +169,7 @@ discussion — trustworthy data before automation, evidence before inference,
 consolidation before expansion, production validation before declaring
 success, real customer outcomes before further optimization.
 
-- `app/` — "Nova", the SDR engine (Python/FastAPI, deployed on Render free tier at orova-nova.onrender.com). 9 scheduled worker lanes: hunting, outreach, replies, cold calls (Retell), backups, CEO brain, health, self-improvement, drips.
+- `app/` — "Nova", OROVA's internal assistant (Python/FastAPI, deployed on Render free tier at orova-nova.onrender.com), with the client engine in `app/client_engine/`. Scheduled lanes and what gates them: `vault/90-docs/program-2026-12/ARCHITECTURE.md`.
 - `knowledge/` — canonical business facts + the build-time compiler (ADR-0005).
 - `mission-control/` — the web dashboard served by the FastAPI app.
 - `.claude/skills/sales-intelligence/` — the sales craft layer for Claude agents.
@@ -222,7 +222,9 @@ Your auto-memory directory is for your own recall. Anything Mark should be able 
   Telegram webhook and starts background jobs.
 - `ZERO_BUDGET_MODE=1` and `CALLS_AUTOPILOT=0` stay on. Don't disable them for a
   test or demo.
-- Mark merges and approves deploys. Render's free disk is ephemeral, so verify
+- Mark merges and approves deploys. **Before every production deploy, Nova must
+  be healthy and a fresh backup completed and verified; otherwise don't deploy**
+  (Mark, 2 Jan 2027). Render's free disk is ephemeral, so verify
   a full backup before any deploy: `python scripts/predeploy_check.py` (public
   `/health`; exit 0 = fresh backup and healthy boot). Docs/vault/social-only
   commits still redeploy (seen 17-18 Dec) until Build Filters are set in Render's

@@ -3,8 +3,10 @@ name: profitability-plan
 description: improved go-to-first-client and scale plan
 type: brain
 created: 2026-07-05
-status: active
+status: archived
 ---
+> [!warning] Superseded (2 Jan 2027). Don't act on the offer, prices, customers or system described here.
+> Use [[active-context]], [[business-model]] and [[ARCHITECTURE]].
 
 # OROVA Profitability Plan
 
