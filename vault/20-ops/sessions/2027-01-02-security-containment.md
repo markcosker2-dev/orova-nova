@@ -10,4 +10,4 @@ status: active
 
 - Checked repository exposure, history, backups and hosting. Nothing was rewritten, revoked, deleted or redeployed.
 - Findings and the owner's steps are held privately, not in git, while the repository is public.
-- Nova had logged nothing after 31 Dec 22:34 UTC when checked on 2 Jan. Cause not confirmed. Latest Drive backup is from that moment.
+- Nova logged nothing from 31 Dec 22:34 UTC until it woke on a request on 2 Jan 03:08 UTC. It restored the 22:34 Drive backup and /health is healthy. Cause of the gap not confirmed.
