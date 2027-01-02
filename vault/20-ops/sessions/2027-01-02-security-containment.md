@@ -14,3 +14,9 @@ status: active
 - Health check after wake (read-only): /health Operational, worker scheduler running, latest backup restored cleanly. No fresh upload yet at 03:15 UTC.
 - Likely cause of the gap: Render free instance hours at month end (not proven). It can recur, and a stopped service stays asleep until a request arrives.
 - Owner rule (2 Jan): every production deployment waits for a health check and a verified fresh backup.
+
+## Later on 2 Jan: dependency checks
+
+Read-only checks before any service or repository is changed. Nothing was
+suspended, revoked, deleted or published. The findings and the owner's next
+steps are in the project thread, not in this public repo.
