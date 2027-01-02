@@ -18,3 +18,4 @@ status: done
 - Nothing sent.
 - Mark approved 11 of the 12 Wed to Fri firms provisionally (one on hold). Extra size, decision-maker and activity checks done for four of them.
 - 25 more firms (13 remodelers, 12 builders) listed for the week of 11 Jan, each with something dated 2026. Licences, capacity and (mostly) ads not checked. Waiting for Mark's approval.
+- Mark approved 23 of the 25 for preparing messages (two on hold). First messages drafted and laid out Mon to Fri for the week of 11 Jan. Approval to draft is not approval to send; Mark checks each firm and sends by hand.
