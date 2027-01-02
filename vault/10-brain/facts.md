@@ -13,17 +13,20 @@ status: active
 **OROVA** · CEO Mark · agent Nova · America/Los_Angeles
 Current operator time zone: **Asia/Manila** (not a statement of available hours).
 
-## Packages & pricing
+## The offer
 
-| Package | Monthly | 1-mo | 3-mo | 6-mo |
-|---|---|---|---|---|
-| Package 1 — Meta Lead Gen + Ad Creatives | $4,000 | $4,000 | $10,000 | $18,000 |
-| Package 2 — Lead Gen + AI Qualification + CRM + Appointments | $5,000 | $5,000 | $13,000 | $24,000 |
-| Package 3 — AI Lead Qualification Caller (standalone) | $3,000 | $3,000 | $7,000 | $12,000 |
+Qualified homeowner leads generated through Meta advertising, with lead qualification, notification and reporting support.
+Managed advertising service, not a standalone SaaS product.
 
-Recommended client ad spend: **$2000-2500/mo** (paid by the client directly to Meta).
+## Target customer
 
-### Founding-client offer (live, first clients only)
+United States. Primary: US home remodeling contractors, US custom home builders. Secondary: Pool builders, HVAC companies.
 
-**$1,500/mo** for 90 days, 3 slots; ad spend $2000 minimum (2000-2500 recommended)/mo paid by client, directly to Meta; then month to month at $2,000/mo. Leaving: month one starts the day the ads go live (or 14 days after payment if the client is slow); each month is paid up front and not refunded; after month one either side can stop with 14 days' written notice, and the service runs until the notice ends. Target: residential construction and home improvement: home builders, custom homes, remodeling and renovation, pool builders, HVAC (owner decision 2026-12-15; replaces the earlier roofer focus). Mark quotes it; Nova never does.
+## Refund policy
+
+Each month is paid up front and never refunded. After month one either side can stop with 14 days' written notice; days that run past the next invoice date are charged at the daily rate (fee / 30).
+
+## Price (founding-client offer, first clients)
+
+**$1,500/mo** for 90 days, 3 slots; ad spend $2000 minimum (2000-2500 recommended)/mo paid by client, directly to Meta; then month to month at $2,000/mo. Leaving: month one starts the day the ads go live (or 14 days after payment if the client is slow); each month is paid up front and never refunded; after month one either side can stop with 14 days' written notice, and the service runs until the notice ends; days past the next invoice date are charged at the daily rate (fee / 30). Mark quotes it; Nova never does.
 

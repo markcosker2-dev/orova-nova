@@ -1188,6 +1188,9 @@ document.querySelectorAll('.lane-trigger').forEach(function (btn) {
         if (data && data.status === 'ok') {
             statusEl.textContent = '✅ Triggered';
             showToast('✅ Lane ' + lane + ' triggered!', 'success');
+        } else if (data && (data.status === 'busy' || data.status === 'blocked')) {
+            statusEl.textContent = '⏸ Not started';
+            showToast(data.message, 'info');
         } else {
             statusEl.textContent = '❌ Failed';
             showToast('❌ Lane trigger failed', 'error');

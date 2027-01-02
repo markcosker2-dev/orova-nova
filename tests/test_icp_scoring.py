@@ -114,13 +114,18 @@ def test_licence_registry_names_match_on_their_own():
         assert r["breakdown"]["vertical_match"] == 10, f"{name} scored 0 on ICP fit"
 
 
-def test_residential_trades_match_on_their_own_name():
-    """ADR-0024 widened the ICP to plumbing, electrical, roofing and HVAC."""
-    for name in ("Summit Roofing LLC", "Cascade Heating & Cooling",
-                 "Rose City Plumbing", "Northwest Electrical Services",
-                 "Evergreen HVAC Inc"):
+def test_secondary_trades_match_on_their_own_name():
+    """ADR-0032: HVAC and pool builders are the secondary targets."""
+    for name in ("Cascade Heating & Cooling", "Evergreen HVAC Inc", "Blue Water Pools"):
         r = score_lead_icp(_lead(business=name))
         assert r["breakdown"]["vertical_match"] == 10, f"{name} scored 0 on ICP fit"
+
+
+def test_trades_dropped_from_the_target_do_not_score():
+    for name in ("Summit Roofing LLC", "Rose City Plumbing",
+                 "Northwest Electrical Services", "Harbor Realty Group"):
+        r = score_lead_icp(_lead(business=name))
+        assert r["breakdown"]["vertical_match"] == 0, f"{name} still scores as on-ICP"
 
 
 def test_off_icp_verticals_no_longer_score():

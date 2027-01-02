@@ -7,7 +7,7 @@ projects a human-readable read-only view into the vault.
 
 M1 scope (deliberately minimal — see ADR-0005):
   - resolve references so a value like the service fee lives in ONE node
-  - lint business_context.json for PRICING DRIFT against canonical (hard gate)
+  - lint business_context.json for OFFER / PRICE / REFUND / TARGET drift (hard gate)
   - lint the OUTBOUND COPY fields for spam words / forbidden phrases (hard gate)
   - generate vault/10-brain/facts.md (read-only projection)
 
@@ -69,48 +69,39 @@ def load_facts(path: Path = FACTS_PATH) -> dict:
 # ── Validation (structural — the "schema" is explicit, no jsonschema dep) ───
 def validate(facts: dict) -> list[str]:
     errors: list[str] = []
-    for key in ("company", "pricing", "packages", "compliance", "meeting"):
+    for key in ("company", "offer", "target_customer", "pricing", "compliance", "meeting"):
         if key not in facts:
             errors.append(f"facts: missing top-level key '{key}'")
-    for pkg in facts.get("packages", []):
-        for field in ("id", "name", "price_monthly_usd", "tiers_usd"):
-            if field not in pkg:
-                errors.append(f"package {pkg.get('id', '?')}: missing '{field}'")
-        price = pkg.get("price_monthly_usd")
-        if not isinstance(price, int):
-            errors.append(f"package {pkg.get('id')}: price_monthly_usd must resolve to int, got {price!r}")
+    offer = facts.get("pricing", {}).get("founding_client_offer", {})
+    if not isinstance(offer.get("fee_monthly_usd"), int):
+        errors.append("facts: founding_client_offer.fee_monthly_usd must be an int")
     return errors
 
 
 # ── Lint: runtime artifacts must agree with canonical ──────────────────────
-def _pkg_number(name: str) -> str | None:
-    m = re.search(r"package\s*(\d+)", name, re.IGNORECASE)
-    return m.group(1) if m else None
-
-
-def lint_pricing(facts: dict, business_context: dict) -> list[str]:
-    """business_context.json package prices/tiers MUST equal canonical."""
+def lint_offer(facts: dict, business_context: dict) -> list[str]:
+    """business_context.json MUST state the one canonical offer, price, refund
+    policy and target customer (ADR-0032)."""
     errors: list[str] = []
-    canonical = {}
-    for pkg in facts["packages"]:
-        n = _pkg_number(pkg["name"])
-        if n:
-            canonical[n] = {"monthly": pkg["price_monthly_usd"], "tiers": pkg["tiers_usd"]}
-    for svc in business_context.get("services", []):
-        n = _pkg_number(svc.get("name", ""))
-        if not n or n not in canonical:
-            continue
-        exp = canonical[n]
-        if svc.get("price_monthly_usd") != exp["monthly"]:
+    fco = facts["pricing"]["founding_client_offer"]
+    services = business_context.get("services", [])
+    if len(services) != 1:
+        errors.append(f"offer drift: business_context.json lists {len(services)} services; there is one offer")
+    for svc in services:
+        if svc.get("price_monthly_usd") != fco["fee_monthly_usd"]:
             errors.append(
-                f"pricing drift: Package {n} monthly is {svc.get('price_monthly_usd')} "
-                f"in business_context.json but {exp['monthly']} in canonical facts"
+                f"pricing drift: price is {svc.get('price_monthly_usd')} in business_context.json "
+                f"but {fco['fee_monthly_usd']} in canonical facts"
             )
-        if svc.get("pricing_tiers_usd") != exp["tiers"]:
-            errors.append(
-                f"pricing drift: Package {n} tiers are {svc.get('pricing_tiers_usd')} "
-                f"in business_context.json but {exp['tiers']} in canonical facts"
-            )
+    terms = business_context.get("commercial_terms", {})
+    if terms.get("refund_policy") != facts["offer"]["refund_policy"]:
+        errors.append("refund policy drift between canonical facts and business_context.json")
+    icp = business_context.get("icp", {})
+    for tier in ("primary", "secondary"):
+        wanted = facts["target_customer"][tier]
+        got = icp.get(f"{tier}_verticals", [])
+        if len(got) != len(wanted) or not all(g.startswith(w) for g, w in zip(got, wanted)):
+            errors.append(f"target drift: icp.{tier}_verticals does not match canonical {wanted}")
     return errors
 
 
@@ -246,7 +237,7 @@ def lint_meeting_duration(facts: dict) -> list[str]:
 
 
 def lint(facts: dict, business_context: dict) -> list[str]:
-    errors = (validate(facts) + lint_pricing(facts, business_context)
+    errors = (validate(facts) + lint_offer(facts, business_context)
               + lint_copy(facts, business_context) + lint_meeting_duration(facts))
     operator_zone = facts.get("company", {}).get("operator_timezone")
     if operator_zone and business_context.get("company", {}).get("operator_timezone") != operator_zone:
@@ -276,33 +267,30 @@ def emit_facts_md(facts: dict) -> str:
         f"Current operator time zone: **{c.get('operator_timezone', 'unverified')}** "
         "(not a statement of available hours).",
         "",
-        "## Packages & pricing",
+        "## The offer",
         "",
-        "| Package | Monthly | 1-mo | 3-mo | 6-mo |",
-        "|---|---|---|---|---|",
-    ]
-    for pkg in facts["packages"]:
-        t = pkg["tiers_usd"]
-        lines.append(
-            f"| {pkg['name']} | ${pkg['price_monthly_usd']:,} | "
-            f"${t['1_month']:,} | ${t['3_month']:,} | ${t['6_month']:,} |"
-        )
-    lines += [
+        facts["offer"]["core"],
+        facts["offer"]["delivery"],
         "",
-        f"Recommended client ad spend: **${facts['pricing']['ad_spend_recommended_usd']}/mo** "
-        "(paid by the client directly to Meta).",
+        "## Target customer",
+        "",
+        f"{facts['target_customer']['region']}. Primary: {', '.join(facts['target_customer']['primary'])}. "
+        f"Secondary: {', '.join(facts['target_customer']['secondary'])}.",
+        "",
+        "## Refund policy",
+        "",
+        facts["offer"]["refund_policy"],
         "",
     ]
     fco = facts["pricing"].get("founding_client_offer")
     if fco:
         lines += [
-            "### Founding-client offer (live, first clients only)",
+            "## Price (founding-client offer, first clients)",
             "",
             f"**${fco['fee_monthly_usd']:,}/mo** for {fco['term_days']} days, "
             f"{fco['slots']} slots; ad spend ${fco['ad_spend_usd']}/mo paid by "
             f"{fco['ad_spend_paid_by']}; then {fco['after_term']}. "
-            f"Leaving: {fco['leaving']}. "
-            f"Target: {fco['target']}. Mark quotes it; Nova never does.",
+            f"Leaving: {fco['leaving']}. Mark quotes it; Nova never does.",
             "",
         ]
     return "\n".join(lines) + "\n"
