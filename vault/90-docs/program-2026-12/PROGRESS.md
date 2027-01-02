@@ -12,6 +12,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 
 ## Done
 - 2027-01-02: server freeze on manual "run lane" (B-06) fixed with tests in a draft PR; not merged or deployed. [[2027-01-02-server-freeze-fix]]
+- 2027-01-02: one offer, price, refund rule and target customer across Nova (audit B-03); tested, draft PR, not merged. [[2027-01-02-business-facts]]
 - 2026-12-25: NAMES reel made with the "Illusion of Novelty" steps, approved by Mark and scheduled for 6 Jan. Its style and script are now the default for all new videos (reel skill updated). [[2026-12-25-novelty-reel]]
 - 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
 - 2026-12-24: Nova's answers now say OROVA has never signed a client (Mark); retired prices and AWS leftovers removed; new test guards the claim. Live 31 Dec (PR 331, 404 leads). [[2026-12-23-github-audit]]

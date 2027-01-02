@@ -28,31 +28,22 @@ and `> outreach` — this is the craft.
 - One ask, one link at most. No attachments.
 - Nova doesn't volunteer being AI; never denies it if asked.
 
-## Templates (luxury automotive)
+## Templates
 
-**Exotic / luxury dealer**
-> Subject: Thought of {company}
-> Hi {name} — saw the {specific_model} you've got listed at {company}. We run
-> Meta ads for West-Coast luxury dealers, and every lead gets called and
-> qualified within minutes, so you only talk to buyers actually ready to move.
-> Worth 15 minutes to see if it fits {company}?
-> Nova @ OROVA
-
-**Detailer / ceramic / PPF**
-> Subject: {company} + OROVA
-> Hi {name} — {company}'s {specific_service} work looks sharp. We fill high-end
-> detail/PPF calendars with owners who already want the premium package, and our
-> AI qualifies every inquiry in minutes so you're not chasing tire-kickers.
-> Open to a quick look?
-> Nova @ OROVA
-
-**Exotic rental**
+**Remodeler**
 > Subject: Quick question about {company}
-> Hi {name} — is {company} booked out on weekends or still filling dates? We put
-> luxury rentals in front of the right renters and qualify every inquiry fast, so
-> your team only handles serious bookings. Worth a 15-min call?
+> Hi {name} — saw the {specific_project} on {company}'s page. We run Meta ads
+> that bring homeowner leads to remodelers and check each one against your rules.
+> Worth 15 minutes to see if it fits?
+> Nova @ OROVA
+
+**Custom home builder**
+> Subject: {company} + OROVA
+> Hi {name} — {company}'s {specific_project} looks sharp. We run Meta ads that
+> bring homeowner enquiries to custom builders, and report on every one weekly.
+> Open to a quick look?
 > Nova @ OROVA
 
 Swap `{specific_*}` for something you actually verified (enrichment gives you the
 site/inventory). A wrong specific is worse than none — if you can't verify, use a
-category hook ("your PPF work"), never invent a detail.
+category hook ("your kitchen work"), never invent a detail.

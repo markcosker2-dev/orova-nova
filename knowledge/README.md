@@ -10,7 +10,7 @@ for the full decision and the deferred roadmap.
 ```
 knowledge/
 └── facts/
-    └── company.json     # canonical facts: company, pricing, packages, compliance
+    └── company.json     # canonical facts: company, offer, target customer, pricing, compliance
 scripts/compile_knowledge.py   # the build-time compiler (pure stdlib, no deps)
 ```
 
@@ -20,8 +20,8 @@ human-authored markdown in `vault/` and merely references these facts.
 ## References, not copies
 
 A value reused in 2+ places becomes one node and is referenced with
-`"{{ref:dotted.path}}"`. Example: the service fee lives once in
-`pricing.service_fee_p1_usd` and the package tiers reference it — change it in one
+`"{{ref:dotted.path}}"`. Example: a shared value lives once
+and other nodes reference it — change it in one
 place, every projection updates. (This is the "graph-ready" substrate from
 ADR-0005: the references are the edges. Normalize a value into a node only once it
 is actually reused — not on principle.)
@@ -34,8 +34,8 @@ python scripts/compile_knowledge.py --write     # regenerate vault/10-brain/fact
 ```
 
 What it enforces (hard gates, run automatically via `tests/test_compile_knowledge.py`):
-- **Pricing drift** — `app/core/business_context.json` package prices/tiers must
-  equal canonical. A mismatch fails the build.
+- **Offer drift** — `app/core/business_context.json` must state the canonical
+  price, refund policy and target customer, and list one offer. A mismatch fails the build.
 - **Compliance** — the outbound-copy fields (email templates, subject lines) must
   contain no spam word / forbidden phrase. Rule-documentation that *names* those
   terms is intentionally not scanned.

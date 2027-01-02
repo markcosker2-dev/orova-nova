@@ -108,57 +108,26 @@ MAX_DAILY_COST = 5.0            # $5.00 daily safety cap
 HUNT_REPORT_STATE_KEY = "hunt_report_debounce"
 HUNT_REPORT_COOLDOWN_S = float(os.getenv("HUNT_REPORT_COOLDOWN_S", str(24 * 3600)))
 
-# Default hunt rotation — mirrors business_context.json's primary_verticals
-# (profitability-plan §2.1/§5.2, owner-approved 2026-07-10). Exotic auto is
-# split into sub-niches so the champion/challenger loop can learn WHICH
-# sub-vertical converts, not just the top-level niche. Private jet / yacht
-# charter removed from the rotation: decision-makers there are family
-# offices/brokerages, not owners reachable by cold email — still huntable
-# via an explicit TARGET_NICHE override.
+# Default hunt rotation — mirrors business_context.json's target customer
+# (ADR-0032, owner-set 2027-01-02). The hunt picks with random.choice(),
+# UNIFORMLY, so the number of entries per trade IS its weight: remodelers and
+# custom home builders are equal and primary; pool builders and HVAC are
+# secondary. Nothing else is hunted (luxury real estate, interior design,
+# automotive and med spas are all out). A TARGET_NICHE override still wins.
 DEFAULT_HUNT_NICHES = [
-    # Re-ranked 2026-07-23 (ADR-0012) by the qualifying test: does ONE extra
-    # closed deal per month more than cover the ~$6.5-7.5K all-in monthly cost?
-    #
-    # LEAD vertical — custom homes / high-end remodeling. A $100K+ job grosses
-    # $20-50K, so a single extra job pays 4-7 months of retainer; the price
-    # objection dies on the call. Owner-operated, already buys marketing.
-    # NOTE: the hunt picks with random.choice() — UNIFORMLY. So the number of
-    # entries per vertical IS the weighting. Composition below is deliberate:
-    # ~78% homes/remodel, ~22% luxury RE.
-    #
-    # Med spas removed from the rotation 2026-08-09 (ADR-0015 supersedes the
-    # ADR-0012 ranking) on the owner's direct statement: "our ICP was never med
-    # spas." They were 3 of 12 entries, so a QUARTER of every hunt's discovery
-    # budget was being spent on a vertical we do not sell to — while the actual
-    # pipeline stood at 5 contractors. This is the automotive removal above,
-    # repeated for the same reason and with the same remedy: the cheapest
-    # control is not to search for it. Still reachable via TARGET_NICHE if that
-    # decision is ever revisited.
-    #
-    # Automotive removed from the rotation 2026-08-02 on owner report ("why is
-    # nova in telegram always sending me automotive leads?"). It was 2 of 14
-    # entries, so ~14% of every hunt was an automotive search — and the ICP gate
-    # did not catch the results, for two reasons proven by probe:
-    #   1. worker.py sets lead["vertical"] = niche, i.e. the QUERY STRING. The
-    #      query 'exotic car dealer california' contains "exotic", which tripped
-    #      the ADR-0012 opportunistic exemption for EVERY lead it returned —
-    #      including plain dealers and repair shops that are nothing of the kind.
-    #   2. 'ceramic coating auto detailing california' returns detailing/tint/
-    #      wrap/PPF shops, none of which appear in any off-ICP list.
-    # Both holes are fixed in lead_validator, but the cheapest control is not to
-    # search for it: ADR-0012 ranks exotic auto "opportunistic only", and a
-    # rotation slot spends discovery budget on it every seventh run.
-    # Exotic/luxury auto remains reachable via an explicit TARGET_NICHE override.
-    'custom home builder california',
-    'luxury home remodeling california',
+    # Primary: remodelers
+    'home remodeling contractor california',
     'high end kitchen remodeler california',
     'high end bathroom remodeler california',
-    'custom home builder los angeles',
-    'luxury home builder san diego',
     'whole home remodel contractor california',
-    # SECOND (~22%) — luxury real estate top producers & premium design.
-    'luxury real estate agent california',
-    'luxury interior designer california',
+    # Primary: custom home builders
+    'custom home builder california',
+    'custom home builder los angeles',
+    'custom home builder san diego',
+    'luxury home builder california',
+    # Secondary
+    'pool builder california',
+    'hvac replacement contractor california',
 ]
 
 

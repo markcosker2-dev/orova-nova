@@ -7,10 +7,25 @@
     "timezone": "America/Los_Angeles",
     "operator_timezone": "Asia/Manila"
   },
+  "offer": {
+    "_doc": "Owner-set 2 Jan 2027 (ADR-0032). The ONE offer. There are no packages and no standalone AI caller on sale.",
+    "core": "Qualified homeowner leads generated through Meta advertising, with lead qualification, notification and reporting support.",
+    "delivery": "Managed advertising service, not a standalone SaaS product.",
+    "refund_policy": "Each month is paid up front and never refunded. After month one either side can stop with 14 days' written notice; days that run past the next invoice date are charged at the daily rate (fee / 30)."
+  },
+  "target_customer": {
+    "_doc": "Owner-set 2 Jan 2027 (ADR-0032), replaces every older target list. Remodelers and custom builders are prospected equally.",
+    "region": "United States",
+    "primary": [
+      "US home remodeling contractors",
+      "US custom home builders"
+    ],
+    "secondary": [
+      "Pool builders",
+      "HVAC companies"
+    ]
+  },
   "pricing": {
-    "service_fee_p1_usd": 4000,
-    "service_fee_p2_usd": 5000,
-    "service_fee_p3_usd": 3000,
     "ad_spend_recommended_usd": "2000-2500",
     "founding_client_offer": {
       "_doc": "Owner-set 2026-11-29 (ADR-0025). The live offer for OROVA's first clients. Mark quotes it; Nova never does. Ad-spend floor raised to $2,000/mo by Mark 2026-11-29: below that Meta campaigns don't get enough data to optimise. After-term fee set by Mark 2026-12-15: $1,500/mo for the first 3 months, then $2,000/mo, raised further as clients get more leads and jobs. Leaving terms set by Mark 2026-12-23, replacing a fixed 3 months.",
@@ -20,8 +35,7 @@
       "ad_spend_usd": "2000 minimum (2000-2500 recommended)",
       "ad_spend_paid_by": "client, directly to Meta",
       "after_term": "month to month at $2,000/mo",
-      "leaving": "month one starts the day the ads go live (or 14 days after payment if the client is slow); each month is paid up front and not refunded; after month one either side can stop with 14 days' written notice, and the service runs until the notice ends",
-      "target": "residential construction and home improvement: home builders, custom homes, remodeling and renovation, pool builders, HVAC (owner decision 2026-12-15; replaces the earlier roofer focus)"
+      "leaving": "month one starts the day the ads go live (or 14 days after payment if the client is slow); each month is paid up front and never refunded; after month one either side can stop with 14 days' written notice, and the service runs until the notice ends; days past the next invoice date are charged at the daily rate (fee / 30)"
     },
     "never_miss_a_job": {
       "active": false,
@@ -56,39 +70,6 @@
       "target": "Seattle home-service shops NOT running Meta ads (shops running ads get the Line 1 offer), HVAC first"
     }
   },
-  "packages": [
-    {
-      "id": "package_1",
-      "name": "Package 1 — Meta Lead Gen + Ad Creatives",
-      "price_monthly_usd": "{{ref:pricing.service_fee_p1_usd}}",
-      "tiers_usd": {
-        "1_month": "{{ref:pricing.service_fee_p1_usd}}",
-        "3_month": 10000,
-        "6_month": 18000
-      }
-    },
-    {
-      "id": "package_2",
-      "name": "Package 2 — Lead Gen + AI Qualification + CRM + Appointments",
-      "price_monthly_usd": "{{ref:pricing.service_fee_p2_usd}}",
-      "tiers_usd": {
-        "1_month": "{{ref:pricing.service_fee_p2_usd}}",
-        "3_month": 13000,
-        "6_month": 24000
-      }
-    },
-    {
-      "_doc": "Owner-set 2026-08-22. The AI lead qualification caller sold on its own, for owners who already have lead flow (referrals, Angi, their own site) and whose problem is chasing bad leads rather than an empty pipeline. This is the offering ADR-0017's demo call actually demonstrates, so it is the price a convinced prospect asks for first. Multi-month tiers are DERIVED, not invented: P1 and P2 both discount a 3-month by exactly $2,000 and a 6-month by exactly $6,000, so the same flat structure applies here. Confirm if that is wrong.",
-      "id": "package_3",
-      "name": "Package 3 — AI Lead Qualification Caller (standalone)",
-      "price_monthly_usd": "{{ref:pricing.service_fee_p3_usd}}",
-      "tiers_usd": {
-        "1_month": "{{ref:pricing.service_fee_p3_usd}}",
-        "3_month": 7000,
-        "6_month": 12000
-      }
-    }
-  ],
   "compliance": {
     "_doc": "Enforced by the linter against OUTBOUND COPY fields only (email templates, subject lines) — not against rule-documentation that legitimately quotes these terms.",
     "spam_words": [

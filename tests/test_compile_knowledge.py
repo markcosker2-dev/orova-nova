@@ -18,13 +18,9 @@ def _business_context() -> dict:
 
 
 def test_references_resolve_to_one_value():
-    """The service-fee node is referenced, not copied: {{ref:...}} -> int."""
-    facts = ck.load_facts()
-    p1 = next(p for p in facts["packages"] if p["id"] == "package_1")
-    assert p1["price_monthly_usd"] == 4000           # resolved from pricing.service_fee_p1_usd
-    assert p1["tiers_usd"]["1_month"] == 4000         # same node, referenced again
-    p2 = next(p for p in facts["packages"] if p["id"] == "package_2")
-    assert p2["price_monthly_usd"] == 5000
+    """A {{ref:...}} node resolves to the value it points at."""
+    raw = {"a": {"fee": 1500}, "b": "{{ref:a.fee}}"}
+    assert ck.resolve_refs(raw, raw)["b"] == 1500
 
 
 def test_canonical_facts_validate():
@@ -37,13 +33,19 @@ def test_no_drift_between_canonical_and_runtime():
 
 
 def test_lint_catches_price_drift():
-    facts = ck.load_facts()
     bc = _business_context()
-    for svc in bc["services"]:
-        if "Package 1" in svc.get("name", ""):
-            svc["price_monthly_usd"] = 4500          # plant a drift
-    errors = ck.lint(facts, bc)
-    assert any("drift" in e and "Package 1" in e for e in errors)
+    bc["services"][0]["price_monthly_usd"] = 4000          # plant a drift
+    assert any("pricing drift" in e for e in ck.lint(ck.load_facts(), bc))
+
+
+def test_lint_catches_second_offer_refund_and_target_drift():
+    bc = _business_context()
+    bc["services"].append(dict(bc["services"][0]))
+    bc["commercial_terms"]["refund_policy"] = "Partial refunds only."
+    bc["icp"]["primary_verticals"] = ["Luxury real estate agents"]
+    errors = ck.lint(ck.load_facts(), bc)
+    for wanted in ("offer drift", "refund policy drift", "target drift"):
+        assert any(wanted in e for e in errors), wanted
 
 
 def test_lint_catches_operator_timezone_drift_without_changing_the_market_zone():
@@ -186,5 +188,6 @@ def test_speed_to_lead_survives_the_spelled_out_pattern():
     """
     facts = ck.load_facts()
     bc = ck.BUSINESS_CONTEXT_PATH.read_text(encoding="utf-8")
-    assert "within five minutes" in bc
+    assert not ck._DURATION_RE.search("fifteen homeowners")
+    assert ck._LATENCY_RE.search("call the homeowner within ")
     assert not any("five minute" in e for e in ck.lint_meeting_duration(facts))

@@ -62,12 +62,11 @@ def test_icp_line_drops_the_economic_parentheticals():
     assert "retainer" not in line.lower()
 
 
-def test_exotic_auto_is_explicitly_marked_opportunistic():
-    """ADR-0012 keeps it opportunistic rather than excluded, so the persona has
-    to say which it is — silence is what produced the wrong answer before."""
-    lowered = NOVA_PERSONA.lower()
-    assert "opportunistic" in lowered
-    assert "exotic" in lowered  # named, but as the exclusion
+def test_off_target_trades_are_named_as_not_a_target():
+    """ADR-0032 drops automotive outright; silence is what produced the wrong
+    answer before, so the persona still names it as excluded."""
+    assert "nothing else is a target: not automotive" in NOVA_PERSONA.lower()
+    assert "opportunistic" not in NOVA_PERSONA.lower()
 
 
 def test_persona_forbids_implying_clients_exist():
