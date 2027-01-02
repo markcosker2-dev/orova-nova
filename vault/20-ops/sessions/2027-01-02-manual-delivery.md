@@ -21,3 +21,5 @@ status: active
 **Lead categories (Mark, 2 Jan):** Qualified (budget confirmed), Needs confirmation, Not qualified, replacing hot and warm. Start bands: remodelers 0-3 and 4-6 months; builders 0-6 and 7-12 until Mark says otherwise.
 
 **Budget rule:** confirmed means the homeowner confirmed it by phone to the client; a form answer alone is Needs confirmation (matches the decks; Mark can change it).
+
+**Later on 2 Jan (Mark):** added an "Awaiting client outcome" reporting status; missing outcomes are shown in the report. Builder leads also need land and willingness to consult in an agreed period; builder bands stay provisional.
