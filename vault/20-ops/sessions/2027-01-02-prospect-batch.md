@@ -11,4 +11,5 @@ status: done
 - Method: web search, then each firm's own site; agency credits and funnel platforms excluded. Licences and ads not checked.
 - 29-30 Dec test DMs (8 drafted): no record of any being sent or answered. Mark to confirm from Instagram and Facebook.
 - Mark asked for ad-library findings on the 25. Looked up by name through Meta's connector: 1 firm has active ads, 14 none found, 10 inconclusive (common names). Fit rated; no firm approved yet.
+- Mark approved five of them for Monday 4 Jan; drafts written for him to send by hand.
 - Nothing sent.
