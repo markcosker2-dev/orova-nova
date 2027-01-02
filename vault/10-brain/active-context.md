@@ -7,7 +7,9 @@ status: active
 tags: [brain, active, session-start]
 ---
 
-# 🧭 Active Context — updated 2026-12-24
+# 🧭 Active Context — updated 2027-01-02
+
+**2 Jan, security containment (see [[2027-01-02-security-containment]]):** read-only check done; owner steps are pending and held privately. Nova was silent from 31 Dec 22:34 UTC to 2 Jan 03:08 UTC, then woke, restored its backup and reported healthy (cause not confirmed).
 
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
 

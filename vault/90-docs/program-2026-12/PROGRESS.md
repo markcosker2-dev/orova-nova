@@ -46,6 +46,7 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 22 Dec: **client sources and cold email** researched (docs only, nothing sent). Ranking waits for Mark. [[2026-12-22-client-sources-and-cold-email]]
 
 - 22 Dec: **Nova lead rating** faults from the ads test fixed with tests; merge waits for Mark's OK. [[2026-12-22-nova-lead-rating-fix]]
+- 2 Jan: read-only security containment check; nothing changed, owner steps pending. See [[2027-01-02-security-containment]].
 
 ## In progress
 - (none)
