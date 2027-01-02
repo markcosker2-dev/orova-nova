@@ -8,7 +8,9 @@ status: active
 
 # Critical documentation update
 
-**State 2 Jan 2027:** draft PR on top of PR 340. Not merged. Documents only.
+**State 2 Jan 2027:** PR 343, draft, based on `main`. Not merged. Documents only.
+
+**Later the same day:** PR 341 went live, so the docs were moved onto `main` and brought up to Mark's later decisions (manual path for client one, four weeks of acquisition, money wording, lead groups).
 
 - Rewritten: operating brief (business, outreach, systems, release gate, priorities), active context (short and current; old entries archived), business model, product context, project brief, tech context.
 - Updated: architecture map (client engine, lanes, backup cadence, data).

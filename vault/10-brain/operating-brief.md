@@ -22,6 +22,7 @@ Never expose, log, request or paste API keys, OAuth codes, refresh tokens, Googl
 - **Price and terms:** [[business-model]]; the canonical figures are in `knowledge/facts/company.json`. Only Mark quotes.
 - **Reality:** pre-revenue. No client has ever signed. No case study, no business-domain email.
 - **Objective:** get the first paying client, then three. Nova is an internal tool that serves that.
+- **Client one is delivered by hand** (Mark, 2 Jan): Meta sends leads to the client, who tracks them in their own sheet. Nova holds no client leads. No agreement, legal pages or campaign until legal checks are done.
 - **Three systems:** client acquisition (research, outreach, sales), client delivery (Meta lead intake, qualification, alerts, reporting, campaigns), and Nova (research, drafting, analysis, support).
 - **Budget: $0** until the first client. No purchases, paid plans, paid API fallback, ad spend or upgrades without explicit approval.
 - **Never invent** customers, case studies, metrics, urgency, guarantees, discounts, free trials, consent or meeting availability.
@@ -29,6 +30,7 @@ Never expose, log, request or paste API keys, OAuth codes, refresh tokens, Googl
 ## 2. Outreach policy
 
 - Manual, individual, researched outreach only, on public business channels and published business contact details.
+- First DM: natural, one real question, no pitch, nothing unverified.
 - **Channel now:** DMs that Mark sends by hand: at most 5 new firms per weekday from 4 Jan 2027, follow-ups on top. Stop at any platform warning. Claude drafts; Mark sends.
 - No automated cold calls. No bulk unsolicited messages. No automated LinkedIn/Instagram sending against platform rules. **No AgentMail cold email, no cold email from Gmail.** No cold calls until a lawyer clears Do Not Call rules.
 - A stored or public phone number is **not** consent to call. An AI call needs written consent first.
@@ -64,17 +66,17 @@ Vault rules: read [[active-context]], the newest session notes and the playbook 
 
 **Nova:** evidence and truthfulness rules; grounded `/status`, `/focus`, `/next`; new-shop lead picks (`/leads`); held-lead workflow; suppression, consent, sender, postal-address, offer, spend and approval gates; the kill switch. No strategy promotion from synthetic or zero-outcome data. No bulk pruning without a specific, reversible, approved proposal ([[0022-learning-observations-and-no-age-only-pruning]]). Status words stay distinct: *stored → researched → prepared → approved → sent → replied → booked*.
 
-**Client engine** ([[0029-client-engine-inbound-meta-leads]]): takes a client's Meta leads, rates them, readies a first reply and reports. It sends nothing. Client leads are never pooled with OROVA's prospects.
+**Client engine** ([[0029-client-engine-inbound-meta-leads]], not used for client one): takes a client's Meta leads, rates them, readies a first reply and reports. It sends nothing. Client leads are never pooled with OROVA's prospects.
 
 **Lead recovery:** recovered leads are held. Never mark them eligible by default, assume consent, or delete leads for age ([[0023-quarantined-partial-recovery-and-preserved-backups]]).
 
 **LLM routing** ([[0019-free-llm-redundancy-is-not-self-learning]]): free tiers only, Groq `openai/gpt-oss-120b` → Gemini → OpenRouter free. Never fall back to paid silently; provider failures must be visible. Use deterministic code for structured tasks.
 
-**Don't build** more agents, planner features or lead finders.
+**Don't build** more agents, planner features or lead finders, and no new GitHub features in the four weeks from 2 Jan 2027.
 
 ## 6. Prospecting research
 
-Target per section 1. Record only what is verified: business identity, website, that it serves homeowners, location and published contact details. Never guess an email or phone number. Public sources: business websites, Instagram and Facebook business pages, manual LinkedIn, manual Meta Ad Library browsing, licence and permit registries ([[0014-licence-registries-as-the-discovery-source]]). Skip firms that already show signs of an agency or in-house marketer, or 7 or more live ads (Mark, 24 Dec). No scraping, no Google Maps lists, no bulk enrichment. Mark approves a list before outreach. Prospect data never goes in git.
+Target per section 1. Record only what is verified: business identity, website, that it serves homeowners, location and published contact details. Never guess an email or phone number. Reach 25 remodelers and 25 builders before drawing conclusions; remodelers have priority as client one. Public sources: business websites, Instagram and Facebook business pages, manual LinkedIn, public Meta Ad Library checks (approved 2 Jan), licence and permit registries ([[0014-licence-registries-as-the-discovery-source]]). Skip firms that already show signs of an agency or in-house marketer, or 7 or more live ads (Mark, 24 Dec). No scraping, no Google Maps lists, no bulk enrichment. Mark approves a list before outreach. Prospect data never goes in git.
 
 ## 7. Social content
 
@@ -116,9 +118,13 @@ Use `/orova-start` in Claude Code. It runs this list:
 
 ## 12. Priority order (Mark, 2 Jan 2027)
 
-1. Protect: account security, consistent business facts, outbound gate, server reliability, current documents
-2. First-client readiness: rehearsal, Meta lead test, field mapping, durable storage, deletion and opt-out, onboarding and report templates
-3. Business: daily outreach, prospect list, sales practice, client #1
+For the next four weeks, clients come before code:
+
+1. Acquisition: 100 firms contacted by hand
+2. Readiness: the manual delivery path, sales kit and legal checks
+3. Conversion: discovery calls, then client #1
+
+Nova reliability and security problems are still fixed when they appear.
 
 ## 13. Reporting to Mark
 

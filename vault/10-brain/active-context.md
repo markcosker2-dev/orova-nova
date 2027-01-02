@@ -11,36 +11,41 @@ tags: [brain, active, session-start]
 
 ## Now
 
-- **Direction (Mark, 2 Jan):** Nova is OROVA's internal tool, not a product to finish. The work is getting and serving clients: client acquisition, client delivery (the client engine), then Nova as an assistant.
 - **Offer (Mark, 2 Jan, [[0032-one-offer-and-target-customer]]):** managed Meta ads that bring qualified homeowner leads, with qualification, alerts and reporting. Not software.
-- **Target:** US remodelers and custom home builders first, equally. Pool builders and HVAC second. Price and terms: [[business-model]].
+- **Target:** US remodelers and custom home builders, then pool builders and HVAC. Remodelers have priority as client one. Terms: [[business-model]].
 - **Reality:** no client has ever signed. No case studies. Never claim any.
+- **Client one is manual (Mark, 2 Jan):** Meta sends leads to the client, who tracks them in their own sheet. Nova holds no client leads and delivery must not depend on Nova.
+- **Next four weeks (Mark, 2 Jan):** get clients: 100 firms by hand, readiness, conversion. No more GitHub features.
 - **Money:** $0 budget until the first paying client.
-- **Outreach:** Nova's automated outreach, email and calling are OFF. From 4 Jan Mark hand-sends 5 new DMs each weekday (100 in four weeks), follow-ups on top. Claude drafts and researches, never contacts.
+- **Nova's outreach, email and calling are OFF.** Mark sends DMs by hand, 5 new firms each weekday from 4 Jan, follow-ups on top. Claude researches and drafts, never contacts.
+- **No agreement, legal pages or campaign until legal checks are done.** Sales and discovery calls are fine. Take no payment and promise no start date.
 - **Deploys:** Mark approves each. Nova must be healthy and a fresh backup verified first, or don't deploy.
-- **Nova (checked 2 Jan, 03:20 UTC):** awake and Operational, build `921031254a62`, db ok, backup verified 03:08 UTC, not degraded. It had logged nothing since 31 Dec 22:34 UTC until woken; cause unknown.
+- **Live (checked 2 Jan, 10:43 UTC):** build `9b474992e908`, Operational, db ok, backup verified 10:20 UTC, not degraded. The one offer and the server freeze fix (PR 341) are in it.
 
-## Work order (Mark, 2 Jan)
+## Acquisition
 
-1. **Protect:** account security and repo visibility, one set of business facts (PR 340), outbound permission gate (PR 338), server freeze fix (PR 341), these documents.
-2. **First-client readiness:** rehearse a fake client delivery, test a real Meta lead, map each client's form fields, durable lead storage, deletion and opt-out, onboarding and report templates.
-3. **Business:** daily outreach, prospect list, sales practice, client #1.
-
-PRs 338, 340 and 341 were drafts, unmerged, when this was written. Check their state before relying on them.
-
-**Frozen:** planner and personas, older lead finders, new AI agents, marketing automation. Simplify the dashboard; don't expand it.
+- Reach 25 remodelers and 25 builders before drawing conclusions. The daily mix can vary. Track the two separately.
+- First DM: natural, one real question, no pitch, nothing unverified. Reply within 2 to 6 hours when awake.
+- Track: sent, replies, positive replies, interested, discovery calls, proposals, paying clients. Goal: 3 clients. A drafted message is not a sent one.
+- The December test DMs don't count until Mark confirms they were sent.
+- No replies by the first Friday: check delivery, recipient and personalisation, then change only the opening message.
+- Say the money plainly: about $3,500 a month all in, about $10,500 if they stay three months, which is not mandatory. No exclusivity promise.
+- Client leads are grouped: qualified (budget confirmed by phone), needs confirmation, not qualified. Reports also show "awaiting client outcome". Start bands: remodelers 0-3 and 4-6 months; builders 0-6 and 7-12 (provisional).
 
 ## Not ready yet
 
-- The client engine has never taken a lead from a real Meta page and has no way to delete a client's leads. Storage and deletion must be fixed before a client launches.
-- Client leads live only in Nova's database and its Drive backup.
+- **Nova's client engine is not for client one.** Deletion and durable storage are in PR 344, unmerged, not tested on a real Drive. Never taken a lead from a real Meta page. Make no 30-day deletion promise.
+- Agreement draft: not lawyer-checked, and its records and opt-out sections don't match the manual path.
+- DTI, BIR and invoicing questions, and US rules (TCPA), are open.
+- Privacy and terms pages need corrected, checked replacements before any ads run.
+- The repo was still public on 2 Jan. Making it private takes those pages offline.
 - The project's cloud threads don't run the repo's outbound gate. Ask Mark before any send, post, spend, delete or deploy.
-- Privacy and terms pages need checked replacements before any ads run. Don't take the current ones down first.
-- Agreement: a lawyer has not checked it. DTI and BIR registration are not done. TCPA review is open.
 
-## Outreach scoreboard
+## Nova and hosting
 
-Track: sent, replies, positive replies, interested, discovery calls, proposals, paying clients. Goal: 3 paying clients. A drafted message is not a sent one. Whether the 29–30 Dec test DMs were sent is unconfirmed until Mark checks.
+- Frozen: planner, personas, older lead finders, new AI agents, marketing automation. Don't expand the dashboard.
+- Render gives 750 free hours a month, shared across the workspace. If used up, free services stop until next month: check `/health` weekly. The old "orova" service is suspended.
+- `TARGET_NICHE` is set in Render and kept (Mark, 2 Jan); it overrides the built-in hunt list.
 
 ## Social
 

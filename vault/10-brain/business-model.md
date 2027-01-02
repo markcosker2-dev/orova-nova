@@ -21,13 +21,14 @@ United States. First, equally: home remodeling contractors and custom home build
 ## Terms (founding clients, 3 slots)
 
 - $1,500 a month for the first 3 months, then $2,000 a month, month to month.
-- The client pays Meta directly: $2,000 a month minimum ($2,000–$2,500 recommended). So a client's real monthly outlay starts around $3,500. Say both numbers.
+- The client pays Meta directly: $2,000 a month minimum ($2,000–$2,500 recommended). So a client's real outlay starts around $3,500 a month, about $10,500 if they stay three months (not mandatory). Say it that way.
 - Each month is paid up front and never refunded.
 - After month one either side can stop with 14 days' written notice; the service runs until the notice ends. Days past the next invoice date are charged at the daily rate (fee / 30).
 - Month one starts the day the ads go live, or 14 days after payment if the client is slow.
-- Only Mark quotes. No discounts, free trials or guarantees.
+- Only Mark quotes. No discounts, free trials, guarantees or exclusivity promise.
+- The fee is $1,500 a month in advance, not $4,500 up front.
 
-Full wording, including when the fee may rise after month 4: [[10-founding-client-agreement-draft]]. It is a draft that a lawyer has not checked.
+Full wording, including when the fee may rise after month 4: [[10-founding-client-agreement-draft]]. It is a draft that a lawyer has not checked, and its records and opt-out sections don't match the manual delivery path. Don't send it yet.
 
 ## Paused
 

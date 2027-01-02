@@ -35,18 +35,18 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 def _run_async(coro):
-    """Run an async coroutine safely. Prefers the running loop if available."""
+    """Run a job's coroutine to completion from a thread with no event loop
+    (the scheduler thread, or a manual lane thread).
+
+    Never call this on a running loop: blocking that loop while waiting for
+    work scheduled on it cannot finish, and it froze the server for 120s
+    (audit B-06). Async callers must await, or use start_lane_in_background."""
     try:
-        loop = asyncio.get_running_loop()
+        asyncio.get_running_loop()
     except RuntimeError:
-        loop = None
-    if loop and loop.is_running():
-        # Use run_coroutine_threadsafe to avoid deadlock when called from
-        # a thread that shares the main event loop (e.g., schedule jobs).
-        import concurrent.futures
-        future = asyncio.run_coroutine_threadsafe(coro, loop)
-        return future.result(timeout=120)
-    return asyncio.run(_run_then_release(coro))
+        return asyncio.run(_run_then_release(coro))
+    coro.close()
+    raise RuntimeError("_run_async called on a running event loop; await the coroutine instead")
 
 
 async def _run_then_release(coro):
@@ -1575,6 +1575,38 @@ def _safe_job(job_fn):
         job_fn()
     except Exception as e:
         logger.error(f"[SCHED] {job_fn.__name__} failed (contained; lane stays on cadence): {e}")
+
+
+# ── Manual "run lane" ────────────────────────────────────────
+_manual_lanes_running: set = set()
+_manual_lanes_lock = threading.Lock()
+
+
+def start_lane_in_background(lane: int, job_fn) -> bool:
+    """Run one lane job on its own thread, like the scheduler does, so the web
+    server keeps answering. False when a manual run of this lane is still going."""
+    with _manual_lanes_lock:
+        if lane in _manual_lanes_running:
+            return False
+        _manual_lanes_running.add(lane)
+
+    def _run():
+        try:
+            job_fn()
+            logger.info(f"[MANUAL] Lane {lane} finished")
+        except Exception as e:
+            logger.error(f"[MANUAL] Lane {lane} failed: {e}")
+        finally:
+            with _manual_lanes_lock:
+                _manual_lanes_running.discard(lane)
+
+    try:
+        threading.Thread(target=_run, name=f"manual-lane-{lane}", daemon=True).start()
+    except Exception:
+        with _manual_lanes_lock:
+            _manual_lanes_running.discard(lane)
+        raise
+    return True
 
 
 # ── Daily-slot guard ─────────────────────────────────────────

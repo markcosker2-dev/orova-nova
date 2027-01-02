@@ -8,7 +8,7 @@ status: active
 
 # OROVA / Nova architecture (as of 2 Jan 2027)
 
-Built from the code on `main` at `37760fd`, plus the business-facts branch (PR 340). Where this disagrees with older notes (e.g. [[HERMESCLAW_OROVA_MASTER]], July 2026), **this file wins**.
+Built from the code on `main` at `9b47499` (live 2 Jan 2027, PR 341). Where this disagrees with older notes (e.g. [[HERMESCLAW_OROVA_MASTER]], July 2026), **this file wins**.
 
 ## 1. Diagram
 
@@ -46,12 +46,15 @@ flowchart LR
 - **Free-tier sleep:** Render free services can sleep; while asleep no lane runs. Read `/health` before assuming Nova is up.
 - **Boot restore:** when the database is empty, Nova restores the newest Drive backup, and falls back to the Google Sheet (leads only). A failed restore marks the run degraded so it can't overwrite the good backup.
 
+- **Manual lane runs** (`POST /api/worker/trigger/lane/{n}`) run on their own thread, and a second press is refused while one is going.
+- **Render hours:** 750 free hours a month shared across the workspace; when used up, free services stop until next month.
+
 ## 3. Worker lanes (`app/worker.py`, schedule set at the bottom of the file)
 
 | Lane | Cadence | Does | Side effects | Gated by |
 |---|---|---|---|---|
 | 1 Fast | `APPROVAL_CHECK_MINUTES` | Checks approvals, executes approved calls | Retell calls | `ZERO_BUDGET_MODE`, `CALLS_AUTOPILOT=0`, the consent gate, DNC |
-| 2 Slow | `HUNT_INTERVAL_MINUTES` | Lead hunting | DB writes | daily limit, per-source switches, $0-mode cap |
+| 2 Slow | `HUNT_INTERVAL_MINUTES` | Lead hunting | DB writes | daily limit, per-source switches, $0-mode cap; `TARGET_NICHE` (set in Render) overrides the built-in hunt list |
 | 2b New shops | daily 07:30 Manila | Up to 5 new-shop leads as `DM Ready` | DB writes | research only |
 | 3 Replies | `REPLY_CHECK_MINUTES` | Reply and drip monitoring | reads inbox | none |
 | 4 Cold escalation | `COLD_CALL_CHECK_MINUTES` | Cold lead → call | Retell calls | `ZERO_BUDGET_MODE`, consent gate |
@@ -63,7 +66,7 @@ flowchart LR
 | 8 Self-improvement | every 6h | Strategy learning | DB | held in $0 mode |
 | 9 Drip | hourly | Sequence sender | email | `ZERO_BUDGET_MODE` |
 
-**Global kill switch (added 3 Dec, Phase 1, slice 2):** `kill_switch_engaged()` in `app/core/hardening.py`. It's engaged by `OROVA_KILL_SWITCH=1` (env, wins) or the runtime `kill_switch` flag in `state_store`, and it **fails closed** if the flag can't be read. It's checked in `_safe_job` (every lane except backup; manual lane triggers bypass it until PR 341 is merged), `trigger_retell_call`, AgentMail `send_outreach` and Gmail `send_email`. Telegram `/kill` and `/resume` set the runtime flag.
+**Global kill switch (added 3 Dec, Phase 1, slice 2):** `kill_switch_engaged()` in `app/core/hardening.py`. It's engaged by `OROVA_KILL_SWITCH=1` (env, wins) or the runtime `kill_switch` flag in `state_store`, and it **fails closed** if the flag can't be read. It's checked in `_safe_job` (every lane except backup; manual lane triggers obey it too), `trigger_retell_call`, AgentMail `send_outreach` and Gmail `send_email`. Telegram `/kill` and `/resume` set the runtime flag.
 
 ## 4. Gates on every side effect (`app/core`)
 
@@ -76,12 +79,13 @@ flowchart LR
 | `circuit_breaker.py` | Backoff on failing external services |
 | `lead_validator.py` → `_lead_repo.save_lead` | The storage gate, canonical for prospect data |
 | `event_log.py` | Event log; whether the `events` table exists in production is unverified (see CLAUDE.md) |
-| `.claude/hooks/outbound_gate.py` | **Claude sessions:** a permission prompt before any MCP post, send, schedule or delete (ADR-0027) |
+| `.claude/hooks/outbound_gate.py` | **Claude sessions:** a permission prompt before outward MCP actions and deploy commands (ADR-0027) |
 
 ## 5. Client engine (`app/client_engine/`, [[0029-client-engine-inbound-meta-leads]])
 
 - **Flow:** signed Meta webhook (or manual entry) → `client_leads` table → rule-based hot / warm / not-a-fit → draft first reply and alert to OROVA's Telegram → a person records replied, booked, outcome or opt-out → per-client report.
 - **Sends nothing.** An automatic reply path exists but has no registered channel.
+- **Not used for client one** (Mark, 2 Jan): that is delivered by hand. Deletion and durable storage are built in PR 344, not merged.
 - **Not proven** against a real Meta page. **No way to delete a client's leads yet.** Data is only in SQLite and the Drive backup.
 - **Demo:** `/api/client-engine/demo` runs on fictional data.
 
