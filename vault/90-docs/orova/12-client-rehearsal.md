@@ -41,7 +41,16 @@ The first run (2 Jan, morning) found no delete, hourly-only storage, playbook qu
 
 **Rule for an agreement that ends:** within 30 days, delete all of that client's leads, run the backup check, and clear alerts and downloads. **Lawyer question:** the agreement keeps consent and opt-out records for a period not yet set, and this delete removes the consent record with the lead. Settle that before using it on a real client.
 
-**Real-Drive test (after merge and deploy, with Mark's yes):**
+**Google's own copies:** Google says fully removing deleted data from its systems generally takes about two months, and encrypted backups can hold it up to six ([retention policy](https://policies.google.com/technologies/retention)). So "deleted within 30 days" can only mean removed from OROVA's files and accounts. **Lawyer question:** word the agreement that way.
+
+**Real-Drive test, before merge (Mark, 2 Jan):** on Mark's computer, on this branch, with the three Google values in `.env`:
+
+    pip install -r requirements.txt
+    python scripts/drive_deletion_test.py
+
+It uses made-up people and its own `OROVA_DELETION_TEST_` folders, runs Nova's save, backup, restore and delete code against real Drive, and removes the folders. It never touches the real backup or lead folders. It must end `ALL PASSED`. `--keep` leaves the folders to look at. It does not test the deployed server or Meta.
+
+**Check after merge and deploy (with Mark's yes):**
 1. Send one test lead under a made-up client. Its file appears in `OROVA_CLIENT_LEADS`.
 2. Send `/backup`, then open the backup check. It must say `"clean": true`. This also checks the older backups, which should hold no client leads because there has been no client.
 3. `/lead delete`, then confirm. The file is gone from Drive and from Drive's bin.
