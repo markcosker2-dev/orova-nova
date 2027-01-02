@@ -11,7 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
-- 2027-01-02: sales kit matched to Mark's four-week plan, and an outreach tracker with decision rules built. [[2027-01-02-sales-kit-and-outreach-tracker]]
+- 2027-01-02: sales kit matched to Mark's four-week plan, and an outreach tracker with decision rules built. Same day: cost wording, no exclusivity promise, remodeler first for client one. [[2027-01-02-sales-kit-and-outreach-tracker]]
 - 2027-01-02: outbound permission gate widened (audit B-07); PR open, not merged. [[2027-01-02-outbound-gate]]
 - 2026-12-25: NAMES reel made with the "Illusion of Novelty" steps, approved by Mark and scheduled for 6 Jan. Its style and script are now the default for all new videos (reel skill updated). [[2026-12-25-novelty-reel]]
 - 2026-12-24: full service and business audit done; wording fixes applied to the offer, agreement, call guide and Nova's facts on Mark's yes. [[2026-12-24-service-and-business-audit]]
