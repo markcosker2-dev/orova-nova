@@ -11,6 +11,7 @@ status: active
 Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3bgi1v`
 
 ## Done
+- 2027-01-02: sales kit matched to Mark's four-week plan, and an outreach tracker with decision rules built. Same day: cost wording, no exclusivity promise, lead groups, start bands, opt-out sentence, no-interest reply, Friday 8 Jan checkpoints the lead-checking question and a one-page phone guide for replies added, then call hours and the one follow-up rule. Kit frozen until a real conversation shows a gap. [[2027-01-02-sales-kit-and-outreach-tracker]]
 - 2027-01-02: critical documents updated (operating brief, active context, commercial terms, architecture); PR 343, merged 2 Jan with [skip render] on Mark's OK. [[2027-01-02-critical-docs]]
 - 2027-01-02: server freeze on manual "run lane" (B-06) fixed with tests; merged and live 2 Jan (PR 341). [[2027-01-02-server-freeze-fix]]
 - 2027-01-02: one offer, price, refund rule and target customer across Nova (audit B-03); tested; merged and live 2 Jan (PR 341). [[2027-01-02-business-facts]]
