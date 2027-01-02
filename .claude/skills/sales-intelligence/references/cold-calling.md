@@ -8,14 +8,13 @@ retell_pitch` — keep this in sync with them.
 1. **Permission opener (2 sentences).** Name yourself + OROVA, one specific reason
    you're calling THEM, ask for 30 seconds.
    > "Hi, is this {name}? — it's Nova with OROVA. I'll be quick: I called because
-   > {company} runs {niche} and we book qualified buyer calls for shops like
-   > yours. Got 30 seconds?"
+   > {company} does {niche} work and we run ads that bring homeowner leads
+   > for it. Got 30 seconds?"
 2. **The promise (1 line).** The differentiator, spoken plainly:
-   > "Every lead you'd get is called and qualified within a minute, so you only
-   > ever pick up the phone to someone ready to buy."
-3. **The proof-by-existence (1 line).** 
-   > "Honestly, this call is the demo — you're talking to the exact system that
-   > would work your leads."
+   > "We run the ads, the leads come straight to you, and we check each one
+   > against your rules."
+3. **The honest status (1 line).**
+   > "I'll be straight: OROVA is new, so I have no client results to show."
 4. **One qualifying question.** Move the conversation to them:
    > "Are you happy with how many serious buyers you're actually talking to right
    > now, or is a lot of it tire-kickers?"
@@ -32,9 +31,8 @@ retell_pitch` — keep this in sync with them.
 
 ## Voicemail (≤15 seconds)
 
-> "Hi {name}, Nova at OROVA — we book qualified buyer calls for {niche} shops on
-> the West Coast, every lead qualified in minutes. Worth a quick look; I'll send a
-> note too. Thanks."
+> "Hi {name}, Nova at OROVA — we run Meta ads that bring homeowner leads to
+> {niche} businesses. Worth a quick look; I'll send a note too. Thanks."
 
 ## Rules
 

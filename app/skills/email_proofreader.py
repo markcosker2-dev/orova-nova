@@ -61,8 +61,8 @@ BRAND CONTEXT (use to verify brand consistency):
 - Services: {', '.join(s.get('name','') for s in _services)}
 - Target: {_icp.get('region', 'West Coast US')}
 - NEVER state or imply a price. No dollar figure, no range, no "starts at", no
-  retainer, no trial, no discount, and never the word "free". The owner has not
-  set an offer; there is nothing to quote. If the draft contains one, REMOVE it
+  retainer, no trial, no discount, and never the word "free". Only Mark quotes
+  commercial terms. If the draft contains any, REMOVE it
   and deflect the question to Mark — do not "improve" the wording of a number.
 - Primary Verticals: {', '.join(_icp.get('primary_verticals', []))}
 - Value Prop: {_vp.get('primary', '')}
@@ -74,7 +74,7 @@ BRAND CONTEXT (use to verify brand consistency):
 """
     except Exception as e:
         logger.warning(f"[PROOFREADER] Could not load business_context.json: {e}")
-        brand_context = "BRAND CONTEXT: OROVA is a marketing agency specializing in Meta Ads + lead qualification. Sender is Nova. Signature: Nova @ OROVA. Tone: casual and friendly."
+        brand_context = "BRAND CONTEXT: OROVA is a managed Meta ads service that brings homeowner leads to remodelers and custom home builders. Sender is Nova. Signature: Nova @ OROVA. Tone: casual and friendly."
     
     prompt = f"""
     You are an expert copywriter and email compliance officer. 

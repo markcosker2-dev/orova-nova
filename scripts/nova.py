@@ -354,7 +354,7 @@ def cmd_calls(args) -> int:
 
     header("THE ASK (playbook — diagnose before prescribing)")
     print("  Open:  \"When your crew finishes the job they're on, what's next?\"")
-    print("  Never: a price. commercial_terms is UNRESOLVED.")
+    print("  Never: a price in a first contact. Mark quotes it.")
     print("  Never: \"we're AI-operated\" — worthless to him. (Answering")
     print("         \"are you a bot?\" honestly is different: always do that.)")
     return 0
@@ -1033,7 +1033,7 @@ def _print_brief(lead: dict, args) -> None:
             print(f"    {line}")
 
     print("\n  NEVER")
-    print("    · state or imply a price — commercial_terms is UNRESOLVED")
+    print("    · state or imply a price in a first contact — Mark quotes it")
     print("    · pitch \"we're AI-operated\" — worthless to him")
     print("      (answering \"are you a bot?\" honestly is different: always do that)")
     print("    · sell growth/more leads — that is a vitamin, and it loses to")

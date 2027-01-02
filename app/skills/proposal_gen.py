@@ -22,7 +22,7 @@ INCLUDES = [
     "Facebook and Instagram ads for the kind of job you want more of",
     "The ad copy and creative, approved by you before anything runs",
     "A short lead form that asks about the job, the area and the start date",
-    "An alert to you when a new lead comes in",
+    "New leads sent to you straight from Meta, and checked by OROVA each working day",
     "Follow-up messages drafted for you to check and send",
     "A weekly report: spend, leads and what changes next",
 ]

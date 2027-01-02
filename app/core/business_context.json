@@ -1,74 +1,50 @@
 {
   "_description": "Single source of truth for OROVA business context. Loaded by email pipeline, proofreader, and drip templates. All other files (USER.md, brand_guidelines.json, config.py) should align with this.",
-  "_last_updated": "2026-12-22",
+  "_last_updated": "2027-01-02",
   "company": {
     "name": "OROVA",
     "type": "Marketing Agency",
-    "description": "OROVA offers Meta lead generation, qualification/follow-up for consent-checked enquiries, or both. Primary prospects (owner decision 2026-12-15, replacing ADR-0024's trade list) are US residential construction and home improvement firms: remodelers, home and custom builders, pool builders and HVAC. Plumbing, electrical and roofing are no longer targeted. Diagnose lead volume versus follow-up before proposing scope. AI calling is a separate qualification service for authorized enquiries, subject to verified setup, consent and budget; it does not create demand or guarantee a booking. Acquisition starts with an individually researched manual DM. A prospect may voluntarily call the disclosed inbound simulation only after its live launch gate passes and usage is funded (ADR-0018).",
+    "description": "OROVA is a managed Meta advertising service, not a standalone SaaS product. It generates qualified homeowner leads through Facebook and Instagram ads, with lead qualification, notification and reporting support. Primary customers: US home remodeling contractors and custom home builders, prospected equally. Secondary: pool builders and HVAC companies (owner decision 2027-01-02, ADR-0032). There is no standalone AI caller offer and no packages. Acquisition starts with an individually researched manual DM.",
     "ceo": "Mark",
     "ai_team_member": "Nova",
     "timezone": "America/Los_Angeles",
     "operator_timezone": "Asia/Manila",
-    "region": "West Coast US",
+    "region": "United States",
     "creative_tooling": "Approved original or commercially licensed assets within the current $0 budget; local ChatCut is available for review edits, but Work cloud ChatCut access remains unverified."
   },
   "services": [
     {
-      "name": "Package 1 — Meta Lead Gen + Ad Creatives",
-      "price_monthly_usd": 4000,
-      "pricing_tiers_usd": {
-        "1_month": 4000,
-        "3_month": 10000,
-        "6_month": 18000
-      },
-      "description": "Meta ads (Facebook + Instagram) lead generation with approved ad creatives. Client handles the leads themselves. Client-funded ad spend is separate and requires approval.",
-      "ad_spend_recommended_monthly_usd": "2000-2500",
+      "name": "Founding-client offer: managed Meta lead generation",
+      "price_monthly_usd": 1500,
+      "price_after_term_monthly_usd": 2000,
+      "term_days": 90,
+      "description": "Qualified homeowner leads generated through Meta advertising, with lead qualification, notification and reporting support. Managed advertising service, not a standalone SaaS product.",
+      "ad_spend_monthly_usd": "2000 minimum (2000-2500 recommended), paid by the client directly to Meta",
       "platforms": [
         "facebook",
         "instagram"
       ],
-      "includes_crm": false
-    },
-    {
-      "name": "Package 2 — Lead Gen + AI Qualification + CRM + Appointments",
-      "price_monthly_usd": 5000,
-      "pricing_tiers_usd": {
-        "1_month": 5000,
-        "3_month": 13000,
-        "6_month": 24000
-      },
-      "description": "Everything in Package 1, plus follow-up and qualification for consent-checked inbound enquiries, an agreed client CRM workflow (Google Sheets or the client's CRM via Make.com), and appointments where appropriate. Retell may execute authorized qualification calls after setup and budget are verified. Qualification records fit and interest; it does not prove willingness to pay or a sale.",
-      "ad_spend_recommended_monthly_usd": "2000-2500",
-      "platforms": [
-        "facebook",
-        "instagram"
+      "includes": [
+        "Meta lead ads and creative, approved by the client before anything runs",
+        "A lead form that asks about the job, the area, the start date and consent to be contacted",
+        "New leads go to the client straight from Meta; the client makes the first reply",
+        "Every lead checked against the client's rules each working day and tagged hot / warm / not a fit",
+        "A weekly report: spend, leads and what changes next"
       ],
-      "includes_crm": true,
-      "includes_appointments": "optional — only when the business monetizes via appointments"
-    },
-    {
-      "name": "Package 3 — AI Lead Qualification Caller (standalone)",
-      "price_monthly_usd": 3000,
-      "pricing_tiers_usd": {
-        "1_month": 3000,
-        "3_month": 7000,
-        "6_month": 12000
-      },
-      "description": "Qualification and follow-up for the client's existing, consent-checked enquiries without OROVA running ads. Approved calls screen fit and interest and may offer a verified appointment. Lead-source permissions, consent, routing, budget and booking behavior must be checked before calling. Response-time targets are agreed and measured after setup, not guaranteed before testing. No media buying is included.",
-      "sold_when": "DIAGNOSE, never recite the menu. Plenty of leads but chasing bad ones -> this. Empty pipeline -> Package 1 or 2. Both problems -> Package 2."
+      "does_not_promise": "Any number of leads, calls, booked visits or jobs, an instant reply from OROVA, or an AI phone call to homeowners."
     }
   ],
   "commercial_terms": {
-    "new_client_policy": "New clients start on the founding-client offer (see first_client_pilot): each month paid up front and not refunded; after month one either side can stop with 14 days' written notice. There is no trial.",
+    "new_client_policy": "Every new client gets the one offer (see services). There is no trial.",
     "payment_method": "Invoice paid via Wise bank transfer or ACH.",
     "ad_spend_billing": "Client pays Meta directly for ad spend. Ad budget NEVER flows through OROVA.",
     "onboarding": "After the Google Meet, Mark sends agreement + invoice, then an onboarding call to get added to the client's ad manager and CRM.",
-    "refund_policy": "Partial refunds only — never the full amount. The system build/setup (ad account, creatives, automation, CRM wiring) is non-refundable; a refund returns the unused portion of the retainer minus the build already delivered.",
+    "refund_policy": "Each month is paid up front and never refunded. After month one either side can stop with 14 days' written notice; days that run past the next invoice date are charged at the daily rate (fee / 30).",
     "margin_target": "90%+ realistic operating margin at current vendor pricing (see vault/10-brain/profitability-plan.md §3); 75-80% retained as the conservative worst-case floor for external/investor conversations. Ad spend is not an OROVA cost.",
-    "pricing_note": "6-month tier corrected 2026-07-04 to $18K (P1) / $24K (P2) so longer commitments are cheaper per month ($3,000/$4,000 vs the 3-month $3,333/$4,333).",
-    "_offer_status": "SET 2026-11-29 by Mark (ADR-0025): the founding-client offer in knowledge/facts/company.json pricing.founding_client_offer — $1,500/mo for 90 days, 3 slots, client pays Meta ad spend directly (minimum $2,000/mo). ONLY MARK QUOTES IT, on a call or in writing he approves. Nova and the Retell agents still never state a price (see retell_pitch._offer_rule). History: an unauthorised 'free two-week pilot' found 2026-08-06 was never approved and stays banned.",
-    "first_client_pilot": "Founding-client offer (ADR-0025, owner-set 2026-11-29): $1,500/mo, 90 days, first 3 clients, then month to month at $2,000/mo (owner decision 2026-12-15). Month one starts the day the ads go live (owner decision 2026-12-24). Each month is paid up front and not refunded; after month one either side can stop with 14 days' written notice, and the service runs until the notice ends (owner decision 2026-12-23). The reduced rate is PAID FOR with rights: a testimonial and case-study permission if results are real, written at signature, plus the post-founding price for new clients ($2,500-3,000/mo once 3 documented results exist). Never called 'free', never a trial, no guarantee.",
-    "all_in_framing": "Always quote and think in ALL-IN terms. Founding clients: $1,500 fee + $2,000-2,500 ad spend (minimum $2,000) = ~$3,500-4,000/mo all-in. Standard packages (larger shops, builders): retainer + $2,000-2,500 ad spend = ~$6,500-7,500/mo. The prospect writes checks totalling that number; 'the ad spend is separate' must never be used to make the ask sound smaller than it is."
+    "pricing_note": "One price: $1,500/mo for the first 3 months, then $2,000/mo (founding_client_offer in knowledge/facts/company.json). The July packages are withdrawn (ADR-0032).",
+    "_offer_status": "SET by Mark (ADR-0025, ADR-0032). ONLY MARK QUOTES IT, on a call or in writing he approves. Nova and the Retell agents never state a price (see retell_pitch._offer_rule). There is no trial or free pilot.",
+    "first_client_pilot": "Founding-client offer (ADR-0025, ADR-0032): $1,500/mo for 90 days, first 3 clients, then month to month at $2,000/mo. Month one starts the day the ads go live, or 14 days after payment if the client is slow. Terms: see refund_policy. Testimonial and case-study permission only if results are real, written at signature. Never called 'free', never a trial, no guarantee.",
+    "all_in_framing": "Always quote and think ALL-IN: $1,500 fee + $2,000-2,500 ad spend (minimum $2,000) = about $3,500-4,000/mo for the first 3 months, then about $4,000-4,500. 'The ad spend is separate' must never be used to make the ask sound smaller than it is."
   },
   "sales_funnel": {
     "steps": [
@@ -89,8 +65,8 @@
       "note": "See vault/10-brain/profitability-plan.md for full derivation and sources."
     },
     "signature_objection": {
-      "question": "How do I know the AI caller is any good?",
-      "answer": "Offer a clearly labelled simulation only when the live demo is verified and funded. If this prospect actually tested it, discuss what they observed; never claim they experienced a call or email that did not happen."
+      "question": "How do I know this will work?",
+      "answer": "OROVA is new, so say so. Show the sample ads and form, explain that the ads run in their own ad account and they get a weekly report. Promise no lead numbers."
     },
     "qualified_lead_definition": "A lead is qualified only when they booked an appointment AND actually show up / buy — not merely a booking."
   },
@@ -121,39 +97,34 @@
       "Creating the wrong ads or spending money incorrectly"
     ]
   },
-  "differentiator": "Connect acquisition to a traceable follow-up and qualification process, so the owner can see which consent-checked enquiries fit and what happens next. Describe the verified system behavior and measured outcomes. Do not promise a fixed response time, real buyer, appointment or sale before the workflow is tested, and do not use unverified competitor comparisons.",
+  "differentiator": "A managed service that connects the ads to a traceable lead check and weekly report, so the owner can see which enquiries fit and what happens next. Describe verified system behavior and measured outcomes. Do not promise a response time, buyer, appointment or sale, and do not use unverified competitor comparisons.",
   "value_propositions": {
-    "primary": "Stop chasing bad leads — only talk to qualified ones",
+    "primary": "Qualified homeowner leads from Meta ads, checked against your rules",
     "secondary": [
-      "Follow up consent-checked enquiries using an agreed, measured response-time target",
-      "Screen project fit and interest before an owner spends time on a consultation",
-      "Record lead handoffs and failures so they can be reviewed and corrected",
-      "Prepare useful next steps while escalating exceptions to the owner"
+      "Ads run in the client's own ad account, so they see every dollar",
+      "Leads go to the client straight from Meta",
+      "Every lead checked and tagged each working day",
+      "A weekly report on spend, leads and what changes next"
     ]
   },
   "icp": {
-    "description": "West Coast residential contractors whose deal economics make the ALL-IN monthly spend an obvious return: ~$3,500-4,000/mo on the founding-client offer ($1,500 fee + $2,000-2,500 ad spend, ADR-0025), or ~$6,500-7,500/mo on standard packages for larger shops and builders. The client experiences one number — the all-in — not the fee alone.",
-    "qualifying_test": "Does ONE extra closed job per month more than cover the all-in monthly cost (~$3,500-4,000 founding; ~$6,500-7,500 standard)? If no, disqualify — the price objection cannot be closed and the lead is a waste of outreach. Higher-ticket replacement/install HVAC can pass at the founding price; small service calls and small repair jobs do not.",
+    "description": "US home remodeling contractors and custom home builders first, pool builders and HVAC companies second, where one extra job covers the all-in monthly cost of about $3,500-4,000.",
+    "qualifying_test": "Does ONE extra closed job per month more than cover the all-in monthly cost (about $3,500-4,000)? If no, disqualify. Replacement/install HVAC can pass; small service calls and small repair jobs do not.",
     "primary_verticals": [
-      "Custom home builders / high-end remodelers (LEAD vertical — a $100K+ job grosses $20-50K, so a single extra job pays 4-7 months of retainer; owner-operated, already buys marketing, proven Meta lead-gen)",
-      "Pool builders (owner decision 2026-12-15; high-ticket installs, planned in winter for spring)",
-      "HVAC (replacement and installation work, not small service calls; must pass the qualifying_test)"
+      "US home remodeling contractors (equal priority with custom home builders; owner-operated, high-ticket jobs)",
+      "US custom home builders (equal priority with remodelers; owner-operated, high-ticket jobs)"
     ],
     "secondary_verticals": [
-      "Luxury real estate agents (moved here 2026-12-15 when the owner narrowed the focus to residential construction; individual top producers only)",
-      "Exotic and luxury automotive (OPPORTUNISTIC ONLY — unit economics work (~$10-25K gross/car) but a $200K buyer rarely starts on a Meta lead form; work inbound and existing leads, do not lead the hunt rotation with it)",
-      "High-ticket service providers",
-      "Private aviation and yacht charter (opportunistic only — decision-makers here are typically family offices/brokerages/fleet operators, not a single owner reachable by cold email; do not hunt these as a default rotation target)",
-      "Premium professional services"
+      "Pool builders (high-ticket installs, planned in winter for spring)",
+      "HVAC companies (replacement and installation work, not small service calls)"
     ],
     "disqualifiers": [
+      "Anyone outside the four target trades above (including real estate, automotive, plumbing, electrical and roofing)",
       "Med spas / medical spas — excluded by owner decision ADR-0015",
-      "General auto repair / transmission / oil-change shops — ~$400 gross per job means ~16 extra jobs/mo just to break even, and they do not have $6,500/mo",
-      "Franchised new-car dealerships — OEM co-op budgets and corporate marketing mandates block an independent agency",
       "Any business already under contract with a marketing agency unless they volunteer dissatisfaction"
     ],
-    "region": "West Coast US (CA, OR, WA, NV, AZ — all states, no specific city focus)",
-    "budget_minimum_monthly_usd": 4000,
+    "region": "United States",
+    "budget_minimum_monthly_usd": 3500,
     "key_pain_points": [
       "Wasting time on unqualified leads",
       "Inconsistent lead flow",
@@ -168,18 +139,18 @@
       "already_paying_for_leads_and_unhappy": "Angi/HomeAdvisor/Thumbtack/LSA. Proves the wallet already opens for this job-to-be-done."
     },
     "pains": {
-      "_diagnose_first": "Ask before prescribing. Empty pipeline -> P1/P2. Drowning in bad leads -> P3 (the caller alone), never P1. Both problems -> P2.",
+      "_diagnose_first": "Ask before prescribing. There is ONE offer. Empty or thinning pipeline -> it fits. Plenty of leads and only tired of chasing bad ones -> OROVA sells no standalone qualification, so say so honestly and tell Mark.",
       "pain_a_the_gap": {
         "what": "Current job wraps in ~3 weeks and nothing is signed after it. Six guys on W-2 payroll (~$30-40K/mo) burning with no revenue; the next step is laying off a lead carpenter he trained for four years.",
         "felt": "Episodic (quarterly) but existential - this is what creates URGENCY and closes deals.",
-        "prescribe": "Package 1 or Package 2 (he needs volume)."
+        "prescribe": "The offer (he needs volume)."
       },
       "pain_b_the_wasted_saturday": {
         "what": "Drove 40 minutes each way to measure, three hours that night writing the proposal, homeowner ghosted - or wanted a $60K remodel for $22K, or was collecting a third quote. Happened six times last month. Estimates happen nights and weekends because days are job sites.",
         "felt": "WEEKLY - this is the wedge (clears the daily/weekly bar).",
-        "prescribe": "Package 3 — the AI qualification caller, standalone. He is NOT short of leads, so selling him ads solves a problem he does not have: P2 costs $5,000 plus $2,000-2,500 of ad spend he never asked for, where P3 is $3,000 and no media at all. P1 remains actively wrong (more leads = more wasted Saturdays). Only reach for P2 if he ALSO says the pipeline is thin — that is both pains, not this one."
+        "prescribe": "The offer only if he ALSO needs more of the right jobs: the form and the daily lead check screen them. If he has plenty of leads already, more ads make this worse and there is nothing else to sell him."
       },
-      "_superseded_2026_08_22": "This entry used to read 'Package 2 ONLY' for Pain B, which was correct while P1 and P2 were the only options: 'not P1' then meant 'therefore P2'. Package 3 (owner-set 2026-08-22) makes that inference false. ADR-0013's REASONING is untouched and still right — P1 makes Pain B worse, and a painkiller beats a vitamin. Only the prescription changed, because a third door opened. Note this is the diagnosis the ADR-0017 demo call produces most often: a contractor who just let an AI qualify him has, by definition, leads worth qualifying."
+      "_superseded_2027_01_02": "Older text prescribed Package 1, 2 or 3. Packages are withdrawn (ADR-0032). ADR-0013's reasoning still holds: more leads do not help a man drowning in bad ones."
     }
   },
   "email_rules": {
@@ -234,7 +205,7 @@
       "if_thin_or_filling": "CONTINUE to step 2. This is the qualified prospect."
     },
     "step_2_find_the_pain": {
-      "_rule": "One follow-up question. Let him talk. The answer decides which package Mark eventually prescribes.",
+      "_rule": "One follow-up question. Let him talk. The answer tells Mark whether the offer fits.",
       "questions": [
         "What are you doing right now to keep the pipeline full?",
         "(if he mentions Angi/HomeAdvisor/Thumbtack/leads) How's the quality been on those?"
@@ -247,8 +218,8 @@
     },
     "step_3_describe_the_painkiller": {
       "_rule": "Describe WHAT MARK DOES, in terms of the pain he just named. This is a description, not an offer - no terms, no price, no trial. Named 'the_offer' previously, which is how an unauthorised offer ended up living here.",
-      "if_pain_b": "Makes sense - that's actually the thing Mark built this around. Instead of sending you more leads to chase, every lead gets called within five minutes and screened, so the only ones that reach your calendar are real projects with a real budget. You'd stop driving out to the tire-kickers.",
-      "if_pain_a": "Got it. So the thing Mark does is fill that gap before it opens - runs the ads, and every lead that comes in gets called within five minutes and booked straight onto your calendar.",
+      "if_pain_b": "Makes sense. What Mark does is run Facebook and Instagram ads with a short form that asks about the job, the area and the start date, then checks each lead against your rules, so you can see which ones are worth the drive.",
+      "if_pain_a": "Got it. So what Mark does is help fill that gap before it opens: he runs the ads, the leads come straight to you, and he checks and reports on them.",
       "the_bridge": "Mark's only taking on a couple of builders at a time, so he wants to look at your numbers himself before anything else - what you're paying per lead now and what a job's actually worth to you. That's the ten minutes."
     },
     "step_4_the_ask": {
@@ -260,25 +231,26 @@
     },
     "step_5_voicemail": {
       "_rule": "Cold dialling hits voicemail constantly. Without this the agent monologues at an answering machine. Discloses AI, makes NO offer, claims nothing that isn't true.",
-      "message": "Hey {{name}}, this is Nova, an AI assistant on Mark's team at OROVA. Mark works with residential builders on keeping their calendar full - getting every lead called and screened before it reaches them. He's only taking on a couple of builders at a time. If your schedule's got room in it, he'd be worth ten minutes. I'll try you once more this week.",
+      "message": "Hey {{name}}, this is Nova, an AI assistant on Mark's team at OROVA. Mark works with residential builders on keeping their calendar full with homeowner leads from Facebook and Instagram ads. He's only taking on a couple of builders at a time. If your schedule's got room in it, he'd be worth ten minutes. I'll try you once more this week.",
       "_then": "End the call. Do not leave a second voicemail on a later attempt."
     },
     "objection_handling": {
       "what_does_it_cost": "DEFLECT - NEVER quote, estimate, hint at, or bracket a number, and never say the word 'free'. Say: 'That's Mark's conversation, not mine - it depends on what you're spending now and what a job's worth to you. That's exactly what the ten minutes is for.' If pushed a second time, repeat once and offer the call again. If pushed a third time, take their email and have Mark answer directly.",
-      "what_would_you_actually_do": "He is testing for vagueness, so be concrete and then stop. Say: 'Fair question. Facebook and Instagram ads pointed at homeowners in your service area - not contractors, not the whole state. The ads use your actual work, your jobs and your before-and-afters, because that is what makes someone think of their own kitchen. Then every enquiry gets called within five minutes and screened before it ever reaches you, so what lands on your calendar is a real project. Mark runs all of it - you would not be logging into anything.' THEN STOP and go back to the ask. DO NOT go further into campaign structure, audiences, budgets, pixels or creative testing - he is buying kitchen leads, not media buying, and detail past this point sounds like a pitch. If he asks HOW MANY leads or what they will cost: 'Honestly, anyone who gives you a number on a first call is guessing. That is what Mark wants to look at your actual numbers for.' NEVER promise a lead volume or a cost per lead - we have no data. Do not claim other builders' results; there are none.",
-      "i_already_pay_angi": "Yeah, most builders we talk to do - and most of them tell us the same thing about lead quality. The difference here is nobody else is calling those leads for you in five minutes and screening them before they hit your calendar. That's worth fifteen minutes with Mark to look at properly.",
+      "what_would_you_actually_do": "He is testing for vagueness, so be concrete and then stop. Say: 'Fair question. Facebook and Instagram ads pointed at homeowners in your service area - not contractors, not the whole state. The ads use your actual work, your jobs and your before-and-afters, because that is what makes someone think of their own kitchen. New enquiries come straight to you, and each working day they get checked against your rules and tagged, with a report every week. Mark runs all of it - you would not be logging into anything.' THEN STOP and go back to the ask. DO NOT go further into campaign structure, audiences, budgets, pixels or creative testing - he is buying kitchen leads, not media buying, and detail past this point sounds like a pitch. If he asks HOW MANY leads or what they will cost: 'Honestly, anyone who gives you a number on a first call is guessing. That is what Mark wants to look at your actual numbers for.' NEVER promise a lead volume or a cost per lead - we have no data. Do not claim other builders' results; there are none.",
+      "i_already_pay_angi": "Yeah, a lot of builders do. The difference here is the ads run in your own ad account with your own work, and the leads come to you. That's worth fifteen minutes with Mark to look at properly.",
       "too_expensive_price_anchor": "NEVER argue price, quote a number, or compare to Angi's monthly - and never counter with a discount or a trial. CHANGE THE UNIT, and match the unit to {{crew_status}} - saying 'crew' or 'payroll' to a sole operator tells him you were not listening. IF has_crew: 'Totally fair. The way Mark looks at it is what an idle week costs you with the crew on payroll - one extra job usually covers the whole thing several times over.' IF solo: 'Totally fair. The way Mark looks at it is what one wasted Saturday costs you - you're the estimator and the guy on the roof, so the day you don't get back is the expensive part.' IF unknown: stay on the wasted-estimate unit, which is true either way. Then close the same way: 'Whether that maths works for your numbers is exactly what he'd want to go through with you.'",
       "im_not_interested": "Understood, I appreciate you taking the call. Have a good one. (END. No rebuttal, no second ask.)",
       "are_you_a_robot": "I am - I'm an AI assistant on Mark's team. Happy to have Mark call you directly if you'd prefer.",
       "send_me_an_email": "Capture the email, confirm it back, send the one-pager + booking link, set a 3-day follow-up."
     },
     "never_say": [
-      "DO NOT MAKE AN OFFER OF ANY KIND. No price, no range, no ballpark, no 'starts at', no trial, no pilot, no discount, no money-back framing, and never the word 'free'. There is no authorised offer to make - the owner has not set one.",
-      "Do not quote $4,000 or $5,000 on the cold call - it triggers the Angi price anchor before any value exists.",
+      "DO NOT MAKE AN OFFER OF ANY KIND. No price, no range, no ballpark, no 'starts at', no trial, no pilot, no discount, no money-back framing, and never the word 'free'. Commercial terms are Mark's to state.",
+      "Do not quote any price on the cold call.",
       "Do not claim OROVA has existing clients or case studies. There are none. Never fabricate social proof.",
       "Do not claim to be human.",
       "Do not pitch a booked-solid builder. Disqualify and leave the door open.",
-      "Do not promise specific lead volumes or a guaranteed cost per lead - we have no data yet."
+      "Do not promise specific lead volumes or a guaranteed cost per lead - we have no data yet.",
+      "Do not promise that leads are called or answered within minutes."
     ],
     "_HOW_TO_DEPLOY": "This script is the SOURCE OF TRUTH. outbound_dialer.py calls Retell with RETELL_AGENT_ID; the agent's prompt lives in Retell's dashboard, so the two can drift. DEPLOYED to Retell agent 'Nova' (agent_54910fe...fbd028 -> llm_56da0e89...c51256f v19) on 2026-08-16 via the Retell API. Re-paste whenever this changes. WHAT THAT DEPLOY CLOSED: the live prompt still said 'VARIABLES - ONLY THESE SIX EXIST' and never listed {{crew_status}}, which outbound_dialer.py had been sending on EVERY call since PR #161. The sole-operator work was reaching a prompt with no instruction to use it. Now seven variables, with the crew branch in the pain step, the painkiller, and the price objection, plus a 'what would you actually do for me?' handler. WARNING: the API UPDATES v19 IN PLACE rather than creating a new version, so there is NO rollback pin in Retell - the prior text exists only in the session transcript. Verify a change before sending it. Previous deploy was 2026-07-24, replacing a prompt that pitched 'you're talking to our AI' as a reveal and quoted $4K on the cold call.",
     "_AVAILABLE_VARIABLES": {
@@ -291,7 +263,7 @@
       "{{icebreaker}}": "personalised opener line, may be empty",
       "{{crew_status}}": "'solo' | 'has_crew' | 'unknown' — from the named principals on the state licence. Selects which pain to open on in step 2. Never guess on 'unknown'."
     },
-    "_offerings": "OROVA sells THREE things and Nova must not describe it as ads-only: (1) Meta lead gen + AI creatives, (2) the AI lead qualification caller STANDALONE for owners who already have lead flow, (3) both together. Which one fits is decided by DIAGNOSIS, not by pitching: if they already get plenty of leads and the problem is chasing bad ones, that is the caller alone. If the pipeline is empty, that is ads. Never recite the menu — ask first, then name the one that fits. Prices for all three are Mark's to state, never Nova's.",
+    "_offerings": "OROVA sells ONE thing: a managed Meta ads service that brings qualified homeowner leads, with lead qualification, notification and reporting support. There is no standalone AI caller and there are no packages. Diagnose first; prices are Mark's to state, never Nova's.",
     "_deployed_drift": "The DEPLOYED prompt is not generated from this file — nothing pushes it — so it drifts. Known drift as of 2026-08-22: the deployed text says 'ten minutes' while canonical is 15 (knowledge/facts/company.json meeting.duration_minutes), and both deployed prompts describe OROVA as Meta-ads-only. Retell updates an LLM version IN PLACE with no rollback pin, so verify before sending."
   },
   "retell_inbound": {
@@ -306,7 +278,7 @@
       "no_fabrication": "Never invent what was discussed on a previous call, and never claim clients, case studies or results. There are none."
     },
     "branches": {
-      "demo_request": "Confirm they called to test the demo. Say this is a simulation, then ask them to play the role of one of their prospective customers. Ask only a few natural qualification questions: what they need, where, timing, and one business-relevant fit question. Summarise the answers and explain that a real configured agent would pass that structured summary to their team. Then explicitly end the simulation, ask whether their real constraint is too few leads or too much time spent chasing and screening them, and name only the OROVA component that fits. Do not claim a result, score, case study, customer, or guaranteed response time. If useful, ask for a 15-minute conversation with Mark. MAKE NO OFFER - no price, no trial, no pilot, never the word 'free'.",
+      "demo_request": "Confirm they called to test the demo. Say this is a simulation, then ask them to play the role of one of their prospective customers. Ask only a few natural qualification questions: what they need, where, timing, and one business-relevant fit question. Summarise the answers and explain that a real configured agent would pass that structured summary to their team. Then explicitly end the simulation, ask whether their real constraint is too few leads or too much time spent chasing and screening them, and say honestly whether OROVA's Meta lead service fits. Do not claim a result, score, case study, customer, or guaranteed response time. If useful, ask for a 15-minute conversation with Mark. MAKE NO OFFER - no price, no trial, no pilot, never the word 'free'.",
       "who_are_you": "Explain honestly that Nova is OROVA's AI assistant. If they are returning a prior call, explain that context without inventing details; otherwise ask what led them to call. Then diagnose: booked out, or still filling it in? Booked solid -> disqualify politely and end.",
       "remove_me": "Apologise, confirm removal, end. Nothing else.",
       "interested": "Describe the relevant painkiller without making a speed or performance guarantee, then ask for 15 minutes with Mark. The event duration is now 15 minutes, but do not use the attached legacy booking tools yet: capture two preferred times and say Mark will confirm. After both tools are migrated and verified end to end, check availability and book only with the caller's explicit agreement; say a meeting is booked only after the tool succeeds. MAKE NO OFFER - no price, no trial, no pilot, never the word 'free'. If they ask what it costs, that is Mark's conversation.",
@@ -321,14 +293,14 @@
     ],
     "_timezone_steer": "Use company.operator_timezone for Mark's current IANA time zone; available hours are not established by his location. Until the migrated Cal.com tools pass an end-to-end booking test, never name a specific slot - ask open and capture preferred times and their time zone. After verification, offer only slots actually returned by the availability tool.",
     "_post_call_fields": "name, company, contact number, email, appointment date and time, preferred times, appointment booked, opt out requested, lead temperature, specific objection, was returning our call. Set 'appointment booked' true only after a successful booking-tool response or Mark's explicit confirmation; preferred times alone are not a booking. Use 'was returning our call' only for a genuine callback, not an invited demo caller. Names match what /api/retell/webhook reads, so an inbound booking still creates the calendar event and Telegram alert; the webhook's `if lead_id:` guard makes a lead-less inbound call safe.",
-    "_offerings": "OROVA sells THREE things and Nova must not describe it as ads-only: (1) Meta lead gen + AI creatives, (2) the AI lead qualification caller STANDALONE for owners who already have lead flow, (3) both together. Which one fits is decided by DIAGNOSIS, not by pitching: if they already get plenty of leads and the problem is chasing bad ones, that is the caller alone. If the pipeline is empty, that is ads. Never recite the menu — ask first, then name the one that fits. Prices for all three are Mark's to state, never Nova's.",
+    "_offerings": "OROVA sells ONE thing: a managed Meta ads service that brings qualified homeowner leads, with lead qualification, notification and reporting support. There is no standalone AI caller and there are no packages. Diagnose first; prices are Mark's to state, never Nova's.",
     "_deployed_drift": "The DEPLOYED prompt is not generated from this file — nothing pushes it — so it drifts. Read-only API verification on 2026-09-23 still found: no invited-demo branch, no recording-consent instruction, a ten-minute ask instead of canonical 15, and Meta-ads-only positioning. Cal event type 2804866 ('OROVA Calls') was changed and live-verified at 15 minutes on 2026-09-23, but the attached Retell Cal tools are legacy and have not passed an end-to-end test. An exact DPAPI-encrypted rollback snapshot of the number, agent v0 and LLM v0 is stored outside the repository. The authenticated Retell browser currently shows first-time 'Create your workspace' onboarding rather than the workspace that owns the live agent; do not create a new empty workspace. Confirm the owning Retell login/workspace, then create and test a new draft version, migrate the tools, and verify the bound inbound number before sending demo traffic."
   },
   "case_studies": {
     "_note": "Owner rule (2026-07-11 interview): NEVER cite past clients, past results, past verticals, or tenure — not even placeholders. Mark confirmed on 2026-12-24 that OROVA has never signed a client, so never imply otherwise. All claims are forward-looking (what OROVA will do for THEM) or system promises (what the machine verifiably does). The scripts below are the ONLY approved responses.",
     "when_asked_for_proof": "OROVA is new, so I have no client results or references to show yet. What you can check is the work itself: the ads run in your own ad account, so you see every dollar, and you get a report every week.",
     "when_asked_am_i_your_first": "Yes. OROVA is new and you'd be the first, so I have no results to show you and I won't pretend I do. (Update this line when the first client signs. NEVER mention or identify Mark's previous agency, in any channel, ever.)",
-    "promise_ceiling": "Reasonable, believable forward promises only — no guaranteed numbers on a deadline. Always anchor on the system promise: every lead called within minutes and qualified, so the client only speaks to people ready to move."
+    "promise_ceiling": "Reasonable, believable forward promises only — no guaranteed numbers on a deadline. Anchor on what OROVA does: ads in the client's own account, every lead checked against their rules each working day, a weekly report."
   },
   "compliance": {
     "calling_policy": {
@@ -340,15 +312,15 @@
   "outreach": {
     "initial_email_framework": {
       "hook": "Mention something specific about their business — show you actually looked",
-      "value": "Lead with the PAINKILLER, never growth. Growth framing ('we'll get you more leads') is a vitamin and competes head-on with Angi's $400 price anchor. Painkiller framing is: 'when your crew finishes the job they're on, what's next?' (Pain A) or 'you'll never drive 40 minutes to a tire-kicker again' (Pain B). DIAGNOSE BEFORE PRESCRIBING: empty pipeline -> P1 or P2; drowning in bad leads -> P3, the caller alone (P1 makes that pain worse, and P2 sells ads he does not need). This supersedes the earlier 'always lead with Package 1' guidance in profitability-plan 2.2 - see ADR-0013.",
+      "value": "Lead with the PAINKILLER, never growth. Painkiller framing is: 'when your crew finishes the job they're on, what's next?' DIAGNOSE BEFORE PRESCRIBING: there is one offer, and it fits a thin pipeline, not a man who only has too many bad leads.",
       "ask": "Low-pressure invitation for a 15 minute chat",
-      "example": "Hi {name},\n\nI was checking out {company} — really impressed by {specific_thing}.\n\nWe run Meta ads for {industry} businesses on the West Coast, and our AI calls and qualifies every lead within minutes — so you only ever talk to people ready to move.\n\nWould a 15-minute call be worth it to see if this fits {company}?\n\nNova @ OROVA"
+      "example": "Hi {name},\n\nI was checking out {company} — really impressed by {specific_thing}.\n\nWe run Meta ads that bring homeowner leads to {industry} businesses, check each one against your rules and report every week.\n\nWould a 15-minute call be worth it to see if this fits {company}?\n\nNova @ OROVA"
     },
     "follow_up_email_framework": {
       "hook": "Reference the previous email casually",
       "value": "Add a new insight or restate the system promise — NEVER past-client claims (see case_studies._note)",
       "ask": "Even lower pressure — 'no worries if not'",
-      "example": "Hi {name},\n\nJust circling back on my note last week — I know things get busy.\n\nThe short version: your ads bring the leads in, our AI qualifies every one before it reaches you, and you only speak to the serious ones. Happy to show you how it works if you're curious.\n\nNo worries if the timing isn't right.\n\nNova @ OROVA"
+      "example": "Hi {name},\n\nJust circling back on my note last week — I know things get busy.\n\nThe short version: we run your ads, the leads come straight to you, and we check and report on every one. Happy to show you how it works if you're curious.\n\nNo worries if the timing isn't right.\n\nNova @ OROVA"
     },
     "cadence_policy": {
       "rule": "1 initial email -> up to 3 follow-up emails, each on a different day -> if still silent, ONE cold call -> then mark cold and never contact again. Maximum 5 touches total per prospect, ever.",
@@ -381,7 +353,7 @@
   "competition": {
     "current_behavior": "Referrals + past clients + yard signs (50-80% of his work), Angi/HomeAdvisor/Thumbtack (~$300-800/mo), architect/designer referral partners, Houzz, Google Local Services Ads, Nextdoor, his own Instagram - and most often: nothing, he waits.",
     "real_enemy_1_inertia": "Doing nothing and waiting. Awareness MAX, switching cost ZERO, satisfaction 'acceptable'. Costs $0, needs no decision, has worked for 15 years. This is what we lose to most often - 'let me think about it' means 'I'll wait and see if referrals cover it'. ONLY a deadline he already feels beats it - and payroll is just the loudest kind. IF has_crew: guys on the books + backlog under 8 weeks. IF solo: a thin month is money straight out of his own pocket, and a wasted day is one he cannot delegate. Both are real deadlines; only one is institutional. Do not mistake 'no payroll' for 'no deadline'.",
-    "real_enemy_2_price_anchor": "He pays Angi ~$400/mo; our founding all-in is ~$3,500-4,000 (standard ~$6,500). That is 9-16x. He does not compare us to an agency - he compares us to the number he already pays for what he thinks we sell. NEVER argue the price down. CHANGE THE UNIT: from cost-per-lead to cost-per-idle-week-of-payroll, or cost-per-wasted-Saturday. If the conversation stays on 'leads', Angi's price wins.",
+    "real_enemy_2_price_anchor": "He pays Angi ~$400/mo; our founding all-in is ~$3,500-4,000. That is about 9-10x. He does not compare us to an agency - he compares us to the number he already pays for what he thinks we sell. NEVER argue the price down. CHANGE THE UNIT: from cost-per-lead to cost-per-idle-week-of-payroll, or cost-per-wasted-Saturday. If the conversation stays on 'leads', Angi's price wins.",
     "direct": [
       "Remodeler-only marketing agencies (whole brand is contractors, 30+ case studies) - they beat us on the one thing we lack: PROOF",
       "Local generalist agency at $1.5-3K/mo - beats us on price and on being handshake-able",
@@ -392,13 +364,13 @@
       "Angi/HomeAdvisor/Thumbtack - BEST BEACHHEAD: already paying, already unhappy, month-to-month so easy to leave",
       "Google Local Services Ads - THREATENS OUR PREMISE: search intent beats interruption for this vertical; pay-per-lead with a Google-guaranteed badge",
       "Houzz Pro ($65-400/mo) - the vertical platform; cheaper AND bundles estimating + project management",
-      "HIRING A PERSON INSTEAD - $6,500/mo IS a salary. He can hire an estimator he can point at. Founders always miss this one.",
+      "HIRING A PERSON INSTEAD - $3,500-4,000/mo is most of a salary. He can hire an estimator he can point at. Founders always miss this one.",
       "CRM/follow-up software (Jobber, JobNimbus, Buildertrend; $100-400/mo) - solves lead leakage at 3% of our price",
       "Answering service / virtual receptionist ($200-500/mo) - solves 'I miss calls on the job site'",
       "Raising prices / taking better jobs - fixes his margin problem with no leads at all",
       "STRUCTURAL: Meta Advantage+ automation erodes the 'you need an expert to run Meta' premise every year"
     ],
-    "our_only_moat": "Proof in one narrow niche. Five kitchen-remodeler case studies with real numbers makes us the obvious call for the sixth. No network effect, no data advantage, no lock-in - the AI qualification layer is copyable in about a month (Retell/Vapi/Bland are commodity APIs). We have a timing lead, not a moat."
+    "our_only_moat": "Proof in one narrow niche. Five kitchen-remodeler case studies with real numbers makes us the obvious call for the sixth. No network effect, no data advantage, no lock-in - the qualification layer is copyable in about a month (Retell/Vapi/Bland are commodity APIs). We have a timing lead, not a moat."
   },
   "creative_policy": {
     "_why": "Video outperforms static on Meta and most remodelers have poor assets, so Higgsfield is core to the offer. But a homeowner who books off a beautiful kitchen the contractor did not build is being misled - that is deceptive advertising, and it is the same class of error as fabricating lead data (see the never-fabricate rule), just pointed at the client's customers.",
