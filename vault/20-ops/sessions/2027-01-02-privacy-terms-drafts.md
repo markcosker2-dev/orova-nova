@@ -14,5 +14,8 @@ status: active
 - The pages already online (`gh-pages`) describe the Google backup app, not this boilerplate. They
   were not changed.
 - Before publishing: owner details, lawyer check, and a working way to delete client lead data.
+- Later the same day: the privacy and record-keeping questions from the delivery acceptance test were
+  added to the legal consultation pack, and the privacy draft now says which consent and notice
+  versions are kept and what a deletion request covers. Retention periods are left for the lawyer.
 
 Merge with `[skip render]` in the merge commit message.
