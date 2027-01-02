@@ -46,7 +46,14 @@ These are test thresholds, not benchmarks. My additions: wait a week after the 2
 - The first five firms stay. 25 remodelers and 25 builders before comparing the two.
 - New practice drill on lead quality.
 
+## Call timing and lead groups (Mark, 2:54 PM)
+- The 30 minutes: introduction 0-3, business 3-10, marketing 10-17, numbers 17-21, demo deck 21-27, price and next step 27-30. Only the slides that fit, and always say they are samples, not client campaigns.
+- Three lead groups: qualified (budget confirmed), needs confirmation (budget unknown), not qualified. Only the first counts as qualified.
+- Start dates reported in bands: remodelers 0-3 and 4-6 months. Builders 0-6 and 7-12 is a suggestion Mark hasn't confirmed. All are test assumptions, agreed with each client.
+- Practice plan now follows Mark's week of 4-8 January. Messages come first.
+
 ## Follow-ups
 - [ ] Mark: has Mark run paid ads for anyone before OROVA?
 - [x] One client per trade per city: no promise for now (Mark, 2 Jan).
-- [ ] Sample ads for custom home builders don't exist yet; remodeling samples do.
+- [x] Separate sample decks now exist for remodelers and custom builders.
+- [ ] Mark: confirm the builder start bands.
