@@ -52,6 +52,13 @@ These are test thresholds, not benchmarks. My additions: wait a week after the 2
 - Start dates reported in bands: remodelers 0-3 and 4-6 months. Builders 0-6 and 7-12 is a suggestion Mark hasn't confirmed. All are test assumptions, agreed with each client.
 - Practice plan now follows Mark's week of 4-8 January. Messages come first.
 
+## Message rules (Mark, 6:54 PM)
+- Every first message ends: "If you'd rather I didn't follow up, just let me know." This keeps the opt-out rule in CLAUDE.md.
+- A contractor who answers but shows no interest in marketing gets a thank-you and no pitch. Then stop.
+- First messages start conversations. Don't turn every reply into a call.
+- Wednesday to Friday: two remodelers and three custom builders a day, if both have good firms. Planned total after Friday: 12 and 13. The tracker shows planned against sent.
+- Practice calls are paused for now.
+
 ## Follow-ups
 - [ ] Mark: has Mark run paid ads for anyone before OROVA?
 - [x] One client per trade per city: no promise for now (Mark, 2 Jan).
