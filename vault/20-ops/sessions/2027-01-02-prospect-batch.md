@@ -14,5 +14,5 @@ status: done
 - Mark approved five of them for Monday 4 Jan; drafts written for him to send by hand.
 - Second batch the same day: 30 more (25 remodelers, 5 builders), ads not checked. Usable so far: 29 remodelers, 16 builders. List in project files only.
 - Later on 2 Jan: Monday and Tuesday drafts checked and reworded to Mark's style; 24 more builders screened (9 strong, 14 possible, 1 reject). Usable builders: 39.
-- Mark restored one opt-out sentence in every first message. Monday and Tuesday texts finalised; 15 firms (2 remodelers + 3 builders a day) proposed for Wed to Fri, waiting for approval.
+- Mark restored one opt-out sentence in every first message. Monday and Tuesday texts finalised; 12 firms proposed for Wed to Fri (2 remodelers + 3 builders Wed and Thu, only 2 strong enough for Fri), waiting for approval.
 - Nothing sent.
