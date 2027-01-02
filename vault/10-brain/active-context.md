@@ -31,6 +31,7 @@ tags: [brain, active, session-start]
 - The December test DMs don't count until Mark confirms they were sent.
 - Friday 8 Jan checkpoints are on the outreach tracker's Results tab (internal, not benchmarks): [[2027-01-02-sales-kit-and-outreach-tracker]].
 - Discovery calls check lead coverage: every 15 minutes is preferred, a longer written interval is fine if workable, otherwise decline.
+- The sales kit is frozen until a real conversation shows a gap (Mark, 2 Jan). Ready to sell, not ready to deliver.
 - No replies by the first Friday: check delivery, recipient and personalisation, then change only the opening message.
 - Say the money plainly: about $3,500 a month all in, about $10,500 if they stay three months, which is not mandatory. No exclusivity promise.
 - Client leads are grouped: qualified (budget confirmed by phone), needs confirmation, not qualified. Reports also show "awaiting client outcome". Start bands: remodelers 0-3 and 4-6 months; builders 0-6 and 7-12 (provisional).

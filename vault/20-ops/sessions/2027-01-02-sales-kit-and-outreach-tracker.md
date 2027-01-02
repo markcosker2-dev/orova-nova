@@ -65,7 +65,15 @@ These are test thresholds, not benchmarks. My additions: wait a week after the 2
 - The log has three new columns: account messaged, detail checked, opt-out line.
 - The call guide asks whether someone can check leads every 15 minutes. A longer interval is fine if it is written down and workable. Otherwise, decline the client. Never call it an instant alert.
 
+## One page for replies (Mark, 8:06 PM)
+- New first tab in the sales kit, "When they reply": what OROVA does, booking a call, call notes with the 13 questions, the affordability question, the full price, the next-step boundary and what to log. Written for a phone.
+- The questions, price words, booking steps and time zones now live only on that tab. The other tabs point to it.
+- The affordability question comes before the samples. Use gross profit, never project price. If they say no: no pressure and no discount.
+- The tracker log has three more columns: asked and answered, next step, next step date.
+- The kit is frozen until a real conversation shows a gap. No more decks, features or script rehearsals this week.
+
 ## Follow-ups
+- [ ] Mark: the times Mark is free for calls (left blank on the page).
 - [ ] Mark: has Mark run paid ads for anyone before OROVA?
 - [x] One client per trade per city: no promise for now (Mark, 2 Jan).
 - [x] Separate sample decks now exist for remodelers and custom builders.
