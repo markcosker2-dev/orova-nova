@@ -34,6 +34,7 @@ def _minutes(a: str, b: str) -> Optional[float]:
 
 def build(leads: list[dict], *, client_name: str, period_start: str, period_end: str,
           spend: Optional[float] = None, is_demo: bool = False) -> dict:
+    leads = [lead for lead in leads if not lead.get("is_test")]
     n = len(leads)
     by_rating = {"hot": 0, "warm": 0, "cold": 0}
     for lead in leads:
@@ -93,9 +94,9 @@ def to_text(r: dict) -> str:
         secs = r["reply_ready_median_seconds"]
         took = "under a second" if secs < 1 else f"{secs:g} seconds"
         lines.append(f"- Reply ready: median {took} after the lead came in")
-    first = (f", median {r['first_reply_median_minutes']:g} min to first reply"
-             if r["first_reply_median_minutes"] is not None else "")
-    lines.append(f"- Replied to: {_of(r['replied'], n, 'leads')}{first}")
+    # No time-to-reply figure for the client: /lead stamps when the command is
+    # typed, and a hand-entered lead when it was entered, so it would be wrong.
+    lines.append(f"- Replied to: {_of(r['replied'], n, 'leads')}")
     lines.append(f"- Booked: {_of(r['booked'], n, 'leads')}")
     lines.append(f"- Attended: {_of(r['attended'], r['booked'], 'booked visits')}"
                  if r["booked"] else "- Attended: no booked visits yet")

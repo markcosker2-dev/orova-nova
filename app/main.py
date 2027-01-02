@@ -381,6 +381,22 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"[HYGIENE] boot sweep failed (non-fatal): {e}")
 
+    # [CLIENT ENGINE] Replay the second copy of client leads (ADR-0033) over
+    # whatever was restored: it is newer than any hourly snapshot, and it
+    # carries the deletions a snapshot doesn't know about.
+    try:
+        from app.client_engine import pipeline as client_pipeline
+        replay = await asyncio.wait_for(
+            client_pipeline.restore_from_copy(client_pipeline.Deps()), timeout=120)
+        if not replay["ok"]:
+            logger.error("[CLIENT ENGINE] Could not read the client lead copies at boot; "
+                         "retried with the hourly backup.")
+        elif replay["restored"] or replay["deleted"]:
+            logger.info(f"[CLIENT ENGINE] Replayed {replay['restored']} lead(s), "
+                        f"removed {replay['deleted']} deleted one(s)")
+    except Exception as e:
+        logger.error(f"[CLIENT ENGINE] Lead copy replay failed: {type(e).__name__}")
+
     # [HERMESCLAW] Register all autonomous API endpoints
     from app.core.hermesclaw_endpoints import register_hermesclaw_routes
     register_hermesclaw_routes(app)
@@ -1246,6 +1262,19 @@ async def process_telegram_message(data: dict):
         except Exception as e:
             logger.warning(f"[Telegram] Approval intercept failed (continuing to brain): {e}")
 
+        # Client lead status ('/lead replied|booked|delete ...'); records only.
+        try:
+            from app.client_engine.commands import handle_lead_command
+            lead_reply = await handle_lead_command(text)
+            if lead_reply:
+                await tg_queue.add_message(chat_id, f"📇 {lead_reply}")
+                return
+        except Exception as e:
+            logger.error(f"[Telegram] Lead command failed: {type(e).__name__}")
+            if text.startswith("/lead"):
+                await tg_queue.add_message(chat_id, "That /lead command failed. Nothing is confirmed.")
+                return
+
         # Intercept meeting-outcome capture ('/outcome 12 held ...') the same
         # way — the learning loop's ground truth must never depend on the brain.
         try:
@@ -1691,11 +1720,17 @@ async def create_client(request: Request, authorized: bool = Depends(require_das
         raise HTTPException(status_code=400, detail="Missing client name")
         
     query = "INSERT INTO clients (business_name, niche, target_location) VALUES (?, ?, ?)"
+
+    def _insert() -> int:
+        # One connection for both: last_insert_rowid() on another pooled
+        # connection answered 0.
+        with DatabaseManager.connection() as conn:
+            cursor = conn.execute(query, (name, niche, location))
+            conn.commit()
+            return cursor.lastrowid
+
     try:
-        await DatabaseManager.query(query, (name, niche, location))
-        # Get the inserted client ID
-        row = await DatabaseManager.query("SELECT last_insert_rowid() as id", fetchone=True)
-        new_id = row["id"] if row else 0
+        new_id = await asyncio.to_thread(_insert)
         return {"status": "ok", "client": {"id": new_id, "name": name, "niche": niche, "location": location}}
     except Exception as e:
         logger.error(f"Error creating client: {e}")

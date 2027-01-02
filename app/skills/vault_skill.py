@@ -203,6 +203,7 @@ def _backup_database_sync(force: bool = False) -> dict:
                 with closing(sqlite3.connect(str(snapshot))) as dst_con:
                     with dst_con:
                         src_con.backup(dst_con)
+                    _strip_client_leads(dst_con)     # after the copy has committed
 
             digest = hashlib.sha256(snapshot.read_bytes()).hexdigest()
             degraded = is_degraded()
@@ -251,6 +252,59 @@ def _backup_database_sync(force: bool = False) -> dict:
         with _state_lock:
             _state["last_attempt_ok"] = False
         return {"ok": False, "error": str(e)}
+
+def _strip_client_leads(con) -> None:
+    """Take client lead details out of a snapshot before it is uploaded.
+
+    Each lead that already has its own Drive file (ADR-0033) is removed, so a
+    later delete of that file removes the person from Drive for good instead of
+    leaving them in backups that are kept indefinitely. A lead whose copy
+    failed stays in the snapshot until it is copied.
+    """
+    columns = {row[1] for row in con.execute("PRAGMA table_info(client_leads)")}
+    if "durable_at" not in columns:
+        return
+    con.execute("PRAGMA journal_mode=DELETE")
+    removed = con.execute("DELETE FROM client_leads WHERE durable_at != ''").rowcount
+    con.commit()
+    if removed:
+        con.execute("VACUUM")          # or the text stays in the file's free pages
+
+
+def client_rows_in_backups() -> list[dict]:
+    """Read-only check of every database backup in Drive, the bin included:
+    how many client lead rows each still holds. Counts only, no lead details."""
+    service = _get_drive_service()
+    folder_id = _get_or_create_folder(service)
+    files, token = [], None
+    while True:
+        page = service.files().list(
+            q=f"'{folder_id}' in parents", pageSize=1000, pageToken=token,
+            fields="nextPageToken, files(id, name, trashed)").execute()
+        files += page.get("files", [])
+        token = page.get("nextPageToken")
+        if not token:
+            break
+    out = []
+    with TemporaryDirectory(prefix="orova-check-") as scratch:
+        for f in sorted(files, key=lambda f: f["name"]):
+            if not f["name"].endswith(".db"):
+                continue
+            path = Path(scratch) / "check.db"
+            rows = None                                  # None = could not be read
+            try:
+                path.write_bytes(service.files().get_media(fileId=f["id"]).execute())
+                with closing(sqlite3.connect(str(path))) as con:
+                    has = con.execute("SELECT 1 FROM sqlite_master WHERE name='client_leads'"
+                                      ).fetchone()
+                    rows = (con.execute("SELECT COUNT(*) FROM client_leads WHERE is_demo = 0"
+                                        ).fetchone()[0] if has else 0)
+            except Exception as e:
+                logger.warning(f"[Vault] Could not check {f['name']}: {type(e).__name__}")
+            out.append({"name": f["name"], "trashed": bool(f.get("trashed")),
+                        "client_rows": rows})
+    return out
+
 
 def _prune_old_backups(service, folder_id: str):
     # Preserve historical fallbacks by default, especially during incomplete

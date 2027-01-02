@@ -110,9 +110,21 @@ CANONICAL_SCHEMA_SQL = """
         outcome TEXT DEFAULT '',
         outcome_at TEXT DEFAULT '',
         opted_out_at TEXT DEFAULT '',
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        is_test INTEGER DEFAULT 0,
+        durable_at TEXT DEFAULT ''
     );
     CREATE INDEX IF NOT EXISTS idx_client_leads_client ON client_leads(client_id, received_at);
+    -- One row per deleted client lead: the audit log, and what stops a retried
+    -- delivery or an old copy bringing the person back. No personal data.
+    CREATE TABLE IF NOT EXISTS client_lead_deletions (
+        record_key TEXT PRIMARY KEY,
+        client_id INTEGER NOT NULL,
+        lead_id INTEGER DEFAULT 0,
+        deleted_at TEXT DEFAULT '',
+        deleted_by TEXT DEFAULT '',
+        copy_removed INTEGER DEFAULT 0
+    );
     CREATE TABLE IF NOT EXISTS memories (
         id TEXT PRIMARY KEY,
         category TEXT,

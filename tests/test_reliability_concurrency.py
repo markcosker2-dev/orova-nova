@@ -285,6 +285,12 @@ def test_failed_backup_closes_connections_streams_and_removes_scratch(monkeypatc
                 raise RuntimeError("controlled copy failure")
             self.real.backup(destination.real)
 
+        def execute(self, *args):
+            return self.real.execute(*args)
+
+        def commit(self):
+            self.real.commit()
+
         def close(self):
             self.real.close()
             self.closed = True

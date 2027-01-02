@@ -98,3 +98,4 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 23 Dec: per-trade Meta ad playbooks, eight lessons and practice campaigns made for Mark; lead-form plan corrected (no ZIP on Housing ads). Nothing launched or spent. See [[2026-12-23-ads-playbooks]].
 - 25 Dec: weekly reel dissection: punch reels skip 77-91% in 3s against a 67% earlier median; nothing posted or changed. See [[2026-12-17-reel-growth-research]].
 - 30 Dec: SWAP and POOL reels skip 68% and 64% in 3s (punch week 77-91%); nothing changed.
+- 2 Jan: fake-client rehearsal run; delivery fixes (delete, second copy, form reading, email opt-out, `/lead`) built in draft PR 344, not merged or deployed. No live client yet. See [[12-client-rehearsal]].

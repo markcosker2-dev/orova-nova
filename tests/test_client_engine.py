@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from app.client_engine import contact, demo, meta, pipeline, qualify, report, store
+from app.client_engine import contact, demo, durable, meta, pipeline, qualify, report, store
 from app.client_engine.config import ClientConfig
 
 T0 = datetime(2026, 12, 8, 17, 0, tzinfo=timezone.utc)      # Tue 9:00 AM Pacific
@@ -57,7 +57,18 @@ class Harness:
         async def gate(kind, params, reason):
             return self.approve
 
+        self.emails = set()
+
+        async def is_email_sup(e):
+            return e in self.emails
+
+        async def add_email_sup(e, reason):
+            self.emails.add(e)
+            return True
+
         self.deps = pipeline.Deps(query=self.query, is_suppressed=is_sup, add_suppression=add_sup,
+                                  is_email_suppressed=is_email_sup,
+                                  add_email_suppression=add_email_sup, copy=durable.NoCopy(),
                                   notify=notify, approval_gate=gate, now=lambda: self.clock[0])
 
     async def setup(self, c: ClientConfig):
@@ -447,7 +458,7 @@ def test_client_leads_never_touch_prospect_tables():
     _process(h)
     tables = {r["name"] for r in run(h.query(
         "SELECT name FROM sqlite_master WHERE type='table'", (), fetchall=True))}
-    assert tables == {"clients", "client_leads", "sqlite_sequence"}
+    assert tables == {"clients", "client_leads", "client_lead_deletions", "sqlite_sequence"}
 
 
 # ── Report ───────────────────────────────────────────────────────────────

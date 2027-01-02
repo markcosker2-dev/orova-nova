@@ -11,6 +11,9 @@ Dashboard key required:
   POST /api/client-engine/leads/{id}/booked        {"slot": "..."}
   POST /api/client-engine/leads/{id}/outcome       {"outcome": "attended|no_show|sold|lost|not_a_fit"}
   POST /api/client-engine/leads/{id}/opt-out       the lead asked to stop
+  DELETE /api/client-engine/clients/{id}/leads/{lead_id}?confirm={lead_id}
+  DELETE /api/client-engine/clients/{id}/leads?confirm={id}
+  GET  /api/client-engine/backup-check
   GET  /api/client-engine/clients/{id}/report      ?days=7&spend=&format=json|text|html
   GET  /api/client-engine/demo                     ?format=json|text|html  (sample data only)
 
@@ -18,6 +21,7 @@ Nothing here sends a message to a lead. See contact.py for why.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import uuid
@@ -30,6 +34,11 @@ from app.client_engine import demo, meta, pipeline, report, store
 from app.client_engine.config import ClientConfig
 
 logger = logging.getLogger(__name__)
+
+
+async def backup_now() -> None:
+    from app.skills.vault_skill import backup_database
+    await backup_database()
 
 _CONFIG_FIELDS = set(ClientConfig.__dataclass_fields__) - {"client_id", "business_name",
                                                            "auto_channels"}
@@ -69,7 +78,7 @@ def build_router(auth_dependency: Callable[..., Any],
         return PlainTextResponse(challenge)
 
     @router.post("/api/meta/leadgen/webhook")
-    async def meta_leadgen(request: Request, background: BackgroundTasks):
+    async def meta_leadgen(request: Request):
         raw = await request.body()
         if not meta.signature_valid(raw, request.headers.get("x-hub-signature-256", "")):
             # Fails closed when META_APP_SECRET is unset, too.
@@ -81,21 +90,24 @@ def build_router(auth_dependency: Callable[..., Any],
         notes = meta.parse_webhook(payload)
         deps = deps_factory()
 
-        async def _run():
-            for note in notes:
-                try:
-                    await pipeline.process_meta_notification(deps, note)
-                except Exception as e:
-                    logger.error(f"[CLIENT ENGINE] Meta lead failed: {type(e).__name__}")
-
-        # Answer Meta at once (it retries slow or failed deliveries); the
-        # intake key makes a retried delivery a no-op.
-        background.add_task(_run)
+        # Answer only once each lead has its second copy: Meta retries a
+        # failed delivery, and the intake key makes the retry harmless.
+        retry = False
+        for note in notes:
+            try:
+                result = await pipeline.process_meta_notification(deps, note)
+                retry = retry or result.get("durable") is False
+            except Exception as e:
+                logger.error(f"[CLIENT ENGINE] Meta lead failed: {type(e).__name__}")
+                retry = True
+        if retry:
+            raise HTTPException(status_code=503, detail="Lead not safely stored yet; retry")
         return {"status": "ok", "received": len(notes)}
 
     # ── Client settings and manual intake ────────────────────────────────
     @router.post("/api/client-engine/clients/{client_id}/config")
-    async def set_config(client_id: int, request: Request, authorized: bool = auth):
+    async def set_config(client_id: int, request: Request, background: BackgroundTasks,
+                         authorized: bool = auth):
         body = await _json_body(request)
         deps = deps_factory()
         current = await store.get_config(deps.query, client_id)
@@ -112,6 +124,8 @@ def build_router(auth_dependency: Callable[..., Any],
             if other and other.client_id != client_id:
                 raise HTTPException(status_code=409, detail="That Meta Page belongs to another client")
         await store.save_config(deps.query, cfg)
+        # A lead copy can't rebuild the client's settings, so back these up now.
+        background.add_task(backup_now)
         return {"status": "ok", "config": json.loads(cfg.to_json())}
 
     @router.post("/api/client-engine/clients/{client_id}/leads")
@@ -133,11 +147,14 @@ def build_router(auth_dependency: Callable[..., Any],
         key = f"meta:{ref}" if ref.isdigit() else f"manual:{uuid.uuid4().hex}"
         result = await pipeline.process_lead(
             deps, cfg, intake_key=key, answers=answers, consent=consent, source="manual",
-            submitted_at=str(body.get("submitted_at") or ""))
+            submitted_at=str(body.get("submitted_at") or ""),
+            is_test=body.get("test") is True)
+        if result.get("deleted"):
+            raise HTTPException(status_code=409, detail="That lead was deleted")
         lead = result["lead"]
         return {"status": "ok", "created": result["created"], "lead_id": lead["id"],
                 "rating": lead["rating"], "reply_draft": lead["reply_draft"],
-                "decision": lead["reply_decision"]}
+                "decision": lead["reply_decision"], "second_copy": result["durable"]}
 
     # ── Stages recorded by a person ──────────────────────────────────────
     async def _lead_or_404(deps, lead_id: int) -> dict:
@@ -179,6 +196,41 @@ def build_router(auth_dependency: Callable[..., Any],
         await _lead_or_404(deps, lead_id)
         await pipeline.record_opt_out(deps, lead_id, "recorded on dashboard")
         return {"status": "ok"}
+
+    @router.delete("/api/client-engine/clients/{client_id}/leads/{lead_id}")
+    async def delete_lead(client_id: int, lead_id: int, confirm: int = 0,
+                          authorized: bool = auth):
+        """`confirm` must repeat the lead id."""
+        if confirm != lead_id:
+            raise HTTPException(status_code=400,
+                                detail=f"Deleting is permanent. Add ?confirm={lead_id}")
+        result = await pipeline.delete_lead(deps_factory(), client_id, lead_id, by="api")
+        if not result["deleted"]:
+            raise HTTPException(status_code=404, detail="Lead not found for that client")
+        return {"status": "ok", "copy_removed": result["copy_removed"],
+                "note": pipeline.deletion_message(result, lead_id)}
+
+    @router.delete("/api/client-engine/clients/{client_id}/leads")
+    async def delete_all_leads(client_id: int, confirm: int = 0, authorized: bool = auth):
+        """End of an agreement. `confirm` must repeat the client id."""
+        if confirm != client_id:
+            raise HTTPException(status_code=400,
+                                detail=f"Deleting is permanent. Add ?confirm={client_id}")
+        result = await pipeline.delete_client_leads(deps_factory(), client_id, by="api")
+        return {"status": "ok", **result}
+
+    @router.get("/api/client-engine/backup-check")
+    async def backup_check(authorized: bool = auth):
+        """Client lead rows still held by each database backup in Drive."""
+        from app.skills.vault_skill import client_rows_in_backups
+        try:
+            backups = await asyncio.to_thread(client_rows_in_backups)
+        except Exception as e:
+            logger.error(f"[CLIENT ENGINE] Backup check failed: {type(e).__name__}")
+            raise HTTPException(status_code=503, detail="Could not read the backups")
+        dirty = [b for b in backups if b["client_rows"] != 0]
+        return {"status": "ok", "checked": len(backups), "clean": not dirty,
+                "holding_client_rows_or_unreadable": dirty}
 
     # ── Reports ──────────────────────────────────────────────────────────
     @router.get("/api/client-engine/clients/{client_id}/report")

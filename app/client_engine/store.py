@@ -43,7 +43,8 @@ def default_query() -> Query:
 def _schema_statements() -> list[str]:
     from app.core._db_base import CANONICAL_SCHEMA_SQL
     wanted = ("TABLE IF NOT EXISTS clients ", "TABLE IF NOT EXISTS client_leads ",
-              "idx_client_leads_client")
+              "idx_client_leads_client",
+              "TABLE IF NOT EXISTS client_lead_deletions ")
     out = []
     for stmt in CANONICAL_SCHEMA_SQL.split(";"):
         body = "\n".join(line for line in stmt.splitlines()
@@ -94,7 +95,7 @@ _LEAD_COLUMNS = (
     "client_id", "intake_key", "source", "is_demo", "page_id", "form_id", "ad_id",
     "submitted_at", "received_at", "full_name", "phone", "email", "zip",
     "answers_json", "consent_json", "rating", "rating_reasons", "reply_draft",
-    "reply_decision", "reply_ready_at",
+    "reply_decision", "reply_ready_at", "is_test",
 )
 
 
@@ -109,7 +110,7 @@ async def insert_lead(query: Query, lead: dict) -> tuple[int, bool]:
         v = lead.get(col, "")
         if col in ("answers_json", "consent_json", "rating_reasons") and not isinstance(v, str):
             v = json.dumps(v if v is not None else {}, ensure_ascii=False)
-        if col in ("client_id", "is_demo"):
+        if col in ("client_id", "is_demo", "is_test"):
             v = int(v or 0)
         values.append(v)
     placeholders = ", ".join("?" for _ in _LEAD_COLUMNS)
@@ -159,3 +160,69 @@ async def leads_for_client(query: Query, client_id: int, since_iso: str = "",
         params.append(until_iso)
     rows = await query(sql + " ORDER BY received_at", tuple(params), fetchall=True)
     return [dict(r) for r in rows or []]
+
+
+# ── Second copy, restore and deletion ────────────────────────────────────
+
+_ALL_COLUMNS = ("id",) + _LEAD_COLUMNS + (
+    "first_reply_at", "booked_at", "booking_slot", "outcome", "outcome_at",
+    "opted_out_at", "updated_at")
+
+
+async def set_durable(query: Query, lead_id: int, at: str) -> None:
+    await query("UPDATE client_leads SET durable_at = ? WHERE id = ?", (at, int(lead_id)))
+
+
+async def pending_copy(query: Query) -> list[dict]:
+    rows = await query("SELECT * FROM client_leads WHERE durable_at = '' AND is_demo = 0",
+                       (), fetchall=True)
+    return [dict(r) for r in rows or []]
+
+
+async def get_deletion(query: Query, key: str) -> Optional[dict]:
+    row = await query("SELECT * FROM client_lead_deletions WHERE record_key = ?", (key,),
+                      fetchone=True)
+    return dict(row) if row else None
+
+
+async def pending_deletions(query: Query) -> list[dict]:
+    rows = await query("SELECT * FROM client_lead_deletions WHERE copy_removed = 0", (),
+                       fetchall=True)
+    return [dict(r) for r in rows or []]
+
+
+async def log_deletion(query: Query, key: str, client_id: int, lead_id: int,
+                       at: str, by: str) -> None:
+    await query("INSERT OR IGNORE INTO client_lead_deletions (record_key, client_id, lead_id, "
+                "deleted_at, deleted_by) VALUES (?, ?, ?, ?, ?)",
+                (key, int(client_id), int(lead_id), at, by))
+
+
+async def mark_copy_removed(query: Query, key: str) -> None:
+    await query("UPDATE client_lead_deletions SET copy_removed = 1 WHERE record_key = ?", (key,))
+
+
+async def remove_lead(query: Query, lead_id: int) -> None:
+    await query("DELETE FROM client_leads WHERE id = ?", (int(lead_id),))
+
+
+async def put_record(query: Query, record: dict) -> bool:
+    """Apply one copied lead over the database. The newer `updated_at` wins."""
+    if not record.get("intake_key"):
+        return False
+    current = await get_lead_by_key(query, record["intake_key"])
+    cols = [c for c in _ALL_COLUMNS if c in record]
+    if current:
+        if str(record.get("updated_at") or "") <= str(current.get("updated_at") or ""):
+            return False
+        cols = [c for c in cols if c != "id"]
+        sets = ", ".join(f"{c} = ?" for c in cols)
+        await query(f"UPDATE client_leads SET {sets} WHERE id = ?",  # noqa: S608 — fixed column list
+                    tuple(record[c] for c in cols) + (int(current["id"]),))
+        return True
+    if await get_lead(query, int(record.get("id") or 0)):
+        cols = [c for c in cols if c != "id"]      # number taken since: take a new one
+    await query(f"INSERT INTO client_leads ({', '.join(cols)}, durable_at) "  # noqa: S608 — fixed column list
+                f"VALUES ({', '.join('?' for _ in cols)}, ?)",
+                tuple(record[c] for c in cols) + (utcnow_iso(),))
+    return True

@@ -15,7 +15,7 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from app.client_engine import pipeline, report, store
+from app.client_engine import durable, pipeline, report, store
 from app.client_engine.config import ClientConfig
 
 DEMO_CLIENT_ID = 1
@@ -123,7 +123,16 @@ async def run_demo(spend: Optional[float] = None) -> dict:
     async def no_approval(kind, params, reason) -> bool:
         return False
 
+    async def is_email_suppressed(email: str) -> bool:
+        return email in suppressed
+
+    async def add_email_suppression(email: str, reason: str) -> bool:
+        suppressed.add(email)
+        return True
+
     deps = pipeline.Deps(query=query, is_suppressed=is_suppressed,
+                         is_email_suppressed=is_email_suppressed,
+                         add_email_suppression=add_email_suppression, copy=durable.NoCopy(),
                          add_suppression=add_suppression, notify=notify,
                          approval_gate=no_approval, now=clock, is_demo=True)
 
