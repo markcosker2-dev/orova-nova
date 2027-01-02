@@ -72,8 +72,13 @@ These are test thresholds, not benchmarks. My additions: wait a week after the 2
 - The tracker log has three more columns: asked and answered, next step, next step date.
 - The kit is frozen until a real conversation shows a gap. No more decks, features or script rehearsals this week.
 
+## Call hours and the one follow-up (Mark, 3 Jan, 12:15 AM Manila)
+- Call hours: main 10 PM to 1 AM Manila; by appointment 7 to 9 AM Manila. Offer two or three slots, not open availability.
+- One follow-up, four to five business days after the first message, by the prospect's US date, never at a weekend. Same short wording for every firm, no pitch and no question. It replaces the earlier per-firm follow-up lines. Never a third message.
+- The tracker log works out both follow-up dates from the US sent date. It now runs on US Central time.
+- The kit is frozen again.
+
 ## Follow-ups
-- [ ] Mark: the times Mark is free for calls (left blank on the page).
 - [ ] Mark: has Mark run paid ads for anyone before OROVA?
 - [x] One client per trade per city: no promise for now (Mark, 2 Jan).
 - [x] Separate sample decks now exist for remodelers and custom builders.
