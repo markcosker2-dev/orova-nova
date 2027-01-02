@@ -9,6 +9,8 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2027-01-02
 
+**2 Jan, client one is manual (see [[2027-01-02-manual-delivery]]):** Meta to the client, a client-owned spreadsheet, no client leads in Nova. No agreement or launch until legal checks are done.
+
 **2 Jan, outbound permission gate (audit B-07, see [[2027-01-02-outbound-gate]]):** widened to Buffer, Meta ads, Gmail, Apollo, Render and deploy commands. Works only in Claude Code opened in the repo folder, **not in project cloud threads** and not for browser clicks.
 
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.

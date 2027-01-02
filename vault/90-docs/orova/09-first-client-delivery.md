@@ -8,6 +8,8 @@ status: active
 
 # First-client delivery plan (30 Nov 2026)
 
+> **2 Jan 2027:** client one uses the [manual path](https://claude.ai/artifact/X7HC2bycqzMyma99zsLyKT). It replaces the lead-flow and consent-storage steps below ([[2027-01-02-manual-delivery]]).
+
 **Goal:** if a contractor says yes, deliver the founding offer ([[0025-founding-client-offer]]) properly for 90 days with what exists today. Mark and Claude do most of it by hand. Automate a step only once it has worked by hand (three-things rule: reliability before automation).
 
 **What we promise** (the offer page, no more): Meta lead ads aimed at homeowners in their area, a fast first reply, a few qualifying questions, qualified leads handed to the owner, weekly reporting. **Not promised:** a number of jobs, calls or leads.
