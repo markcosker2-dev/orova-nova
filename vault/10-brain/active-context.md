@@ -9,6 +9,8 @@ tags: [brain, active, session-start]
 
 # 🧭 Active Context — updated 2027-01-02
 
+**2 Jan, sales kit and outreach (see [[2027-01-02-sales-kit-and-outreach-tracker]]):** first calls are 30 minutes. If a firm says yes early: discovery call only, no agreement, payment or start date until the legal checks are done. Mark logs hand-sent messages in the outreach tracker from 4 Jan; remodelers and custom builders are counted separately.
+
 **2 Jan, outbound permission gate (audit B-07, see [[2027-01-02-outbound-gate]]):** widened to Buffer, Meta ads, Gmail, Apollo, Render and deploy commands. Works only in Claude Code opened in the repo folder, **not in project cloud threads** and not for browser clicks.
 
 **24 Dec, service audit (see [[2026-12-24-service-and-business-audit]]):** OROVA can sell but isn't ready to deliver. First fixes: the lead-alert promise, the agreement's consent clause and month-one start, one rehearsal. Mark approved the wording fixes the same day: month one starts when ads go live. Still to do: rehearsal, lawyer check, DTI and BIR registration.
