@@ -123,6 +123,7 @@ def test_github_file_writes_ask_only_on_main():
     "curl -d '{}' https://api.render.com/v1/services",
     "Invoke-RestMethod -Method Post https://api.render.com/v1/services/srv-1/restart",
     "render deploys create srv-1",
+    "curl --url=api.render.com/deploy/srv-abc",
     "echo \"it's done\ngit push origin main",
 ])
 def test_deploy_commands_ask(command):
@@ -144,6 +145,7 @@ def test_deploy_commands_ask(command):
     "curl -s https://orova-nova.onrender.com/health",
     "curl -s https://api.render.com/v1/services",
     "grep -r 'api.render.com/deploy/' .",
+    "curl -d x https://example.com/?u=api.render.com",
     "python -m pytest tests -q",
     "pip install -r requirements.txt",
     "rm -rf .pytest_cache",

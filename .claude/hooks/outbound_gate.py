@@ -26,6 +26,7 @@ import re
 import shlex
 import subprocess  # noqa: S404
 import sys
+from urllib.parse import urlsplit
 
 # Servers whose tools stay inside the session or the person's own machine.
 INTERNAL = {
@@ -208,11 +209,26 @@ def check_segment(seg: list[str], cwd: str) -> str | None:
     if head == "render" and re.search(r"\b(create|trigger|restart|rollback|delete|update|suspend|resume|ssh)\b", line):
         return "Render CLI change to the live service."
     if head in HTTP_CLIENTS:
-        if "api.render.com/deploy/" in line:
+        paths = render_paths(args)
+        if any(p.startswith("/deploy/") for p in paths):
             return "Render deploy hook."
-        if "api.render.com" in line and HTTP_WRITE.search(line):
+        if paths and HTTP_WRITE.search(line):
             return "Render API write."
     return None
+
+
+def render_paths(args: list[str]) -> list[str]:
+    """Paths of the arguments whose host is exactly Render's API."""
+    paths = []
+    for arg in args:
+        url = arg.removeprefix("--url=")
+        try:
+            parsed = urlsplit(url if "://" in url else "//" + url)
+            if parsed.hostname == "api.render.com":
+                paths.append(parsed.path)
+        except ValueError:
+            continue
+    return paths
 
 
 def check_command(command: str, cwd: str) -> str | None:
