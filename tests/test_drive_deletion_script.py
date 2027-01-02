@@ -119,3 +119,15 @@ def test_fails_if_delete_only_pretends(script):
     lines = []
     assert script.run(Sticky(), "20270102T000000Z", wait=0, out=lines.append) is False
     assert any("FAIL" in line and "does not exist" in line for line in lines)
+
+
+def test_the_client_rehearsal_script_runs_to_the_end():
+    """CI otherwise never runs it, so a changed signature goes unnoticed."""
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parent.parent
+    done = subprocess.run([sys.executable, str(root / "scripts" / "client_rehearsal.py")],  # noqa: S603 — fixed arguments
+                          capture_output=True, text=True, timeout=120, cwd=root)
+    assert done.returncode == 0, done.stderr[-2000:]
+    assert "7. Record what happened" in done.stdout

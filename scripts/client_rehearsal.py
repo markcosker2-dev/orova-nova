@@ -24,6 +24,7 @@ import os
 import socket
 import sys
 import tempfile
+from contextlib import closing
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -258,7 +259,8 @@ def delete(client_id):
         live.backup(out)
     live.close()
     out.close()
-    _strip_client_leads(copy)
+    with closing(sqlite3.connect(copy)) as con:
+        _strip_client_leads(con)
     raw = copy.read_bytes()
     check(b"Jordan Sample" not in raw and b"Example Remodeling" in raw,
           "what would be uploaded as a database backup holds no copied lead's details")

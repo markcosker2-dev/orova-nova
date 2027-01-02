@@ -27,3 +27,4 @@ Mark's 2 Jan decision 8: the delivery must-haves are tested before a client goes
 - Deleting a lead now checks the Drive file is really gone; added delete-all for the end of an agreement and a read-only check of old backups.
 - Not tested on real Drive. The 30-day deletion promise is not fulfilled until it is (test steps in `vault/90-docs/orova/12-client-rehearsal.md`).
 - Mark: PR 344 stays unmerged until storage and deletion pass on the real Drive with made-up data. Built `scripts/drive_deletion_test.py` for that (own test folders only); passes against an in-memory Drive, not yet run on real Drive.
+- Readiness audit found: rehearsal script crashed at step 6 (fixed, now run by a test), and the client report's time-to-first-reply figure was wrong for batch or hand entry (removed from the report text).
