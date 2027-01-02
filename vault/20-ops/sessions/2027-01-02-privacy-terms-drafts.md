@@ -17,5 +17,7 @@ status: active
 - Later the same day: the privacy and record-keeping questions from the delivery acceptance test were
   added to the legal consultation pack, and the privacy draft now says which consent and notice
   versions are kept and what a deletion request covers. Retention periods are left for the lawyer.
+- Prepared a clean services agreement draft for legal review (manual delivery path), a one-page lawyer
+  brief, and the messages to a law firm and to BIR, all as private Claude Docs. Nothing is sent.
 
 Merge with `[skip render]` in the merge commit message.
