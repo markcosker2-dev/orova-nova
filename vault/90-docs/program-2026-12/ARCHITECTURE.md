@@ -74,7 +74,7 @@ flowchart LR
 | `circuit_breaker.py` | Backoff on failing external services |
 | `lead_validator.py` → `_lead_repo.save_lead` | The storage gate, canonical for prospect data |
 | `event_log.py` | Event log; whether the `events` table exists in production is unverified (see CLAUDE.md) |
-| `.claude/hooks/outbound_gate.py` | **Claude sessions:** a permission prompt before any MCP post, send, schedule or delete (ADR-0027) |
+| `.claude/hooks/outbound_gate.py` | **Claude sessions:** a permission prompt before outward MCP actions and deploy commands (ADR-0027) |
 
 ## 5. HTTP surface (`app/main.py`, 60 routes)
 

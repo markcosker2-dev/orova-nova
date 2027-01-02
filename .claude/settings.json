@@ -2,11 +2,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "mcp__.*",
+        "matcher": "mcp__.*|Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/outbound_gate.py\""
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/outbound_gate.py\" || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/outbound_gate.py\""
           }
         ]
       }
