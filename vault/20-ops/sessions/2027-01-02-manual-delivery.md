@@ -23,3 +23,13 @@ status: active
 **Budget rule:** confirmed means the homeowner confirmed it by phone to the client; a form answer alone is Needs confirmation (matches the decks; Mark can change it).
 
 **Later on 2 Jan (Mark):** added an "Awaiting client outcome" reporting status; missing outcomes are shown in the report. Builder leads also need land and willingness to consult in an agreed period; builder bands stay provisional.
+
+## Acceptance test (2 Jan, evening)
+
+Wrote the client-one delivery acceptance test (five phases, pass/fail and evidence):
+https://claude.ai/artifact/TkfvSgtxuzayMyUXSoB6HR. Test sheet and answer key are in
+the project files (`manual-service/acceptance-test/`), not in git. Only the sheet
+arithmetic was checked; every account and permission test is not run. Fixed in the
+workflow: the deletion log now records the lead's week, and ads are paused the day
+the client asks to stop. Open: how the caller is notified of a new lead, and whether
+the consent-box answer can be seen.
