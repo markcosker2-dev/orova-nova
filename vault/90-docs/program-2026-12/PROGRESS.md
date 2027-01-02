@@ -98,3 +98,5 @@ Plan: [[PLAN]] · Changes: [[CHANGELOG]] · Branch: `claude/affectionate-fermi-3
 - 23 Dec: per-trade Meta ad playbooks, eight lessons and practice campaigns made for Mark; lead-form plan corrected (no ZIP on Housing ads). Nothing launched or spent. See [[2026-12-23-ads-playbooks]].
 - 25 Dec: weekly reel dissection: punch reels skip 77-91% in 3s against a 67% earlier median; nothing posted or changed. See [[2026-12-17-reel-growth-research]].
 - 30 Dec: SWAP and POOL reels skip 68% and 64% in 3s (punch week 77-91%); nothing changed.
+- 31 Dec: GATE and NAMES reels rebuilt to stop the 3-4s drop-off; swapped into Metricool on Mark's yes.
+- 1 Jan: weekly dissection: QUOTE and POOL skip 65% and 64% in 3s, about the earlier median; nothing changed.
