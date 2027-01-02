@@ -33,3 +33,12 @@ arithmetic was checked; every account and permission test is not run. Fixed in t
 workflow: the deletion log now records the lead's week, and ads are paused the day
 the client asks to stop. Open: how the caller is notified of a new lead, and whether
 the consent-box answer can be seen.
+
+## Safeguards added (2 Jan, 7:20 PM)
+
+Mark's additions are in the acceptance test: access audit, permission change, missed
+lead, silent contractor, repeats, and a failure and recovery section. The workflow
+now sets a 15-minute checking interval in staffed hours, a repeat-submission rule and
+a security incident procedure. The Meta rehearsal waits for a reviewed, published
+privacy notice. Lawyer questions are at the end of the test. Test sheet and answer
+key rebuilt; report figures rechecked.
