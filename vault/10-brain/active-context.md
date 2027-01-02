@@ -18,7 +18,7 @@ tags: [brain, active, session-start]
 - **Next four weeks (Mark, 2 Jan):** get clients: 100 firms by hand, readiness, conversion. No more GitHub features.
 - **Money:** $0 budget until the first paying client.
 - **Nova's outreach, email and calling are OFF.** Mark sends DMs by hand, 5 new firms each weekday from 4 Jan, follow-ups on top. Claude researches and drafts, never contacts.
-- **No agreement, legal pages or campaign until legal checks are done.** Sales and discovery calls are fine. Take no payment and promise no start date.
+- **No agreement goes out until Mark approves it, and no campaign until the delivery test passes.** Mark dropped the lawyer step (3 Jan). Sales and discovery calls are fine. Take no payment and promise no start date.
 - **Deploys:** Mark approves each. Nova must be healthy and a fresh backup verified first, or don't deploy.
 - **Live (checked 2 Jan, 11:20 UTC):** build `9b474992e908`, Operational, db ok, backup verified 10:20 UTC, not degraded. The one offer and the server freeze fix (PR 341) are in it.
 

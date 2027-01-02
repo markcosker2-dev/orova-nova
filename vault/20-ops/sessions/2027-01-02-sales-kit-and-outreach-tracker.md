@@ -78,8 +78,13 @@ These are test thresholds, not benchmarks. My additions: wait a week after the 2
 - The tracker log works out both follow-up dates from the US sent date. It now runs on US Central time.
 - The kit is frozen again.
 
+## Small wording changes (Mark, 3 Jan, 12:25 AM Manila)
+- New, shorter follow-up wording.
+- Mark has run practice ads, never for a paying client. The kit now says so.
+- Mark dropped the lawyer step, so nothing in the kit tells a contractor that a legal check is coming. Still no agreement, payment or start date until the agreement is ready and the delivery test has passed.
+
 ## Follow-ups
-- [ ] Mark: has Mark run paid ads for anyone before OROVA?
+- [x] Mark has only run practice ads before OROVA.
 - [x] One client per trade per city: no promise for now (Mark, 2 Jan).
 - [x] Separate sample decks now exist for remodelers and custom builders.
 - [ ] Mark: confirm the builder start bands.
